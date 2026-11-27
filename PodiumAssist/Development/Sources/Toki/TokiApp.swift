@@ -80,10 +80,10 @@ final class StatusBarController: NSObject, NSApplicationDelegate {
         SettingsSync.shared.start(.init(keys: PresetStore.syncedKeys, note: L("syncNote"), perMac: L("syncPerMac"),
                                         merge: PresetStore.merged))
         AccessibilityText.neededOverride = [
-            "「透明度を下げる」「視差効果を減らす」の切り替えで、システム設定のスイッチを操作するために使用します。未許可の場合、この2つだけ利用できません。",
-            "Used to turn the Reduce transparency and Reduce motion switches in System Settings on or off. Without permission, only these two are unavailable.",
-            "用于在系统设置中切换“降低透明度”和“减弱动态效果”开关。未获授权时，仅这两项不可用。",
-            "시스템 설정에서 ‘투명도 줄이기’와 ‘동작 줄이기’ 스위치를 켜고 끄는 데 사용합니다. 권한이 없으면 이 두 항목만 사용할 수 없습니다."]
+            "システム設定の表示・ズーム設定と、Keynoteの再生方式を操作するために使用します。未許可の場合、これらの操作は利用できません。",
+            "Used to control display and zoom options in System Settings and the Keynote playback mode. These controls are unavailable without permission.",
+            "用于操作系统设置中的显示和缩放选项以及Keynote播放方式。未经授权时，这些操作不可用。",
+            "시스템 설정의 디스플레이 및 확대 옵션과 Keynote 재생 방식을 제어하는 데 사용합니다. 권한이 없으면 해당 기능을 사용할 수 없습니다."]
         defer { DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             MenuBarPresence.shared.install(name: "PodiumAssist", symbol: "clock", existing: self.item, keepExistingImage: true,
@@ -568,7 +568,9 @@ struct MainView: View {
             MainWindowTabs(selection: $tab)
                 .fixedSize().frame(maxWidth: .infinity)
             Group {
-                if let section = ManualControlsView.Section(rawValue: tab) {
+                if tab == 7 {
+                    KeynotePlaybackView().padding(16)
+                } else if let section = ManualControlsView.Section(rawValue: tab) {
                     ManualControlsView(settings: settings, countdown: countdown, presets: presets, section: section).padding(16)
                 } else {
                     PresetPicker(settings: settings, countdown: countdown, presets: presets)
@@ -599,7 +601,7 @@ struct MainView: View {
 struct MainWindowTabs: NSViewRepresentable {
     @Binding var selection: Int
     private let items: [(title: String, tag: Int)] = [
-        ("プリセット", 0), ("基本", 2), ("表示", 4), ("ズーム", 5), ("タイマー", 6)
+        ("プリセット", 0), ("基本", 2), ("表示", 4), ("ズーム", 5), ("タイマー", 6), ("Keynote", 7)
     ]
 
     func makeNSView(context: Context) -> NSSegmentedControl {
@@ -1008,6 +1010,7 @@ final class MacSettings: ObservableObject {
     @Published var pointerSize = 1.0
     @Published var reduceTransparency = false
     @Published var reduceMotion = false
+    @Published var capsIndicatorHidden = CapsLockIndicator.hidden
     @Published var volumeFeedback = false
     @Published var zoomHotkeys = false
     @Published var zoomStyle = ZoomSettings.Style.fullScreen
@@ -1060,6 +1063,7 @@ final class MacSettings: ObservableObject {
         reduceTransparency = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
         reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         CFPreferencesAppSynchronize(kCFPreferencesAnyApplication)
+        capsIndicatorHidden = CapsLockIndicator.hidden
         volumeFeedback = (CFPreferencesCopyAppValue(Self.volumeFeedbackKey, kCFPreferencesAnyApplication) as? NSNumber)?.boolValue ?? false
         zoomHotkeys = ZoomSettings.hotkeysEnabled
         zoomStyle = ZoomSettings.style
@@ -1098,6 +1102,18 @@ final class MacSettings: ObservableObject {
 
     /// System Settings → Sound → "Play feedback when volume is changed" (global domain; measured by toggling the switch).
     private static let volumeFeedbackKey = "com.apple.sound.beep.feedback" as CFString
+
+    func setCapsIndicatorHidden(_ value: Bool) {
+        guard CapsLockIndicator.setHidden(value) else {
+            error = true
+            message = L("設定は変更されなかったか、変更を確認できませんでした。")
+            refresh()
+            return
+        }
+        error = false
+        message = L("設定を保存しました。反映にはMacを再起動してください。")
+        refresh()
+    }
 
     func setVolumeFeedback(_ value: Bool) {
         CFPreferencesSetAppValue(Self.volumeFeedbackKey, NSNumber(value: value ? 1 : 0), kCFPreferencesAnyApplication)
@@ -1657,6 +1673,12 @@ struct ManualControlsView: View {
                     }
                     if section == .basic {
                         category(L("集中を妨げるもの")) {
+                            Toggle(L("キャップスロックインジケータを非表示にする"), isOn: Binding(get: { settings.capsIndicatorHidden }, set: { value in manual { settings.setCapsIndicatorHidden(value) } }))
+                                .font(.system(size: 12))
+                                .disabled(settings.busy || (settings.capsIndicatorHidden && !CapsLockIndicator.canRestore))
+                            Text(L("管理者認証とMacの再起動が必要です。入力ソースなど、ほかのテキストカーソル表示にも影響します。OFFにすると変更前の設定に戻します。この設定はプリセットに保存されません。"))
+                                .font(.system(size: 10)).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+
                             HStack(spacing: 8) {
                                 Toggle(L("アプリ切り替え時にほかを隠す"), isOn: $settings.hideOthersOnSwitch)
                                 Spacer(minLength: 4)

@@ -128,3 +128,7 @@ Selecting the app in the ⌘Tab application switcher shows its main window and r
 - Basic includes automatic keyboard brightness and a 0–100% brightness slider for supported keyboards. Menu bar clock, date, and weekday controls are in Display.
 
 - Select F3 for Shortcut: Zoom out. The Full Set preset uses F1 to toggle zoom, F2 to zoom in, and F3 to zoom out.
+
+- Hide the Caps Lock indicator: Administrator authentication and a Mac restart are required. Other text cursor indicators, including input sources, may also be affected. Turning this off restores the previous setting. This setting is not saved in presets.
+
+- Keynote: Changes the Keynote playback mode without starting the slideshow. Open a presentation in Keynote.

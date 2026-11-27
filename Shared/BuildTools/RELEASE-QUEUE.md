@@ -1593,3 +1593,31 @@ SHA-256: 7a3b23dbf14d5ab933736f602285f58831605d5b482430f4d2991fe9227086fa
 - 2026-11-14：ユーザーの再指定と検証用ビルド・起動依頼により実装開始。開発Mac、3.3.19（101）、未コミット。両行1〜15固定、右端15。範囲外保存値は数値表示を保持し、つまみのみ端に表示。ユーザー操作で大小関係を越えた場合は相手側も同値へ調整。
 
 - 検証版101：NO_DEPLOYビルド・4言語チェック・署名deep/strict成功。workspace版の起動と両行1／15表示、3.78／1.89の設定読み込みを確認。ユーザー「バッチリです」。詳細PodiumAssist/Development/Tests/BUILD-NOTES-101.md。公証・配布は未実施。
+
+## 2026-11-18 PodiumAssist：Caps Lockインジケータの非表示
+
+- 要望：基本タブ「集中を妨げるもの」に「キャップスロックインジケータを非表示にする」のON/OFFを追加。ONで画面上のCaps Lockインジケータを非表示、OFFで表示へ戻す。Caps Lockキー自体の機能やキー割り当ては変更しない。
+- 実装時に対象macOSでの設定方法・現在値の取得・反映条件・復元方法を調査する。他の入力ソース表示等への副作用がある場合は確認して報告する。既存設定を読み取り、起動だけで変更しない。翻訳・ヘルプ・プリセット対応は既存の同カテゴリの仕様と整合させる。
+- 元チャット：01a1623f-15b9-7b33-bfb7-c21089c70e80。状態：受付・配置箇所確認済み、未実装・未ビルド。次の「ビルドを更新」または既定の開始条件で着手する。
+
+- 2026-11-18：検証ビルド・起動の明示依頼で着手。開発Mac、3.3.19（102）、対象SHA未確定。非公開のsystem-wide UIKitフラグ方式を採用。管理者認証・再起動・他のカーソル表示への影響を常時表示。復元可能な固定目的ヘルパーを同梱。プリセットには保存しない。
+
+- PodiumAssist102: temporary-plist restoration tests, localization, NO_DEPLOY build and signature verification PASS. Launched build102; verified the new OFF toggle and explanatory text. Actual privileged write and post-restart indicator effect remain unverified. See PodiumAssist/Development/Tests/BUILD-NOTES-102.md. No distribution.
+
+
+## 2026-11-25 PodiumAssist：Keynoteタブと再生表示方式
+
+- 要望：独立した「Keynote」タブを追加。「再生」の見出しの下に「フルスクリーン表示」「ウインドウ表示」をラジオボタンで配置し、Keynoteの再生表示方式を切り替えられるようにする。
+- 実装時にKeynote側の設定取得・変更方法と適用範囲を確認する。既存の再生方式を読み込み、画面を開くだけで変更しない。ラジオボタンの切替は表示方式の変更とし、スライドショーの再生開始は自動実行しない。Keynote未インストール・書類なし・権限不足・再生中の扱いを検証する。既存タブの識別子・設定・プリセットを保持し、4言語・ヘルプを整える。
+- 元チャット：01a1623f-15b9-7b33-bfb7-c21089c70e80。状態：受付・既存タブ構成確認済み、未実装・未ビルド。「ビルドを更新」または既定の開始条件で着手。
+
+- 2026-11-25：検証ビルド依頼により着手。開発Mac、3.3.19（103）、対象SHA未確定。Keynote Creator Studio（com.apple.Keynote）と従来版に対応。再生メニューの2項目だけを操作、チェック状態で検証。
+
+- PodiumAssist103: NO_DEPLOY build, localization and signature verification PASS. Launched build103 and confirmed Keynote tab / both playback radio buttons. Validation build lacks Accessibility permission; controls disabled with guidance. Actual mode switching remains unverified. See PodiumAssist/Development/Tests/BUILD-NOTES-103.md. No distribution or commit/push.
+
+## 2026-11-28 PodiumAssist 開発確定・検証
+
+- 担当: 開発Mac MacBook-Pro-14-2024-sw (7)。開始2026-11-28 JST。ユーザーの開発検証・commit/push指示。元ブランチcodex/filesorter-screenshot-rename-20261101、基点d4e14ee91fd6570ac1bd6119412d93a0722fc4ab。対象SHA未確定。
+- 公開済み3.3.19 (101)をGitHubで確認。Caps Lock設定とKeynoteタブ・状態取得修正を対象とし、他アプリとSettingsSyncの変更を除外。未コミット差分・PodiumAssist未追跡ファイルを/private/tmp/podium-final-20261128-backupに保全。独立worktreeで検証中。公証・公開なし。
+
+- 2026-11-28 開発候補3.3.19 (105): Caps/Logic/SettingsSharing/Zoom自動テスト、4言語、証明書付きNO_DEPLOYビルドと署名検証PASS。起動・再表示・終了・再起動・プリセット保持を確認。Keynote操作はアクセシビリティ許可待ち、Caps Lock管理者書込と再起動後効果は未確認。検証詳細: PodiumAssist/Development/Tests/BUILD-NOTES-105.md。公証・配布へは未移行。
