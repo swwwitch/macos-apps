@@ -23,6 +23,7 @@ struct Preset {
         .init(ext: "gif", name: "Photoshop", bundleID: "com.adobe.Photoshop"),
         .init(ext: "jpg", name: "Photoshop", bundleID: "com.adobe.Photoshop"),
         .init(ext: "png", name: "Photoshop", bundleID: "com.adobe.Photoshop"),
+        .init(ext: "avif", name: "Photoshop", bundleID: "com.adobe.Photoshop"),
         .init(ext: "webp", name: "Photoshop", bundleID: "com.adobe.Photoshop"),
         .init(ext: "tif", name: "Photoshop", bundleID: "com.adobe.Photoshop"),
         .init(ext: "html", name: "Firefox", bundleID: "org.mozilla.firefox"),

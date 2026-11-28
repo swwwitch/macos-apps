@@ -72,7 +72,7 @@ final class PresetTests: XCTestCase {
         XCTAssertEqual(Preset.all.first { $0.ext == "eps" }?.bundleID, "com.adobe.Photoshop")
         XCTAssertEqual(Preset.all.first { $0.ext == "txt" }?.bundleID, "jp.co.artman21.Jedit-Pro")
         XCTAssertEqual(Preset.all.first { $0.ext == "rtf" }?.bundleID, "jp.co.artman21.Jedit-Pro")
-        XCTAssertEqual(Preset.all.count, 27)
+        XCTAssertEqual(Preset.all.count, 28)
     }
     @MainActor
     func testExcelGroupingAndPresetRoundTrip() throws {
@@ -175,5 +175,25 @@ final class IDMLTests: XCTestCase {
         let order = ["eps", "indd", "idml", "gif", "jpg"].shuffled().sorted(by: AssociationService.extensionPrecedes)
         XCTAssertEqual(order, ["eps", "indd", "idml", "gif", "jpg"])
         XCTAssertEqual(Preset.all.first { $0.ext == "idml" }?.bundleID, "com.adobe.InDesign")
+    }
+}
+
+@MainActor
+final class AVIFTests: XCTestCase {
+    func testUpgradePreservesCustomAndRemovedExtensions() throws {
+        let name = "ExtensionLinker-avif-" + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        defaults.set(["avif", "customformat"], forKey: "additionalExtensions")
+        defaults.set(["png"], forKey: "removedExtensions")
+        let store = AssociationStore(defaults: defaults)
+        XCTAssertEqual(store.rows.filter { $0.ext == "avif" }.count, 1)
+        XCTAssertTrue(store.rows.contains { $0.ext == "customformat" })
+        XCTAssertFalse(store.rows.contains { $0.ext == "png" })
+        XCTAssertTrue(store.rows.allSatisfy { $0.proposed == nil })
+        XCTAssertEqual(Preset.all.first { $0.ext == "avif" }?.bundleID, "com.adobe.Photoshop")
+        defaults.set(["avif"], forKey: "removedExtensions")
+        store.reloadExtensions()
+        XCTAssertFalse(store.rows.contains { $0.ext == "avif" })
     }
 }

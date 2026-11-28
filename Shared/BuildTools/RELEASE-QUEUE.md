@@ -8,6 +8,10 @@
 - 開始条件：「ビルドを更新」の合図、または毎日04:00（Asia/Tokyo）のリリース処理。実装・ビルド・実機確認・配布は未実施。
 
 
+- 開発開始：2026-11-28T07:50:29.192999+09:00。ユーザーが工程1・2（実装・検証・commit/push）を明示指示。担当：開発Mac MacBook-Pro-14-2024-sw (7)。専用worktree `.local/extensionlinker-avif-20261128`、ブランチ `codex/extensionlinker-avif-20261128`、基点 `196a205a`。既存未コミット変更は元worktreeに保持。対象SHA未確定、状態：実装開始。
+
+- 2026-11-29：0.3.4（57）実装・NO_DEPLOYビルド・4言語・署名検証成功。自動テスト28成功/2既存スキップ/0失敗。実機接続エラーで実機QA（B24含む）は未確認、工程2未完了。詳細 `ExtensionLinker/Development/Tests/BUILD-NOTES-57.md`。公証・配布未実施。ソース確定先：`codex/extensionlinker-avif-20261128`。
+
 ## 2026-11-14 MightyEdit：設定タブのフォーカス枠のずれ
 
 - 受付日：2026-11-14（JST）。元チャット：MightyEdit（本チャット、スクリーンショット添付）。状態：受付・実装待ち。担当・作業ブランチ・対象SHA・開始日時は未確定。
