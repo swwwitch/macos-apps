@@ -102,6 +102,36 @@ enum Launcher {
         open(entry, wasRunning: running != nil, completion: completion)
     }
 
+    /// Start companions without activating them or applying another row's launch options.
+    private static func startCompanions(for entry: LaunchEntry, completion: @escaping ([String]) -> Void) {
+        let group = DispatchGroup()
+        var failures: [String] = []
+        var seen = Set([entry.bundleID])
+        for companion in entry.companions where seen.insert(companion.bundleID).inserted {
+            guard companion.bundleID != Bundle.main.bundleIdentifier,
+                  !NSRunningApplication.runningApplications(withBundleIdentifier: companion.bundleID)
+                    .contains(where: { !$0.isTerminated }) else { continue }
+            let saved = URL(fileURLWithPath: companion.path)
+            let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: companion.bundleID)
+                ?? (Bundle(url: saved)?.bundleIdentifier == companion.bundleID ? saved : nil)
+            guard let url else {
+                failures.append(companion.name)
+                continue
+            }
+            let configuration = NSWorkspace.OpenConfiguration()
+            configuration.activates = false
+            configuration.addsToRecentItems = false
+            group.enter()
+            NSWorkspace.shared.openApplication(at: url, configuration: configuration) { app, error in
+                DispatchQueue.main.async {
+                    if app == nil || error != nil { failures.append(companion.name) }
+                    group.leave()
+                }
+            }
+        }
+        group.notify(queue: .main) { completion(failures) }
+    }
+
     /// Launch Services launch / activation. For a running app this also sends the "reopen" event,
     /// so an app without windows opens one (like clicking its Dock icon).
     private static func open(_ entry: LaunchEntry, wasRunning: Bool, completion: @escaping (LaunchOutcome) -> Void) {
@@ -146,9 +176,49 @@ enum Launcher {
     private static func finish(_ entry: LaunchEntry, app: NSRunningApplication, launched: Bool, completion: @escaping (LaunchOutcome) -> Void) {
         if entry.hideOthers { hideOthers(except: app) }
         let outcome: LaunchOutcome = launched ? .launched(entry.name) : .activated(entry.name)
-        guard entry.switchToABC else { completion(outcome); return }
+        let completeLaunch: (LaunchOutcome) -> Void = { result in
+            guard launched, !entry.companions.isEmpty else { completion(result); return }
+            startCompanions(for: entry) { failures in
+                guard !failures.isEmpty else { completion(result); return }
+                let message = String(format: L("companion.failed"), entry.name, failures.joined(separator: ", "))
+                if case .failed(let reason) = result {
+                    completion(.failed(reason + "\n" + message))
+                } else {
+                    completion(.failed(message))
+                }
+            }
+        }
+        guard entry.switchToABC else { completeLaunch(outcome); return }
         DispatchQueue.main.asyncAfter(deadline: .now() + inputSourceDelay) {
-            completion(InputSource.selectABC() ? outcome : .failed(L("fail.abc")))
+            completeLaunch(InputSource.selectABC() ? outcome : .failed(L("fail.abc")))
+        }
+    }
+
+    /// Act on the app captured at key-down, without activating the launcher.
+    static func perform(_ action: WorkspaceAction, front: NSRunningApplication, completion: @escaping (Bool) -> Void) {
+        guard !front.isTerminated,
+              NSWorkspace.shared.frontmostApplication?.processIdentifier == front.processIdentifier else { completion(false); return }
+        switch action {
+        case .hideFront:
+            completion(front.hide())
+        case .hideOthers:
+            var success = true
+            for other in NSWorkspace.shared.runningApplications
+            where other.activationPolicy == .regular && other.processIdentifier != front.processIdentifier && !other.isHidden {
+                if !other.hide() { success = false }
+            }
+            completion(success)
+        case .showDesktop:
+            // The system Mission Control helper handles Show Desktop and its second-press restoration.
+            // No synthetic F11, user shortcut changes, or Accessibility permission is needed.
+            let task = Process()
+            task.executableURL = URL(fileURLWithPath: "/System/Applications/Mission Control.app/Contents/MacOS/Mission Control")
+            task.arguments = ["1"]
+            task.terminationHandler = { process in
+                let success = process.terminationReason == .exit && process.terminationStatus == 0
+                DispatchQueue.main.async { completion(success) }
+            }
+            do { try task.run() } catch { completion(false) }
         }
     }
 

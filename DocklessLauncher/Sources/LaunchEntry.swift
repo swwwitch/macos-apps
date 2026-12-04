@@ -36,6 +36,13 @@ enum FrontRule: String, Codable, CaseIterable {
     case only
 }
 
+struct CompanionApp: Codable, Equatable, Identifiable {
+    var bundleID: String
+    var name: String
+    var path: String
+    var id: String { bundleID }
+}
+
 /// One registered app.
 struct LaunchEntry: Codable, Equatable, Identifiable {
     var id: UUID
@@ -64,6 +71,7 @@ struct LaunchEntry: Codable, Equatable, Identifiable {
     /// Not while a browser in front shows a page starting with one of these (e.g. "https://docs.google.com/").
     /// Checked when the key is pressed (needs Accessibility); the key then goes to the browser.
     var skipURLs: [String] = []
+    var companions: [CompanionApp] = []
 
     /// Key + tap count: what must be unique among enabled entries.
     var trigger: String? { shortcut.map { $0.signature + (doubleTap ? "×2" : "") } }
@@ -90,6 +98,7 @@ struct LaunchEntry: Codable, Equatable, Identifiable {
         frontRule = try c.decodeIfPresent(FrontRule.self, forKey: .frontRule) ?? .none
         frontApps = try c.decodeIfPresent([String].self, forKey: .frontApps) ?? []
         skipURLs = try c.decodeIfPresent([String].self, forKey: .skipURLs) ?? []
+        companions = try c.decodeIfPresent([CompanionApp].self, forKey: .companions) ?? []
     }
 }
 
@@ -287,5 +296,25 @@ struct SettingsFile: Codable, Equatable {
         if replace { return (self.entries, self.excluded, self.entries.count) }
         let result = EntryRules.adding(self.entries, to: entries)
         return (result.entries, Array(Set(excluded + self.excluded)).sorted(), result.added)
+    }
+}
+
+/// Fixed utility shortcuts. Saved launcher rows always keep priority.
+enum WorkspaceAction: String, CaseIterable, Identifiable {
+    case hideOthers, showDesktop, hideFront
+    var id: String { rawValue }
+    var titleKey: String { "workspace." + rawValue }
+    var preferenceKey: String { "workspaceAction." + rawValue }
+    var shortcut: Shortcut {
+        let mods: UInt32
+        switch self {
+        case .hideFront: mods = Shortcut.command
+        case .hideOthers: mods = Shortcut.control | Shortcut.option | Shortcut.command
+        case .showDesktop: mods = Shortcut.control | Shortcut.option | Shortcut.shift | Shortcut.command
+        }
+        return Shortcut(code: 4, modifiers: mods)
+    }
+    func conflicts(with entries: [LaunchEntry]) -> Bool {
+        entries.contains { $0.enabled && $0.shortcut == shortcut }
     }
 }

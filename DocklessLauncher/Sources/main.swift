@@ -6,10 +6,42 @@ import UniformTypeIdentifiers
 
 func L(_ key: String) -> String { NSLocalizedString(key, comment: "") }
 
+struct LaunchSet: Codable, Identifiable {
+    var id = UUID()
+    var name: String
+    var entries: [LaunchEntry] = []
+    var shortcut: Shortcut?
+}
+
 final class Model: ObservableObject {
     private let defaults = UserDefaults.standard
-    @Published var entries: [LaunchEntry] = UserDefaults.standard.data(forKey: "entries").flatMap { try? JSONDecoder().decode([LaunchEntry].self, from: $0) } ?? []
+    @Published private(set) var sets: [LaunchSet] = []
+    @Published private(set) var selectedSetID = UUID()
+    @Published var entries: [LaunchEntry] = []
+    @Published private(set) var counts = UserDefaults.standard.dictionary(forKey: "launchCounts") as? [String: Int] ?? [:]
+    @Published var adobePreferencesEnabled = UserDefaults.standard.bool(forKey: "adobePreferencesEnabled")
+    private static let adobePreferencesKey = Shortcut(code: 43, modifiers: Shortcut.command)
+    private static let adobePreferencesTarget = Shortcut(code: 40, modifiers: Shortcut.command)
+
+    private func mapsAdobePreferences(front: String?) -> Bool {
+        adobePreferencesEnabled && front?.hasPrefix("com.adobe.") == true
+            && AccessibilitySection.isTrusted
+            && !usable(front: front).contains { $0.shortcut == Self.adobePreferencesKey }
+            && batchShortcut != Self.adobePreferencesKey
+    }
+
+    var currentSet: LaunchSet? { sets.first { $0.id == selectedSetID } }
+    var batchShortcut: Shortcut? {
+        guard let key = currentSet?.shortcut,
+              !entries.contains(where: { $0.enabled && $0.shortcut == key }),
+              !availableWorkspaceActions.contains(where: { $0.shortcut == key }),
+              entries.contains(where: \.enabled) else { return nil }
+        return key
+    }
     @Published var hotkeysEnabled = UserDefaults.standard.object(forKey: "hotkeysEnabled") as? Bool ?? true
+    @Published var workspaceActions = Set(WorkspaceAction.allCases.filter {
+        UserDefaults.standard.object(forKey: $0.preferenceKey) as? Bool ?? true
+    })
     @Published var paused = false
     @Published var keepRunning = UserDefaults.standard.object(forKey: "keepRunning") as? Bool ?? true
     /// Finder entries go to Path Finder while it is running (on by default, as requested).
@@ -38,6 +70,7 @@ final class Model: ObservableObject {
     private var pendingTap: (signature: String, work: DispatchWorkItem)?
 
     init() {
+        loadSets()
         hotkeys.action = { [weak self] shortcut in self?.pressed(shortcut) }
         // Event-driven: hot keys are released while an excluded app is in front (B13).
         workspaceObserver = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { [weak self] _ in
@@ -51,6 +84,20 @@ final class Model: ObservableObject {
             if event.keyCode == 53 { self.stopRecording(); return nil }
             guard let candidate = Shortcut.recorded(keyCode: event.keyCode, flags: event.modifierFlags) else {
                 self.recordMessage = L("invalidShortcut"); return nil
+            }
+            if id == self.selectedSetID {
+                guard !self.entries.contains(where: { $0.enabled && $0.shortcut == candidate }),
+                      !self.availableWorkspaceActions.contains(where: { $0.shortcut == candidate }),
+                      !self.systemShortcuts.contains(candidate.signature),
+                      let index = self.sets.firstIndex(where: { $0.id == id }) else {
+                    self.recordMessage = L("set.conflict"); return nil
+                }
+                self.sets[index].shortcut = candidate
+                self.stopRecording()
+                return nil
+            }
+            if candidate == self.currentSet?.shortcut {
+                self.recordMessage = L("set.conflict"); return nil
             }
             let double = self.entries.first { $0.id == id }?.doubleTap ?? false
             let conditioned = (self.entries.first { $0.id == id }?.frontRule ?? .none) != .none
@@ -70,22 +117,103 @@ final class Model: ObservableObject {
     }
 
     func save() {
-        defaults.set(try? JSONEncoder().encode(entries), forKey: "entries")
+        if let index = sets.firstIndex(where: { $0.id == selectedSetID }) {
+            sets[index].entries = entries
+        }
+        if let data = try? JSONEncoder().encode(sets) { defaults.set(data, forKey: "launchSets") }
+        defaults.set(selectedSetID.uuidString, forKey: "selectedLaunchSet")
+        defaults.set(adobePreferencesEnabled, forKey: "adobePreferencesEnabled")
         defaults.set(hotkeysEnabled, forKey: "hotkeysEnabled")
         defaults.set(keepRunning, forKey: "keepRunning")
         defaults.set(preferPathFinder, forKey: "preferPathFinder")
+        for action in WorkspaceAction.allCases { defaults.set(workspaceActions.contains(action), forKey: action.preferenceKey) }
         refreshHotkeys()
     }
     /// Re-reads the synced settings after SettingsSync applied another Mac's values; save() would otherwise write the old ones back.
     func reload() {
         recordingID = nil
-        entries = defaults.data(forKey: "entries").flatMap { try? JSONDecoder().decode([LaunchEntry].self, from: $0) } ?? []
+        workspaceActions = Set(WorkspaceAction.allCases.filter { defaults.object(forKey: $0.preferenceKey) as? Bool ?? true })
+        cancelPendingInput()
+        loadSets()
+        adobePreferencesEnabled = defaults.bool(forKey: "adobePreferencesEnabled")
         hotkeysEnabled = defaults.object(forKey: "hotkeysEnabled") as? Bool ?? true
         preferPathFinder = defaults.object(forKey: "preferPathFinder") as? Bool ?? true
         // A received JSON payload is already stored. Re-encoding it here can change
         // object-key order and turn a received setting into a fresh outgoing edit.
         refreshHotkeys()
     }
+    private func loadSets() {
+        let legacy = Self.decodeEntries(defaults.data(forKey: "entries"))
+        let saved = Self.decodeSets(defaults.data(forKey: "launchSets"))
+        sets = saved.isEmpty ? [LaunchSet(name: L("set.default"), entries: legacy)] : saved
+        let preferred = defaults.string(forKey: "selectedLaunchSet")
+        let selected = sets.first { $0.id.uuidString == preferred } ?? sets[0]
+        selectedSetID = selected.id
+        entries = selected.entries
+    }
+
+    private func cancelPendingInput() {
+        pendingTap?.work.cancel()
+        pendingTap = nil
+        recordingID = nil
+        recordMessage = ""
+    }
+
+    func selectSet(_ id: UUID) {
+        guard id != selectedSetID, let set = sets.first(where: { $0.id == id }) else { return }
+        cancelPendingInput()
+        selectedSetID = id
+        entries = set.entries
+        status = L("ready")
+        statusIsError = false
+        save()
+    }
+
+    func editSet(duplicate: Bool = false, rename: Bool = false) {
+        let initialName = rename || duplicate ? currentSet?.name ?? "" : ""
+        let input = NSTextField(string: initialName)
+        input.frame.size = NSSize(width: 260, height: 24)
+        let alert = NSAlert()
+        alert.messageText = L(rename ? "set.rename" : (duplicate ? "set.duplicate" : "set.new"))
+        alert.accessoryView = input
+        alert.window.initialFirstResponder = input
+        alert.addButton(withTitle: L("url.save"))
+        alert.addButton(withTitle: L("cancel")).keyEquivalent = "\u{1b}"
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        let name = input.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return }
+        if rename, let index = sets.firstIndex(where: { $0.id == selectedSetID }) {
+            sets[index].name = name
+            save()
+            return
+        }
+        let copied: [LaunchEntry] = duplicate ? entries.map { entry in
+            var copy = entry
+            copy.id = UUID()
+            return copy
+        } : []
+        let set = LaunchSet(name: name, entries: copied, shortcut: duplicate ? currentSet?.shortcut : nil)
+        sets.append(set)
+        selectSet(set.id)
+    }
+
+    func clearBatchShortcut() {
+        guard let index = sets.firstIndex(where: { $0.id == selectedSetID }) else { return }
+        sets[index].shortcut = nil
+        stopRecording()
+    }
+
+    func removeSet() {
+        guard sets.count > 1, let set = currentSet else { return }
+        let alert = NSAlert()
+        alert.messageText = String(format: L("set.confirmDelete"), set.name)
+        alert.addButton(withTitle: L("cancel"))
+        alert.addButton(withTitle: L("set.delete"))
+        guard alert.runModal() == .alertSecondButtonReturn else { return }
+        sets.removeAll { $0.id == set.id }
+        selectSet(sets[0].id)
+    }
+
     func update(_ id: UUID, _ change: (inout LaunchEntry) -> Void) {
         guard let index = entries.firstIndex(where: { $0.id == id }) else { return }
         change(&entries[index]); save()
@@ -97,13 +225,22 @@ final class Model: ObservableObject {
         let front = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
         let active = hotkeysEnabled && !paused && recordingID == nil && !Self.excludes(front)
         // Rows whose front-app condition does not hold are left out, so their key reaches the app in front.
-        let items = active ? usable(front: front).compactMap(\.shortcut) : []
+        let items = active ? usable(front: front).compactMap(\.shortcut) + availableWorkspaceActions.map(\.shortcut) + [batchShortcut, mapsAdobePreferences(front: front) ? Self.adobePreferencesKey : nil].compactMap { $0 } : []
         let state = items.map(\.signature).joined(separator: ",") + ":\(active)"
         guard state != registeredState else { return }
         registeredState = state
         let result = hotkeys.register(items)
         // Keep failures seen while registered; an excluded app in front releases keys without clearing them.
         if active || items.isEmpty && !hotkeysEnabled { failures = result }
+    }
+
+    var availableWorkspaceActions: [WorkspaceAction] {
+        WorkspaceAction.allCases.filter { workspaceActions.contains($0) && !$0.conflicts(with: entries) }
+    }
+    func workspaceActionProblem(_ action: WorkspaceAction) -> String? {
+        if action.conflicts(with: entries) { return L("workspace.conflict") }
+        if failures[action.shortcut.signature] != nil { return L("workspace.registrationFailed") }
+        return nil
     }
 
     /// Enabled rows usable with this app in front, minus later rows sharing a key (and tap count) with an earlier one.
@@ -114,11 +251,17 @@ final class Model: ObservableObject {
     /// Declares the keys for HotkeyHound (shared registrations cannot be listed from outside).
     func publishHotkeys() {
         let own = Bundle.main.bundleIdentifier.map { [$0] } ?? []
-        HotkeyManifest.publish(entries.compactMap { entry in
+        let launchItems: [HotkeyManifest.Item] = entries.compactMap { entry in
             guard let shortcut = entry.shortcut else { return nil }
             return HotkeyManifest.Item(id: entry.id.uuidString, title: String(format: L("manifestTitle"), entry.name), keyCode: Int(shortcut.code),
                                        modifiers: Int(shortcut.modifiers), enabled: hotkeysEnabled && entry.enabled, scope: "except", apps: Self.excludedIDs + own)
-        })
+        }
+        let actionItems = WorkspaceAction.allCases.map { action in
+            HotkeyManifest.Item(id: "workspace." + action.rawValue, title: L(action.titleKey), keyCode: Int(action.shortcut.code),
+                modifiers: Int(action.shortcut.modifiers), enabled: hotkeysEnabled && !paused && availableWorkspaceActions.contains(action),
+                scope: "except", apps: Self.excludedIDs)
+        }
+        HotkeyManifest.publish(launchItems + actionItems)
     }
 
     func startRecording(_ id: UUID) {
@@ -133,7 +276,28 @@ final class Model: ObservableObject {
     /// a second press within `doubleTapInterval` runs the double-tap entry, otherwise the single entry runs after the wait.
     func pressed(_ shortcut: Shortcut) {
         guard hotkeysEnabled, !paused, recordingID == nil else { return }
+        guard !Self.excludes(NSWorkspace.shared.frontmostApplication?.bundleIdentifier) else { return }
+        if let action = availableWorkspaceActions.first(where: { $0.shortcut == shortcut }) {
+            pendingTap?.work.cancel(); pendingTap = nil
+            guard let front = NSWorkspace.shared.frontmostApplication else { return }
+            Launcher.perform(action, front: front) { [weak self] success in
+                self?.status = L(action.titleKey) + (success ? "" : " — " + L("workspace.failed"))
+                self?.statusIsError = !success
+            }
+            return
+        }
+        if shortcut == Self.adobePreferencesKey, let front = NSWorkspace.shared.frontmostApplication,
+           mapsAdobePreferences(front: front.bundleIdentifier), !Self.excludes(front.bundleIdentifier) {
+            URLCondition.passThrough(Self.adobePreferencesTarget, taps: 1, to: front.processIdentifier)
+            return
+        }
         if passToGoogleSheets(shortcut) { return }
+        if batchShortcut == shortcut {
+            pendingTap?.work.cancel()
+            pendingTap = nil
+            launchSet()
+            return
+        }
         let live = usable(front: NSWorkspace.shared.frontmostApplication?.bundleIdentifier).filter { $0.shortcut == shortcut }
         let single = live.first { !$0.doubleTap }
         guard let double = live.first(where: \.doubleTap) else { if let single { trigger(single) }; return }
@@ -185,9 +349,53 @@ final class Model: ObservableObject {
         busy = true
         Launcher.run(resolved(entry)) { [weak self] outcome in
             self?.busy = false
+            self?.count(outcome, entry: entry)
             self?.report(outcome)
         }
     }
+    private func count(_ outcome: LaunchOutcome, entry: LaunchEntry) {
+        switch outcome {
+        case .launched, .activated:
+            counts[entry.bundleID, default: 0] += 1
+            defaults.set(counts, forKey: "launchCounts")
+        case .alreadyFront, .failed:
+            break
+        }
+    }
+
+    func launchSet() {
+        guard !busy, recordingID == nil else { return }
+        var seen = Set<String>()
+        let batch = entries.filter(\.enabled).map { ($0, resolved($0)) }.filter {
+            $0.1.bundleID != Bundle.main.bundleIdentifier && seen.insert($0.1.bundleID).inserted
+        }
+        guard !batch.isEmpty else { return }
+        busy = true
+        launchBatch(ArraySlice(batch), failures: [])
+    }
+
+    private func launchBatch(_ remaining: ArraySlice<(LaunchEntry, LaunchEntry)>, failures: [String]) {
+        guard let (entry, resolvedEntry) = remaining.first else {
+            busy = false
+            statusIsError = !failures.isEmpty
+            status = failures.isEmpty ? L("set.done") : failures.joined(separator: " / ")
+            return
+        }
+        if Launcher.runningApp(for: resolvedEntry) != nil {
+            launchBatch(remaining.dropFirst(), failures: failures)
+            return
+        }
+        Launcher.run(resolvedEntry) { [weak self] outcome in
+            guard let self else { return }
+            self.count(outcome, entry: entry)
+            var results = failures
+            if case .failed(let reason) = outcome { results.append(entry.name + ": " + reason) }
+            DispatchQueue.main.async {
+                self.launchBatch(remaining.dropFirst(), failures: results)
+            }
+        }
+    }
+
     /// Checked at each press, so it follows Path Finder being started or quit.
     func resolved(_ entry: LaunchEntry) -> LaunchEntry {
         let running = NSWorkspace.shared.runningApplications.compactMap { app -> (String, String, String)? in
@@ -228,13 +436,34 @@ final class Model: ObservableObject {
         addApps(panel.urls)
     }
     /// 「追加する」 in 設定の共有: rows for app slots not yet registered are appended; this Mac's other settings stay.
+    private static func decodeEntries(_ value: Any?) -> [LaunchEntry] {
+        (value as? Data).flatMap { try? JSONDecoder().decode([LaunchEntry].self, from: $0) } ?? []
+    }
+
+    private static func decodeSets(_ value: Any?) -> [LaunchSet] {
+        (value as? Data).flatMap { try? JSONDecoder().decode([LaunchSet].self, from: $0) } ?? []
+    }
+
     static func mergeSettings(_ file: NSDictionary, _ current: NSDictionary) -> (values: NSDictionary, added: Int) {
-        let decode = { (value: Any?) in (value as? Data).flatMap { try? JSONDecoder().decode([LaunchEntry].self, from: $0) } ?? [] }
-        let result = EntryRules.adding(decode(file["entries"]), to: decode(current["entries"]))
-        let values = NSMutableDictionary(dictionary: file)
-        values.addEntries(from: current as? [AnyHashable: Any] ?? [:])
-        values["entries"] = try? JSONEncoder().encode(result.entries)
-        return (values, result.added)
+        var sets = decodeSets(current["launchSets"])
+        if sets.isEmpty { sets = [LaunchSet(name: L("set.default"), entries: decodeEntries(current["entries"]))] }
+        let incoming = decodeSets(file["launchSets"])
+        var added = 0
+        if incoming.isEmpty {
+            let preferred = UserDefaults.standard.string(forKey: "selectedLaunchSet")
+            let index = sets.firstIndex { $0.id.uuidString == preferred } ?? 0
+            let result = EntryRules.adding(decodeEntries(file["entries"]), to: sets[index].entries)
+            sets[index].entries = result.entries
+            added = result.added
+        } else {
+            for set in incoming where !sets.contains(where: { $0.id == set.id }) {
+                sets.append(set)
+                added += set.entries.count
+            }
+        }
+        let values = NSMutableDictionary(dictionary: current)
+        values["launchSets"] = try? JSONEncoder().encode(sets)
+        return (values, added)
     }
     /// A .docklesslauncher (or older .applauncher) file from 1.10.0 and earlier, as UserDefaults values. Excluded apps stay per Mac.
     static func legacySettings(_ data: Data) -> NSDictionary? {
@@ -248,7 +477,12 @@ final class Model: ObservableObject {
         save()
         let first = Shortcut(code: a, modifiers: modifiers), second = Shortcut(code: b, modifiers: modifiers)
         status = String(format: L("kb.swapped"), first.label, second.label); statusIsError = false
-        undoManager?.registerUndo(withTarget: self) { model in model.swapKeys(a, b, modifiers: modifiers, undoManager: undoManager) }
+        let setID = selectedSetID
+        undoManager?.registerUndo(withTarget: self) { model in
+            model.selectSet(setID)
+            guard model.selectedSetID == setID else { return }
+            model.swapKeys(a, b, modifiers: modifiers, undoManager: undoManager)
+        }
         undoManager?.setActionName(L("kb.swapAction"))
     }
     /// From the keyboard view: choose an app for an empty key. A row for the same app is not reused,
@@ -308,6 +542,25 @@ final class Model: ObservableObject {
         let ids = panel.urls.compactMap { Bundle(url: $0)?.bundleIdentifier }
         guard !ids.isEmpty else { return }
         update(id) { $0.frontApps = Array(Set(ids)).sorted() }
+    }
+    func chooseCompanions(_ id: UUID) {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.application]
+        panel.allowsMultipleSelection = true
+        panel.directoryURL = URL(fileURLWithPath: "/Applications")
+        panel.message = L("companion.panel")
+        guard panel.runModal() == .OK else { return }
+        let apps = panel.urls.compactMap { url -> CompanionApp? in
+            guard let bundleID = Bundle(url: url)?.bundleIdentifier,
+                  bundleID != Bundle.main.bundleIdentifier else { return nil }
+            let name = FileManager.default.displayName(atPath: url.path)
+            return CompanionApp(bundleID: bundleID, name: name, path: url.path)
+        }
+        update(id) { entry in
+            var seen = Set(entry.companions.map(\.bundleID))
+            seen.insert(entry.bundleID)
+            entry.companions.append(contentsOf: apps.filter { seen.insert($0.bundleID).inserted })
+        }
     }
     /// Choosing a condition with no apps yet opens the chooser at once; cancelling it leaves the row unconditioned.
     func setFrontRule(_ id: UUID, _ rule: FrontRule) {
@@ -424,6 +677,7 @@ struct EntryRow: View {
     @State private var dropTargeted = false
     @Environment(\.undoManager) private var undoManager
     var recording: Bool { model.recordingID == entry.id }
+    @AppStorage("showsLaunchCounts") private var showsLaunchCounts = false
     var installed: Bool { Launcher.isInstalled(entry) }
     var problem: String? {
         if !installed { return L("row.notFound") }
@@ -463,6 +717,13 @@ struct EntryRow: View {
                 }.frame(width: 28, height: 28).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(entry.name).lineLimit(1)
+                    if !entry.companions.isEmpty {
+                        let names = ListFormatter.localizedString(byJoining: entry.companions.map(\.name))
+                        Text(String(format: L("companion.caption"), names))
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     if let problem {
                         Label(problem, systemImage: "exclamationmark.triangle.fill").font(.caption).foregroundColor(.orange).lineLimit(1)
                     } else {
@@ -477,9 +738,13 @@ struct EntryRow: View {
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isButton)
             .accessibilityAction(named: Text(L("row.launchNow"))) { model.launch(entry) }
+            if showsLaunchCounts {
+                Text(String(format: L("launch.count"), String(model.counts[entry.bundleID, default: 0])))
+                    .font(.caption.monospacedDigit()).foregroundColor(.secondary).fixedSize()
+            }
             Button(action: { model.startRecording(entry.id) }) {
                 Text(recording ? L("row.pressKey") : (entry.shortcut.map { $0.label + (entry.doubleTap ? " ×2" : "") } ?? L("row.noKey")))
-                    .font(.system(.body, design: .monospaced)).lineLimit(1).fixedSize().frame(minWidth: 96, alignment: .leading)
+                    .font(.system(.body, design: .monospaced)).lineLimit(1).fixedSize().frame(minWidth: 76, alignment: .leading)
             }
             .help(recording ? L("recordHint") : L("row.recordHelp"))
             .accessibilityLabel(L("row.key") + " " + (entry.shortcut?.label ?? L("row.noKey")))
@@ -510,6 +775,13 @@ struct EntryMenuItems: View {
     let entry: LaunchEntry
     var installed: Bool { Launcher.isInstalled(entry) }
     var body: some View {
+        launchOptions
+        conditions
+        fileActions
+    }
+
+    @ViewBuilder
+    private var launchOptions: some View {
         Button(L("row.launchNow")) { model.launch(entry) }.disabled(!installed)
         Divider()
         Toggle(L("opt.allWindows"), isOn: Binding(get: { entry.allWindows }, set: { value in model.update(entry.id) { $0.allWindows = value } }))
@@ -524,6 +796,19 @@ struct EntryMenuItems: View {
             Text(String(format: L("ver.path"), (entry.path as NSString).abbreviatingWithTildeInPath)).tag(VersionMode.path)
         }
         Button(L("ver.chooseApp")) { model.chooseAppPath(entry.id) }
+        Menu(L("companion.menu")) {
+            Button(L("companion.add")) { model.chooseCompanions(entry.id) }
+            if !entry.companions.isEmpty { Divider() }
+            ForEach(entry.companions) { companion in
+                Button(String(format: L("companion.remove"), companion.name)) {
+                    model.update(entry.id) { $0.companions.removeAll { $0.bundleID == companion.bundleID } }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var conditions: some View {
         Divider()
         Picker(L("cond.menu"), selection: Binding(get: { entry.frontRule }, set: { value in model.setFrontRule(entry.id, value) })) {
             Text(L("cond.none")).tag(FrontRule.none)
@@ -533,6 +818,10 @@ struct EntryMenuItems: View {
         if entry.frontRule != .none { Button(L("cond.choose")) { model.chooseFrontApps(entry.id) } }
         Button(entry.skipURLs.isEmpty ? L("url.menu") : L("url.menuEdit")) { model.editSkipURLs(entry.id) }
         if !entry.skipURLs.isEmpty { Button(L("url.clear")) { model.update(entry.id) { $0.skipURLs = [] } } }
+    }
+
+    @ViewBuilder
+    private var fileActions: some View {
         Divider()
         Button(entry.openPath == nil ? L("opt.openPath") : L("opt.openPathChange")) { model.chooseOpenPath(entry.id) }
         if entry.openPath != nil { Button(L("opt.openPathClear")) { model.update(entry.id) { $0.openPath = nil } } }
@@ -599,6 +888,32 @@ struct MainView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HeaderView().fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Picker(L("set.label"), selection: Binding(get: { model.selectedSetID }, set: model.selectSet)) {
+                    ForEach(model.sets) { set in Text(set.name).tag(set.id) }
+                }
+                Menu {
+                    Button(L("set.new")) { model.editSet() }
+                    Button(L("set.duplicate")) { model.editSet(duplicate: true) }
+                    Button(L("set.rename")) { model.editSet(rename: true) }
+                    Button(L("set.delete")) { model.removeSet() }.disabled(model.sets.count < 2)
+                    Divider()
+                    Button(L("set.record")) { model.startRecording(model.selectedSetID) }
+                    Button(L("set.clear")) { model.clearBatchShortcut() }.disabled(model.currentSet?.shortcut == nil)
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                }
+                .menuStyle(.borderlessButton).fixedSize()
+                .accessibilityLabel(L("set.label"))
+                Spacer()
+                Button(L("set.launch")) { model.launchSet() }
+                    .disabled(!model.entries.contains(where: \.enabled))
+                if let key = model.currentSet?.shortcut {
+                    let unavailable = model.batchShortcut == nil || model.failures[key.signature] != nil
+                    Text(key.label).monospaced().foregroundColor(unavailable ? .red : .secondary)
+                        .help(unavailable ? L("set.conflict") : L("set.record"))
+                }
+            }
             HStack(spacing: 10) {
                 Picker(L("view.label"), selection: Binding(get: { viewMode }, set: { new in
                     guard new != viewMode else { return }
@@ -687,6 +1002,7 @@ struct MainView: View {
 
 struct Preferences: View {
     @ObservedObject var model: Model
+    @AppStorage("showsLaunchCounts") private var showsLaunchCounts = false
     var body: some View {
         SettingsTabs(sections: [
             (SettingsUI.launchTitle, AnyView(VStack(alignment: .leading, spacing: 16) {
@@ -708,7 +1024,28 @@ struct Preferences: View {
                     Text(String(format: L("registeredCount"), String(model.hotkeys.registeredCount))).font(.caption).foregroundColor(.secondary)
                     Text(L("shortcutHint")).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
+                SettingsSection(L("workspace.title")) {
+                    ForEach(WorkspaceAction.allCases) { action in
+                        Toggle(L(action.titleKey) + "  " + action.shortcut.label,
+                            isOn: Binding(get: { model.workspaceActions.contains(action) }, set: { enabled in
+                                if enabled { model.workspaceActions.insert(action) } else { model.workspaceActions.remove(action) }
+                                model.save()
+                            }))
+                        if model.workspaceActions.contains(action), let problem = model.workspaceActionProblem(action) {
+                            Text(problem).font(.caption).foregroundColor(.red)
+                        }
+                    }
+                    DisclosureGroup(L("workspace.details")) {
+                        Text(L("workspace.hint")).font(.caption).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
                 SettingsSection(L("behavior")) {
+                    Toggle(L("launch.showCount"), isOn: $showsLaunchCounts)
+                    Toggle(L("adobe.preferences"), isOn: Binding(get: { model.adobePreferencesEnabled }, set: {
+                        model.adobePreferencesEnabled = $0
+                        model.save()
+                    }))
+                    Text(L("adobe.preferencesHint")).font(.caption).foregroundColor(.secondary)
                     Toggle(L("preferPathFinder"), isOn: Binding(get: { model.preferPathFinder }, set: { model.preferPathFinder = $0; model.save() }))
                     Text(L("preferPathFinderHint")).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
@@ -739,7 +1076,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         ExcludedApps.shared.onChange = { [weak self] in self?.model.refreshHotkeys() }
         SettingsSync.shared.onImport = { [weak self] in self?.model.reload() }
         SettingsSync.shared.start(.init(
-            keys: ["entries", "hotkeysEnabled", "preferPathFinder", "listOrder", "listAscending", "viewMode"],
+            keys: Set(["entries", "launchSets", "adobePreferencesEnabled", "hotkeysEnabled", "preferPathFinder", "listOrder", "listAscending", "viewMode"] + WorkspaceAction.allCases.map(\.preferenceKey)),
             note: L("syncNote"), perMac: L("syncPerMac"),
             merge: Model.mergeSettings,
             legacyExtensions: [SettingsFile.fileExtension, SettingsFile.legacyExtension], legacyImport: Model.legacySettings))
@@ -902,7 +1239,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
             window.delegate = self; window.isReleasedWhenClosed = false; window.center(); window.setFrameAutosaveName("Preferences"); preferences = window
         }
         if let window = preferences, !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(window.frame) }) { window.center() }
-        NSApp.activate(ignoringOtherApps: true); preferences?.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+        if preferences?.isMiniaturized == true { preferences?.deminiaturize(nil) }
+        preferences?.makeKeyAndOrderFront(nil)
     }
     @objc func addApp() { showMainWindow(); model.chooseApps() }
     @objc func help() { AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation();

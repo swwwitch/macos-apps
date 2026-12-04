@@ -57,6 +57,14 @@ let loaded = try! JSONDecoder().decode([LaunchEntry].self, from: Data(old.utf8))
 check(loaded.count == 1 && loaded[0].name == "Discord" && !loaded[0].switchToABC && !loaded[0].doubleTap && loaded[0].openPath == nil && loaded[0].shortcut?.code == 16, "old saved data loads")
 var abc = loaded[0]; abc.switchToABC = true
 check(try! JSONDecoder().decode(LaunchEntry.self, from: JSONEncoder().encode(abc)).switchToABC, "new option persists")
+check(loaded[0].companions.isEmpty, "old data: no companion apps")
+var withCompanions = loaded[0]
+withCompanions.companions = [
+    CompanionApp(bundleID: "jp.dtp-transit.layoutmate", name: "LayoutMate", path: "/Applications/LayoutMate.app"),
+    CompanionApp(bundleID: "com.apple.TextEdit", name: "TextEdit", path: "/System/Applications/TextEdit.app")
+]
+check(try! JSONDecoder().decode(LaunchEntry.self, from: JSONEncoder().encode(withCompanions)) == withCompanions,
+      "multiple companions persist in order")
 
 // Double tap: single and double on the same key are different triggers and app slots, and are not duplicates.
 var single = LaunchEntry(bundleID: "com.cocoatech.PathFinder-setapp", name: "Path Finder", path: "", shortcut: Shortcut(code: 15, modifiers: control))
@@ -149,5 +157,17 @@ check(EntryRules.swappingKeys(before, 0, 2, modifiers: co).map { $0.shortcut!.co
 // Persistence round trip
 let json = try! JSONEncoder().encode([single, double])
 check(try! JSONDecoder().decode([LaunchEntry].self, from: json) == [single, double], "Codable round trip")
+
+// Utility shortcuts must not steal existing launch assignments, including conditional/double taps.
+check(WorkspaceAction.hideFront.shortcut == Shortcut(code: 4, modifiers: command), "Hide Front is Command-H")
+check(WorkspaceAction.hideOthers.shortcut == Shortcut(code: 4, modifiers: control | option | command), "Hide Others modifiers")
+check(WorkspaceAction.showDesktop.shortcut == Shortcut(code: 4, modifiers: control | option | Shortcut.shift | command), "Desktop uses Shift, not Arrow")
+var utilityClash = LaunchEntry(bundleID: "test", name: "Test", path: "", shortcut: WorkspaceAction.hideFront.shortcut)
+check(WorkspaceAction.hideFront.conflicts(with: [utilityClash]), "existing assignment wins")
+utilityClash.doubleTap = true; utilityClash.frontRule = .only; utilityClash.frontApps = ["test"]
+check(WorkspaceAction.hideFront.conflicts(with: [utilityClash]), "conditional double assignment also wins")
+utilityClash.enabled = false
+check(!WorkspaceAction.hideFront.conflicts(with: [utilityClash]), "disabled assignment does not block")
+check(!WorkspaceAction.showDesktop.conflicts(with: [utilityClash]), "distinct action remains available")
 
 print("PASS: \(count) rule checks (duplicates, double tap, search, sort, Path Finder, old data, export file)")
