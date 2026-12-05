@@ -653,3 +653,5 @@
 "未評価" = "Unrated";
 
 "以上" = " or higher";
+
+"先頭に ^ を付けると先頭一致で検索します（例：^AH）" = "Start with ^ to match the beginning of a name (for example, ^AH)";

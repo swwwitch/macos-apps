@@ -40,7 +40,7 @@ enum FontKind: String, CaseIterable, Hashable, Sendable {
     }
     func matches(_ file: FontFile) -> Bool {
         switch self {
-        case .variable: return file.isVariable == true
+        case .variable: return file.isVariableFont
         case .color: return file.isColor == true
         case .kana: return file.isKana == true
         case .icon: return file.isIcon == true
@@ -149,6 +149,8 @@ struct FontFile: Codable, Identifiable, Hashable, Sendable {
     var trademarkOwner: String?
     /// バリアブルフォント（fvar）・カラーフォント（COLR・sbix・CBDT・SVG）。古い版のライブラリでは nil
     var isVariable: Bool?
+    /// Classify legacy library entries without rewriting their stored metadata.
+    var isVariableFont: Bool { isVariable == true || faces.contains { FontClassification.isNeokuroVariable($0) } }
     var isColor: Bool?
     /// 収録文字数（cmap の文字の数）とグリフ数。かなフォントは、かなを持ち漢字をほとんど持たないもの。古い版のライブラリでは nil
     var characterCount: Int?
@@ -350,7 +352,7 @@ enum FontScanner {
         file.vendor = vendorID(descriptors[0])
         file.trademarkOwner = trademarkOwner(descriptors[0], family: faces[0].family)
         let tables = tableTags(descriptors[0])
-        file.isVariable = tables.contains("fvar")
+        file.isVariable = tables.contains("fvar") || faces.contains { FontClassification.isNeokuroVariable($0) }
         file.isColor = !tables.isDisjoint(with: ["COLR", "sbix", "CBDT", "SVG "])
         let characters = characterStats(descriptors[0])
         file.characterCount = characters.count
@@ -514,6 +516,17 @@ enum FontActivation {
         let code = error.map { CFErrorGetCode($0.takeRetainedValue()) } ?? 0
         if code == CTFontManagerError.notRegistered.rawValue { return nil }
         return reason(code)
+    }
+
+    /// The caller groups ordinary fonts by registration scope; Adobe keeps its own path.
+    static func deactivateBatch(_ files: [FontFile], scope: CTFontManagerScope) async -> [UUID: String] {
+        var failures: [UUID: String] = [:]
+        let ordinary = files
+        let codes = await BulkFontUnregistration.unregister(ordinary.map(\.url), scope: scope)
+        for file in ordinary {
+            if let code = codes[file.url.standardizedFileURL.path] { failures[file.id] = reason(code) }
+        }
+        return failures
     }
 
     /// 衝突しているほかのファイル（ライブラリの外の古い置き場所など）の登録を外す。
@@ -834,5 +847,23 @@ enum FontNaming {
     static func charset(_ family: String) -> String? {
         let words = family.split(whereSeparator: { $0 == " " || $0 == "-" }).map(String.init)
         return words.last { charsets.contains($0) }
+    }
+}
+
+/// Explicit catalog corrections; never used to select an activation API.
+enum FontClassification {
+    private static func normalized(_ name: String) -> String {
+        name.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+    }
+    static func isNeokuroVariable(_ face: FontFace) -> Bool {
+        let family = normalized(face.family)
+        let ps = normalized(face.postScriptName)
+        return family == "neokuro vf" || family == "neokurovf" || ps == "neokurovf" || ps.hasPrefix("neokurovf-")
+    }
+    static func isNeokuro(_ face: FontFace) -> Bool {
+        let family = normalized(face.family)
+        let ps = normalized(face.postScriptName)
+        return family == "neokuro" || ps == "neokuro" || ps.hasPrefix("neokuro-") || isNeokuroVariable(face)
     }
 }

@@ -382,3 +382,5 @@
 "処理が完了してから終了してください" = "Please wait for the operation to finish before quitting.";
 
 "非アクティブにする" = "Deactivate";
+
+"先頭に ^ を付けると先頭一致で検索します（例：^AH）" = "Start with ^ to match the beginning of a name (for example, ^AH)";

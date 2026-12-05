@@ -1621,3 +1621,124 @@ SHA-256: 7a3b23dbf14d5ab933736f602285f58831605d5b482430f4d2991fe9227086fa
 - 公開済み3.3.19 (101)をGitHubで確認。Caps Lock設定とKeynoteタブ・状態取得修正を対象とし、他アプリとSettingsSyncの変更を除外。未コミット差分・PodiumAssist未追跡ファイルを/private/tmp/podium-final-20261128-backupに保全。独立worktreeで検証中。公証・公開なし。
 
 - 2026-11-28 開発候補3.3.19 (105): Caps/Logic/SettingsSharing/Zoom自動テスト、4言語、証明書付きNO_DEPLOYビルドと署名検証PASS。起動・再表示・終了・再起動・プリセット保持を確認。Keynote操作はアクセシビリティ許可待ち、Caps Lock管理者書込と再起動後効果は未確認。検証詳細: PodiumAssist/Development/Tests/BUILD-NOTES-105.md。公証・配布へは未移行。
+
+
+## NotMyType108・Lite27 開発確定（2026-11-06 JST）
+
+- 担当：開発Mac MacBook-Pro-14-2024-sw.local。ブランチcodex/notmytype-release-20261106、基点c7b61efcf4a84a6dd7c412f4fc6f1b91806448c5。元チャット01a17147-6826-7911-8e42-cc45a77f2daf、公証担当依頼01a17433-ccf5-7700-9f23-43efbe62689a。開始05:02 JST。専用worktreeで作業し、元checkoutの未コミット変更は不変。
+- 対象：二重起動防止73a2011c、配布107の評価しきい値・保存互換、初期ショートカット変更を保持。Latest Builds現物の通常1.64.0（107）／Lite1.9.1（26）より増番し、通常1.64.1（108）／Lite1.9.2（27）。
+- 状態：検証開始。NO_DEPLOY=1で両版ビルド、テスト、可能な実機確認後に対象差分のみcommit/push。公証・配置・公開は依頼元が担当。本工程では行わない。
+
+- 開発検証結果（2026-11-06 JST）：両版NO_DEPLOY Universalビルド・開発署名deep/strict成功。12プロセスの実flock回帰、未起動完了競合、起動日時nilの旧版再表示、異常終了後再取得、両版ロック独立、評価しきい値・旧形式保存互換、日英・サイドバー回帰成功。通常版108の実機4同時起動は全exit0（0.67秒）、既存PID900だけを保持。CUAで既存ウインドウと検索・プレビューの保持を確認。
+- 最終変更：ガードをSwiftUI初期化前へ移し、自プロセスと起動途中の他プロセスを再表示候補から除外。buildスクリプトが同期する両版のHotkeyRecorder／SettingsSyncコピーを確定。詳細と未確認項目：NotMyType/Tests/BUILD-NOTES-20261106-108-27.md。対象SHAは本記録を含むコミット、確定後に最終回答で完全SHAを引き継ぐ。公証担当は再採番せず通常108／Lite27を使用。
+- 未実施：公証・DMG・配置・公開。未確認：Lite実機、新版単独での起動終了・閉じて再表示、評価UIと数字キー。元checkoutと既存配布物は保持。
+
+
+## NotMyType両版：TypefaceSamplerのウエイト判定更新を反映（2026-11-08受付）
+
+- 要望：更新した `/Users/takano/Git/ai-scripts/jsx/fonts/TypefaceSampler.jsx` のフォントウエイト判定をアプリにも反映。元チャット：01a17147-6826-7911-8e42-cc45a77f2daf。通常版・Lite版の共通並べ替えを対象とする。
+- 参照確認：TypefaceSampler最終変更コミット `f69e6330d2a57518f56b82fffe6671e1cd2c6dea`（v1.4.13）、ファイルSHA-256 `6e13ded61d46e173490335ada947dace45aa38e1494d98cc39e8f119f5db28c6`。同ファイルに未コミット差分なし。両版FontWeightOrder.swiftは同一で、確定済み41984477の実装とも一致する。JSXは参照のみで変更しない。
+- 反映差分：WEIGHT_GROUPSの略称・多言語別名（semilight/demilight、rg、med、dm、hv、中国語・韓国語・ヘブライ語等）、全角英数字・全角空白の正規化、CamelCaseの分割と幅の複合語の保護、WIDTH_COMPOUND_PATTERNのwide追加、先頭ゼロ付き複数桁を数値ウエイトとしない判定、FrutigerのUltra Light表記の補正。
+- ファミリー固有の優先判定：YoOne／YoOrganicのUt・Bk・Ft、芯・鉛筆のH・F・HB・B・2B、ML／MoolongチョコレートのSemiMelt・Melt、OthoroのBook。斜体語を除いたスタイル名全体で照合し、一般の略称判定や数値判定より優先する。
+- 実装範囲：両版SourcesのFontWeightOrder.swiftへ同じ判定を移植。中央一覧のファミリー内書体・ファイル順とプレビュー内書体順へ既存呼出し経由で適用。同点のPostScript名順、TTC内最小スコア、キャッシュを保持。JSXの5段階フィルターや描画UIの新設は今回の並べ替え移植と分ける。
+- 検証予定：JSXのgetFontSortScoreとSwiftのスコア・並び順を共通ケースで比較。追加語、全角／CamelCase、幅＋斜体、先頭ゼロ、4ファミリー固有規則、既存FuturaPT／HelveticaNeue／Tazugane／UniversNextPro／Frutiger特例、同点・複数書体ファイルを回帰確認。両版の履歴も更新する。
+- 状態：差分調査・受付済み、アプリ未実装・未ビルド。AGENTS.mdの開始条件に従い次回「ビルドを更新」または04:00処理で着手。開始時に最新GitHub／配布版と担当を再照合し、既存108／27以降の変更を戻さない。既存の未コミット変更は保持。
+
+
+## NotMyType：Neokuroの分類追加（2026-11-08受付）
+
+- 要望：Neokuroを「Adobe Fonts」、Neokuro VFを「バリアブル」に追加。元チャット：01a17147-6826-7911-8e42-cc45a77f2daf。アプリ内の分類・絞り込みへの追加として受付。Adobeサービスへのアップロードやフォントのインストール操作ではない。
+- 現行確認：通常版のAdobe Fonts絞り込みはSystemFolder.of(file.path)によるlivetype配下の判定。両版のバリアブル判定はフォント内fvarテーブルの有無をisVariableへ保存。対象名の固有補正は検索範囲に見つからない。
+- 実装時：対象ファイルのファミリー名・PostScript名・パス・fvar情報と保存済みメタデータを確認。Neokuroの分類補完とNeokuro VFのバリアブル表示を修正し、既存登録分の再判定・件数・検索を検証。静的版Neokuroまでバリアブルにしない。Adobe Fontsの分類と実ファイルの有効化API経路は分離し、ローカルファイルを誤ってAdobe管理APIへ渡さない。
+- 対象：Adobe Fontsカテゴリは通常版のみ。バリアブル判定は通常版・Lite版の共通機能として扱う。今回の要望だけでLiteへAdobe Fonts管理機能を追加しない。
+- 状態：受付済み、未実装・未ビルド・未コミット。AGENTS.mdの開始条件に従い次のビルド更新時に反映。
+
+
+## NotMyType：セット行の高さを通常項目に統一（2026-11-09受付）
+
+- 要望：サイドバーのセット行の高さを、すべてのフォント・重複などの通常項目と同じにする。添付画像ではAXISの選択背景とセットの行間が通常項目より高い。元チャット：01a17147-6826-7911-8e42-cc45a77f2daf。
+- 過去の指示も維持：ドラッグ＆ドロップ対象を広げるために項目間隔を広げない。見た目の行高・選択背景・中心間隔を統一し、必要なヒット領域とドロップ時の強調はレイアウトの高さを増やさず確保する。
+- 現行確認：ContentView.swiftのsetRow／projectRowがFontMembershipDropを利用し、同modifierにminHeight:32がある。これだけを原因と断定せず、Listの行余白・実行中版との差分を含めて調査する。共通modifier変更時はプロジェクト行とLiteのセット行も回帰確認。
+- 検証：通常／選択／ドロップ中の行高・背景・隣接行の重なり、行全体クリック、チェックボックス、右クリック、ドロップ先の正確性。設定・セット内容は保持。
+- 状態：受付済み、未実装・未ビルド。AGENTS.mdの開始条件に従い次回のビルド更新時に反映。今回コミット・プッシュは未実施。
+
+## NotMyType109・Lite28 検証ビルド開始（2026-11-09）
+
+- 明示指示で開始。開発Mac MacBook-Pro-14-2024-sw、専用ブランチcodex/notmytype-preview-20261109、基点41984477fe99f9d517c0a34838639af82bb19f8a。開始記録時刻 2026-11-09T20:38:47.385332+09:00。元checkoutの未コミット変更は保持。
+- 通常1.65.0（109）・Lite1.10.0（28）。対象：TypefaceSampler最新ウエイト判定、NeokuroのAdobe Fonts分類（通常版）、Neokuro VFのバリアブル分類（両版）、セット／プロジェクトの行高、B24設定再表示の最小化復元。NO_DEPLOY=1の検証用。公証・配置・公開なし。対象SHAは確定後記録。
+
+## NotMyType109・Lite28 検証ビルド結果（2026-11-09）
+
+- 受付済みのウエイト判定更新・Neokuro分類・セット行高を実装。通常1.65.0（109）／Lite1.10.0（28）。基点41984477、専用ブランチcodex/notmytype-preview-20261109、差分は未コミット。
+- 両版774ケースのJSX比較・分類と旧メタデータ互換、ドロップ領域の実NSHostingView行高（通常16pt／対象16pt）、既存回帰・日英、Universalビルド・署名deep/strict成功。B24設定再表示も補強。
+- 成果物：.local/notmytype-preview-20261109/NotMyType/build/NotMyType.app および .local/notmytype-preview-20261109/NotMyType Lite/build/NotMyType Lite.app。詳細：同worktreeのNotMyType/Tests/BUILD-NOTES-20261109-109-28.md、BUILD-MANIFEST-20261109-109-28.json。
+- 実機起動・マウスドロップ・設定の前後関係は未確認。Neokuroの実ファイル未確認。公証・配置・公開・commit/pushは未実施。受付3項目は実装・検証用ビルド済みとして扱い、再開時はこの109／28から継続して重複採番しない。
+
+
+## 検証用ビルドのApplications配置（2026-11-14 12:48 JST）
+
+- ユーザーの明示指示により、開発Mac MacBook-Pro-14-2024-sw.localで検証用配置を実施。通常版1.65.0（109）／Lite1.10.0（28）。ブランチcodex/notmytype-preview-20261109、基点41984477fe99f9d517c0a34838639af82bb19f8a、検証用差分は未コミット。再ビルド・再採番なし。
+- 成功：両版を/Applicationsへ配置。Bundle ID照合、旧版バックアップの内容一致、配置後の全ファイル・権限・シンボリックリンクのマニフェスト一致、codesign deep/strict検証。
+- 旧版：通常版1.64.0（107）／Lite1.9.1（26）。バックアップと検証記録：.local/release-backups/NotMyType-preview-install-20261114-124804/installation.json。
+- 配置前は両版とも実行なし。設定・フォントデータは変更していない。起動・実機動作確認は未実施。公証・公開は未実施。Dropbox Latest Buildsは変更なし。
+
+
+## 2026-12-05 NotMyType先頭一致検索：検証ビルド開始
+- 担当：開発Mac MacBook-Pro-14-2024-sw.local。ユーザーのビルド更新指示で着手。既存preview worktreeの未コミット109/28差分を保全して継続。ブランチcodex/notmytype-preview-20261109、基点41984477。通常版1.66.0（110）／Lite1.11.0（29）予定。実装対象SHA未確定。NO_DEPLOY=1、配置・公証・公開は対象外。
+- バックアップ：/Users/takano/Git/macos-apps/.local/notmytype-pre-prefix-20261205-122912.tar.gz
+
+
+## 2026-12-05 NotMyType110・Lite29：検証用ビルド完了
+- 通常版1.66.0（110）／Lite1.11.0（29）。先頭一致検索（^AH）を両版へ追加、109/28の変更を保持。両版検索・カテゴリ切替・日英テスト、Universalビルド・署名検証成功。担当・ブランチ・基点は開始記録と同じ。
+- 記録：.local/notmytype-preview-20261109/NotMyType/Tests/BUILD-NOTES-20261205-110-29.md、BUILD-MANIFEST-20261205-110-29.json。実機GUI・配置・公証・公開・commit/push未実施。再開時に重複採番しない。
+
+
+## 2026-12-05 NotMyType111・Lite30 検証ビルド開始
+- 明示依頼で初期キー変更を実装。開発Mac MacBook-Pro-14-2024-sw、codex/notmytype-preview-20261109、基点41984477。110/29の検索変更を保持。通常1.66.1（111）／Lite1.11.1（30）。未コミット。NO_DEPLOY=1。通常版の検証起動まで対象。保全：/Users/takano/Git/macos-apps/.local/notmytype-pre-shortcuts-20261205-140023.tar.gz
+
+
+## 2026-12-05 NotMyType111・Lite30 検証ビルド結果
+- 両版ビルド・署名・初期キーと設定保持の隔離テスト成功。通常版111はworktreeから起動し実行パス・主画面確認。Lite30はビルドのみ。詳細：.local/notmytype-preview-20261109/NotMyType/Tests/BUILD-NOTES-20261205-111-30.md。配置・公証・公開・commit/push未実施。
+
+
+## 2026-12-05 検証版111・30 Applications配置
+- ユーザー明示指示で開発Mac MacBook-Pro-14-2024-sw.local に配置。ブランチcodex/notmytype-preview-20261109、基点41984477、未コミット検証用成果物。既存通常109／Lite28を保全。バックアップ：/Users/takano/Git/macos-apps/.local/release-backups/NotMyType-preview-install-20261205-140700。配置開始。
+
+- 配置成功：通常1.66.1（111）／Lite1.11.1（30）。旧版バックアップ内容一致、新旧Bundle ID照合、配置後全ファイル・権限・リンク先のマニフェスト一致、署名deep/strict成功。設定・フォントデータ変更なし。通常版は引き続きworktreeの111で実行中、再起動なし。/Applicationsからの起動確認は未実施。Dropbox配置・公証・公開未実施。検証記録：/Users/takano/Git/macos-apps/.local/release-backups/NotMyType-preview-install-20261205-140700/installation.json
+
+
+## 2026-12-05 大量解除高速化：通常112・Lite31 着手
+- 担当：開発Mac MacBook-Pro-14-2024-sw。専用worktree .local/notmytype-bulk-20261205、ブランチcodex/notmytype-bulk-20261205、基点41984477。111/30までの未コミット変更を複製して保持。実行中の旧worktree・アプリ・フォント操作には触れない。通常1.67.0（112）／Lite1.12.0（31）予定、NO_DEPLOY=1。対象SHA未確定。
+
+
+## 2026-12-05 NotMyType112・Lite31 検証ビルド完了
+- 通常1.67.0（112）／Lite1.12.0（31）。専用worktree .local/notmytype-bulk-20261205。64件バッチ解除・active更新集約・通知再走査保留を実装。両版Universalビルド・署名・自動テスト成功。2436件の実CoreText解除は.process内で確認。session/persistent実運用の短縮時間は未確認。主改善は繰り返し一覧計算と全件走査の抑制。
+- 記録：同worktree NotMyType/Tests/BUILD-NOTES-20261205-112-31.md と BUILD-MANIFEST-20261205-112-31.json。実行中アプリ・フォント操作に干渉なし。GUI・配置・公証・公開・commit/push未実施。担当・基点は開始記録のまま。
+
+
+## 2026-12-05 検証版112・31 Applications配置
+- ユーザー明示指示で開発Mac MacBook-Pro-14-2024-sw.local に配置。ブランチcodex/notmytype-bulk-20261205、基点41984477、未コミット検証用成果物。既存通常111／Lite30を保全。バックアップ：/Users/takano/Git/macos-apps/.local/release-backups/NotMyType-preview-install-20261205-144703。配置開始。
+
+- 配置成功：通常1.67.0（112）／Lite1.12.0（31）。旧版バックアップ内容一致、新旧Bundle ID照合、配置後全ファイル・権限・リンク先のマニフェスト一致、署名deep/strict成功。設定・フォントデータ変更なし。両版とも配置前は終了済み。/Applicationsからの起動確認は未実施。Dropbox配置・公証・公開未実施。検証記録：/Users/takano/Git/macos-apps/.local/release-backups/NotMyType-preview-install-20261205-144703/installation.json
+
+- 2026-12-05 配置後確認：/Applications/NotMyType.app（1.67.0／112）を起動。実行パスと主画面、既存セット・プロジェクトの表示を確認。Lite31は配置のみ。大量解除の実機所要時間は未検証。
+
+
+## 2026-12-05 NotMyType112・Lite31 開発Mac GitHub確定作業
+- ユーザーの工程1・2指示でcommit/push対象。専用ブランチcodex/notmytype-bulk-20261205。未コミット変更保全：/Users/takano/Git/macos-apps/.local/notmytype-before-release-commit-20261205-145741.tar.gz。両版の起動・検索・キー表示・再表示・終了を確認。通常版大量解除は利用者が高速化を確認（秒数未測定）。ソースと配置済み成果物のmanifest一致。既存112/31を維持。Lite実フォント大量解除等の残確認はBUILD-NOTESに記録。公証・公開は未実施。
+
+
+## GitHub確定記録（2026-12-05T15:01:11+09:00）
+- 実行Mac：MacBook-Pro-14-2024-sw.local（開発Mac）。git fetch --all成功。
+- ソース確定・push成功：de0f480b6ebd380b42a62b7f430eb688712adf23。ブランチcodex/notmytype-bulk-20261205。git ls-remoteで同SHAを確認。
+- 通常版1.67.0（112）／Lite版1.12.0（31）。検証時ソースhashとの一致を確認して確定。再採番・再ビルドなし。
+- https://github.com/swwwitch/macos-apps/commit/de0f480b6ebd380b42a62b7f430eb688712adf23
+- この追記はソース確定後の記録。前記の未コミット・未起動等は各時点の履歴で、最新の配置・実機確認は後続記録を参照。残検証、公証、配布、公開は未完了。mainへの統合は未実施。
+
+
+## 2026-12-05T15:05:16+09:00 NotMyType通常版・Lite版 main統合検証
+- 担当：開発Mac MacBook-Pro-14-2024-sw.local。ユーザー明示指示。専用worktree .local/notmytype-main-20261205、ブランチcodex/notmytype-main-20261205。main基点 439b93242b4f310f53640bf7bf4c21dbdafcdac0、統合元 d99dc24ce2c2c9211079fe9c05a2e428505e9cf3。
+- 通常版1.67.0（112）／Lite版1.12.0（31）。両アプリの全追跡ファイルは検証済み統合元と完全一致。採番・再ビルド・配置変更なし。
+- 成功：git diff --check、両版check-bulk-store.pyとcheck-bulk-routing.py。2436件39バッチ・データ更新1回・走査1回、失敗/ロック/範囲分離/競合、Adobe経路分離を再確認。
+- 競合はRELEASE-QUEUE末尾追記のみ。両ブランチの全既存行を保持して解消。他アプリのソース変更なし。元checkoutの未コミット変更はそのまま保全。
+- 統合commitをorigin/mainへ通常push予定。公証・配布・公開、および既記録の実機未確認項目は未完了。

@@ -1,0 +1,5424 @@
+{
+  "source": "TypefaceSampler.jsx",
+  "sha256": "6e13ded61d46e173490335ada947dace45aa38e1494d98cc39e8f119f5db28c6",
+  "cases": [
+    {
+      "family": "Example",
+      "style": "hairline",
+      "name": "Example-hairline",
+      "normalized": "hairline",
+      "score": 1000
+    },
+    {
+      "family": "Example",
+      "style": "hairline Italic",
+      "name": "Example-hairlineItalic",
+      "normalized": "hairline italic",
+      "score": 2300
+    },
+    {
+      "family": "Example",
+      "style": "hairline ExtraCondensed",
+      "name": "Example-hairlineExtraCondensed",
+      "normalized": "hairline extracondensed",
+      "score": 1700
+    },
+    {
+      "family": "Example",
+      "style": "hairline Wide",
+      "name": "Example-hairlineWide",
+      "normalized": "hairline wide",
+      "score": 3175
+    },
+    {
+      "family": "Example",
+      "style": "hair",
+      "name": "Example-hair",
+      "normalized": "hair",
+      "score": 1000
+    },
+    {
+      "family": "Example",
+      "style": "hair Italic",
+      "name": "Example-hairItalic",
+      "normalized": "hair italic",
+      "score": 2300
+    },
+    {
+      "family": "Example",
+      "style": "hair ExtraCondensed",
+      "name": "Example-hairExtraCondensed",
+      "normalized": "hair extracondensed",
+      "score": 1700
+    },
+    {
+      "family": "Example",
+      "style": "hair Wide",
+      "name": "Example-hairWide",
+      "normalized": "hair wide",
+      "score": 3175
+    },
+    {
+      "family": "Example",
+      "style": "ultra thin",
+      "name": "Example-ultrathin",
+      "normalized": "ultra thin",
+      "score": 1001
+    },
+    {
+      "family": "Example",
+      "style": "ultra thin Italic",
+      "name": "Example-ultrathinItalic",
+      "normalized": "ultra thin italic",
+      "score": 2301
+    },
+    {
+      "family": "Example",
+      "style": "ultra thin ExtraCondensed",
+      "name": "Example-ultrathinExtraCondensed",
+      "normalized": "ultra thin extracondensed",
+      "score": 1701
+    },
+    {
+      "family": "Example",
+      "style": "ultra thin Wide",
+      "name": "Example-ultrathinWide",
+      "normalized": "ultra thin wide",
+      "score": 3176
+    },
+    {
+      "family": "Example",
+      "style": "ultrathin",
+      "name": "Example-ultrathin",
+      "normalized": "ultrathin",
+      "score": 1001
+    },
+    {
+      "family": "Example",
+      "style": "ultrathin Italic",
+      "name": "Example-ultrathinItalic",
+      "normalized": "ultrathin italic",
+      "score": 2301
+    },
+    {
+      "family": "Example",
+      "style": "ultrathin ExtraCondensed",
+      "name": "Example-ultrathinExtraCondensed",
+      "normalized": "ultrathin extracondensed",
+      "score": 1701
+    },
+    {
+      "family": "Example",
+      "style": "ultrathin Wide",
+      "name": "Example-ultrathinWide",
+      "normalized": "ultrathin wide",
+      "score": 3176
+    },
+    {
+      "family": "Example",
+      "style": "ut",
+      "name": "Example-ut",
+      "normalized": "ut",
+      "score": 1001
+    },
+    {
+      "family": "Example",
+      "style": "ut Italic",
+      "name": "Example-utItalic",
+      "normalized": "ut italic",
+      "score": 2301
+    },
+    {
+      "family": "Example",
+      "style": "ut ExtraCondensed",
+      "name": "Example-utExtraCondensed",
+      "normalized": "ut extracondensed",
+      "score": 1701
+    },
+    {
+      "family": "Example",
+      "style": "ut Wide",
+      "name": "Example-utWide",
+      "normalized": "ut wide",
+      "score": 3176
+    },
+    {
+      "family": "Example",
+      "style": "thin",
+      "name": "Example-thin",
+      "normalized": "thin",
+      "score": 1002
+    },
+    {
+      "family": "Example",
+      "style": "thin Italic",
+      "name": "Example-thinItalic",
+      "normalized": "thin italic",
+      "score": 2302
+    },
+    {
+      "family": "Example",
+      "style": "thin ExtraCondensed",
+      "name": "Example-thinExtraCondensed",
+      "normalized": "thin extracondensed",
+      "score": 1702
+    },
+    {
+      "family": "Example",
+      "style": "thin Wide",
+      "name": "Example-thinWide",
+      "normalized": "thin wide",
+      "score": 3177
+    },
+    {
+      "family": "Example",
+      "style": "th",
+      "name": "Example-th",
+      "normalized": "th",
+      "score": 1002
+    },
+    {
+      "family": "Example",
+      "style": "th Italic",
+      "name": "Example-thItalic",
+      "normalized": "th italic",
+      "score": 2302
+    },
+    {
+      "family": "Example",
+      "style": "th ExtraCondensed",
+      "name": "Example-thExtraCondensed",
+      "normalized": "th extracondensed",
+      "score": 1702
+    },
+    {
+      "family": "Example",
+      "style": "th Wide",
+      "name": "Example-thWide",
+      "normalized": "th wide",
+      "score": 3177
+    },
+    {
+      "family": "Example",
+      "style": "极细体",
+      "name": "Example-极细体",
+      "normalized": "极细体",
+      "score": 1002
+    },
+    {
+      "family": "Example",
+      "style": "极细体 Italic",
+      "name": "Example-极细体Italic",
+      "normalized": "极细体 italic",
+      "score": 2302
+    },
+    {
+      "family": "Example",
+      "style": "极细体 ExtraCondensed",
+      "name": "Example-极细体ExtraCondensed",
+      "normalized": "极细体 extracondensed",
+      "score": 1702
+    },
+    {
+      "family": "Example",
+      "style": "极细体 Wide",
+      "name": "Example-极细体Wide",
+      "normalized": "极细体 wide",
+      "score": 3177
+    },
+    {
+      "family": "Example",
+      "style": "極細體",
+      "name": "Example-極細體",
+      "normalized": "極細體",
+      "score": 1002
+    },
+    {
+      "family": "Example",
+      "style": "極細體 Italic",
+      "name": "Example-極細體Italic",
+      "normalized": "極細體 italic",
+      "score": 2302
+    },
+    {
+      "family": "Example",
+      "style": "極細體 ExtraCondensed",
+      "name": "Example-極細體ExtraCondensed",
+      "normalized": "極細體 extracondensed",
+      "score": 1702
+    },
+    {
+      "family": "Example",
+      "style": "極細體 Wide",
+      "name": "Example-極細體Wide",
+      "normalized": "極細體 wide",
+      "score": 3177
+    },
+    {
+      "family": "Example",
+      "style": "얇은체",
+      "name": "Example-얇은체",
+      "normalized": "얇은체",
+      "score": 1002
+    },
+    {
+      "family": "Example",
+      "style": "얇은체 Italic",
+      "name": "Example-얇은체Italic",
+      "normalized": "얇은체 italic",
+      "score": 2302
+    },
+    {
+      "family": "Example",
+      "style": "얇은체 ExtraCondensed",
+      "name": "Example-얇은체ExtraCondensed",
+      "normalized": "얇은체 extracondensed",
+      "score": 1702
+    },
+    {
+      "family": "Example",
+      "style": "얇은체 Wide",
+      "name": "Example-얇은체Wide",
+      "normalized": "얇은체 wide",
+      "score": 3177
+    },
+    {
+      "family": "Example",
+      "style": "default",
+      "name": "Example-default",
+      "normalized": "default",
+      "score": 1003
+    },
+    {
+      "family": "Example",
+      "style": "default Italic",
+      "name": "Example-defaultItalic",
+      "normalized": "default italic",
+      "score": 2303
+    },
+    {
+      "family": "Example",
+      "style": "default ExtraCondensed",
+      "name": "Example-defaultExtraCondensed",
+      "normalized": "default extracondensed",
+      "score": 1703
+    },
+    {
+      "family": "Example",
+      "style": "default Wide",
+      "name": "Example-defaultWide",
+      "normalized": "default wide",
+      "score": 3178
+    },
+    {
+      "family": "Example",
+      "style": "ultralight",
+      "name": "Example-ultralight",
+      "normalized": "ultralight",
+      "score": 1004
+    },
+    {
+      "family": "Example",
+      "style": "ultralight Italic",
+      "name": "Example-ultralightItalic",
+      "normalized": "ultralight italic",
+      "score": 2304
+    },
+    {
+      "family": "Example",
+      "style": "ultralight ExtraCondensed",
+      "name": "Example-ultralightExtraCondensed",
+      "normalized": "ultralight extracondensed",
+      "score": 1704
+    },
+    {
+      "family": "Example",
+      "style": "ultralight Wide",
+      "name": "Example-ultralightWide",
+      "normalized": "ultralight wide",
+      "score": 3179
+    },
+    {
+      "family": "Example",
+      "style": "ultra light",
+      "name": "Example-ultralight",
+      "normalized": "ultra light",
+      "score": 1004
+    },
+    {
+      "family": "Example",
+      "style": "ultra light Italic",
+      "name": "Example-ultralightItalic",
+      "normalized": "ultra light italic",
+      "score": 2304
+    },
+    {
+      "family": "Example",
+      "style": "ultra light ExtraCondensed",
+      "name": "Example-ultralightExtraCondensed",
+      "normalized": "ultra light extracondensed",
+      "score": 1704
+    },
+    {
+      "family": "Example",
+      "style": "ultra light Wide",
+      "name": "Example-ultralightWide",
+      "normalized": "ultra light wide",
+      "score": 3179
+    },
+    {
+      "family": "Example",
+      "style": "ultlt",
+      "name": "Example-ultlt",
+      "normalized": "ultlt",
+      "score": 1004
+    },
+    {
+      "family": "Example",
+      "style": "ultlt Italic",
+      "name": "Example-ultltItalic",
+      "normalized": "ultlt italic",
+      "score": 2304
+    },
+    {
+      "family": "Example",
+      "style": "ultlt ExtraCondensed",
+      "name": "Example-ultltExtraCondensed",
+      "normalized": "ultlt extracondensed",
+      "score": 1704
+    },
+    {
+      "family": "Example",
+      "style": "ultlt Wide",
+      "name": "Example-ultltWide",
+      "normalized": "ultlt wide",
+      "score": 3179
+    },
+    {
+      "family": "Example",
+      "style": "ul",
+      "name": "Example-ul",
+      "normalized": "ul",
+      "score": 1004
+    },
+    {
+      "family": "Example",
+      "style": "ul Italic",
+      "name": "Example-ulItalic",
+      "normalized": "ul italic",
+      "score": 2304
+    },
+    {
+      "family": "Example",
+      "style": "ul ExtraCondensed",
+      "name": "Example-ulExtraCondensed",
+      "normalized": "ul extracondensed",
+      "score": 1704
+    },
+    {
+      "family": "Example",
+      "style": "ul Wide",
+      "name": "Example-ulWide",
+      "normalized": "ul wide",
+      "score": 3179
+    },
+    {
+      "family": "Example",
+      "style": "extralight",
+      "name": "Example-extralight",
+      "normalized": "extralight",
+      "score": 1005
+    },
+    {
+      "family": "Example",
+      "style": "extralight Italic",
+      "name": "Example-extralightItalic",
+      "normalized": "extralight italic",
+      "score": 2305
+    },
+    {
+      "family": "Example",
+      "style": "extralight ExtraCondensed",
+      "name": "Example-extralightExtraCondensed",
+      "normalized": "extralight extracondensed",
+      "score": 1705
+    },
+    {
+      "family": "Example",
+      "style": "extralight Wide",
+      "name": "Example-extralightWide",
+      "normalized": "extralight wide",
+      "score": 3180
+    },
+    {
+      "family": "Example",
+      "style": "extra light",
+      "name": "Example-extralight",
+      "normalized": "extra light",
+      "score": 1005
+    },
+    {
+      "family": "Example",
+      "style": "extra light Italic",
+      "name": "Example-extralightItalic",
+      "normalized": "extra light italic",
+      "score": 2305
+    },
+    {
+      "family": "Example",
+      "style": "extra light ExtraCondensed",
+      "name": "Example-extralightExtraCondensed",
+      "normalized": "extra light extracondensed",
+      "score": 1705
+    },
+    {
+      "family": "Example",
+      "style": "extra light Wide",
+      "name": "Example-extralightWide",
+      "normalized": "extra light wide",
+      "score": 3180
+    },
+    {
+      "family": "Example",
+      "style": "el",
+      "name": "Example-el",
+      "normalized": "el",
+      "score": 1005
+    },
+    {
+      "family": "Example",
+      "style": "el Italic",
+      "name": "Example-elItalic",
+      "normalized": "el italic",
+      "score": 2305
+    },
+    {
+      "family": "Example",
+      "style": "el ExtraCondensed",
+      "name": "Example-elExtraCondensed",
+      "normalized": "el extracondensed",
+      "score": 1705
+    },
+    {
+      "family": "Example",
+      "style": "el Wide",
+      "name": "Example-elWide",
+      "normalized": "el wide",
+      "score": 3180
+    },
+    {
+      "family": "Example",
+      "style": "xlight",
+      "name": "Example-xlight",
+      "normalized": "xlight",
+      "score": 1005
+    },
+    {
+      "family": "Example",
+      "style": "xlight Italic",
+      "name": "Example-xlightItalic",
+      "normalized": "xlight italic",
+      "score": 2305
+    },
+    {
+      "family": "Example",
+      "style": "xlight ExtraCondensed",
+      "name": "Example-xlightExtraCondensed",
+      "normalized": "xlight extracondensed",
+      "score": 1705
+    },
+    {
+      "family": "Example",
+      "style": "xlight Wide",
+      "name": "Example-xlightWide",
+      "normalized": "xlight wide",
+      "score": 3180
+    },
+    {
+      "family": "Example",
+      "style": "xl",
+      "name": "Example-xl",
+      "normalized": "xl",
+      "score": 1005
+    },
+    {
+      "family": "Example",
+      "style": "xl Italic",
+      "name": "Example-xlItalic",
+      "normalized": "xl italic",
+      "score": 2305
+    },
+    {
+      "family": "Example",
+      "style": "xl ExtraCondensed",
+      "name": "Example-xlExtraCondensed",
+      "normalized": "xl extracondensed",
+      "score": 1705
+    },
+    {
+      "family": "Example",
+      "style": "xl Wide",
+      "name": "Example-xlWide",
+      "normalized": "xl wide",
+      "score": 3180
+    },
+    {
+      "family": "Example",
+      "style": "xlig",
+      "name": "Example-xlig",
+      "normalized": "xlig",
+      "score": 1005
+    },
+    {
+      "family": "Example",
+      "style": "xlig Italic",
+      "name": "Example-xligItalic",
+      "normalized": "xlig italic",
+      "score": 2305
+    },
+    {
+      "family": "Example",
+      "style": "xlig ExtraCondensed",
+      "name": "Example-xligExtraCondensed",
+      "normalized": "xlig extracondensed",
+      "score": 1705
+    },
+    {
+      "family": "Example",
+      "style": "xlig Wide",
+      "name": "Example-xligWide",
+      "normalized": "xlig wide",
+      "score": 3180
+    },
+    {
+      "family": "Example",
+      "style": "纤细体",
+      "name": "Example-纤细体",
+      "normalized": "纤细体",
+      "score": 1005
+    },
+    {
+      "family": "Example",
+      "style": "纤细体 Italic",
+      "name": "Example-纤细体Italic",
+      "normalized": "纤细体 italic",
+      "score": 2305
+    },
+    {
+      "family": "Example",
+      "style": "纤细体 ExtraCondensed",
+      "name": "Example-纤细体ExtraCondensed",
+      "normalized": "纤细体 extracondensed",
+      "score": 1705
+    },
+    {
+      "family": "Example",
+      "style": "纤细体 Wide",
+      "name": "Example-纤细体Wide",
+      "normalized": "纤细体 wide",
+      "score": 3180
+    },
+    {
+      "family": "Example",
+      "style": "纖細體",
+      "name": "Example-纖細體",
+      "normalized": "纖細體",
+      "score": 1005
+    },
+    {
+      "family": "Example",
+      "style": "纖細體 Italic",
+      "name": "Example-纖細體Italic",
+      "normalized": "纖細體 italic",
+      "score": 2305
+    },
+    {
+      "family": "Example",
+      "style": "纖細體 ExtraCondensed",
+      "name": "Example-纖細體ExtraCondensed",
+      "normalized": "纖細體 extracondensed",
+      "score": 1705
+    },
+    {
+      "family": "Example",
+      "style": "纖細體 Wide",
+      "name": "Example-纖細體Wide",
+      "normalized": "纖細體 wide",
+      "score": 3180
+    },
+    {
+      "family": "Example",
+      "style": "纤黑",
+      "name": "Example-纤黑",
+      "normalized": "纤黑",
+      "score": 1005
+    },
+    {
+      "family": "Example",
+      "style": "纤黑 Italic",
+      "name": "Example-纤黑Italic",
+      "normalized": "纤黑 italic",
+      "score": 2305
+    },
+    {
+      "family": "Example",
+      "style": "纤黑 ExtraCondensed",
+      "name": "Example-纤黑ExtraCondensed",
+      "normalized": "纤黑 extracondensed",
+      "score": 1705
+    },
+    {
+      "family": "Example",
+      "style": "纤黑 Wide",
+      "name": "Example-纤黑Wide",
+      "normalized": "纤黑 wide",
+      "score": 3180
+    },
+    {
+      "family": "Example",
+      "style": "纖黑",
+      "name": "Example-纖黑",
+      "normalized": "纖黑",
+      "score": 1005
+    },
+    {
+      "family": "Example",
+      "style": "纖黑 Italic",
+      "name": "Example-纖黑Italic",
+      "normalized": "纖黑 italic",
+      "score": 2305
+    },
+    {
+      "family": "Example",
+      "style": "纖黑 ExtraCondensed",
+      "name": "Example-纖黑ExtraCondensed",
+      "normalized": "纖黑 extracondensed",
+      "score": 1705
+    },
+    {
+      "family": "Example",
+      "style": "纖黑 Wide",
+      "name": "Example-纖黑Wide",
+      "normalized": "纖黑 wide",
+      "score": 3180
+    },
+    {
+      "family": "Example",
+      "style": "아주옅은체",
+      "name": "Example-아주옅은체",
+      "normalized": "아주옅은체",
+      "score": 1005
+    },
+    {
+      "family": "Example",
+      "style": "아주옅은체 Italic",
+      "name": "Example-아주옅은체Italic",
+      "normalized": "아주옅은체 italic",
+      "score": 2305
+    },
+    {
+      "family": "Example",
+      "style": "아주옅은체 ExtraCondensed",
+      "name": "Example-아주옅은체ExtraCondensed",
+      "normalized": "아주옅은체 extracondensed",
+      "score": 1705
+    },
+    {
+      "family": "Example",
+      "style": "아주옅은체 Wide",
+      "name": "Example-아주옅은체Wide",
+      "normalized": "아주옅은체 wide",
+      "score": 3180
+    },
+    {
+      "family": "Example",
+      "style": "lightsemi",
+      "name": "Example-lightsemi",
+      "normalized": "lightsemi",
+      "score": 1006
+    },
+    {
+      "family": "Example",
+      "style": "lightsemi Italic",
+      "name": "Example-lightsemiItalic",
+      "normalized": "lightsemi italic",
+      "score": 2306
+    },
+    {
+      "family": "Example",
+      "style": "lightsemi ExtraCondensed",
+      "name": "Example-lightsemiExtraCondensed",
+      "normalized": "lightsemi extracondensed",
+      "score": 1706
+    },
+    {
+      "family": "Example",
+      "style": "lightsemi Wide",
+      "name": "Example-lightsemiWide",
+      "normalized": "lightsemi wide",
+      "score": 3181
+    },
+    {
+      "family": "Example",
+      "style": "light",
+      "name": "Example-light",
+      "normalized": "light",
+      "score": 1007
+    },
+    {
+      "family": "Example",
+      "style": "light Italic",
+      "name": "Example-lightItalic",
+      "normalized": "light italic",
+      "score": 2307
+    },
+    {
+      "family": "Example",
+      "style": "light ExtraCondensed",
+      "name": "Example-lightExtraCondensed",
+      "normalized": "light extracondensed",
+      "score": 1707
+    },
+    {
+      "family": "Example",
+      "style": "light Wide",
+      "name": "Example-lightWide",
+      "normalized": "light wide",
+      "score": 3182
+    },
+    {
+      "family": "Example",
+      "style": "lt",
+      "name": "Example-lt",
+      "normalized": "lt",
+      "score": 1007
+    },
+    {
+      "family": "Example",
+      "style": "lt Italic",
+      "name": "Example-ltItalic",
+      "normalized": "lt italic",
+      "score": 2307
+    },
+    {
+      "family": "Example",
+      "style": "lt ExtraCondensed",
+      "name": "Example-ltExtraCondensed",
+      "normalized": "lt extracondensed",
+      "score": 1707
+    },
+    {
+      "family": "Example",
+      "style": "lt Wide",
+      "name": "Example-ltWide",
+      "normalized": "lt wide",
+      "score": 3182
+    },
+    {
+      "family": "Example",
+      "style": "lite",
+      "name": "Example-lite",
+      "normalized": "lite",
+      "score": 1007
+    },
+    {
+      "family": "Example",
+      "style": "lite Italic",
+      "name": "Example-liteItalic",
+      "normalized": "lite italic",
+      "score": 2307
+    },
+    {
+      "family": "Example",
+      "style": "lite ExtraCondensed",
+      "name": "Example-liteExtraCondensed",
+      "normalized": "lite extracondensed",
+      "score": 1707
+    },
+    {
+      "family": "Example",
+      "style": "lite Wide",
+      "name": "Example-liteWide",
+      "normalized": "lite wide",
+      "score": 3182
+    },
+    {
+      "family": "Example",
+      "style": "l",
+      "name": "Example-l",
+      "normalized": "l",
+      "score": 1007
+    },
+    {
+      "family": "Example",
+      "style": "l Italic",
+      "name": "Example-lItalic",
+      "normalized": "l italic",
+      "score": 2307
+    },
+    {
+      "family": "Example",
+      "style": "l ExtraCondensed",
+      "name": "Example-lExtraCondensed",
+      "normalized": "l extracondensed",
+      "score": 1707
+    },
+    {
+      "family": "Example",
+      "style": "l Wide",
+      "name": "Example-lWide",
+      "normalized": "l wide",
+      "score": 3182
+    },
+    {
+      "family": "Example",
+      "style": "细体",
+      "name": "Example-细体",
+      "normalized": "细体",
+      "score": 1007
+    },
+    {
+      "family": "Example",
+      "style": "细体 Italic",
+      "name": "Example-细体Italic",
+      "normalized": "细体 italic",
+      "score": 2307
+    },
+    {
+      "family": "Example",
+      "style": "细体 ExtraCondensed",
+      "name": "Example-细体ExtraCondensed",
+      "normalized": "细体 extracondensed",
+      "score": 1707
+    },
+    {
+      "family": "Example",
+      "style": "细体 Wide",
+      "name": "Example-细体Wide",
+      "normalized": "细体 wide",
+      "score": 3182
+    },
+    {
+      "family": "Example",
+      "style": "細體",
+      "name": "Example-細體",
+      "normalized": "細體",
+      "score": 1007
+    },
+    {
+      "family": "Example",
+      "style": "細體 Italic",
+      "name": "Example-細體Italic",
+      "normalized": "細體 italic",
+      "score": 2307
+    },
+    {
+      "family": "Example",
+      "style": "細體 ExtraCondensed",
+      "name": "Example-細體ExtraCondensed",
+      "normalized": "細體 extracondensed",
+      "score": 1707
+    },
+    {
+      "family": "Example",
+      "style": "細體 Wide",
+      "name": "Example-細體Wide",
+      "normalized": "細體 wide",
+      "score": 3182
+    },
+    {
+      "family": "Example",
+      "style": "옅은체",
+      "name": "Example-옅은체",
+      "normalized": "옅은체",
+      "score": 1007
+    },
+    {
+      "family": "Example",
+      "style": "옅은체 Italic",
+      "name": "Example-옅은체Italic",
+      "normalized": "옅은체 italic",
+      "score": 2307
+    },
+    {
+      "family": "Example",
+      "style": "옅은체 ExtraCondensed",
+      "name": "Example-옅은체ExtraCondensed",
+      "normalized": "옅은체 extracondensed",
+      "score": 1707
+    },
+    {
+      "family": "Example",
+      "style": "옅은체 Wide",
+      "name": "Example-옅은체Wide",
+      "normalized": "옅은체 wide",
+      "score": 3182
+    },
+    {
+      "family": "Example",
+      "style": "lb",
+      "name": "Example-lb",
+      "normalized": "lb",
+      "score": 1008
+    },
+    {
+      "family": "Example",
+      "style": "lb Italic",
+      "name": "Example-lbItalic",
+      "normalized": "lb italic",
+      "score": 2308
+    },
+    {
+      "family": "Example",
+      "style": "lb ExtraCondensed",
+      "name": "Example-lbExtraCondensed",
+      "normalized": "lb extracondensed",
+      "score": 1708
+    },
+    {
+      "family": "Example",
+      "style": "lb Wide",
+      "name": "Example-lbWide",
+      "normalized": "lb wide",
+      "score": 3183
+    },
+    {
+      "family": "Example",
+      "style": "semilight",
+      "name": "Example-semilight",
+      "normalized": "semilight",
+      "score": 1008
+    },
+    {
+      "family": "Example",
+      "style": "semilight Italic",
+      "name": "Example-semilightItalic",
+      "normalized": "semilight italic",
+      "score": 2308
+    },
+    {
+      "family": "Example",
+      "style": "semilight ExtraCondensed",
+      "name": "Example-semilightExtraCondensed",
+      "normalized": "semilight extracondensed",
+      "score": 1708
+    },
+    {
+      "family": "Example",
+      "style": "semilight Wide",
+      "name": "Example-semilightWide",
+      "normalized": "semilight wide",
+      "score": 3183
+    },
+    {
+      "family": "Example",
+      "style": "semi light",
+      "name": "Example-semilight",
+      "normalized": "semi light",
+      "score": 1008
+    },
+    {
+      "family": "Example",
+      "style": "semi light Italic",
+      "name": "Example-semilightItalic",
+      "normalized": "semi light italic",
+      "score": 2308
+    },
+    {
+      "family": "Example",
+      "style": "semi light ExtraCondensed",
+      "name": "Example-semilightExtraCondensed",
+      "normalized": "semi light extracondensed",
+      "score": 1708
+    },
+    {
+      "family": "Example",
+      "style": "semi light Wide",
+      "name": "Example-semilightWide",
+      "normalized": "semi light wide",
+      "score": 3183
+    },
+    {
+      "family": "Example",
+      "style": "demilight",
+      "name": "Example-demilight",
+      "normalized": "demilight",
+      "score": 1008
+    },
+    {
+      "family": "Example",
+      "style": "demilight Italic",
+      "name": "Example-demilightItalic",
+      "normalized": "demilight italic",
+      "score": 2308
+    },
+    {
+      "family": "Example",
+      "style": "demilight ExtraCondensed",
+      "name": "Example-demilightExtraCondensed",
+      "normalized": "demilight extracondensed",
+      "score": 1708
+    },
+    {
+      "family": "Example",
+      "style": "demilight Wide",
+      "name": "Example-demilightWide",
+      "normalized": "demilight wide",
+      "score": 3183
+    },
+    {
+      "family": "Example",
+      "style": "demi light",
+      "name": "Example-demilight",
+      "normalized": "demi light",
+      "score": 1008
+    },
+    {
+      "family": "Example",
+      "style": "demi light Italic",
+      "name": "Example-demilightItalic",
+      "normalized": "demi light italic",
+      "score": 2308
+    },
+    {
+      "family": "Example",
+      "style": "demi light ExtraCondensed",
+      "name": "Example-demilightExtraCondensed",
+      "normalized": "demi light extracondensed",
+      "score": 1708
+    },
+    {
+      "family": "Example",
+      "style": "demi light Wide",
+      "name": "Example-demilightWide",
+      "normalized": "demi light wide",
+      "score": 3183
+    },
+    {
+      "family": "Example",
+      "style": "book",
+      "name": "Example-book",
+      "normalized": "book",
+      "score": 1009
+    },
+    {
+      "family": "Example",
+      "style": "book Italic",
+      "name": "Example-bookItalic",
+      "normalized": "book italic",
+      "score": 2309
+    },
+    {
+      "family": "Example",
+      "style": "book ExtraCondensed",
+      "name": "Example-bookExtraCondensed",
+      "normalized": "book extracondensed",
+      "score": 1709
+    },
+    {
+      "family": "Example",
+      "style": "book Wide",
+      "name": "Example-bookWide",
+      "normalized": "book wide",
+      "score": 3184
+    },
+    {
+      "family": "Example",
+      "style": "bk",
+      "name": "Example-bk",
+      "normalized": "bk",
+      "score": 1009
+    },
+    {
+      "family": "Example",
+      "style": "bk Italic",
+      "name": "Example-bkItalic",
+      "normalized": "bk italic",
+      "score": 2309
+    },
+    {
+      "family": "Example",
+      "style": "bk ExtraCondensed",
+      "name": "Example-bkExtraCondensed",
+      "normalized": "bk extracondensed",
+      "score": 1709
+    },
+    {
+      "family": "Example",
+      "style": "bk Wide",
+      "name": "Example-bkWide",
+      "normalized": "bk wide",
+      "score": 3184
+    },
+    {
+      "family": "Example",
+      "style": "n",
+      "name": "Example-n",
+      "normalized": "n",
+      "score": 1010
+    },
+    {
+      "family": "Example",
+      "style": "n Italic",
+      "name": "Example-nItalic",
+      "normalized": "n italic",
+      "score": 2310
+    },
+    {
+      "family": "Example",
+      "style": "n ExtraCondensed",
+      "name": "Example-nExtraCondensed",
+      "normalized": "n extracondensed",
+      "score": 1710
+    },
+    {
+      "family": "Example",
+      "style": "n Wide",
+      "name": "Example-nWide",
+      "normalized": "n wide",
+      "score": 3185
+    },
+    {
+      "family": "Example",
+      "style": "normal",
+      "name": "Example-normal",
+      "normalized": "normal",
+      "score": 1010
+    },
+    {
+      "family": "Example",
+      "style": "normal Italic",
+      "name": "Example-normalItalic",
+      "normalized": "normal italic",
+      "score": 2310
+    },
+    {
+      "family": "Example",
+      "style": "normal ExtraCondensed",
+      "name": "Example-normalExtraCondensed",
+      "normalized": "normal extracondensed",
+      "score": 1710
+    },
+    {
+      "family": "Example",
+      "style": "normal Wide",
+      "name": "Example-normalWide",
+      "normalized": "normal wide",
+      "score": 3185
+    },
+    {
+      "family": "Example",
+      "style": "middle",
+      "name": "Example-middle",
+      "normalized": "middle",
+      "score": 1011
+    },
+    {
+      "family": "Example",
+      "style": "middle Italic",
+      "name": "Example-middleItalic",
+      "normalized": "middle italic",
+      "score": 2311
+    },
+    {
+      "family": "Example",
+      "style": "middle ExtraCondensed",
+      "name": "Example-middleExtraCondensed",
+      "normalized": "middle extracondensed",
+      "score": 1711
+    },
+    {
+      "family": "Example",
+      "style": "middle Wide",
+      "name": "Example-middleWide",
+      "normalized": "middle wide",
+      "score": 3186
+    },
+    {
+      "family": "Example",
+      "style": "regular",
+      "name": "Example-regular",
+      "normalized": "regular",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "regular Italic",
+      "name": "Example-regularItalic",
+      "normalized": "regular italic",
+      "score": 2312
+    },
+    {
+      "family": "Example",
+      "style": "regular ExtraCondensed",
+      "name": "Example-regularExtraCondensed",
+      "normalized": "regular extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Example",
+      "style": "regular Wide",
+      "name": "Example-regularWide",
+      "normalized": "regular wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "roman",
+      "name": "Example-roman",
+      "normalized": "roman",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "roman Italic",
+      "name": "Example-romanItalic",
+      "normalized": "roman italic",
+      "score": 2312
+    },
+    {
+      "family": "Example",
+      "style": "roman ExtraCondensed",
+      "name": "Example-romanExtraCondensed",
+      "normalized": "roman extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Example",
+      "style": "roman Wide",
+      "name": "Example-romanWide",
+      "normalized": "roman wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "レギュラー",
+      "name": "Example-レギュラー",
+      "normalized": "レギュラー",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "レギュラー Italic",
+      "name": "Example-レギュラーItalic",
+      "normalized": "レギュラー italic",
+      "score": 2312
+    },
+    {
+      "family": "Example",
+      "style": "レギュラー ExtraCondensed",
+      "name": "Example-レギュラーExtraCondensed",
+      "normalized": "レギュラー extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Example",
+      "style": "レギュラー Wide",
+      "name": "Example-レギュラーWide",
+      "normalized": "レギュラー wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "r",
+      "name": "Example-r",
+      "normalized": "r",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "r Italic",
+      "name": "Example-rItalic",
+      "normalized": "r italic",
+      "score": 2312
+    },
+    {
+      "family": "Example",
+      "style": "r ExtraCondensed",
+      "name": "Example-rExtraCondensed",
+      "normalized": "r extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Example",
+      "style": "r Wide",
+      "name": "Example-rWide",
+      "normalized": "r wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "rg",
+      "name": "Example-rg",
+      "normalized": "rg",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "rg Italic",
+      "name": "Example-rgItalic",
+      "normalized": "rg italic",
+      "score": 2312
+    },
+    {
+      "family": "Example",
+      "style": "rg ExtraCondensed",
+      "name": "Example-rgExtraCondensed",
+      "normalized": "rg extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Example",
+      "style": "rg Wide",
+      "name": "Example-rgWide",
+      "normalized": "rg wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "常规体",
+      "name": "Example-常规体",
+      "normalized": "常规体",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "常规体 Italic",
+      "name": "Example-常规体Italic",
+      "normalized": "常规体 italic",
+      "score": 2312
+    },
+    {
+      "family": "Example",
+      "style": "常规体 ExtraCondensed",
+      "name": "Example-常规体ExtraCondensed",
+      "normalized": "常规体 extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Example",
+      "style": "常规体 Wide",
+      "name": "Example-常规体Wide",
+      "normalized": "常规体 wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "標準體",
+      "name": "Example-標準體",
+      "normalized": "標準體",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "標準體 Italic",
+      "name": "Example-標準體Italic",
+      "normalized": "標準體 italic",
+      "score": 2312
+    },
+    {
+      "family": "Example",
+      "style": "標準體 ExtraCondensed",
+      "name": "Example-標準體ExtraCondensed",
+      "normalized": "標準體 extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Example",
+      "style": "標準體 Wide",
+      "name": "Example-標準體Wide",
+      "normalized": "標準體 wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "标准",
+      "name": "Example-标准",
+      "normalized": "标准",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "标准 Italic",
+      "name": "Example-标准Italic",
+      "normalized": "标准 italic",
+      "score": 2312
+    },
+    {
+      "family": "Example",
+      "style": "标准 ExtraCondensed",
+      "name": "Example-标准ExtraCondensed",
+      "normalized": "标准 extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Example",
+      "style": "标准 Wide",
+      "name": "Example-标准Wide",
+      "normalized": "标准 wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "標準",
+      "name": "Example-標準",
+      "normalized": "標準",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "標準 Italic",
+      "name": "Example-標準Italic",
+      "normalized": "標準 italic",
+      "score": 2312
+    },
+    {
+      "family": "Example",
+      "style": "標準 ExtraCondensed",
+      "name": "Example-標準ExtraCondensed",
+      "normalized": "標準 extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Example",
+      "style": "標準 Wide",
+      "name": "Example-標準Wide",
+      "normalized": "標準 wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "中等",
+      "name": "Example-中等",
+      "normalized": "中等",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "中等 Italic",
+      "name": "Example-中等Italic",
+      "normalized": "中等 italic",
+      "score": 2312
+    },
+    {
+      "family": "Example",
+      "style": "中等 ExtraCondensed",
+      "name": "Example-中等ExtraCondensed",
+      "normalized": "中等 extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Example",
+      "style": "中等 Wide",
+      "name": "Example-中等Wide",
+      "normalized": "中等 wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "일반체",
+      "name": "Example-일반체",
+      "normalized": "일반체",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "일반체 Italic",
+      "name": "Example-일반체Italic",
+      "normalized": "일반체 italic",
+      "score": 2312
+    },
+    {
+      "family": "Example",
+      "style": "일반체 ExtraCondensed",
+      "name": "Example-일반체ExtraCondensed",
+      "normalized": "일반체 extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Example",
+      "style": "일반체 Wide",
+      "name": "Example-일반체Wide",
+      "normalized": "일반체 wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "רגיל",
+      "name": "Example-רגיל",
+      "normalized": "רגיל",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "רגיל Italic",
+      "name": "Example-רגילItalic",
+      "normalized": "רגיל italic",
+      "score": 2312
+    },
+    {
+      "family": "Example",
+      "style": "רגיל ExtraCondensed",
+      "name": "Example-רגילExtraCondensed",
+      "normalized": "רגיל extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Example",
+      "style": "רגיל Wide",
+      "name": "Example-רגילWide",
+      "normalized": "רגיל wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "rb",
+      "name": "Example-rb",
+      "normalized": "rb",
+      "score": 1013
+    },
+    {
+      "family": "Example",
+      "style": "rb Italic",
+      "name": "Example-rbItalic",
+      "normalized": "rb italic",
+      "score": 2313
+    },
+    {
+      "family": "Example",
+      "style": "rb ExtraCondensed",
+      "name": "Example-rbExtraCondensed",
+      "normalized": "rb extracondensed",
+      "score": 1713
+    },
+    {
+      "family": "Example",
+      "style": "rb Wide",
+      "name": "Example-rbWide",
+      "normalized": "rb wide",
+      "score": 3188
+    },
+    {
+      "family": "Example",
+      "style": "medium",
+      "name": "Example-medium",
+      "normalized": "medium",
+      "score": 1014
+    },
+    {
+      "family": "Example",
+      "style": "medium Italic",
+      "name": "Example-mediumItalic",
+      "normalized": "medium italic",
+      "score": 2314
+    },
+    {
+      "family": "Example",
+      "style": "medium ExtraCondensed",
+      "name": "Example-mediumExtraCondensed",
+      "normalized": "medium extracondensed",
+      "score": 1714
+    },
+    {
+      "family": "Example",
+      "style": "medium Wide",
+      "name": "Example-mediumWide",
+      "normalized": "medium wide",
+      "score": 3189
+    },
+    {
+      "family": "Example",
+      "style": "md",
+      "name": "Example-md",
+      "normalized": "md",
+      "score": 1014
+    },
+    {
+      "family": "Example",
+      "style": "md Italic",
+      "name": "Example-mdItalic",
+      "normalized": "md italic",
+      "score": 2314
+    },
+    {
+      "family": "Example",
+      "style": "md ExtraCondensed",
+      "name": "Example-mdExtraCondensed",
+      "normalized": "md extracondensed",
+      "score": 1714
+    },
+    {
+      "family": "Example",
+      "style": "md Wide",
+      "name": "Example-mdWide",
+      "normalized": "md wide",
+      "score": 3189
+    },
+    {
+      "family": "Example",
+      "style": "ミディアム",
+      "name": "Example-ミディアム",
+      "normalized": "ミディアム",
+      "score": 1014
+    },
+    {
+      "family": "Example",
+      "style": "ミディアム Italic",
+      "name": "Example-ミディアムItalic",
+      "normalized": "ミディアム italic",
+      "score": 2314
+    },
+    {
+      "family": "Example",
+      "style": "ミディアム ExtraCondensed",
+      "name": "Example-ミディアムExtraCondensed",
+      "normalized": "ミディアム extracondensed",
+      "score": 1714
+    },
+    {
+      "family": "Example",
+      "style": "ミディアム Wide",
+      "name": "Example-ミディアムWide",
+      "normalized": "ミディアム wide",
+      "score": 3189
+    },
+    {
+      "family": "Example",
+      "style": "m",
+      "name": "Example-m",
+      "normalized": "m",
+      "score": 1014
+    },
+    {
+      "family": "Example",
+      "style": "m Italic",
+      "name": "Example-mItalic",
+      "normalized": "m italic",
+      "score": 2314
+    },
+    {
+      "family": "Example",
+      "style": "m ExtraCondensed",
+      "name": "Example-mExtraCondensed",
+      "normalized": "m extracondensed",
+      "score": 1714
+    },
+    {
+      "family": "Example",
+      "style": "m Wide",
+      "name": "Example-mWide",
+      "normalized": "m wide",
+      "score": 3189
+    },
+    {
+      "family": "Example",
+      "style": "med",
+      "name": "Example-med",
+      "normalized": "med",
+      "score": 1014
+    },
+    {
+      "family": "Example",
+      "style": "med Italic",
+      "name": "Example-medItalic",
+      "normalized": "med italic",
+      "score": 2314
+    },
+    {
+      "family": "Example",
+      "style": "med ExtraCondensed",
+      "name": "Example-medExtraCondensed",
+      "normalized": "med extracondensed",
+      "score": 1714
+    },
+    {
+      "family": "Example",
+      "style": "med Wide",
+      "name": "Example-medWide",
+      "normalized": "med wide",
+      "score": 3189
+    },
+    {
+      "family": "Example",
+      "style": "中黑体",
+      "name": "Example-中黑体",
+      "normalized": "中黑体",
+      "score": 1014
+    },
+    {
+      "family": "Example",
+      "style": "中黑体 Italic",
+      "name": "Example-中黑体Italic",
+      "normalized": "中黑体 italic",
+      "score": 2314
+    },
+    {
+      "family": "Example",
+      "style": "中黑体 ExtraCondensed",
+      "name": "Example-中黑体ExtraCondensed",
+      "normalized": "中黑体 extracondensed",
+      "score": 1714
+    },
+    {
+      "family": "Example",
+      "style": "中黑体 Wide",
+      "name": "Example-中黑体Wide",
+      "normalized": "中黑体 wide",
+      "score": 3189
+    },
+    {
+      "family": "Example",
+      "style": "中黑體",
+      "name": "Example-中黑體",
+      "normalized": "中黑體",
+      "score": 1014
+    },
+    {
+      "family": "Example",
+      "style": "中黑體 Italic",
+      "name": "Example-中黑體Italic",
+      "normalized": "中黑體 italic",
+      "score": 2314
+    },
+    {
+      "family": "Example",
+      "style": "中黑體 ExtraCondensed",
+      "name": "Example-中黑體ExtraCondensed",
+      "normalized": "中黑體 extracondensed",
+      "score": 1714
+    },
+    {
+      "family": "Example",
+      "style": "中黑體 Wide",
+      "name": "Example-中黑體Wide",
+      "normalized": "中黑體 wide",
+      "score": 3189
+    },
+    {
+      "family": "Example",
+      "style": "中黑",
+      "name": "Example-中黑",
+      "normalized": "中黑",
+      "score": 1014
+    },
+    {
+      "family": "Example",
+      "style": "中黑 Italic",
+      "name": "Example-中黑Italic",
+      "normalized": "中黑 italic",
+      "score": 2314
+    },
+    {
+      "family": "Example",
+      "style": "中黑 ExtraCondensed",
+      "name": "Example-中黑ExtraCondensed",
+      "normalized": "中黑 extracondensed",
+      "score": 1714
+    },
+    {
+      "family": "Example",
+      "style": "中黑 Wide",
+      "name": "Example-中黑Wide",
+      "normalized": "中黑 wide",
+      "score": 3189
+    },
+    {
+      "family": "Example",
+      "style": "중간체",
+      "name": "Example-중간체",
+      "normalized": "중간체",
+      "score": 1014
+    },
+    {
+      "family": "Example",
+      "style": "중간체 Italic",
+      "name": "Example-중간체Italic",
+      "normalized": "중간체 italic",
+      "score": 2314
+    },
+    {
+      "family": "Example",
+      "style": "중간체 ExtraCondensed",
+      "name": "Example-중간체ExtraCondensed",
+      "normalized": "중간체 extracondensed",
+      "score": 1714
+    },
+    {
+      "family": "Example",
+      "style": "중간체 Wide",
+      "name": "Example-중간체Wide",
+      "normalized": "중간체 wide",
+      "score": 3189
+    },
+    {
+      "family": "Example",
+      "style": "semibold",
+      "name": "Example-semibold",
+      "normalized": "semibold",
+      "score": 1015
+    },
+    {
+      "family": "Example",
+      "style": "semibold Italic",
+      "name": "Example-semiboldItalic",
+      "normalized": "semibold italic",
+      "score": 2315
+    },
+    {
+      "family": "Example",
+      "style": "semibold ExtraCondensed",
+      "name": "Example-semiboldExtraCondensed",
+      "normalized": "semibold extracondensed",
+      "score": 1715
+    },
+    {
+      "family": "Example",
+      "style": "semibold Wide",
+      "name": "Example-semiboldWide",
+      "normalized": "semibold wide",
+      "score": 3190
+    },
+    {
+      "family": "Example",
+      "style": "semi bold",
+      "name": "Example-semibold",
+      "normalized": "semi bold",
+      "score": 1015
+    },
+    {
+      "family": "Example",
+      "style": "semi bold Italic",
+      "name": "Example-semiboldItalic",
+      "normalized": "semi bold italic",
+      "score": 2315
+    },
+    {
+      "family": "Example",
+      "style": "semi bold ExtraCondensed",
+      "name": "Example-semiboldExtraCondensed",
+      "normalized": "semi bold extracondensed",
+      "score": 1715
+    },
+    {
+      "family": "Example",
+      "style": "semi bold Wide",
+      "name": "Example-semiboldWide",
+      "normalized": "semi bold wide",
+      "score": 3190
+    },
+    {
+      "family": "Example",
+      "style": "sb",
+      "name": "Example-sb",
+      "normalized": "sb",
+      "score": 1015
+    },
+    {
+      "family": "Example",
+      "style": "sb Italic",
+      "name": "Example-sbItalic",
+      "normalized": "sb italic",
+      "score": 2315
+    },
+    {
+      "family": "Example",
+      "style": "sb ExtraCondensed",
+      "name": "Example-sbExtraCondensed",
+      "normalized": "sb extracondensed",
+      "score": 1715
+    },
+    {
+      "family": "Example",
+      "style": "sb Wide",
+      "name": "Example-sbWide",
+      "normalized": "sb wide",
+      "score": 3190
+    },
+    {
+      "family": "Example",
+      "style": "semi",
+      "name": "Example-semi",
+      "normalized": "semi",
+      "score": 1015
+    },
+    {
+      "family": "Example",
+      "style": "semi Italic",
+      "name": "Example-semiItalic",
+      "normalized": "semi italic",
+      "score": 2315
+    },
+    {
+      "family": "Example",
+      "style": "semi ExtraCondensed",
+      "name": "Example-semiExtraCondensed",
+      "normalized": "semi extracondensed",
+      "score": 1715
+    },
+    {
+      "family": "Example",
+      "style": "semi Wide",
+      "name": "Example-semiWide",
+      "normalized": "semi wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "中粗体",
+      "name": "Example-中粗体",
+      "normalized": "中粗体",
+      "score": 1015
+    },
+    {
+      "family": "Example",
+      "style": "中粗体 Italic",
+      "name": "Example-中粗体Italic",
+      "normalized": "中粗体 italic",
+      "score": 2315
+    },
+    {
+      "family": "Example",
+      "style": "中粗体 ExtraCondensed",
+      "name": "Example-中粗体ExtraCondensed",
+      "normalized": "中粗体 extracondensed",
+      "score": 1715
+    },
+    {
+      "family": "Example",
+      "style": "中粗体 Wide",
+      "name": "Example-中粗体Wide",
+      "normalized": "中粗体 wide",
+      "score": 3190
+    },
+    {
+      "family": "Example",
+      "style": "中粗體",
+      "name": "Example-中粗體",
+      "normalized": "中粗體",
+      "score": 1015
+    },
+    {
+      "family": "Example",
+      "style": "中粗體 Italic",
+      "name": "Example-中粗體Italic",
+      "normalized": "中粗體 italic",
+      "score": 2315
+    },
+    {
+      "family": "Example",
+      "style": "中粗體 ExtraCondensed",
+      "name": "Example-中粗體ExtraCondensed",
+      "normalized": "中粗體 extracondensed",
+      "score": 1715
+    },
+    {
+      "family": "Example",
+      "style": "中粗體 Wide",
+      "name": "Example-中粗體Wide",
+      "normalized": "中粗體 wide",
+      "score": 3190
+    },
+    {
+      "family": "Example",
+      "style": "세미볼드체",
+      "name": "Example-세미볼드체",
+      "normalized": "세미볼드체",
+      "score": 1015
+    },
+    {
+      "family": "Example",
+      "style": "세미볼드체 Italic",
+      "name": "Example-세미볼드체Italic",
+      "normalized": "세미볼드체 italic",
+      "score": 2315
+    },
+    {
+      "family": "Example",
+      "style": "세미볼드체 ExtraCondensed",
+      "name": "Example-세미볼드체ExtraCondensed",
+      "normalized": "세미볼드체 extracondensed",
+      "score": 1715
+    },
+    {
+      "family": "Example",
+      "style": "세미볼드체 Wide",
+      "name": "Example-세미볼드체Wide",
+      "normalized": "세미볼드체 wide",
+      "score": 3190
+    },
+    {
+      "family": "Example",
+      "style": "demibold",
+      "name": "Example-demibold",
+      "normalized": "demibold",
+      "score": 1016
+    },
+    {
+      "family": "Example",
+      "style": "demibold Italic",
+      "name": "Example-demiboldItalic",
+      "normalized": "demibold italic",
+      "score": 2316
+    },
+    {
+      "family": "Example",
+      "style": "demibold ExtraCondensed",
+      "name": "Example-demiboldExtraCondensed",
+      "normalized": "demibold extracondensed",
+      "score": 1716
+    },
+    {
+      "family": "Example",
+      "style": "demibold Wide",
+      "name": "Example-demiboldWide",
+      "normalized": "demibold wide",
+      "score": 3191
+    },
+    {
+      "family": "Example",
+      "style": "demi bold",
+      "name": "Example-demibold",
+      "normalized": "demi bold",
+      "score": 1016
+    },
+    {
+      "family": "Example",
+      "style": "demi bold Italic",
+      "name": "Example-demiboldItalic",
+      "normalized": "demi bold italic",
+      "score": 2316
+    },
+    {
+      "family": "Example",
+      "style": "demi bold ExtraCondensed",
+      "name": "Example-demiboldExtraCondensed",
+      "normalized": "demi bold extracondensed",
+      "score": 1716
+    },
+    {
+      "family": "Example",
+      "style": "demi bold Wide",
+      "name": "Example-demiboldWide",
+      "normalized": "demi bold wide",
+      "score": 3191
+    },
+    {
+      "family": "Example",
+      "style": "db",
+      "name": "Example-db",
+      "normalized": "db",
+      "score": 1016
+    },
+    {
+      "family": "Example",
+      "style": "db Italic",
+      "name": "Example-dbItalic",
+      "normalized": "db italic",
+      "score": 2316
+    },
+    {
+      "family": "Example",
+      "style": "db ExtraCondensed",
+      "name": "Example-dbExtraCondensed",
+      "normalized": "db extracondensed",
+      "score": 1716
+    },
+    {
+      "family": "Example",
+      "style": "db Wide",
+      "name": "Example-dbWide",
+      "normalized": "db wide",
+      "score": 3191
+    },
+    {
+      "family": "Example",
+      "style": "デミボールド",
+      "name": "Example-デミボールド",
+      "normalized": "デミボールド",
+      "score": 1016
+    },
+    {
+      "family": "Example",
+      "style": "デミボールド Italic",
+      "name": "Example-デミボールドItalic",
+      "normalized": "デミボールド italic",
+      "score": 2316
+    },
+    {
+      "family": "Example",
+      "style": "デミボールド ExtraCondensed",
+      "name": "Example-デミボールドExtraCondensed",
+      "normalized": "デミボールド extracondensed",
+      "score": 1716
+    },
+    {
+      "family": "Example",
+      "style": "デミボールド Wide",
+      "name": "Example-デミボールドWide",
+      "normalized": "デミボールド wide",
+      "score": 3191
+    },
+    {
+      "family": "Example",
+      "style": "demi",
+      "name": "Example-demi",
+      "normalized": "demi",
+      "score": 1016
+    },
+    {
+      "family": "Example",
+      "style": "demi Italic",
+      "name": "Example-demiItalic",
+      "normalized": "demi italic",
+      "score": 2316
+    },
+    {
+      "family": "Example",
+      "style": "demi ExtraCondensed",
+      "name": "Example-demiExtraCondensed",
+      "normalized": "demi extracondensed",
+      "score": 1716
+    },
+    {
+      "family": "Example",
+      "style": "demi Wide",
+      "name": "Example-demiWide",
+      "normalized": "demi wide",
+      "score": 3191
+    },
+    {
+      "family": "Example",
+      "style": "d",
+      "name": "Example-d",
+      "normalized": "d",
+      "score": 1016
+    },
+    {
+      "family": "Example",
+      "style": "d Italic",
+      "name": "Example-dItalic",
+      "normalized": "d italic",
+      "score": 2316
+    },
+    {
+      "family": "Example",
+      "style": "d ExtraCondensed",
+      "name": "Example-dExtraCondensed",
+      "normalized": "d extracondensed",
+      "score": 1716
+    },
+    {
+      "family": "Example",
+      "style": "d Wide",
+      "name": "Example-dWide",
+      "normalized": "d wide",
+      "score": 3191
+    },
+    {
+      "family": "Example",
+      "style": "demixtra",
+      "name": "Example-demixtra",
+      "normalized": "demixtra",
+      "score": 1016
+    },
+    {
+      "family": "Example",
+      "style": "demixtra Italic",
+      "name": "Example-demixtraItalic",
+      "normalized": "demixtra italic",
+      "score": 2316
+    },
+    {
+      "family": "Example",
+      "style": "demixtra ExtraCondensed",
+      "name": "Example-demixtraExtraCondensed",
+      "normalized": "demixtra extracondensed",
+      "score": 1716
+    },
+    {
+      "family": "Example",
+      "style": "demixtra Wide",
+      "name": "Example-demixtraWide",
+      "normalized": "demixtra wide",
+      "score": 3191
+    },
+    {
+      "family": "Example",
+      "style": "dm",
+      "name": "Example-dm",
+      "normalized": "dm",
+      "score": 1016
+    },
+    {
+      "family": "Example",
+      "style": "dm Italic",
+      "name": "Example-dmItalic",
+      "normalized": "dm italic",
+      "score": 2316
+    },
+    {
+      "family": "Example",
+      "style": "dm ExtraCondensed",
+      "name": "Example-dmExtraCondensed",
+      "normalized": "dm extracondensed",
+      "score": 1716
+    },
+    {
+      "family": "Example",
+      "style": "dm Wide",
+      "name": "Example-dmWide",
+      "normalized": "dm wide",
+      "score": 3191
+    },
+    {
+      "family": "Example",
+      "style": "bold",
+      "name": "Example-bold",
+      "normalized": "bold",
+      "score": 1017
+    },
+    {
+      "family": "Example",
+      "style": "bold Italic",
+      "name": "Example-boldItalic",
+      "normalized": "bold italic",
+      "score": 2317
+    },
+    {
+      "family": "Example",
+      "style": "bold ExtraCondensed",
+      "name": "Example-boldExtraCondensed",
+      "normalized": "bold extracondensed",
+      "score": 1717
+    },
+    {
+      "family": "Example",
+      "style": "bold Wide",
+      "name": "Example-boldWide",
+      "normalized": "bold wide",
+      "score": 3192
+    },
+    {
+      "family": "Example",
+      "style": "bd",
+      "name": "Example-bd",
+      "normalized": "bd",
+      "score": 1017
+    },
+    {
+      "family": "Example",
+      "style": "bd Italic",
+      "name": "Example-bdItalic",
+      "normalized": "bd italic",
+      "score": 2317
+    },
+    {
+      "family": "Example",
+      "style": "bd ExtraCondensed",
+      "name": "Example-bdExtraCondensed",
+      "normalized": "bd extracondensed",
+      "score": 1717
+    },
+    {
+      "family": "Example",
+      "style": "bd Wide",
+      "name": "Example-bdWide",
+      "normalized": "bd wide",
+      "score": 3192
+    },
+    {
+      "family": "Example",
+      "style": "ボールド",
+      "name": "Example-ボールド",
+      "normalized": "ボールド",
+      "score": 1017
+    },
+    {
+      "family": "Example",
+      "style": "ボールド Italic",
+      "name": "Example-ボールドItalic",
+      "normalized": "ボールド italic",
+      "score": 2317
+    },
+    {
+      "family": "Example",
+      "style": "ボールド ExtraCondensed",
+      "name": "Example-ボールドExtraCondensed",
+      "normalized": "ボールド extracondensed",
+      "score": 1717
+    },
+    {
+      "family": "Example",
+      "style": "ボールド Wide",
+      "name": "Example-ボールドWide",
+      "normalized": "ボールド wide",
+      "score": 3192
+    },
+    {
+      "family": "Example",
+      "style": "b",
+      "name": "Example-b",
+      "normalized": "b",
+      "score": 1017
+    },
+    {
+      "family": "Example",
+      "style": "b Italic",
+      "name": "Example-bItalic",
+      "normalized": "b italic",
+      "score": 2317
+    },
+    {
+      "family": "Example",
+      "style": "b ExtraCondensed",
+      "name": "Example-bExtraCondensed",
+      "normalized": "b extracondensed",
+      "score": 1717
+    },
+    {
+      "family": "Example",
+      "style": "b Wide",
+      "name": "Example-bWide",
+      "normalized": "b wide",
+      "score": 3192
+    },
+    {
+      "family": "Example",
+      "style": "粗体",
+      "name": "Example-粗体",
+      "normalized": "粗体",
+      "score": 1017
+    },
+    {
+      "family": "Example",
+      "style": "粗体 Italic",
+      "name": "Example-粗体Italic",
+      "normalized": "粗体 italic",
+      "score": 2317
+    },
+    {
+      "family": "Example",
+      "style": "粗体 ExtraCondensed",
+      "name": "Example-粗体ExtraCondensed",
+      "normalized": "粗体 extracondensed",
+      "score": 1717
+    },
+    {
+      "family": "Example",
+      "style": "粗体 Wide",
+      "name": "Example-粗体Wide",
+      "normalized": "粗体 wide",
+      "score": 3192
+    },
+    {
+      "family": "Example",
+      "style": "粗體",
+      "name": "Example-粗體",
+      "normalized": "粗體",
+      "score": 1017
+    },
+    {
+      "family": "Example",
+      "style": "粗體 Italic",
+      "name": "Example-粗體Italic",
+      "normalized": "粗體 italic",
+      "score": 2317
+    },
+    {
+      "family": "Example",
+      "style": "粗體 ExtraCondensed",
+      "name": "Example-粗體ExtraCondensed",
+      "normalized": "粗體 extracondensed",
+      "score": 1717
+    },
+    {
+      "family": "Example",
+      "style": "粗體 Wide",
+      "name": "Example-粗體Wide",
+      "normalized": "粗體 wide",
+      "score": 3192
+    },
+    {
+      "family": "Example",
+      "style": "볼드체",
+      "name": "Example-볼드체",
+      "normalized": "볼드체",
+      "score": 1017
+    },
+    {
+      "family": "Example",
+      "style": "볼드체 Italic",
+      "name": "Example-볼드체Italic",
+      "normalized": "볼드체 italic",
+      "score": 2317
+    },
+    {
+      "family": "Example",
+      "style": "볼드체 ExtraCondensed",
+      "name": "Example-볼드체ExtraCondensed",
+      "normalized": "볼드체 extracondensed",
+      "score": 1717
+    },
+    {
+      "family": "Example",
+      "style": "볼드체 Wide",
+      "name": "Example-볼드체Wide",
+      "normalized": "볼드체 wide",
+      "score": 3192
+    },
+    {
+      "family": "Example",
+      "style": "עבה",
+      "name": "Example-עבה",
+      "normalized": "עבה",
+      "score": 1017
+    },
+    {
+      "family": "Example",
+      "style": "עבה Italic",
+      "name": "Example-עבהItalic",
+      "normalized": "עבה italic",
+      "score": 2317
+    },
+    {
+      "family": "Example",
+      "style": "עבה ExtraCondensed",
+      "name": "Example-עבהExtraCondensed",
+      "normalized": "עבה extracondensed",
+      "score": 1717
+    },
+    {
+      "family": "Example",
+      "style": "עבה Wide",
+      "name": "Example-עבהWide",
+      "normalized": "עבה wide",
+      "score": 3192
+    },
+    {
+      "family": "Example",
+      "style": "extrabold",
+      "name": "Example-extrabold",
+      "normalized": "extrabold",
+      "score": 1018
+    },
+    {
+      "family": "Example",
+      "style": "extrabold Italic",
+      "name": "Example-extraboldItalic",
+      "normalized": "extrabold italic",
+      "score": 2318
+    },
+    {
+      "family": "Example",
+      "style": "extrabold ExtraCondensed",
+      "name": "Example-extraboldExtraCondensed",
+      "normalized": "extrabold extracondensed",
+      "score": 1718
+    },
+    {
+      "family": "Example",
+      "style": "extrabold Wide",
+      "name": "Example-extraboldWide",
+      "normalized": "extrabold wide",
+      "score": 3193
+    },
+    {
+      "family": "Example",
+      "style": "extra bold",
+      "name": "Example-extrabold",
+      "normalized": "extra bold",
+      "score": 1018
+    },
+    {
+      "family": "Example",
+      "style": "extra bold Italic",
+      "name": "Example-extraboldItalic",
+      "normalized": "extra bold italic",
+      "score": 2318
+    },
+    {
+      "family": "Example",
+      "style": "extra bold ExtraCondensed",
+      "name": "Example-extraboldExtraCondensed",
+      "normalized": "extra bold extracondensed",
+      "score": 1718
+    },
+    {
+      "family": "Example",
+      "style": "extra bold Wide",
+      "name": "Example-extraboldWide",
+      "normalized": "extra bold wide",
+      "score": 3193
+    },
+    {
+      "family": "Example",
+      "style": "xbold",
+      "name": "Example-xbold",
+      "normalized": "xbold",
+      "score": 1018
+    },
+    {
+      "family": "Example",
+      "style": "xbold Italic",
+      "name": "Example-xboldItalic",
+      "normalized": "xbold italic",
+      "score": 2318
+    },
+    {
+      "family": "Example",
+      "style": "xbold ExtraCondensed",
+      "name": "Example-xboldExtraCondensed",
+      "normalized": "xbold extracondensed",
+      "score": 1718
+    },
+    {
+      "family": "Example",
+      "style": "xbold Wide",
+      "name": "Example-xboldWide",
+      "normalized": "xbold wide",
+      "score": 3193
+    },
+    {
+      "family": "Example",
+      "style": "エクストラボールド",
+      "name": "Example-エクストラボールド",
+      "normalized": "エクストラボールド",
+      "score": 1018
+    },
+    {
+      "family": "Example",
+      "style": "エクストラボールド Italic",
+      "name": "Example-エクストラボールドItalic",
+      "normalized": "エクストラボールド italic",
+      "score": 2318
+    },
+    {
+      "family": "Example",
+      "style": "エクストラボールド ExtraCondensed",
+      "name": "Example-エクストラボールドExtraCondensed",
+      "normalized": "エクストラボールド extracondensed",
+      "score": 1718
+    },
+    {
+      "family": "Example",
+      "style": "エクストラボールド Wide",
+      "name": "Example-エクストラボールドWide",
+      "normalized": "エクストラボールド wide",
+      "score": 3193
+    },
+    {
+      "family": "Example",
+      "style": "e",
+      "name": "Example-e",
+      "normalized": "e",
+      "score": 1018
+    },
+    {
+      "family": "Example",
+      "style": "e Italic",
+      "name": "Example-eItalic",
+      "normalized": "e italic",
+      "score": 2318
+    },
+    {
+      "family": "Example",
+      "style": "e ExtraCondensed",
+      "name": "Example-eExtraCondensed",
+      "normalized": "e extracondensed",
+      "score": 1718
+    },
+    {
+      "family": "Example",
+      "style": "e Wide",
+      "name": "Example-eWide",
+      "normalized": "e wide",
+      "score": 3193
+    },
+    {
+      "family": "Example",
+      "style": "eb",
+      "name": "Example-eb",
+      "normalized": "eb",
+      "score": 1018
+    },
+    {
+      "family": "Example",
+      "style": "eb Italic",
+      "name": "Example-ebItalic",
+      "normalized": "eb italic",
+      "score": 2318
+    },
+    {
+      "family": "Example",
+      "style": "eb ExtraCondensed",
+      "name": "Example-ebExtraCondensed",
+      "normalized": "eb extracondensed",
+      "score": 1718
+    },
+    {
+      "family": "Example",
+      "style": "eb Wide",
+      "name": "Example-ebWide",
+      "normalized": "eb wide",
+      "score": 3193
+    },
+    {
+      "family": "Example",
+      "style": "xb",
+      "name": "Example-xb",
+      "normalized": "xb",
+      "score": 1018
+    },
+    {
+      "family": "Example",
+      "style": "xb Italic",
+      "name": "Example-xbItalic",
+      "normalized": "xb italic",
+      "score": 2318
+    },
+    {
+      "family": "Example",
+      "style": "xb ExtraCondensed",
+      "name": "Example-xbExtraCondensed",
+      "normalized": "xb extracondensed",
+      "score": 1718
+    },
+    {
+      "family": "Example",
+      "style": "xb Wide",
+      "name": "Example-xbWide",
+      "normalized": "xb wide",
+      "score": 3193
+    },
+    {
+      "family": "Example",
+      "style": "강한볼드체",
+      "name": "Example-강한볼드체",
+      "normalized": "강한볼드체",
+      "score": 1018
+    },
+    {
+      "family": "Example",
+      "style": "강한볼드체 Italic",
+      "name": "Example-강한볼드체Italic",
+      "normalized": "강한볼드체 italic",
+      "score": 2318
+    },
+    {
+      "family": "Example",
+      "style": "강한볼드체 ExtraCondensed",
+      "name": "Example-강한볼드체ExtraCondensed",
+      "normalized": "강한볼드체 extracondensed",
+      "score": 1718
+    },
+    {
+      "family": "Example",
+      "style": "강한볼드체 Wide",
+      "name": "Example-강한볼드체Wide",
+      "normalized": "강한볼드체 wide",
+      "score": 3193
+    },
+    {
+      "family": "Example",
+      "style": "heavy",
+      "name": "Example-heavy",
+      "normalized": "heavy",
+      "score": 1019
+    },
+    {
+      "family": "Example",
+      "style": "heavy Italic",
+      "name": "Example-heavyItalic",
+      "normalized": "heavy italic",
+      "score": 2319
+    },
+    {
+      "family": "Example",
+      "style": "heavy ExtraCondensed",
+      "name": "Example-heavyExtraCondensed",
+      "normalized": "heavy extracondensed",
+      "score": 1719
+    },
+    {
+      "family": "Example",
+      "style": "heavy Wide",
+      "name": "Example-heavyWide",
+      "normalized": "heavy wide",
+      "score": 3194
+    },
+    {
+      "family": "Example",
+      "style": "h",
+      "name": "Example-h",
+      "normalized": "h",
+      "score": 1019
+    },
+    {
+      "family": "Example",
+      "style": "h Italic",
+      "name": "Example-hItalic",
+      "normalized": "h italic",
+      "score": 2319
+    },
+    {
+      "family": "Example",
+      "style": "h ExtraCondensed",
+      "name": "Example-hExtraCondensed",
+      "normalized": "h extracondensed",
+      "score": 1719
+    },
+    {
+      "family": "Example",
+      "style": "h Wide",
+      "name": "Example-hWide",
+      "normalized": "h wide",
+      "score": 3194
+    },
+    {
+      "family": "Example",
+      "style": "hv",
+      "name": "Example-hv",
+      "normalized": "hv",
+      "score": 1019
+    },
+    {
+      "family": "Example",
+      "style": "hv Italic",
+      "name": "Example-hvItalic",
+      "normalized": "hv italic",
+      "score": 2319
+    },
+    {
+      "family": "Example",
+      "style": "hv ExtraCondensed",
+      "name": "Example-hvExtraCondensed",
+      "normalized": "hv extracondensed",
+      "score": 1719
+    },
+    {
+      "family": "Example",
+      "style": "hv Wide",
+      "name": "Example-hvWide",
+      "normalized": "hv wide",
+      "score": 3194
+    },
+    {
+      "family": "Example",
+      "style": "特黑",
+      "name": "Example-特黑",
+      "normalized": "特黑",
+      "score": 1019
+    },
+    {
+      "family": "Example",
+      "style": "特黑 Italic",
+      "name": "Example-特黑Italic",
+      "normalized": "特黑 italic",
+      "score": 2319
+    },
+    {
+      "family": "Example",
+      "style": "特黑 ExtraCondensed",
+      "name": "Example-特黑ExtraCondensed",
+      "normalized": "特黑 extracondensed",
+      "score": 1719
+    },
+    {
+      "family": "Example",
+      "style": "特黑 Wide",
+      "name": "Example-特黑Wide",
+      "normalized": "特黑 wide",
+      "score": 3194
+    },
+    {
+      "family": "Example",
+      "style": "black",
+      "name": "Example-black",
+      "normalized": "black",
+      "score": 1020
+    },
+    {
+      "family": "Example",
+      "style": "black Italic",
+      "name": "Example-blackItalic",
+      "normalized": "black italic",
+      "score": 2320
+    },
+    {
+      "family": "Example",
+      "style": "black ExtraCondensed",
+      "name": "Example-blackExtraCondensed",
+      "normalized": "black extracondensed",
+      "score": 1720
+    },
+    {
+      "family": "Example",
+      "style": "black Wide",
+      "name": "Example-blackWide",
+      "normalized": "black wide",
+      "score": 3195
+    },
+    {
+      "family": "Example",
+      "style": "extraheavy",
+      "name": "Example-extraheavy",
+      "normalized": "extraheavy",
+      "score": 1020
+    },
+    {
+      "family": "Example",
+      "style": "extraheavy Italic",
+      "name": "Example-extraheavyItalic",
+      "normalized": "extraheavy italic",
+      "score": 2320
+    },
+    {
+      "family": "Example",
+      "style": "extraheavy ExtraCondensed",
+      "name": "Example-extraheavyExtraCondensed",
+      "normalized": "extraheavy extracondensed",
+      "score": 1720
+    },
+    {
+      "family": "Example",
+      "style": "extraheavy Wide",
+      "name": "Example-extraheavyWide",
+      "normalized": "extraheavy wide",
+      "score": 3195
+    },
+    {
+      "family": "Example",
+      "style": "extra heavy",
+      "name": "Example-extraheavy",
+      "normalized": "extra heavy",
+      "score": 1020
+    },
+    {
+      "family": "Example",
+      "style": "extra heavy Italic",
+      "name": "Example-extraheavyItalic",
+      "normalized": "extra heavy italic",
+      "score": 2320
+    },
+    {
+      "family": "Example",
+      "style": "extra heavy ExtraCondensed",
+      "name": "Example-extraheavyExtraCondensed",
+      "normalized": "extra heavy extracondensed",
+      "score": 1720
+    },
+    {
+      "family": "Example",
+      "style": "extra heavy Wide",
+      "name": "Example-extraheavyWide",
+      "normalized": "extra heavy wide",
+      "score": 3195
+    },
+    {
+      "family": "Example",
+      "style": "eh",
+      "name": "Example-eh",
+      "normalized": "eh",
+      "score": 1020
+    },
+    {
+      "family": "Example",
+      "style": "eh Italic",
+      "name": "Example-ehItalic",
+      "normalized": "eh italic",
+      "score": 2320
+    },
+    {
+      "family": "Example",
+      "style": "eh ExtraCondensed",
+      "name": "Example-ehExtraCondensed",
+      "normalized": "eh extracondensed",
+      "score": 1720
+    },
+    {
+      "family": "Example",
+      "style": "eh Wide",
+      "name": "Example-ehWide",
+      "normalized": "eh wide",
+      "score": 3195
+    },
+    {
+      "family": "Example",
+      "style": "黑体",
+      "name": "Example-黑体",
+      "normalized": "黑体",
+      "score": 1020
+    },
+    {
+      "family": "Example",
+      "style": "黑体 Italic",
+      "name": "Example-黑体Italic",
+      "normalized": "黑体 italic",
+      "score": 2320
+    },
+    {
+      "family": "Example",
+      "style": "黑体 ExtraCondensed",
+      "name": "Example-黑体ExtraCondensed",
+      "normalized": "黑体 extracondensed",
+      "score": 1720
+    },
+    {
+      "family": "Example",
+      "style": "黑体 Wide",
+      "name": "Example-黑体Wide",
+      "normalized": "黑体 wide",
+      "score": 3195
+    },
+    {
+      "family": "Example",
+      "style": "무거운",
+      "name": "Example-무거운",
+      "normalized": "무거운",
+      "score": 1020
+    },
+    {
+      "family": "Example",
+      "style": "무거운 Italic",
+      "name": "Example-무거운Italic",
+      "normalized": "무거운 italic",
+      "score": 2320
+    },
+    {
+      "family": "Example",
+      "style": "무거운 ExtraCondensed",
+      "name": "Example-무거운ExtraCondensed",
+      "normalized": "무거운 extracondensed",
+      "score": 1720
+    },
+    {
+      "family": "Example",
+      "style": "무거운 Wide",
+      "name": "Example-무거운Wide",
+      "normalized": "무거운 wide",
+      "score": 3195
+    },
+    {
+      "family": "Example",
+      "style": "xblack",
+      "name": "Example-xblack",
+      "normalized": "xblack",
+      "score": 1021
+    },
+    {
+      "family": "Example",
+      "style": "xblack Italic",
+      "name": "Example-xblackItalic",
+      "normalized": "xblack italic",
+      "score": 2321
+    },
+    {
+      "family": "Example",
+      "style": "xblack ExtraCondensed",
+      "name": "Example-xblackExtraCondensed",
+      "normalized": "xblack extracondensed",
+      "score": 1721
+    },
+    {
+      "family": "Example",
+      "style": "xblack Wide",
+      "name": "Example-xblackWide",
+      "normalized": "xblack wide",
+      "score": 3196
+    },
+    {
+      "family": "Example",
+      "style": "extra black",
+      "name": "Example-extrablack",
+      "normalized": "extra black",
+      "score": 1021
+    },
+    {
+      "family": "Example",
+      "style": "extra black Italic",
+      "name": "Example-extrablackItalic",
+      "normalized": "extra black italic",
+      "score": 2321
+    },
+    {
+      "family": "Example",
+      "style": "extra black ExtraCondensed",
+      "name": "Example-extrablackExtraCondensed",
+      "normalized": "extra black extracondensed",
+      "score": 1721
+    },
+    {
+      "family": "Example",
+      "style": "extra black Wide",
+      "name": "Example-extrablackWide",
+      "normalized": "extra black wide",
+      "score": 3196
+    },
+    {
+      "family": "Example",
+      "style": "extrablack",
+      "name": "Example-extrablack",
+      "normalized": "extrablack",
+      "score": 1021
+    },
+    {
+      "family": "Example",
+      "style": "extrablack Italic",
+      "name": "Example-extrablackItalic",
+      "normalized": "extrablack italic",
+      "score": 2321
+    },
+    {
+      "family": "Example",
+      "style": "extrablack ExtraCondensed",
+      "name": "Example-extrablackExtraCondensed",
+      "normalized": "extrablack extracondensed",
+      "score": 1721
+    },
+    {
+      "family": "Example",
+      "style": "extrablack Wide",
+      "name": "Example-extrablackWide",
+      "normalized": "extrablack wide",
+      "score": 3196
+    },
+    {
+      "family": "Example",
+      "style": "ultra",
+      "name": "Example-ultra",
+      "normalized": "ultra",
+      "score": 1022
+    },
+    {
+      "family": "Example",
+      "style": "ultra Italic",
+      "name": "Example-ultraItalic",
+      "normalized": "ultra italic",
+      "score": 2322
+    },
+    {
+      "family": "Example",
+      "style": "ultra ExtraCondensed",
+      "name": "Example-ultraExtraCondensed",
+      "normalized": "ultra extracondensed",
+      "score": 1722
+    },
+    {
+      "family": "Example",
+      "style": "ultra Wide",
+      "name": "Example-ultraWide",
+      "normalized": "ultra wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "u",
+      "name": "Example-u",
+      "normalized": "u",
+      "score": 1022
+    },
+    {
+      "family": "Example",
+      "style": "u Italic",
+      "name": "Example-uItalic",
+      "normalized": "u italic",
+      "score": 2322
+    },
+    {
+      "family": "Example",
+      "style": "u ExtraCondensed",
+      "name": "Example-uExtraCondensed",
+      "normalized": "u extracondensed",
+      "score": 1722
+    },
+    {
+      "family": "Example",
+      "style": "u Wide",
+      "name": "Example-uWide",
+      "normalized": "u wide",
+      "score": 3197
+    },
+    {
+      "family": "Example",
+      "style": "ub",
+      "name": "Example-ub",
+      "normalized": "ub",
+      "score": 1022
+    },
+    {
+      "family": "Example",
+      "style": "ub Italic",
+      "name": "Example-ubItalic",
+      "normalized": "ub italic",
+      "score": 2322
+    },
+    {
+      "family": "Example",
+      "style": "ub ExtraCondensed",
+      "name": "Example-ubExtraCondensed",
+      "normalized": "ub extracondensed",
+      "score": 1722
+    },
+    {
+      "family": "Example",
+      "style": "ub Wide",
+      "name": "Example-ubWide",
+      "normalized": "ub wide",
+      "score": 3197
+    },
+    {
+      "family": "Example",
+      "style": "ultra black",
+      "name": "Example-ultrablack",
+      "normalized": "ultra black",
+      "score": 1022
+    },
+    {
+      "family": "Example",
+      "style": "ultra black Italic",
+      "name": "Example-ultrablackItalic",
+      "normalized": "ultra black italic",
+      "score": 2322
+    },
+    {
+      "family": "Example",
+      "style": "ultra black ExtraCondensed",
+      "name": "Example-ultrablackExtraCondensed",
+      "normalized": "ultra black extracondensed",
+      "score": 1722
+    },
+    {
+      "family": "Example",
+      "style": "ultra black Wide",
+      "name": "Example-ultrablackWide",
+      "normalized": "ultra black wide",
+      "score": 3197
+    },
+    {
+      "family": "Example",
+      "style": "ultrablack",
+      "name": "Example-ultrablack",
+      "normalized": "ultrablack",
+      "score": 1022
+    },
+    {
+      "family": "Example",
+      "style": "ultrablack Italic",
+      "name": "Example-ultrablackItalic",
+      "normalized": "ultrablack italic",
+      "score": 2322
+    },
+    {
+      "family": "Example",
+      "style": "ultrablack ExtraCondensed",
+      "name": "Example-ultrablackExtraCondensed",
+      "normalized": "ultrablack extracondensed",
+      "score": 1722
+    },
+    {
+      "family": "Example",
+      "style": "ultrablack Wide",
+      "name": "Example-ultrablackWide",
+      "normalized": "ultrablack wide",
+      "score": 3197
+    },
+    {
+      "family": "Example",
+      "style": "ultrabold",
+      "name": "Example-ultrabold",
+      "normalized": "ultrabold",
+      "score": 1022
+    },
+    {
+      "family": "Example",
+      "style": "ultrabold Italic",
+      "name": "Example-ultraboldItalic",
+      "normalized": "ultrabold italic",
+      "score": 2322
+    },
+    {
+      "family": "Example",
+      "style": "ultrabold ExtraCondensed",
+      "name": "Example-ultraboldExtraCondensed",
+      "normalized": "ultrabold extracondensed",
+      "score": 1722
+    },
+    {
+      "family": "Example",
+      "style": "ultrabold Wide",
+      "name": "Example-ultraboldWide",
+      "normalized": "ultrabold wide",
+      "score": 3197
+    },
+    {
+      "family": "Example",
+      "style": "ultra bold",
+      "name": "Example-ultrabold",
+      "normalized": "ultra bold",
+      "score": 1022
+    },
+    {
+      "family": "Example",
+      "style": "ultra bold Italic",
+      "name": "Example-ultraboldItalic",
+      "normalized": "ultra bold italic",
+      "score": 2322
+    },
+    {
+      "family": "Example",
+      "style": "ultra bold ExtraCondensed",
+      "name": "Example-ultraboldExtraCondensed",
+      "normalized": "ultra bold extracondensed",
+      "score": 1722
+    },
+    {
+      "family": "Example",
+      "style": "ultra bold Wide",
+      "name": "Example-ultraboldWide",
+      "normalized": "ultra bold wide",
+      "score": 3197
+    },
+    {
+      "family": "Example",
+      "style": "ultraheavy",
+      "name": "Example-ultraheavy",
+      "normalized": "ultraheavy",
+      "score": 1022
+    },
+    {
+      "family": "Example",
+      "style": "ultraheavy Italic",
+      "name": "Example-ultraheavyItalic",
+      "normalized": "ultraheavy italic",
+      "score": 2322
+    },
+    {
+      "family": "Example",
+      "style": "ultraheavy ExtraCondensed",
+      "name": "Example-ultraheavyExtraCondensed",
+      "normalized": "ultraheavy extracondensed",
+      "score": 1722
+    },
+    {
+      "family": "Example",
+      "style": "ultraheavy Wide",
+      "name": "Example-ultraheavyWide",
+      "normalized": "ultraheavy wide",
+      "score": 3197
+    },
+    {
+      "family": "Example",
+      "style": "ultra heavy",
+      "name": "Example-ultraheavy",
+      "normalized": "ultra heavy",
+      "score": 1022
+    },
+    {
+      "family": "Example",
+      "style": "ultra heavy Italic",
+      "name": "Example-ultraheavyItalic",
+      "normalized": "ultra heavy italic",
+      "score": 2322
+    },
+    {
+      "family": "Example",
+      "style": "ultra heavy ExtraCondensed",
+      "name": "Example-ultraheavyExtraCondensed",
+      "normalized": "ultra heavy extracondensed",
+      "score": 1722
+    },
+    {
+      "family": "Example",
+      "style": "ultra heavy Wide",
+      "name": "Example-ultraheavyWide",
+      "normalized": "ultra heavy wide",
+      "score": 3197
+    },
+    {
+      "family": "Example",
+      "style": "uh",
+      "name": "Example-uh",
+      "normalized": "uh",
+      "score": 1022
+    },
+    {
+      "family": "Example",
+      "style": "uh Italic",
+      "name": "Example-uhItalic",
+      "normalized": "uh italic",
+      "score": 2322
+    },
+    {
+      "family": "Example",
+      "style": "uh ExtraCondensed",
+      "name": "Example-uhExtraCondensed",
+      "normalized": "uh extracondensed",
+      "score": 1722
+    },
+    {
+      "family": "Example",
+      "style": "uh Wide",
+      "name": "Example-uhWide",
+      "normalized": "uh wide",
+      "score": 3197
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "Ut",
+      "name": "FOT-YoOne-Ut",
+      "normalized": "ut",
+      "score": 1020
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "UtItalic",
+      "name": "FOT-YoOne-UtItalic",
+      "normalized": "ut italic",
+      "score": 2320
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "Bk",
+      "name": "FOT-YoOne-Bk",
+      "normalized": "bk",
+      "score": 1021
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "BkItalic",
+      "name": "FOT-YoOne-BkItalic",
+      "normalized": "bk italic",
+      "score": 2321
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "Ft",
+      "name": "FOT-YoOne-Ft",
+      "normalized": "ft",
+      "score": 1022
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "FtItalic",
+      "name": "FOT-YoOne-FtItalic",
+      "normalized": "ft italic",
+      "score": 2322
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "H",
+      "name": "FOT-YoOne-H",
+      "normalized": "h",
+      "score": 1019
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "HItalic",
+      "name": "FOT-YoOne-HItalic",
+      "normalized": "hitalic",
+      "score": 2312
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "F",
+      "name": "FOT-YoOne-F",
+      "normalized": "f",
+      "score": 1012
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "FItalic",
+      "name": "FOT-YoOne-FItalic",
+      "normalized": "fitalic",
+      "score": 2312
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "HB",
+      "name": "FOT-YoOne-HB",
+      "normalized": "hb",
+      "score": 1012
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "HBItalic",
+      "name": "FOT-YoOne-HBItalic",
+      "normalized": "hb italic",
+      "score": 2312
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "B",
+      "name": "FOT-YoOne-B",
+      "normalized": "b",
+      "score": 1017
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "BItalic",
+      "name": "FOT-YoOne-BItalic",
+      "normalized": "bitalic",
+      "score": 2312
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "2B",
+      "name": "FOT-YoOne-2B",
+      "normalized": "2b",
+      "score": 2
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "2BItalic",
+      "name": "FOT-YoOne-2BItalic",
+      "normalized": "2bitalic",
+      "score": 1302
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "Regular",
+      "name": "FOT-YoOne-Regular",
+      "normalized": "regular",
+      "score": 1012
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "RegularItalic",
+      "name": "FOT-YoOne-RegularItalic",
+      "normalized": "regular italic",
+      "score": 2312
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "SemiMelt",
+      "name": "FOT-YoOne-SemiMelt",
+      "normalized": "semi melt",
+      "score": 1015
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "SemiMeltItalic",
+      "name": "FOT-YoOne-SemiMeltItalic",
+      "normalized": "semi melt italic",
+      "score": 2315
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "Melt",
+      "name": "FOT-YoOne-Melt",
+      "normalized": "melt",
+      "score": 1012
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "MeltItalic",
+      "name": "FOT-YoOne-MeltItalic",
+      "normalized": "melt italic",
+      "score": 2312
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "Book",
+      "name": "FOT-YoOne-Book",
+      "normalized": "book",
+      "score": 1009
+    },
+    {
+      "family": "FOT-YoOne",
+      "style": "BookItalic",
+      "name": "FOT-YoOne-BookItalic",
+      "normalized": "book italic",
+      "score": 2309
+    },
+    {
+      "family": "YoOrganic",
+      "style": "Ut",
+      "name": "YoOrganic-Ut",
+      "normalized": "ut",
+      "score": 1020
+    },
+    {
+      "family": "YoOrganic",
+      "style": "UtItalic",
+      "name": "YoOrganic-UtItalic",
+      "normalized": "ut italic",
+      "score": 2320
+    },
+    {
+      "family": "YoOrganic",
+      "style": "Bk",
+      "name": "YoOrganic-Bk",
+      "normalized": "bk",
+      "score": 1021
+    },
+    {
+      "family": "YoOrganic",
+      "style": "BkItalic",
+      "name": "YoOrganic-BkItalic",
+      "normalized": "bk italic",
+      "score": 2321
+    },
+    {
+      "family": "YoOrganic",
+      "style": "Ft",
+      "name": "YoOrganic-Ft",
+      "normalized": "ft",
+      "score": 1022
+    },
+    {
+      "family": "YoOrganic",
+      "style": "FtItalic",
+      "name": "YoOrganic-FtItalic",
+      "normalized": "ft italic",
+      "score": 2322
+    },
+    {
+      "family": "YoOrganic",
+      "style": "H",
+      "name": "YoOrganic-H",
+      "normalized": "h",
+      "score": 1019
+    },
+    {
+      "family": "YoOrganic",
+      "style": "HItalic",
+      "name": "YoOrganic-HItalic",
+      "normalized": "hitalic",
+      "score": 2312
+    },
+    {
+      "family": "YoOrganic",
+      "style": "F",
+      "name": "YoOrganic-F",
+      "normalized": "f",
+      "score": 1012
+    },
+    {
+      "family": "YoOrganic",
+      "style": "FItalic",
+      "name": "YoOrganic-FItalic",
+      "normalized": "fitalic",
+      "score": 2312
+    },
+    {
+      "family": "YoOrganic",
+      "style": "HB",
+      "name": "YoOrganic-HB",
+      "normalized": "hb",
+      "score": 1012
+    },
+    {
+      "family": "YoOrganic",
+      "style": "HBItalic",
+      "name": "YoOrganic-HBItalic",
+      "normalized": "hb italic",
+      "score": 2312
+    },
+    {
+      "family": "YoOrganic",
+      "style": "B",
+      "name": "YoOrganic-B",
+      "normalized": "b",
+      "score": 1017
+    },
+    {
+      "family": "YoOrganic",
+      "style": "BItalic",
+      "name": "YoOrganic-BItalic",
+      "normalized": "bitalic",
+      "score": 2312
+    },
+    {
+      "family": "YoOrganic",
+      "style": "2B",
+      "name": "YoOrganic-2B",
+      "normalized": "2b",
+      "score": 2
+    },
+    {
+      "family": "YoOrganic",
+      "style": "2BItalic",
+      "name": "YoOrganic-2BItalic",
+      "normalized": "2bitalic",
+      "score": 1302
+    },
+    {
+      "family": "YoOrganic",
+      "style": "Regular",
+      "name": "YoOrganic-Regular",
+      "normalized": "regular",
+      "score": 1012
+    },
+    {
+      "family": "YoOrganic",
+      "style": "RegularItalic",
+      "name": "YoOrganic-RegularItalic",
+      "normalized": "regular italic",
+      "score": 2312
+    },
+    {
+      "family": "YoOrganic",
+      "style": "SemiMelt",
+      "name": "YoOrganic-SemiMelt",
+      "normalized": "semi melt",
+      "score": 1015
+    },
+    {
+      "family": "YoOrganic",
+      "style": "SemiMeltItalic",
+      "name": "YoOrganic-SemiMeltItalic",
+      "normalized": "semi melt italic",
+      "score": 2315
+    },
+    {
+      "family": "YoOrganic",
+      "style": "Melt",
+      "name": "YoOrganic-Melt",
+      "normalized": "melt",
+      "score": 1012
+    },
+    {
+      "family": "YoOrganic",
+      "style": "MeltItalic",
+      "name": "YoOrganic-MeltItalic",
+      "normalized": "melt italic",
+      "score": 2312
+    },
+    {
+      "family": "YoOrganic",
+      "style": "Book",
+      "name": "YoOrganic-Book",
+      "normalized": "book",
+      "score": 1009
+    },
+    {
+      "family": "YoOrganic",
+      "style": "BookItalic",
+      "name": "YoOrganic-BookItalic",
+      "normalized": "book italic",
+      "score": 2309
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "Ut",
+      "name": "芯・鉛筆-Ut",
+      "normalized": "ut",
+      "score": 1001
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "UtItalic",
+      "name": "芯・鉛筆-UtItalic",
+      "normalized": "ut italic",
+      "score": 2301
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "Bk",
+      "name": "芯・鉛筆-Bk",
+      "normalized": "bk",
+      "score": 1009
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "BkItalic",
+      "name": "芯・鉛筆-BkItalic",
+      "normalized": "bk italic",
+      "score": 2309
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "Ft",
+      "name": "芯・鉛筆-Ft",
+      "normalized": "ft",
+      "score": 1012
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "FtItalic",
+      "name": "芯・鉛筆-FtItalic",
+      "normalized": "ft italic",
+      "score": 2312
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "H",
+      "name": "芯・鉛筆-H",
+      "normalized": "h",
+      "score": 1007
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "HItalic",
+      "name": "芯・鉛筆-HItalic",
+      "normalized": "hitalic",
+      "score": 2312
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "F",
+      "name": "芯・鉛筆-F",
+      "normalized": "f",
+      "score": 1012
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "FItalic",
+      "name": "芯・鉛筆-FItalic",
+      "normalized": "fitalic",
+      "score": 2312
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "HB",
+      "name": "芯・鉛筆-HB",
+      "normalized": "hb",
+      "score": 1014
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "HBItalic",
+      "name": "芯・鉛筆-HBItalic",
+      "normalized": "hb italic",
+      "score": 2314
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "B",
+      "name": "芯・鉛筆-B",
+      "normalized": "b",
+      "score": 1017
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "BItalic",
+      "name": "芯・鉛筆-BItalic",
+      "normalized": "bitalic",
+      "score": 2312
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "2B",
+      "name": "芯・鉛筆-2B",
+      "normalized": "2b",
+      "score": 1018
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "2BItalic",
+      "name": "芯・鉛筆-2BItalic",
+      "normalized": "2bitalic",
+      "score": 1302
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "Regular",
+      "name": "芯・鉛筆-Regular",
+      "normalized": "regular",
+      "score": 1012
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "RegularItalic",
+      "name": "芯・鉛筆-RegularItalic",
+      "normalized": "regular italic",
+      "score": 2312
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "SemiMelt",
+      "name": "芯・鉛筆-SemiMelt",
+      "normalized": "semi melt",
+      "score": 1015
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "SemiMeltItalic",
+      "name": "芯・鉛筆-SemiMeltItalic",
+      "normalized": "semi melt italic",
+      "score": 2315
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "Melt",
+      "name": "芯・鉛筆-Melt",
+      "normalized": "melt",
+      "score": 1012
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "MeltItalic",
+      "name": "芯・鉛筆-MeltItalic",
+      "normalized": "melt italic",
+      "score": 2312
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "Book",
+      "name": "芯・鉛筆-Book",
+      "normalized": "book",
+      "score": 1009
+    },
+    {
+      "family": "芯・鉛筆",
+      "style": "BookItalic",
+      "name": "芯・鉛筆-BookItalic",
+      "normalized": "book italic",
+      "score": 2309
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "Ut",
+      "name": "MLチョコレート-Ut",
+      "normalized": "ut",
+      "score": 1001
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "UtItalic",
+      "name": "MLチョコレート-UtItalic",
+      "normalized": "ut italic",
+      "score": 2301
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "Bk",
+      "name": "MLチョコレート-Bk",
+      "normalized": "bk",
+      "score": 1009
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "BkItalic",
+      "name": "MLチョコレート-BkItalic",
+      "normalized": "bk italic",
+      "score": 2309
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "Ft",
+      "name": "MLチョコレート-Ft",
+      "normalized": "ft",
+      "score": 1012
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "FtItalic",
+      "name": "MLチョコレート-FtItalic",
+      "normalized": "ft italic",
+      "score": 2312
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "H",
+      "name": "MLチョコレート-H",
+      "normalized": "h",
+      "score": 1019
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "HItalic",
+      "name": "MLチョコレート-HItalic",
+      "normalized": "hitalic",
+      "score": 2312
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "F",
+      "name": "MLチョコレート-F",
+      "normalized": "f",
+      "score": 1012
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "FItalic",
+      "name": "MLチョコレート-FItalic",
+      "normalized": "fitalic",
+      "score": 2312
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "HB",
+      "name": "MLチョコレート-HB",
+      "normalized": "hb",
+      "score": 1012
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "HBItalic",
+      "name": "MLチョコレート-HBItalic",
+      "normalized": "hb italic",
+      "score": 2312
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "B",
+      "name": "MLチョコレート-B",
+      "normalized": "b",
+      "score": 1017
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "BItalic",
+      "name": "MLチョコレート-BItalic",
+      "normalized": "bitalic",
+      "score": 2312
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "2B",
+      "name": "MLチョコレート-2B",
+      "normalized": "2b",
+      "score": 2
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "2BItalic",
+      "name": "MLチョコレート-2BItalic",
+      "normalized": "2bitalic",
+      "score": 1302
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "Regular",
+      "name": "MLチョコレート-Regular",
+      "normalized": "regular",
+      "score": 1012
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "RegularItalic",
+      "name": "MLチョコレート-RegularItalic",
+      "normalized": "regular italic",
+      "score": 2312
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "SemiMelt",
+      "name": "MLチョコレート-SemiMelt",
+      "normalized": "semi melt",
+      "score": 1017
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "SemiMeltItalic",
+      "name": "MLチョコレート-SemiMeltItalic",
+      "normalized": "semi melt italic",
+      "score": 2317
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "Melt",
+      "name": "MLチョコレート-Melt",
+      "normalized": "melt",
+      "score": 1020
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "MeltItalic",
+      "name": "MLチョコレート-MeltItalic",
+      "normalized": "melt italic",
+      "score": 2320
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "Book",
+      "name": "MLチョコレート-Book",
+      "normalized": "book",
+      "score": 1009
+    },
+    {
+      "family": "MLチョコレート",
+      "style": "BookItalic",
+      "name": "MLチョコレート-BookItalic",
+      "normalized": "book italic",
+      "score": 2309
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "Ut",
+      "name": "Moolongチョコレート-Ut",
+      "normalized": "ut",
+      "score": 1001
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "UtItalic",
+      "name": "Moolongチョコレート-UtItalic",
+      "normalized": "ut italic",
+      "score": 2301
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "Bk",
+      "name": "Moolongチョコレート-Bk",
+      "normalized": "bk",
+      "score": 1009
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "BkItalic",
+      "name": "Moolongチョコレート-BkItalic",
+      "normalized": "bk italic",
+      "score": 2309
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "Ft",
+      "name": "Moolongチョコレート-Ft",
+      "normalized": "ft",
+      "score": 1012
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "FtItalic",
+      "name": "Moolongチョコレート-FtItalic",
+      "normalized": "ft italic",
+      "score": 2312
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "H",
+      "name": "Moolongチョコレート-H",
+      "normalized": "h",
+      "score": 1019
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "HItalic",
+      "name": "Moolongチョコレート-HItalic",
+      "normalized": "hitalic",
+      "score": 2312
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "F",
+      "name": "Moolongチョコレート-F",
+      "normalized": "f",
+      "score": 1012
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "FItalic",
+      "name": "Moolongチョコレート-FItalic",
+      "normalized": "fitalic",
+      "score": 2312
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "HB",
+      "name": "Moolongチョコレート-HB",
+      "normalized": "hb",
+      "score": 1012
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "HBItalic",
+      "name": "Moolongチョコレート-HBItalic",
+      "normalized": "hb italic",
+      "score": 2312
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "B",
+      "name": "Moolongチョコレート-B",
+      "normalized": "b",
+      "score": 1017
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "BItalic",
+      "name": "Moolongチョコレート-BItalic",
+      "normalized": "bitalic",
+      "score": 2312
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "2B",
+      "name": "Moolongチョコレート-2B",
+      "normalized": "2b",
+      "score": 2
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "2BItalic",
+      "name": "Moolongチョコレート-2BItalic",
+      "normalized": "2bitalic",
+      "score": 1302
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "Regular",
+      "name": "Moolongチョコレート-Regular",
+      "normalized": "regular",
+      "score": 1012
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "RegularItalic",
+      "name": "Moolongチョコレート-RegularItalic",
+      "normalized": "regular italic",
+      "score": 2312
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "SemiMelt",
+      "name": "Moolongチョコレート-SemiMelt",
+      "normalized": "semi melt",
+      "score": 1017
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "SemiMeltItalic",
+      "name": "Moolongチョコレート-SemiMeltItalic",
+      "normalized": "semi melt italic",
+      "score": 2317
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "Melt",
+      "name": "Moolongチョコレート-Melt",
+      "normalized": "melt",
+      "score": 1020
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "MeltItalic",
+      "name": "Moolongチョコレート-MeltItalic",
+      "normalized": "melt italic",
+      "score": 2320
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "Book",
+      "name": "Moolongチョコレート-Book",
+      "normalized": "book",
+      "score": 1009
+    },
+    {
+      "family": "Moolong チョコレート",
+      "style": "BookItalic",
+      "name": "Moolongチョコレート-BookItalic",
+      "normalized": "book italic",
+      "score": 2309
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "Ut",
+      "name": "OthoroPro-Ut",
+      "normalized": "ut",
+      "score": 1001
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "UtItalic",
+      "name": "OthoroPro-UtItalic",
+      "normalized": "ut italic",
+      "score": 2301
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "Bk",
+      "name": "OthoroPro-Bk",
+      "normalized": "bk",
+      "score": 1009
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "BkItalic",
+      "name": "OthoroPro-BkItalic",
+      "normalized": "bk italic",
+      "score": 2309
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "Ft",
+      "name": "OthoroPro-Ft",
+      "normalized": "ft",
+      "score": 1012
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "FtItalic",
+      "name": "OthoroPro-FtItalic",
+      "normalized": "ft italic",
+      "score": 2312
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "H",
+      "name": "OthoroPro-H",
+      "normalized": "h",
+      "score": 1019
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "HItalic",
+      "name": "OthoroPro-HItalic",
+      "normalized": "hitalic",
+      "score": 2312
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "F",
+      "name": "OthoroPro-F",
+      "normalized": "f",
+      "score": 1012
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "FItalic",
+      "name": "OthoroPro-FItalic",
+      "normalized": "fitalic",
+      "score": 2312
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "HB",
+      "name": "OthoroPro-HB",
+      "normalized": "hb",
+      "score": 1012
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "HBItalic",
+      "name": "OthoroPro-HBItalic",
+      "normalized": "hb italic",
+      "score": 2312
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "B",
+      "name": "OthoroPro-B",
+      "normalized": "b",
+      "score": 1017
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "BItalic",
+      "name": "OthoroPro-BItalic",
+      "normalized": "bitalic",
+      "score": 2312
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "2B",
+      "name": "OthoroPro-2B",
+      "normalized": "2b",
+      "score": 2
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "2BItalic",
+      "name": "OthoroPro-2BItalic",
+      "normalized": "2bitalic",
+      "score": 1302
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "Regular",
+      "name": "OthoroPro-Regular",
+      "normalized": "regular",
+      "score": 1012
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "RegularItalic",
+      "name": "OthoroPro-RegularItalic",
+      "normalized": "regular italic",
+      "score": 2312
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "SemiMelt",
+      "name": "OthoroPro-SemiMelt",
+      "normalized": "semi melt",
+      "score": 1015
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "SemiMeltItalic",
+      "name": "OthoroPro-SemiMeltItalic",
+      "normalized": "semi melt italic",
+      "score": 2315
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "Melt",
+      "name": "OthoroPro-Melt",
+      "normalized": "melt",
+      "score": 1012
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "MeltItalic",
+      "name": "OthoroPro-MeltItalic",
+      "normalized": "melt italic",
+      "score": 2312
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "Book",
+      "name": "OthoroPro-Book",
+      "normalized": "book",
+      "score": 1013
+    },
+    {
+      "family": "Othoro Pro",
+      "style": "BookItalic",
+      "name": "OthoroPro-BookItalic",
+      "normalized": "book italic",
+      "score": 2313
+    },
+    {
+      "family": "Other",
+      "style": "Ut",
+      "name": "Other-Ut",
+      "normalized": "ut",
+      "score": 1001
+    },
+    {
+      "family": "Other",
+      "style": "UtItalic",
+      "name": "Other-UtItalic",
+      "normalized": "ut italic",
+      "score": 2301
+    },
+    {
+      "family": "Other",
+      "style": "Bk",
+      "name": "Other-Bk",
+      "normalized": "bk",
+      "score": 1009
+    },
+    {
+      "family": "Other",
+      "style": "BkItalic",
+      "name": "Other-BkItalic",
+      "normalized": "bk italic",
+      "score": 2309
+    },
+    {
+      "family": "Other",
+      "style": "Ft",
+      "name": "Other-Ft",
+      "normalized": "ft",
+      "score": 1012
+    },
+    {
+      "family": "Other",
+      "style": "FtItalic",
+      "name": "Other-FtItalic",
+      "normalized": "ft italic",
+      "score": 2312
+    },
+    {
+      "family": "Other",
+      "style": "H",
+      "name": "Other-H",
+      "normalized": "h",
+      "score": 1019
+    },
+    {
+      "family": "Other",
+      "style": "HItalic",
+      "name": "Other-HItalic",
+      "normalized": "hitalic",
+      "score": 2312
+    },
+    {
+      "family": "Other",
+      "style": "F",
+      "name": "Other-F",
+      "normalized": "f",
+      "score": 1012
+    },
+    {
+      "family": "Other",
+      "style": "FItalic",
+      "name": "Other-FItalic",
+      "normalized": "fitalic",
+      "score": 2312
+    },
+    {
+      "family": "Other",
+      "style": "HB",
+      "name": "Other-HB",
+      "normalized": "hb",
+      "score": 1012
+    },
+    {
+      "family": "Other",
+      "style": "HBItalic",
+      "name": "Other-HBItalic",
+      "normalized": "hb italic",
+      "score": 2312
+    },
+    {
+      "family": "Other",
+      "style": "B",
+      "name": "Other-B",
+      "normalized": "b",
+      "score": 1017
+    },
+    {
+      "family": "Other",
+      "style": "BItalic",
+      "name": "Other-BItalic",
+      "normalized": "bitalic",
+      "score": 2312
+    },
+    {
+      "family": "Other",
+      "style": "2B",
+      "name": "Other-2B",
+      "normalized": "2b",
+      "score": 2
+    },
+    {
+      "family": "Other",
+      "style": "2BItalic",
+      "name": "Other-2BItalic",
+      "normalized": "2bitalic",
+      "score": 1302
+    },
+    {
+      "family": "Other",
+      "style": "Regular",
+      "name": "Other-Regular",
+      "normalized": "regular",
+      "score": 1012
+    },
+    {
+      "family": "Other",
+      "style": "RegularItalic",
+      "name": "Other-RegularItalic",
+      "normalized": "regular italic",
+      "score": 2312
+    },
+    {
+      "family": "Other",
+      "style": "SemiMelt",
+      "name": "Other-SemiMelt",
+      "normalized": "semi melt",
+      "score": 1015
+    },
+    {
+      "family": "Other",
+      "style": "SemiMeltItalic",
+      "name": "Other-SemiMeltItalic",
+      "normalized": "semi melt italic",
+      "score": 2315
+    },
+    {
+      "family": "Other",
+      "style": "Melt",
+      "name": "Other-Melt",
+      "normalized": "melt",
+      "score": 1012
+    },
+    {
+      "family": "Other",
+      "style": "MeltItalic",
+      "name": "Other-MeltItalic",
+      "normalized": "melt italic",
+      "score": 2312
+    },
+    {
+      "family": "Other",
+      "style": "Book",
+      "name": "Other-Book",
+      "normalized": "book",
+      "score": 1009
+    },
+    {
+      "family": "Other",
+      "style": "BookItalic",
+      "name": "Other-BookItalic",
+      "normalized": "book italic",
+      "score": 2309
+    },
+    {
+      "family": "Frutiger",
+      "style": "UltraLight",
+      "name": "Frutiger-UltraLight",
+      "normalized": "ultra light",
+      "score": 999
+    },
+    {
+      "family": "Frutiger",
+      "style": "Ultra Light",
+      "name": "Frutiger-UltraLight",
+      "normalized": "ultra light",
+      "score": 999
+    },
+    {
+      "family": "Frutiger",
+      "style": "UL",
+      "name": "Frutiger-UL",
+      "normalized": "ul",
+      "score": 1004
+    },
+    {
+      "family": "Frutiger",
+      "style": "BoldItalic",
+      "name": "Frutiger-BoldItalic",
+      "normalized": "bold italic",
+      "score": 2317
+    },
+    {
+      "family": "Frutiger",
+      "style": "LtIt",
+      "name": "Frutiger-LtIt",
+      "normalized": "lt it",
+      "score": 2307
+    },
+    {
+      "family": "Frutiger",
+      "style": "ExtraCondensed",
+      "name": "Frutiger-ExtraCondensed",
+      "normalized": "extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Frutiger",
+      "style": "Extra Condensed",
+      "name": "Frutiger-ExtraCondensed",
+      "normalized": "extra condensed",
+      "score": 2612
+    },
+    {
+      "family": "Frutiger",
+      "style": "ExtraWide",
+      "name": "Frutiger-ExtraWide",
+      "normalized": "extrawide",
+      "score": 1012
+    },
+    {
+      "family": "Frutiger",
+      "style": "Extra Wide",
+      "name": "Frutiger-ExtraWide",
+      "normalized": "extra wide",
+      "score": 3187
+    },
+    {
+      "family": "Frutiger",
+      "style": "SemiExpanded",
+      "name": "Frutiger-SemiExpanded",
+      "normalized": "semiexpanded",
+      "score": 1412
+    },
+    {
+      "family": "Frutiger",
+      "style": "ExtraBold",
+      "name": "Frutiger-ExtraBold",
+      "normalized": "extra bold",
+      "score": 1018
+    },
+    {
+      "family": "Frutiger",
+      "style": "Ｗ３",
+      "name": "Frutiger-Ｗ３",
+      "normalized": "w3",
+      "score": 3
+    },
+    {
+      "family": "Frutiger",
+      "style": "ＢｏｌｄＩｔａｌｉｃ",
+      "name": "Frutiger-ＢｏｌｄＩｔａｌｉｃ",
+      "normalized": "bold italic",
+      "score": 2317
+    },
+    {
+      "family": "Frutiger",
+      "style": "09",
+      "name": "Frutiger-09",
+      "normalized": "09",
+      "score": 1012
+    },
+    {
+      "family": "Frutiger",
+      "style": "01 Bold",
+      "name": "Frutiger-01Bold",
+      "normalized": "01 bold",
+      "score": 1017
+    },
+    {
+      "family": "Frutiger",
+      "style": "W09",
+      "name": "Frutiger-W09",
+      "normalized": "w09",
+      "score": 1012
+    },
+    {
+      "family": "Frutiger",
+      "style": "W000",
+      "name": "Frutiger-W000",
+      "normalized": "w000",
+      "score": 1012
+    },
+    {
+      "family": "Frutiger",
+      "style": "W0",
+      "name": "Frutiger-W0",
+      "normalized": "w0",
+      "score": 0
+    },
+    {
+      "family": "Frutiger",
+      "style": "W3",
+      "name": "Frutiger-W3",
+      "normalized": "w3",
+      "score": 3
+    },
+    {
+      "family": "Frutiger",
+      "style": "W600",
+      "name": "Frutiger-W600",
+      "normalized": "w600",
+      "score": 600
+    },
+    {
+      "family": "Frutiger",
+      "style": "25 Ultra Light",
+      "name": "Frutiger-25UltraLight",
+      "normalized": "25 ultra light",
+      "score": 25
+    },
+    {
+      "family": "Frutiger",
+      "style": "Bold\tItalic",
+      "name": "Frutiger-Bold\tItalic",
+      "normalized": "bold\titalic",
+      "score": 2317
+    },
+    {
+      "family": "Frutiger",
+      "style": "Ultra\nLight",
+      "name": "Frutiger-Ultra\nLight",
+      "normalized": "ultra\nlight",
+      "score": 1004
+    },
+    {
+      "family": "Frutiger",
+      "style": "Unknown",
+      "name": "Frutiger-Unknown",
+      "normalized": "unknown",
+      "score": 1012
+    },
+    {
+      "family": "Frutiger",
+      "style": "",
+      "name": "Frutiger-",
+      "normalized": "",
+      "score": 1012
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "UltraLight",
+      "name": "HelveticaNeue-UltraLight",
+      "normalized": "ultra light",
+      "score": 999
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "Ultra Light",
+      "name": "HelveticaNeue-UltraLight",
+      "normalized": "ultra light",
+      "score": 999
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "UL",
+      "name": "HelveticaNeue-UL",
+      "normalized": "ul",
+      "score": 1004
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "BoldItalic",
+      "name": "HelveticaNeue-BoldItalic",
+      "normalized": "bold italic",
+      "score": 2317
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "LtIt",
+      "name": "HelveticaNeue-LtIt",
+      "normalized": "lt it",
+      "score": 2307
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "ExtraCondensed",
+      "name": "HelveticaNeue-ExtraCondensed",
+      "normalized": "extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "Extra Condensed",
+      "name": "HelveticaNeue-ExtraCondensed",
+      "normalized": "extra condensed",
+      "score": 2612
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "ExtraWide",
+      "name": "HelveticaNeue-ExtraWide",
+      "normalized": "extrawide",
+      "score": 1012
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "Extra Wide",
+      "name": "HelveticaNeue-ExtraWide",
+      "normalized": "extra wide",
+      "score": 3187
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "SemiExpanded",
+      "name": "HelveticaNeue-SemiExpanded",
+      "normalized": "semiexpanded",
+      "score": 1412
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "ExtraBold",
+      "name": "HelveticaNeue-ExtraBold",
+      "normalized": "extra bold",
+      "score": 1018
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "Ｗ３",
+      "name": "HelveticaNeue-Ｗ３",
+      "normalized": "w3",
+      "score": 3
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "ＢｏｌｄＩｔａｌｉｃ",
+      "name": "HelveticaNeue-ＢｏｌｄＩｔａｌｉｃ",
+      "normalized": "bold italic",
+      "score": 2317
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "09",
+      "name": "HelveticaNeue-09",
+      "normalized": "09",
+      "score": 1012
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "01 Bold",
+      "name": "HelveticaNeue-01Bold",
+      "normalized": "01 bold",
+      "score": 1017
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "W09",
+      "name": "HelveticaNeue-W09",
+      "normalized": "w09",
+      "score": 1012
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "W000",
+      "name": "HelveticaNeue-W000",
+      "normalized": "w000",
+      "score": 1012
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "W0",
+      "name": "HelveticaNeue-W0",
+      "normalized": "w0",
+      "score": 0
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "W3",
+      "name": "HelveticaNeue-W3",
+      "normalized": "w3",
+      "score": 3
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "W600",
+      "name": "HelveticaNeue-W600",
+      "normalized": "w600",
+      "score": 600
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "25 Ultra Light",
+      "name": "HelveticaNeue-25UltraLight",
+      "normalized": "25 ultra light",
+      "score": 25
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "Bold\tItalic",
+      "name": "HelveticaNeue-Bold\tItalic",
+      "normalized": "bold\titalic",
+      "score": 2317
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "Ultra\nLight",
+      "name": "HelveticaNeue-Ultra\nLight",
+      "normalized": "ultra\nlight",
+      "score": 1004
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "Unknown",
+      "name": "HelveticaNeue-Unknown",
+      "normalized": "unknown",
+      "score": 1012
+    },
+    {
+      "family": "HelveticaNeue",
+      "style": "",
+      "name": "HelveticaNeue-",
+      "normalized": "",
+      "score": 1012
+    },
+    {
+      "family": "Tazugane",
+      "style": "UltraLight",
+      "name": "Tazugane-UltraLight",
+      "normalized": "ultra light",
+      "score": 999
+    },
+    {
+      "family": "Tazugane",
+      "style": "Ultra Light",
+      "name": "Tazugane-UltraLight",
+      "normalized": "ultra light",
+      "score": 999
+    },
+    {
+      "family": "Tazugane",
+      "style": "UL",
+      "name": "Tazugane-UL",
+      "normalized": "ul",
+      "score": 1004
+    },
+    {
+      "family": "Tazugane",
+      "style": "BoldItalic",
+      "name": "Tazugane-BoldItalic",
+      "normalized": "bold italic",
+      "score": 2317
+    },
+    {
+      "family": "Tazugane",
+      "style": "LtIt",
+      "name": "Tazugane-LtIt",
+      "normalized": "lt it",
+      "score": 2307
+    },
+    {
+      "family": "Tazugane",
+      "style": "ExtraCondensed",
+      "name": "Tazugane-ExtraCondensed",
+      "normalized": "extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Tazugane",
+      "style": "Extra Condensed",
+      "name": "Tazugane-ExtraCondensed",
+      "normalized": "extra condensed",
+      "score": 2612
+    },
+    {
+      "family": "Tazugane",
+      "style": "ExtraWide",
+      "name": "Tazugane-ExtraWide",
+      "normalized": "extrawide",
+      "score": 1012
+    },
+    {
+      "family": "Tazugane",
+      "style": "Extra Wide",
+      "name": "Tazugane-ExtraWide",
+      "normalized": "extra wide",
+      "score": 3187
+    },
+    {
+      "family": "Tazugane",
+      "style": "SemiExpanded",
+      "name": "Tazugane-SemiExpanded",
+      "normalized": "semiexpanded",
+      "score": 1412
+    },
+    {
+      "family": "Tazugane",
+      "style": "ExtraBold",
+      "name": "Tazugane-ExtraBold",
+      "normalized": "extra bold",
+      "score": 1018
+    },
+    {
+      "family": "Tazugane",
+      "style": "Ｗ３",
+      "name": "Tazugane-Ｗ３",
+      "normalized": "w3",
+      "score": 3
+    },
+    {
+      "family": "Tazugane",
+      "style": "ＢｏｌｄＩｔａｌｉｃ",
+      "name": "Tazugane-ＢｏｌｄＩｔａｌｉｃ",
+      "normalized": "bold italic",
+      "score": 2317
+    },
+    {
+      "family": "Tazugane",
+      "style": "09",
+      "name": "Tazugane-09",
+      "normalized": "09",
+      "score": 1012
+    },
+    {
+      "family": "Tazugane",
+      "style": "01 Bold",
+      "name": "Tazugane-01Bold",
+      "normalized": "01 bold",
+      "score": 1017
+    },
+    {
+      "family": "Tazugane",
+      "style": "W09",
+      "name": "Tazugane-W09",
+      "normalized": "w09",
+      "score": 1012
+    },
+    {
+      "family": "Tazugane",
+      "style": "W000",
+      "name": "Tazugane-W000",
+      "normalized": "w000",
+      "score": 1012
+    },
+    {
+      "family": "Tazugane",
+      "style": "W0",
+      "name": "Tazugane-W0",
+      "normalized": "w0",
+      "score": 0
+    },
+    {
+      "family": "Tazugane",
+      "style": "W3",
+      "name": "Tazugane-W3",
+      "normalized": "w3",
+      "score": 3
+    },
+    {
+      "family": "Tazugane",
+      "style": "W600",
+      "name": "Tazugane-W600",
+      "normalized": "w600",
+      "score": 600
+    },
+    {
+      "family": "Tazugane",
+      "style": "25 Ultra Light",
+      "name": "Tazugane-25UltraLight",
+      "normalized": "25 ultra light",
+      "score": 25
+    },
+    {
+      "family": "Tazugane",
+      "style": "Bold\tItalic",
+      "name": "Tazugane-Bold\tItalic",
+      "normalized": "bold\titalic",
+      "score": 2317
+    },
+    {
+      "family": "Tazugane",
+      "style": "Ultra\nLight",
+      "name": "Tazugane-Ultra\nLight",
+      "normalized": "ultra\nlight",
+      "score": 1004
+    },
+    {
+      "family": "Tazugane",
+      "style": "Unknown",
+      "name": "Tazugane-Unknown",
+      "normalized": "unknown",
+      "score": 1012
+    },
+    {
+      "family": "Tazugane",
+      "style": "",
+      "name": "Tazugane-",
+      "normalized": "",
+      "score": 1012
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "UltraLight",
+      "name": "UniversNextPro-UltraLight",
+      "normalized": "ultra light",
+      "score": 999
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "Ultra Light",
+      "name": "UniversNextPro-UltraLight",
+      "normalized": "ultra light",
+      "score": 999
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "UL",
+      "name": "UniversNextPro-UL",
+      "normalized": "ul",
+      "score": 1004
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "BoldItalic",
+      "name": "UniversNextPro-BoldItalic",
+      "normalized": "bold italic",
+      "score": 2317
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "LtIt",
+      "name": "UniversNextPro-LtIt",
+      "normalized": "lt it",
+      "score": 2307
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "ExtraCondensed",
+      "name": "UniversNextPro-ExtraCondensed",
+      "normalized": "extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "Extra Condensed",
+      "name": "UniversNextPro-ExtraCondensed",
+      "normalized": "extra condensed",
+      "score": 2612
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "ExtraWide",
+      "name": "UniversNextPro-ExtraWide",
+      "normalized": "extrawide",
+      "score": 1012
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "Extra Wide",
+      "name": "UniversNextPro-ExtraWide",
+      "normalized": "extra wide",
+      "score": 3187
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "SemiExpanded",
+      "name": "UniversNextPro-SemiExpanded",
+      "normalized": "semiexpanded",
+      "score": 1412
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "ExtraBold",
+      "name": "UniversNextPro-ExtraBold",
+      "normalized": "extra bold",
+      "score": 1018
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "Ｗ３",
+      "name": "UniversNextPro-Ｗ３",
+      "normalized": "w3",
+      "score": 3
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "ＢｏｌｄＩｔａｌｉｃ",
+      "name": "UniversNextPro-ＢｏｌｄＩｔａｌｉｃ",
+      "normalized": "bold italic",
+      "score": 2317
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "09",
+      "name": "UniversNextPro-09",
+      "normalized": "09",
+      "score": 1012
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "01 Bold",
+      "name": "UniversNextPro-01Bold",
+      "normalized": "01 bold",
+      "score": 1017
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "W09",
+      "name": "UniversNextPro-W09",
+      "normalized": "w09",
+      "score": 1012
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "W000",
+      "name": "UniversNextPro-W000",
+      "normalized": "w000",
+      "score": 1012
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "W0",
+      "name": "UniversNextPro-W0",
+      "normalized": "w0",
+      "score": 0
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "W3",
+      "name": "UniversNextPro-W3",
+      "normalized": "w3",
+      "score": 3
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "W600",
+      "name": "UniversNextPro-W600",
+      "normalized": "w600",
+      "score": 600
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "25 Ultra Light",
+      "name": "UniversNextPro-25UltraLight",
+      "normalized": "25 ultra light",
+      "score": 25
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "Bold\tItalic",
+      "name": "UniversNextPro-Bold\tItalic",
+      "normalized": "bold\titalic",
+      "score": 2317
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "Ultra\nLight",
+      "name": "UniversNextPro-Ultra\nLight",
+      "normalized": "ultra\nlight",
+      "score": 1004
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "Unknown",
+      "name": "UniversNextPro-Unknown",
+      "normalized": "unknown",
+      "score": 1012
+    },
+    {
+      "family": "UniversNextPro",
+      "style": "",
+      "name": "UniversNextPro-",
+      "normalized": "",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "UltraLight",
+      "name": "Example-UltraLight",
+      "normalized": "ultra light",
+      "score": 1004
+    },
+    {
+      "family": "Example",
+      "style": "Ultra Light",
+      "name": "Example-UltraLight",
+      "normalized": "ultra light",
+      "score": 1004
+    },
+    {
+      "family": "Example",
+      "style": "UL",
+      "name": "Example-UL",
+      "normalized": "ul",
+      "score": 1004
+    },
+    {
+      "family": "Example",
+      "style": "BoldItalic",
+      "name": "Example-BoldItalic",
+      "normalized": "bold italic",
+      "score": 2317
+    },
+    {
+      "family": "Example",
+      "style": "LtIt",
+      "name": "Example-LtIt",
+      "normalized": "lt it",
+      "score": 2307
+    },
+    {
+      "family": "Example",
+      "style": "ExtraCondensed",
+      "name": "Example-ExtraCondensed",
+      "normalized": "extracondensed",
+      "score": 1712
+    },
+    {
+      "family": "Example",
+      "style": "Extra Condensed",
+      "name": "Example-ExtraCondensed",
+      "normalized": "extra condensed",
+      "score": 2612
+    },
+    {
+      "family": "Example",
+      "style": "ExtraWide",
+      "name": "Example-ExtraWide",
+      "normalized": "extrawide",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "Extra Wide",
+      "name": "Example-ExtraWide",
+      "normalized": "extra wide",
+      "score": 3187
+    },
+    {
+      "family": "Example",
+      "style": "SemiExpanded",
+      "name": "Example-SemiExpanded",
+      "normalized": "semiexpanded",
+      "score": 1412
+    },
+    {
+      "family": "Example",
+      "style": "ExtraBold",
+      "name": "Example-ExtraBold",
+      "normalized": "extra bold",
+      "score": 1018
+    },
+    {
+      "family": "Example",
+      "style": "Ｗ３",
+      "name": "Example-Ｗ３",
+      "normalized": "w3",
+      "score": 3
+    },
+    {
+      "family": "Example",
+      "style": "ＢｏｌｄＩｔａｌｉｃ",
+      "name": "Example-ＢｏｌｄＩｔａｌｉｃ",
+      "normalized": "bold italic",
+      "score": 2317
+    },
+    {
+      "family": "Example",
+      "style": "09",
+      "name": "Example-09",
+      "normalized": "09",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "01 Bold",
+      "name": "Example-01Bold",
+      "normalized": "01 bold",
+      "score": 1017
+    },
+    {
+      "family": "Example",
+      "style": "W09",
+      "name": "Example-W09",
+      "normalized": "w09",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "W000",
+      "name": "Example-W000",
+      "normalized": "w000",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "W0",
+      "name": "Example-W0",
+      "normalized": "w0",
+      "score": 0
+    },
+    {
+      "family": "Example",
+      "style": "W3",
+      "name": "Example-W3",
+      "normalized": "w3",
+      "score": 3
+    },
+    {
+      "family": "Example",
+      "style": "W600",
+      "name": "Example-W600",
+      "normalized": "w600",
+      "score": 600
+    },
+    {
+      "family": "Example",
+      "style": "25 Ultra Light",
+      "name": "Example-25UltraLight",
+      "normalized": "25 ultra light",
+      "score": 25
+    },
+    {
+      "family": "Example",
+      "style": "Bold\tItalic",
+      "name": "Example-Bold\tItalic",
+      "normalized": "bold\titalic",
+      "score": 2317
+    },
+    {
+      "family": "Example",
+      "style": "Ultra\nLight",
+      "name": "Example-Ultra\nLight",
+      "normalized": "ultra\nlight",
+      "score": 1004
+    },
+    {
+      "family": "Example",
+      "style": "Unknown",
+      "name": "Example-Unknown",
+      "normalized": "unknown",
+      "score": 1012
+    },
+    {
+      "family": "Example",
+      "style": "",
+      "name": "Example-",
+      "normalized": "",
+      "score": 1012
+    },
+    {
+      "family": "Futura PT",
+      "style": "Heavy",
+      "name": "FuturaPT-Heavy",
+      "normalized": "heavy",
+      "score": 1015
+    }
+  ]
+}

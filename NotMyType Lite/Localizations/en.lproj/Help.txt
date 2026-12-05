@@ -173,3 +173,7 @@ All Fonts remains visible when the Library section is collapsed.
 
 
 Activation and deactivation display progress and completed file counts. Wait for completion before switching again or quitting. The action reads Deactivate when all selected editable fonts are active; otherwise it reads Activate.
+
+In search, AH matches anywhere and ^AH matches the start of a name, ignoring case. A lone ^ does not filter. This is literal prefix search, not regular expressions; other symbols are treated literally.
+
+Default shortcuts: Activate Command-Shift-A; Deactivate Command-Shift-D. Saved custom shortcuts and unassigned actions are preserved.

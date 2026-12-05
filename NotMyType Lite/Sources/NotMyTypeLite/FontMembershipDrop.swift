@@ -15,10 +15,9 @@ struct FontMembershipDrop: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            // Extend the drop surface into the row's existing vertical insets.
-            // Cancel this padding after attaching the drop handler so List keeps its normal row height.
+            // Fill the native row inset for interaction without increasing its layout height.
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.vertical, 6)
+            .padding(.vertical, 4)
             .contentShape(Rectangle())
             .background(RoundedRectangle(cornerRadius: 6).fill(targeted ? Color.accentColor.opacity(0.25) : Color.clear))
             .overlay {
@@ -38,6 +37,6 @@ struct FontMembershipDrop: ViewModifier {
                 }
                 return true
             }
-            .padding(.vertical, -6)
+            .padding(.vertical, -4)
     }
 }

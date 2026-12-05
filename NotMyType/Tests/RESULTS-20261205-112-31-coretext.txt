@@ -1,0 +1,2 @@
+PASS actual CoreText: 2436 generated process-only fonts removed; individually 0.45742905139923096s, batches 0.6977980136871338s. Not a session/persistent benchmark.
+PASS multiple callbacks, partial errors, unknown errors, already absent, empty, exactly-once completion

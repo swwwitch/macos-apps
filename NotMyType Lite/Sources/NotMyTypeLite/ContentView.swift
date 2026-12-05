@@ -278,6 +278,7 @@ private struct FamilyListView: View {
                 TextField(L("ファミリー名・PostScript名で検索"), text: $store.searchText)
                     .textFieldStyle(.plain)
                     .accessibilityLabel(L("検索"))
+                    .help(L("先頭に ^ を付けると先頭一致で検索します（例：^AH）"))
                 if !store.searchText.isEmpty {
                     Button { store.searchText = "" } label: { Image(systemName: "xmark.circle.fill") }
                         .buttonStyle(.borderless).foregroundStyle(.secondary)

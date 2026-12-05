@@ -1,0 +1,18 @@
+PASS 774 JSX parity cases, cache, collection ordering, Neokuro classification, legacy metadata round-trip
+PASS native hosting layout: normal=16.0, drop row=16.0; drag ID round-trip
+PASS 774 JSX parity cases, cache, collection ordering, Neokuro classification, legacy metadata round-trip
+PASS native hosting layout: normal=16.0, drop row=16.0; drag ID round-trip
+PASS: all, unrated, every minimum threshold, and three-star acceptance case
+PASS: installed folders, nested folders, boundaries, watched order, fallback
+PASS: continuous Japanese/English text, 1–3 columns, narrow/wide layouts, line spacing, empty text
+PASS palt: off=352.0, on=292.864; original font retained
+PASS 16 categories, overlaps, supplementary plane and exclusion checks
+PASS shared display/keyboard predicate and minimum-rating label
+PASS localization: Help.txt headings, note item and strings keys for ja, en
+PASS localization: Help.txt headings, note item and strings keys for ja, en
+NotMyType
+PASS same category: 1000 selections, 0 invalidations; selection/search preserved; Option and normal navigation correct
+NotMyType Lite
+PASS same category: 1000 selections, 0 invalidations; selection/search preserved; Option and normal navigation correct
+PASS NotMyType: 12 simultaneous contenders / one owner, pending-app race, edition isolation, crash recovery, legacy reopen
+PASS NotMyType Lite: 12 simultaneous contenders / one owner, pending-app race, edition isolation, crash recovery, legacy reopen
