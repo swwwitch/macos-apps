@@ -263,3 +263,5 @@ Rate each card from 1 to 5 using its top-right stars. Click the same star again 
 In search, AH matches anywhere and ^AH matches the start of a name, ignoring case. A lone ^ does not filter. This is literal prefix search, not regular expressions; other symbols are treated literally.
 
 Default shortcuts: Activate Command-Shift-A; Deactivate Command-Shift-D. Saved custom shortcuts and unassigned actions are preserved.
+
+- Search runs in the background after a brief typing pause (about 0.1 seconds). New input cancels the previous search; clearing the field removes the search filter immediately.

@@ -19,6 +19,7 @@ import Combine
  var faceCountCache: Int? = 1
  var filterCache: Int? = 1
  var listVersion = 0
+ func scheduleSearch() { shownCache = nil; listVersion += 1 }
  @Published var selection: Set<String> = ["selected-font"]
 ''' + sidebar + '\n' + search + '\n' + method + '''
 }

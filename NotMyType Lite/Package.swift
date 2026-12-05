@@ -11,6 +11,7 @@ let package = Package(
         .executableTarget(
             name: "NotMyTypeLite",
             path: "Sources/NotMyTypeLite"
-        )
+        ),
+        .testTarget(name: "PerformanceTests", dependencies: ["NotMyTypeLite"], path: "Tests/Performance")
     ]
 )

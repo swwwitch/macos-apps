@@ -1742,3 +1742,13 @@ SHA-256: 7a3b23dbf14d5ab933736f602285f58831605d5b482430f4d2991fe9227086fa
 - 成功：git diff --check、両版check-bulk-store.pyとcheck-bulk-routing.py。2436件39バッチ・データ更新1回・走査1回、失敗/ロック/範囲分離/競合、Adobe経路分離を再確認。
 - 競合はRELEASE-QUEUE末尾追記のみ。両ブランチの全既存行を保持して解消。他アプリのソース変更なし。元checkoutの未コミット変更はそのまま保全。
 - 統合commitをorigin/mainへ通常push予定。公証・配布・公開、および既記録の実機未確認項目は未完了。
+
+
+## 2026-12-05T15:16:12+09:00 NotMyType両版 追加高速化着手
+- 開発Mac MacBook-Pro-14-2024-sw.local。ブランチcodex/notmytype-performance-20261205、基点4e418057。対象：状態差分確認、検索バックグラウンド化、走査集約、保存・表示キャッシュ改善。通常1.68.0（113）／Lite1.13.0（32）予定。専用worktree、既存変更・112/31の成果物を保持。NO_DEPLOY=1の検証ビルドのみ。
+
+
+## 2026-12-05T15:32:31+09:00 NotMyType113・Lite32 開発検証完了
+- 開発Mac、専用worktree .local/notmytype-performance-20261205。通常1.68.0（113）／Lite1.13.0（32）。状態差分確認・非同期検索・走査集約・保存キャッシュを実装。各8件の実モデルテストと隔離回帰、両版Universal/日英/署名、起動・検索・設定・再表示・終了を確認。通常版お気に入りの保存と復元を確認。
+- 根拠：NotMyType/Tests/BUILD-NOTES-20261205-113-32.md、BUILD-MANIFEST-20261205-113-32.json、RESULTS-20261205-113-32.txt。実機未確認項目・共有データ観測・バックアップ先はBUILD-NOTESに記録。/Applicationsの112/31と配布物は未変更。公証・公開は未実施。
+- ユーザーの追加指示によりmainへcommit/push。対象SHAは確定後に追記。

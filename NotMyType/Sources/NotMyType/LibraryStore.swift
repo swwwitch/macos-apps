@@ -119,7 +119,18 @@ final class LibraryStore: ObservableObject {
            PreviewStyle.kerningKey, PreviewStyle.trackingOnKey, PreviewStyle.trackingKey, PreviewStyle.modeKey, FontInfoItem.hiddenKey]
         + MenuShortcuts.Command.allCases.map(\.key))
 
-    @Published private(set) var data = LibraryData() { didSet { invalidate() } }
+    @Published private(set) var data = LibraryData() { didSet {
+        if data.files != oldValue.files {
+            filesRevision += 1
+            invalidate()
+            scheduleSearch()
+        } else if data.folderRules != oldValue.folderRules || data.preferredFiles != oldValue.preferredFiles {
+            invalidate()
+        } else {
+            // Group membership and annotations do not change font metadata or duplicate rules.
+            invalidateMembership()
+        }
+    } }
     /// 状態は重複の優先に関わらないので、重複の控えは残す（8,000件の組み分けを切り替えのたびにやり直さない）
     @Published private(set) var states: [UUID: FontState] = [:] { didSet { invalidate(keepDuplicates: true) } }
     // 絞り込みの書体数と選択肢の数は、サイドバーで選んだ範囲で数えるので一緒に捨てる
@@ -134,7 +145,7 @@ final class LibraryStore: ObservableObject {
         if !selection.isEmpty { selection.removeAll() }
     }
 
-    @Published var searchText = "" { didSet { guard searchText != oldValue else { return }; shownCache = nil; listVersion += 1 } }
+    @Published var searchText = "" { didSet { guard searchText != oldValue else { return }; scheduleSearch() } }
     /// 検索オプションの絞り込み：文字セット（"—" は文字セットの名前が無いもの）・形式・種類・ファミリーの書体数・収録文字数。nil は絞り込まない
     @Published var vendorFilter: String? { didSet { shownCache = nil; listVersion += 1 } }
     @Published var charsetFilter: String? { didSet { shownCache = nil; listVersion += 1 } }
@@ -179,6 +190,50 @@ final class LibraryStore: ObservableObject {
     private var fontRefreshPending = false
     private var fontMutationGeneration = 0
     private var userFontsScan: DispatchWorkItem?
+    private var filesRevision = 0
+    private var searchTask: Task<Void, Never>?
+    private let searchIndex = FontSearchIndex()
+    private var searchIDs = Set<UUID>()
+    private var searchGeneration = 0
+    private var refreshGeneration = 0
+    private var stateSnapshot: FontStateSnapshot?
+    private var scanTask: Task<Void, Never>?
+    private var scanAgain = false
+    private var encodingCache = LibraryEncodingCache()
+
+    private func invalidateMembership() {
+        listVersion += 1
+        shownCache = nil
+        countCache = [:]
+        groupStateCache = [:]
+        // These depend on the selected set/project, unlike the immutable font catalog.
+        faceCountCache = nil
+        filterCache = nil
+    }
+
+    private func scheduleSearch() {
+        searchTask?.cancel()
+        searchGeneration += 1
+        searchIDs = []
+        shownCache = nil
+        listVersion += 1
+        guard !FontSearchQuery(searchText).isEmpty else { return }
+        let text = searchText, files = data.files, revision = filesRevision
+        let generation = searchGeneration
+        let index = searchIndex
+        searchTask = Task { [weak self] in
+            do {
+                try await Task.sleep(for: .milliseconds(100))
+                let ids = try await index.search(text, files: files, revision: revision)
+                try Task.checkCancellation()
+                guard let self, generation == self.searchGeneration else { return }
+                self.searchIDs = ids
+                self.shownCache = nil
+                self.listVersion += 1
+            } catch is CancellationError { } catch { assertionFailure("Unexpected search error: \(error)") }
+        }
+    }
+
 
     // 一覧・件数は数千件を数え直すので、元が変わるまで控えておく（画面の描き直しのたびに計算しない）
     private var shownCache: [FontFamily]?
@@ -286,7 +341,7 @@ final class LibraryStore: ObservableObject {
     var includeUserFonts: Bool { true }
 
     /// フォントフォルダー（username・All Users・System）のファイルかどうか
-    static func isInstalled(_ file: FontFile) -> Bool { SystemFolder.of(file.path) != nil }
+    nonisolated static func isInstalled(_ file: FontFile) -> Bool { SystemFolder.of(file.path) != nil }
 
     /// System のフォントは切り替えない。インストール済みフォントの削除は別途禁止する
     static func isLocked(_ file: FontFile) -> Bool { SystemFolder.of(file.path).map { !$0.isEditable } ?? false }
@@ -379,21 +434,8 @@ final class LibraryStore: ObservableObject {
             let counts = familyFaceCounts
             files = files.filter { faceCountFilter.contains(counts[$0.family] ?? 0) }
         }
-        let query = FontSearchQuery(searchText)
-        guard !query.isEmpty else { return files }
-        return files.filter { file in
-            query.matches(file.fileName)
-                || file.faces.contains { query.matches($0.family)
-                    || query.matches(($0.localizedFamily ?? ""))
-                    || query.matches($0.postScriptName)
-                    || query.matches($0.fullName) }
-                // FontDB の公式の情報（よみ・メーカー・デザイナー・分類・説明など）でも引く
-                || (FontDB.record(for: file).map { record in
-                    query.isPrefix
-                        ? (query.matches(record.name) || query.matches(record.menuName))
-                        : query.matches(record.searchText)
-                } ?? false)
-        }
+        guard !FontSearchQuery(searchText).isEmpty else { return files }
+        return files.filter { searchIDs.contains($0.id) }
     }
 
     private var familyNodeCache = FamilyNodeCache()
@@ -832,7 +874,11 @@ final class LibraryStore: ObservableObject {
 
     func setRating(_ value: Int, files: [FontFile]) {
         guard !files.isEmpty else { return }
-        for file in files { data.ratings[file.id.uuidString] = min(5, max(0, value)) }
+        let rating = min(5, max(0, value))
+        var updated = data
+        for file in files { updated.ratings[file.id.uuidString] = rating }
+        guard updated.ratings != data.ratings else { return }
+        data = updated
         save()
     }
 
@@ -1898,22 +1944,27 @@ final class LibraryStore: ObservableObject {
         guard !fontMutationInProgress else { fontRefreshPending = true; return }
         let generation = fontMutationGeneration
         refreshTask?.cancel()
-        let files = data.files
+        refreshGeneration += 1
+        let request = refreshGeneration
+        let files = data.files, revision = filesRevision
+        let previous = stateSnapshot
         refreshTask = Task.detached(priority: .userInitiated) {
-            var result: [UUID: FontState] = [:]
-            for file in files {
-                if Task.isCancelled { return }
-                // System のフォントは常に使える。内部用の名前などで引き当てが外れることがあるので、調べずにアクティブとする
-                result[file.id] = SystemFolder.of(file.path) == .system ? .active : FontActivation.state(of: file)
-            }
-            let states = result
+            let paths = Set((CTFontManagerCopyAvailableFontURLs() as? [URL] ?? []).map { $0.standardizedFileURL.path })
+            guard let next = try? FontStateSnapshot.refresh(files: files, paths: paths, previous: previous,
+                exists: { FileManager.default.fileExists(atPath: $0) },
+                isSystem: { SystemFolder.of($0) == .system }, resolve: FontActivation.state) else { return }
+            guard !Task.isCancelled else { return }
             await MainActor.run {
                 let store = LibraryStore.shared
-                guard !store.fontMutationInProgress, generation == store.fontMutationGeneration else {
+                guard request == store.refreshGeneration else { return }
+                guard !store.fontMutationInProgress, generation == store.fontMutationGeneration,
+                      revision == store.filesRevision else {
                     store.fontRefreshPending = true
+                    store.scheduleFontsChanged()
                     return
                 }
-                store.states = states
+                store.stateSnapshot = next
+                if store.states != next.states { store.states = next.states }
             }
         }
     }
@@ -1986,9 +2037,7 @@ final class LibraryStore: ObservableObject {
     private func write(_ library: LibraryData, to url: URL) {
         do {
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-            let encoder = JSONEncoder()
-            encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-            try encoder.encode(library.mapPaths { PortablePath.encode($0) }).write(to: url, options: .atomic)
+            try encodingCache.encode(library).write(to: url, options: .atomic)
         } catch {
             message = (L("ライブラリを保存できませんでした"), error.localizedDescription)
         }
@@ -2070,40 +2119,49 @@ final class LibraryStore: ObservableObject {
     /// 新しいファイルだけを読んで足し、フォルダーから消えたファイルと、macOS の内部用のフォントは一覧から外す
     func scanUserFonts() {
         guard !fontMutationInProgress else { fontRefreshPending = true; return }
+        guard scanTask == nil else { scanAgain = true; return }
         let generation = fontMutationGeneration
+        let revision = filesRevision
+        let existingFiles = data.files
         // Adobe Fonts は設定と関係なく読む。フォントフォルダーは設定がオンのときだけ
         let known = Set(data.files.map(\.path))
         let folders = includeUserFonts ? SystemFolder.scanned.filter { !$0.includesHiddenFiles }.map { URL(fileURLWithPath: $0.path) } : []
-        Task.detached(priority: .utility) {
+        scanTask = Task.detached(priority: .utility) {
             // Adobe Fonts は、いま macOS に登録されている（Creative Cloud でオンの）ファイルだけ
             let adobe = Self.registeredAdobeFontPaths()
             let urls = (FontScanner.fontURLs(in: folders) + adobe.map { URL(fileURLWithPath: $0) })
                 .filter { !known.contains($0.standardizedFileURL.path) }
             let files = urls.compactMap(FontScanner.read).filter { !Self.isHiddenSystemFont($0) }
+            let goneFiles = existingFiles.filter {
+                Self.isInstalled($0) && (Self.isHiddenSystemFont($0) || !FileManager.default.fileExists(atPath: $0.path)
+                    || SystemFolder.of($0.path) == .system
+                    || (SystemFolder.of($0.path) == .adobeFonts && !adobe.contains($0.path) && !AdobeFontActivation.wasDisabledHere($0.url)))
+            }
+
             await MainActor.run {
                 let store = LibraryStore.shared
-                guard !store.fontMutationInProgress, generation == store.fontMutationGeneration else {
+                store.scanTask = nil
+                defer {
+                    if store.scanAgain { store.scanAgain = false; store.scanUserFonts() }
+                }
+                guard !store.fontMutationInProgress, generation == store.fontMutationGeneration,
+                      revision == store.filesRevision else {
                     store.scheduleFontsChanged()
                     return
                 }
                 // 消えたファイルと、Creative Cloud でオフにした Adobe Fonts（ファイルは残るが登録が外れる）を一覧から外す
-                let goneFiles = store.data.files.filter {
-                    Self.isInstalled($0) && (Self.isHiddenSystemFont($0) || !FileManager.default.fileExists(atPath: $0.path)
-                        || SystemFolder.of($0.path) == .system
-                        || (SystemFolder.of($0.path) == .adobeFonts && !adobe.contains($0.path) && !AdobeFontActivation.wasDisabledHere($0.url)))
-                }
                 let gone = Set(goneFiles.map(\.id))
+                var updated = store.data
                 if !gone.isEmpty {
                     // 消えたファイルは一覧から外すが、セット・プロジェクトからは外さず、戻ってきたら同じ id で入れ直す
-                    var updated = store.data
                     // macOS のフォント（System）は読まなくなったので、戻ってくる場所として覚えない
                     for file in goneFiles where !Self.isHiddenSystemFont(file) && SystemFolder.of(file.path) != .system { updated.departed[file.path] = file.id }
                     updated.files.removeAll { gone.contains($0.id) }
                     updated.active.subtract(gone)
-                    store.data = updated
                 }
-                let added = files.isEmpty ? 0 : store.data.add(files)
+                let added = files.isEmpty ? 0 : updated.add(files)
                 guard added > 0 || !gone.isEmpty else { return }
+                store.data = updated
                 store.save()
                 if added > 0 { store.status = L("フォントフォルダーから%d個のファイルを追加しました", added) }
                 store.refreshStates()
