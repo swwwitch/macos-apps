@@ -1675,3 +1675,11 @@ SHA-256: 7a3b23dbf14d5ab933736f602285f58831605d5b482430f4d2991fe9227086fa
 
 ## 2026-12-05 NotMyType112・Lite31 開発Mac GitHub確定作業
 - ユーザーの工程1・2指示でcommit/push対象。専用ブランチcodex/notmytype-bulk-20261205。未コミット変更保全：/Users/takano/Git/macos-apps/.local/notmytype-before-release-commit-20261205-145741.tar.gz。両版の起動・検索・キー表示・再表示・終了を確認。通常版大量解除は利用者が高速化を確認（秒数未測定）。ソースと配置済み成果物のmanifest一致。既存112/31を維持。Lite実フォント大量解除等の残確認はBUILD-NOTESに記録。公証・公開は未実施。
+
+
+## GitHub確定記録（2026-12-05T15:01:11+09:00）
+- 実行Mac：MacBook-Pro-14-2024-sw.local（開発Mac）。git fetch --all成功。
+- ソース確定・push成功：de0f480b6ebd380b42a62b7f430eb688712adf23。ブランチcodex/notmytype-bulk-20261205。git ls-remoteで同SHAを確認。
+- 通常版1.67.0（112）／Lite版1.12.0（31）。検証時ソースhashとの一致を確認して確定。再採番・再ビルドなし。
+- https://github.com/swwwitch/macos-apps/commit/de0f480b6ebd380b42a62b7f430eb688712adf23
+- この追記はソース確定後の記録。前記の未コミット・未起動等は各時点の履歴で、最新の配置・実機確認は後続記録を参照。残検証、公証、配布、公開は未完了。mainへの統合は未実施。
