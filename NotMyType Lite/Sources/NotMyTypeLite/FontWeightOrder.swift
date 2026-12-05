@@ -7,27 +7,27 @@ enum FontWeightOrder {
     static let weightGroups: [[String]] = [
         ["hairline", "hair"],
         ["ultra thin", "ultrathin", "ut"],
-        ["thin", "th"],
+        ["thin", "th", "极细体", "極細體", "얇은체"],
         ["default"],
         ["ultralight", "ultra light", "ultlt", "ul"],
-        ["extralight", "extra light", "el", "xlight", "xl"],
+        ["extralight", "extra light", "el", "xlight", "xl", "xlig", "纤细体", "纖細體", "纤黑", "纖黑", "아주옅은체"],
         ["lightsemi"],
-        ["light", "lt", "lite", "l"],
-        ["lb"],
+        ["light", "lt", "lite", "l", "细体", "細體", "옅은체"],
+        ["lb", "semilight", "semi light", "demilight", "demi light"],
         ["book", "bk"],
         ["n", "normal"],
         ["middle"],
-        ["regular", "roman", "レギュラー", "r"],
+        ["regular", "roman", "レギュラー", "r", "rg", "常规体", "標準體", "标准", "標準", "中等", "일반체", "רגיל"],
         ["rb"],
-        ["medium", "md", "ミディアム", "m"],
-        ["semibold", "semi bold", "sb"],
-        ["demibold", "demi bold", "db", "デミボールド", "demi", "d", "demixtra"],
-        ["bold", "bd", "ボールド", "b"],
-        ["extrabold", "extra bold", "xbold", "エクストラボールド", "e", "eb", "xb"],
-        ["heavy", "h"],
-        ["black"],
+        ["medium", "md", "ミディアム", "m", "med", "中黑体", "中黑體", "中黑", "중간체"],
+        ["semibold", "semi bold", "sb", "semi", "中粗体", "中粗體", "세미볼드체"],
+        ["demibold", "demi bold", "db", "デミボールド", "demi", "d", "demixtra", "dm"],
+        ["bold", "bd", "ボールド", "b", "粗体", "粗體", "볼드체", "עבה"],
+        ["extrabold", "extra bold", "xbold", "エクストラボールド", "e", "eb", "xb", "강한볼드체"],
+        ["heavy", "h", "hv", "特黑"],
+        ["black", "extraheavy", "extra heavy", "eh", "黑体", "무거운"],
         ["xblack", "extra black", "extrablack"],
-        ["ultra", "u", "ub", "ultra black", "ultrablack"],
+        ["ultra", "u", "ub", "ultra black", "ultrablack", "ultrabold", "ultra bold", "ultraheavy", "ultra heavy", "uh"],
     ]
 
     /// 単独で使われたら Regular 扱いにする幅・用途の語
@@ -45,12 +45,37 @@ enum FontWeightOrder {
         .sorted { $0.term.count != $1.term.count ? $0.term.count > $1.term.count : $0.group < $1.group }
 
     private static let widthCompound = try! NSRegularExpression(
-        pattern: "(^|\\s)(ultra|extra|semi)\\s+(condensed|cond|compressed|comp|expanded|extended)(?=\\s|$)")
+        pattern: "(^|\\s)(ultra|extra|semi)\\s+(condensed|cond|compressed|comp|expanded|extended|wide)(?=\\s|$)")
 
-    /// 小文字にし、_ と - を空白に
+    /// Match TypefaceSampler normalization, including full-width Latin and camel case.
     static func normalize(_ style: String) -> String {
-        style.lowercased().replacingOccurrences(of: "[_\\-]+", with: " ", options: .regularExpression)
-            .trimmingCharacters(in: .whitespaces)
+        var value = String(String.UnicodeScalarView(style.unicodeScalars.map {
+            if (0xFF01...0xFF5E).contains($0.value) { return UnicodeScalar($0.value - 0xFEE0)! }
+            return $0.value == 0x3000 ? UnicodeScalar(0x20)! : $0
+        }))
+        value = value.replacingOccurrences(of: "(Ultra|Extra|Semi)(Condensed|Expanded|Extended|Compressed|Wide)", with: "$1\u{1}$2", options: .regularExpression)
+        value = value.replacingOccurrences(of: "([a-z])([A-Z])", with: "$1 $2", options: .regularExpression)
+            .replacingOccurrences(of: "([A-Z]{2,})([A-Z][a-z])", with: "$1 $2", options: .regularExpression)
+            .replacingOccurrences(of: "\u{1}", with: "")
+        return value.lowercased().replacingOccurrences(of: "[_\\-]+", with: " ", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    static func familyOverride(_ normalized: String, family: String) -> Int? {
+        let style = normalized.replacingOccurrences(of: "(^|\\s)(it|italic|oblique)(?=\\s|$)", with: " ", options: .regularExpression)
+            .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let rules: [(String, [String: String])] = [
+            ("^(fot-)?yo(one|organic)", ["ut": "black", "bk": "xblack", "ft": "ultra"]),
+            ("芯・鉛筆", ["h": "light", "f": "regular", "hb": "medium", "b": "bold", "2b": "extrabold"]),
+            ("^(ml|moolong)\\s*チョコレート", ["semi melt": "bold", "melt": "black"]),
+            ("^othoro", ["book": "rb"])
+        ]
+        for (pattern, terms) in rules where family.range(of: pattern, options: .regularExpression) != nil {
+            guard let term = terms[style] else { return nil }
+            return weightGroups.firstIndex { $0.contains(term) }
+        }
+        return nil
     }
 
     /// 語が英数字以外で区切られて入っているか（JSX の (?:^|[^a-z0-9])語(?=[^a-z0-9]|$) と同じ）
@@ -79,12 +104,15 @@ enum FontWeightOrder {
     /// W3・W600・25 Ultra Light のような数字の名前の数字
     static func numericWeight(_ normalized: String) -> Int? {
         guard let match = normalized.range(of: "^w?[0-9]{1,3}(?=[^0-9]|$)", options: .regularExpression) else { return nil }
-        return Int(normalized[match].drop { $0 == "w" })
+        let digits = normalized[match].drop { $0 == "w" }
+        guard digits.count == 1 || digits.first != "0" else { return nil }
+        return Int(digits)
     }
 
     static func baseScore(_ normalized: String, postScriptName: String, family: String) -> Int {
-        let words = normalized.split(separator: " ").map(String.init)
-        let frutiger = family.range(of: "frutiger", options: .caseInsensitive) != nil && normalized.contains("ultralight")
+        if let group = familyOverride(normalized, family: family) { return 1000 + group }
+        let words = normalized.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+        let frutiger = family.range(of: "frutiger", options: .caseInsensitive) != nil && (normalized.contains("ultralight") || normalized.contains("ultra light"))
         if let number = numericWeight(normalized) { return number }
         let ultraLightSpecial = ["helveticaneue", "tazugane", "universnextpro"].contains { postScriptName.contains($0) }
         if ultraLightSpecial && (normalized.contains("ultralight") || normalized.contains("ultra light") || normalized.contains("ultlt")) { return 999 }
@@ -119,7 +147,7 @@ enum FontWeightOrder {
         let postScriptName = face.postScriptName.lowercased()
         if postScriptName == "futurapt-heavy" { return 1015 }
         var score = baseScore(style, postScriptName: postScriptName, family: face.family.lowercased())
-        let words = style.split(separator: " ").map(String.init)
+        let words = style.split(whereSeparator: { $0.isWhitespace }).map(String.init)
         func has(_ word: String) -> Bool { words.contains(word) }
         func pair(_ first: String, _ second: String) -> Bool {
             zip(words, words.dropFirst()).contains { $0 == first && $1 == second }

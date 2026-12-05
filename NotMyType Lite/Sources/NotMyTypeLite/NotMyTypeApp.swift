@@ -149,6 +149,8 @@ final class SettingsWindow {
             self.window = window
         }
         NSApp.activate(ignoringOtherApps: true)
+        if window?.isMiniaturized == true { window?.deminiaturize(nil) }
+        window?.level = MainWindow.current?.level ?? .normal
         window?.makeKeyAndOrderFront(nil)
     }
 }

@@ -1,0 +1,10 @@
+PASS actual store search: names, multi-face, localized name, metadata, empty prefix
+PASS actual store search: names, multi-face, localized name, metadata, empty prefix
+PASS 22 search checks; 40,000 names in 0.0540010929107666 s
+PASS 22 search checks; 40,000 names in 0.05274200439453125 s
+NotMyType
+PASS same category: 1000 selections, 0 invalidations; selection/search preserved; Option and normal navigation correct
+NotMyType Lite
+PASS same category: 1000 selections, 0 invalidations; selection/search preserved; Option and normal navigation correct
+PASS localization: Help.txt headings, note item and strings keys for ja, en
+PASS localization: Help.txt headings, note item and strings keys for ja, en

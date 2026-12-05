@@ -1,0 +1,1 @@
+Both editions: PASS actual setActive 2436 targets: 39 batch calls, 1 data update, 1 refresh/scan; partial failure, locked, scope separation, activation conflict. See check-bulk-store.py.

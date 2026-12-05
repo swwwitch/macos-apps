@@ -15,8 +15,9 @@ struct FontMembershipDrop: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            // Reserve the same full-row target before and during a drag so rows do not shift.
-            .frame(maxWidth: .infinity, minHeight: 32, alignment: .leading)
+            // Fill the native row inset for interaction without increasing its layout height.
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 4)
             .contentShape(Rectangle())
             .background(RoundedRectangle(cornerRadius: 6).fill(targeted ? Color.accentColor.opacity(0.25) : Color.clear))
             .overlay {
@@ -36,5 +37,6 @@ struct FontMembershipDrop: ViewModifier {
                 }
                 return true
             }
+            .padding(.vertical, -4)
     }
 }

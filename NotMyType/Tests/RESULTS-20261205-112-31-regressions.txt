@@ -1,0 +1,10 @@
+PASS actual store search: names, multi-face, localized name, metadata, empty prefix
+PASS actual store search: names, multi-face, localized name, metadata, empty prefix
+PASS defaults, custom setting, cleared setting, reset
+PASS defaults, custom setting, cleared setting, reset
+NotMyType
+PASS same category: 1000 selections, 0 invalidations; selection/search preserved; Option and normal navigation correct
+NotMyType Lite
+PASS same category: 1000 selections, 0 invalidations; selection/search preserved; Option and normal navigation correct
+PASS localization: Help.txt headings, note item and strings keys for ja, en
+PASS localization: Help.txt headings, note item and strings keys for ja, en

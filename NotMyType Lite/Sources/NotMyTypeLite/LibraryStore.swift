@@ -124,6 +124,9 @@ final class LibraryStore: ObservableObject {
     private var folderWatcher: DispatchSourceFileSystemObject?
     /// 最後に読み書きしたときの共有ファイルの更新日時。自分の書き込みで読み直さないため
     private var knownModification: Date?
+    private var fontMutationInProgress = false
+    private var fontRefreshPending = false
+    private var fontMutationGeneration = 0
     private var userFontsScan: DispatchWorkItem?
 
     // 一覧・件数は数千件を数え直すので、元が変わるまで控えておく（画面の描き直しのたびに計算しない）
@@ -295,14 +298,14 @@ final class LibraryStore: ObservableObject {
             let counts = familyFaceCounts
             files = files.filter { faceCountFilter.contains(counts[$0.family] ?? 0) }
         }
-        let query = searchText.trimmingCharacters(in: .whitespaces)
+        let query = FontSearchQuery(searchText)
         guard !query.isEmpty else { return files }
         return files.filter { file in
-            file.fileName.localizedCaseInsensitiveContains(query)
-                || file.faces.contains { $0.family.localizedCaseInsensitiveContains(query)
-                    || ($0.localizedFamily ?? "").localizedCaseInsensitiveContains(query)
-                    || $0.postScriptName.localizedCaseInsensitiveContains(query)
-                    || $0.fullName.localizedCaseInsensitiveContains(query) }
+            query.matches(file.fileName)
+                || file.faces.contains { query.matches($0.family)
+                    || query.matches(($0.localizedFamily ?? ""))
+                    || query.matches($0.postScriptName)
+                    || query.matches($0.fullName) }
         }
     }
 
@@ -562,51 +565,76 @@ final class LibraryStore: ObservableObject {
         let files = on ? preferredAmongDuplicates(files) : files
         guard !files.isEmpty, !isBusy else { return }
         isBusy = true
+        fontMutationInProgress = true
+        fontMutationGeneration += 1
+        fontRefreshPending = true
+        userFontsScan?.cancel()
+        refreshTask?.cancel()
         TaskProgress.shared.begin(on ? L("アクティブにしています…") : L("非アクティブにしています…"))
         Task { @MainActor in
-        defer { isBusy = false; TaskProgress.shared.end() }
+        defer {
+            fontMutationInProgress = false
+            isBusy = false
+            TaskProgress.shared.end()
+            // Coalesce changes from this operation and from other font managers.
+            if fontRefreshPending { scheduleFontsChanged() } else { refreshStates() }
+        }
         var failures: [String] = []
         var conflicts: [(file: FontFile, path: String)] = []
         var changed = 0
         var stamped: [UUID: Date] = [:]
-        for (index, file) in files.enumerated() {
-            TaskProgress.shared.update(index, of: files.count, detail: "\(index)／\(files.count)  \(file.fileName)")
-            defer { TaskProgress.shared.update(index + 1, of: files.count) }
-            if Self.isLocked(file) {
-                failures.append("\(file.fileName) — \(Self.lockedReason(file))")
-                continue
-            }
-            // フォントフォルダーのフォントは、macOS に覚えさせる（.persistent）。ライブラリのアクティブには数えない
-            let installed = Self.isInstalled(file)
-            let scope: CTFontManagerScope = installed ? .persistent : .session
-            let error = await Task.detached(priority: .userInitiated) {
-                on ? FontActivation.activate(file, scope: scope) : FontActivation.deactivate(file, scope: scope)
-            }.value
-            if let error {
-                failures.append("\(file.fileName) — \(error)")
-                continue
-            }
-            // 同じPostScript名がほかで使われていると、登録は通っても先のほうが使われる。紛らわしいので戻して失敗にする
-            let conflictPath: String? = await Task.detached(priority: .userInitiated) {
-                if on, case .conflict(let path) = FontActivation.state(of: file) {
-                    _ = FontActivation.deactivate(file, scope: scope)
-                    return path
+        var activeChanges = Set<UUID>()
+        let batchSize = on ? 1 : BulkFontUnregistration.batchSize
+        for start in stride(from: 0, to: files.count, by: batchSize) {
+            let batch = Array(files[start..<min(start + batchSize, files.count)])
+            TaskProgress.shared.update(start, of: files.count, detail: "\(start)／\(files.count)  \(batch[0].fileName)")
+            let eligible = batch.filter { file in
+                if Self.isLocked(file) {
+                    failures.append("\(file.fileName) — \(Self.lockedReason(file))")
+                    return false
                 }
-                return nil
-            }.value
-            if let path = conflictPath {
-                failures.append("\(file.fileName) — \(L("同じ名前のフォントがすでに使われています"))")
-                if !installed { conflicts.append((file, path)) }
-                continue
+                return true
             }
-            changed += 1
-            stamped[file.id] = Date()
-            if installed { continue }
-            if on { data.active.insert(file.id) } else { data.active.remove(file.id) }
+            var errors: [UUID: String] = [:]
+            if on {
+                for file in eligible {
+                    let scope: CTFontManagerScope = Self.isInstalled(file) ? .persistent : .session
+                    let outcome = await Task.detached(priority: .userInitiated) { () -> (String?, String?) in
+                        if let error = FontActivation.activate(file, scope: scope) { return (error, nil) }
+                        if case .conflict(let path) = FontActivation.state(of: file) {
+                            _ = FontActivation.deactivate(file, scope: scope)
+                            return (L("同じ名前のフォントがすでに使われています"), path)
+                        }
+                        return (nil, nil)
+                    }.value
+                    if let error = outcome.0 { errors[file.id] = error }
+                    if let path = outcome.1, !Self.isInstalled(file) { conflicts.append((file, path)) }
+                }
+            } else {
+                // Never mix session and persistent registrations in one request.
+                for installed in [false, true] {
+                    let group = eligible.filter { Self.isInstalled($0) == installed }
+                    guard !group.isEmpty else { continue }
+                    let scope: CTFontManagerScope = installed ? .persistent : .session
+                    let result = await FontActivation.deactivateBatch(group, scope: scope)
+                    errors.merge(result) { _, new in new }
+                }
+            }
+            for file in eligible {
+                if let error = errors[file.id] {
+                    failures.append("\(file.fileName) — \(error)")
+                    continue
+                }
+                changed += 1
+                stamped[file.id] = Date()
+                if !Self.isInstalled(file) { activeChanges.insert(file.id) }
+            }
+            TaskProgress.shared.update(start + batch.count, of: files.count)
         }
         // 日時は一度にまとめて書く（data を書き換えるたびに一覧の控えが捨てられるため）
         if !stamped.isEmpty {
             var updated = data
+            if on { updated.active.formUnion(activeChanges) } else { updated.active.subtract(activeChanges) }
             for index in updated.files.indices {
                 guard let date = stamped[updated.files[index].id] else { continue }
                 if on { updated.files[index].activatedAt = date } else { updated.files[index].deactivatedAt = date }
@@ -614,7 +642,6 @@ final class LibraryStore: ObservableObject {
             data = updated
         }
         save()
-        refreshStates()
         status = on ? L("%d個のファイルをアクティブにしました", changed) : L("%d個のファイルを解除しました", changed)
         if !failures.isEmpty {
             status += L("、失敗 %d", failures.count)
@@ -1240,7 +1267,7 @@ final class LibraryStore: ObservableObject {
     static func duplicateKey(_ file: FontFile, _ postScriptName: String) -> String {
         let style = file.faces.first?.style ?? ""
         let italic = ["italic", "oblique", "slanted", "kursiv"].contains { style.localizedCaseInsensitiveContains($0) }
-        return (file.isVariable == true ? "variable:" : "static:") + postScriptName + (italic ? "|italic" : "")
+        return (file.isVariableFont ? "variable:" : "static:") + postScriptName + (italic ? "|italic" : "")
     }
 
     /// 一覧で選んだフォントを、それぞれの重複の組の優先にする（ウォッチフォルダーの順より先に使う）。
@@ -1385,6 +1412,8 @@ final class LibraryStore: ObservableObject {
 
     /// ファイルごとの状態を読み直す。数千件でも画面を止めないよう裏で調べる
     func refreshStates() {
+        guard !fontMutationInProgress else { fontRefreshPending = true; return }
+        let generation = fontMutationGeneration
         refreshTask?.cancel()
         let files = data.files
         refreshTask = Task.detached(priority: .userInitiated) {
@@ -1395,7 +1424,14 @@ final class LibraryStore: ObservableObject {
                 result[file.id] = SystemFolder.of(file.path) == .system ? .active : FontActivation.state(of: file)
             }
             let states = result
-            await MainActor.run { LibraryStore.shared.states = states }
+            await MainActor.run {
+                let store = LibraryStore.shared
+                guard !store.fontMutationInProgress, generation == store.fontMutationGeneration else {
+                    store.fontRefreshPending = true
+                    return
+                }
+                store.states = states
+            }
         }
     }
 
@@ -1533,10 +1569,15 @@ final class LibraryStore: ObservableObject {
     /// フォントの変更の通知は続けて届く（登録1つで数回）。落ち着いてから状態とフォルダーを1回だけ読み直す。
     /// 読み直しのたびに前の読み直しを取り消していたため、起動直後は状態がそろうまで約10秒かかっていた
     func scheduleFontsChanged() {
+        fontRefreshPending = true
+        guard !fontMutationInProgress else { return }
         userFontsScan?.cancel()
         let work = DispatchWorkItem { Task { @MainActor in
-            LibraryStore.shared.refreshStates()
-            LibraryStore.shared.scanUserFonts()
+            let store = LibraryStore.shared
+            guard !store.fontMutationInProgress else { store.fontRefreshPending = true; return }
+            store.fontRefreshPending = false
+            store.refreshStates()
+            store.scanUserFonts()
         } }
         userFontsScan = work
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: work)
@@ -1545,6 +1586,8 @@ final class LibraryStore: ObservableObject {
     /// フォントフォルダー（username・All Users・System）の中身に一覧を合わせる。
     /// 新しいファイルだけを読んで足し、フォルダーから消えたファイルと、macOS の内部用のフォントは一覧から外す
     func scanUserFonts() {
+        guard !fontMutationInProgress else { fontRefreshPending = true; return }
+        let generation = fontMutationGeneration
         // Adobe Fonts は設定と関係なく読む。フォントフォルダーは設定がオンのときだけ
         let known = Set(data.files.map(\.path))
         let folders = includeUserFonts ? SystemFolder.scanned.filter { !$0.includesHiddenFiles }.map { URL(fileURLWithPath: $0.path) } : []
@@ -1556,6 +1599,10 @@ final class LibraryStore: ObservableObject {
             let files = urls.compactMap(FontScanner.read).filter { !Self.isHiddenSystemFont($0) }
             await MainActor.run {
                 let store = LibraryStore.shared
+                guard !store.fontMutationInProgress, generation == store.fontMutationGeneration else {
+                    store.scheduleFontsChanged()
+                    return
+                }
                 // 消えたファイルと、Creative Cloud でオフにした Adobe Fonts（ファイルは残るが登録が外れる）を一覧から外す
                 let goneFiles = store.data.files.filter {
                     Self.isInstalled($0) && (Self.isHiddenSystemFont($0) || !FileManager.default.fileExists(atPath: $0.path)
