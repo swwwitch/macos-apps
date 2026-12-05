@@ -1752,3 +1752,9 @@ SHA-256: 7a3b23dbf14d5ab933736f602285f58831605d5b482430f4d2991fe9227086fa
 - 開発Mac、専用worktree .local/notmytype-performance-20261205。通常1.68.0（113）／Lite1.13.0（32）。状態差分確認・非同期検索・走査集約・保存キャッシュを実装。各8件の実モデルテストと隔離回帰、両版Universal/日英/署名、起動・検索・設定・再表示・終了を確認。通常版お気に入りの保存と復元を確認。
 - 根拠：NotMyType/Tests/BUILD-NOTES-20261205-113-32.md、BUILD-MANIFEST-20261205-113-32.json、RESULTS-20261205-113-32.txt。実機未確認項目・共有データ観測・バックアップ先はBUILD-NOTESに記録。/Applicationsの112/31と配布物は未変更。公証・公開は未実施。
 - ユーザーの追加指示によりmainへcommit/push。対象SHAは確定後に追記。
+
+
+## main確定（2026-12-05T15:32:54+09:00）
+- 成功：ソース59aec266a50e9c531b35d9a03ac27b59c488aeb8をorigin/mainへpush。git ls-remoteで同SHAを照合。通常1.68.0（113）／Lite1.13.0（32）。確定ソースとビルド時manifestのソースhash一致。
+- https://github.com/swwwitch/macos-apps/commit/59aec266a50e9c531b35d9a03ac27b59c488aeb8
+- 本追記は確定後の記録のみ。公証・配布・公開とBUILD-NOTESの実機残確認は未完了。
