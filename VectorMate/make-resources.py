@@ -643,6 +643,8 @@ Illustratorの［設定］→［ファイル管理］の「バックグラウン
 クラシック表示：ツールバー：詳細、コンテキストタスクバー：OFF、コントロールパネル：ON、ヘルプバー：OFF、アプリケーションバー：OFF、アプリケーションフレーム：OFF にまとめて揃えます。ツールバーの2段表示はスクリプトから切り替えられないため、ツールバー上端の «» で切り替えてください。
 ガイド関連：Illustratorでドキュメントを開くと、ガイドをロックし、グリフとグリッドへのスナップをそれぞれオフにできます。
 
+AIアシスタントのスキル：「同期」タブで一覧・保存場所を管理します。行の右クリックでSKILL.mdを開く、Finderで表示ができます。フォルダー移動・リンク先変更・リンク作成・マージに対応し、置換対象はバックアップします。
+
 クイック環境設定
 「クイック環境設定を表示」（メニューバー・ファイルメニュー・メインウインドウのボタン、または設定で割り当てたホットキー）で開く、前面に浮くパレットです（AiQuickPrefsPalette と同じ項目）。キー入力（∧∨・↑↓で次の整数へ、shift＋で10の倍数へ、option＋で0.1ずつ）と定規の単位、整列オプション（プレビュー境界・字形の境界）、変形オプション（パターン・角・線幅と効果。option＋クリックでまとめて切り替え）、コピー/ペースト（書式なしペースト・コピー元のレイヤーにペースト）、描画（リアルタイムの描画と編集・プレビュー更新）を切り替えます。定規の単位だけは環境設定の［単位］を開いて変えます。パレットが前面に来るたびに今の値を読み直します。
 
@@ -728,6 +730,8 @@ Brightness: radio buttons for the brightness in Illustrator Settings → User In
 Display: Toolbar (Advanced), Contextual Task Bar, Control Bar, Help Bar, Application Bar, Application Frame are read from the checkmarks in Illustrator's menus and switched by choosing the menu item.
 Classic Layout: Toolbar Advanced, Contextual Task Bar off, Control Bar on, Help Bar off, Application Bar off, Application Frame off in one go. The toolbar's two-column layout cannot be switched from a script; use « » at the top of the toolbar.
 Guides and Snapping: Open a document in Illustrator to lock guides or turn off Snap to Glyph and Snap to Grid individually.
+
+AI Assistant Skills: The Sync tab lists skills and manages their folder. Right-click a row to open SKILL.md or reveal it in Finder. Move the folder, change its link, create a link or merge folders. Replaced content is backed up.
 
 Quick Preferences
 A floating palette opened with Show Quick Preferences (menu bar, File menu, the main window button, or a hotkey set in Settings), with the items of AiQuickPrefsPalette: keyboard increment (∧∨ / ↑↓ to the next whole number, Shift to multiples of 10, Option by 0.1) and ruler unit, Align options (preview bounds, glyph bounds), Transform options (pattern tiles, corners, strokes & effects; Option-click switches all), Copy / Paste (paste without formatting, paste remembers layers) and Drawing (real-time drawing & editing, Refresh Preview). Only the ruler unit opens the Units pane of Settings. The values are read again whenever the palette comes forward.
@@ -815,6 +819,8 @@ Support: see the bundled README.md (Contents/Resources/README.md inside the app)
 经典布局：一次设为工具栏高级、上下文任务栏关、控制栏开、帮助栏关、应用程序栏关、应用程序框架关。工具栏的双栏显示无法通过脚本切换，请使用工具栏顶部的 «»。
 参考线与对齐：在 Illustrator 中打开文档后，可以锁定参考线，并分别关闭对齐字形与对齐网格。
 
+AI 助手技能：在同步标签中查看技能及管理存储位置。右键单击以打开 SKILL.md 或在 Finder 中显示。支持移动、链接和合并，并备份被替换的内容。
+
 快速偏好设置
 通过“显示快速偏好设置”打开的浮动面板，项目与 AiQuickPrefsPalette 相同：键盘增量与标尺单位、对齐选项、变换选项（option 点按一起切换）、拷贝/粘贴、绘图（实时绘图和编辑、刷新预览）。仅标尺单位会打开设置的“单位”更改。面板来到前面时会重新读取当前值。
 
@@ -900,6 +906,8 @@ Illustrator 설정 → 파일 처리의 백그라운드 내보내기, 백그라�
 표시: 도구 막대(고급), 상황별 작업 표시줄, 컨트롤 막대, 도움말 막대, 응용 프로그램 막대, 응용 프로그램 프레임을 Illustrator 메뉴의 체크 표시로 읽고 메뉴를 선택해 전환합니다.
 클래식 레이아웃: 도구 막대 고급, 상황별 작업 표시줄 끔, 컨트롤 막대 켬, 도움말 막대 끔, 응용 프로그램 막대 끔, 응용 프로그램 프레임 끔으로 한 번에 맞춥니다. 도구 막대 2열 표시는 스크립트로 바꿀 수 없으니 도구 막대 위쪽의 «»를 사용하세요.
 안내선 및 물리기: Illustrator에서 도큐먼트를 열면 안내선을 잠그고 글리프와 격자에 물리기를 각각 끌 수 있습니다.
+
+AI 어시스턴트 기술: 동기화 탭에서 기술 목록과 저장 위치를 관리합니다. 행을 우클릭하여 SKILL.md를 열거나 Finder에서 표시합니다. 폴더 이동, 링크 변경과 생성, 병합을 지원하며 교체할 내용을 백업합니다.
 
 빠른 환경설정
 빠른 환경설정 보기로 여는 떠 있는 팔레트이며 AiQuickPrefsPalette와 같은 항목입니다: 키보드 증감과 눈금자 단위, 정렬 옵션, 변형 옵션(option 클릭으로 함께 전환), 복사/붙여넣기, 그리기(실시간 그리기 및 편집, 미리 보기 새로 고침). 눈금자 단위만 설정의 단위를 열어 바꿉니다. 팔레트가 앞으로 올 때마다 현재 값을 다시 읽습니다.

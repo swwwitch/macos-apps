@@ -1,5 +1,9 @@
 # リリースキュー
 
+## 2026-12-07 VectorMate：SkillShelf統合
+
+- 開発Mac MacBook-Pro-14-2024-sw、ブランチ codex/vectormate-skills-20261207、基点2ac12674。ユーザー指示で工程1・2を開始。通常版2.25.0（90）。同期タブへスキル一覧・保存場所管理を統合。対象SHAは本記録を含む確定コミット。状態：自動テスト・4言語・Universalビルド・署名検証成功。実機の起動・同期画面・設定保持・再表示・終了と、実データの移動・リンク・マージは未確認。ユーザー指示でcommit・pushする。公証・配置・公開は未実施。
+
 ## 2026-11-12 VectorMate：右ボタン／中ボタンのドラッグで画面をパン
 
 - 受付：2026-11-12（JST）、元チャット：本チャット（Mac の Illustrator で右ドラッグのパン）。受付担当：開発Mac MacBook-Pro-14-2024-sw、ブランチ `codex/filesorter-screenshot-rename-20261101`、参照HEAD `c941043b0c8904f26a869112a64d1b60f7b77cf9`。実装先はユーザーの選択で VectorMate（新規アプリ・使い捨てスクリプトではなく）。

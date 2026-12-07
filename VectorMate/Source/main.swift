@@ -935,6 +935,7 @@ struct InterfacePage: View {
 /// 同期: the keyboard shortcut sets, document profiles and composite fonts kept in synced folders.
 struct CustomPage: View {
     @ObservedObject var model: Model
+    @StateObject private var skillsModel = SkillsModel()
     var body: some View {
         FeaturePage(title: L("sync.title")) {
             HStack(spacing: 8) {
@@ -971,6 +972,8 @@ struct CustomPage: View {
                 }.padding(.top, 4)
                 ResultRow(result: model.linkResults[kind])
             }
+            Divider().padding(.vertical, 8)
+            SkillsSection(model: skillsModel)
         }
     }
     private func sourceRow(text: Binding<String>, choose: @escaping () -> Void) -> some View {

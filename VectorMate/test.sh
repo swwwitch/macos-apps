@@ -11,3 +11,6 @@ xcrun swiftc -swift-version 5 -module-cache-path "$stage/cache" -framework JavaS
 "$stage/appearance-tests"
 xcrun swiftc -swift-version 5 -module-cache-path "$stage/cache" -framework AppKit -framework Carbon Source/LaunchPolicy.swift Tests/Launch/main.swift -o "$stage/launch-tests"
 "$stage/launch-tests"
+
+xcrun swiftc -swift-version 5 -module-cache-path "$stage/cache" Source/Skills/Skills.swift Source/Skills/FolderOps.swift Tests/Skills/main.swift -o "$stage/skills-tests"
+"$stage/skills-tests"
