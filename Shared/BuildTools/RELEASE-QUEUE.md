@@ -13,6 +13,11 @@
 - 受付担当：開発Mac MacBook-Pro-14-2024-sw（実機表示名：MacBook-Pro-14-2024-sw (7)）。参照ブランチ `codex/filesorter-screenshot-rename-20261101`、参照HEAD `8bafa97615cf183f5d2dc14da9664a55bef02ee8`。作業ブランチ・対象SHA・版・build・開発開始日時は未確定。
 - 開始条件：「ビルドを更新」の合図、または毎日04:00（Asia/Tokyo）のリリース処理。実装・ビルド・実機確認・配布は未実施。
 
+## 2026-11-14 MightyEdit：設定タブのフォーカス枠のずれ
+
+- 受付日：2026-11-14（JST）。元チャット：MightyEdit（本チャット、スクリーンショット添付）。状態：受付・実装待ち。担当・作業ブランチ・対象SHA・開始日時は未確定。
+- 要望：「ホットキー」タブで選択表示の右へはみ出すフォーカス枠を修正する。
+- ソース確認：`MightyEdit/Source/GlobalShortcuts.swift` が設定タブを直接生成しており、共通部品 `SettingsSection.swift` と同じ `focusRingType = .none` の指定がない。次回ビルドでB24の設定を適用し、マウス・キーボードでのタブ切り替え、フォーカス表示、再起動後の選択タブ復元を実機確認する。
 
 ## 2026-11-12 LayoutMate：新規（InDesign版VectorMate、IdBackgroundOffの写しから）
 
