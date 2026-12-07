@@ -1,0 +1,35 @@
+## Basics
+SkillShelf lists the skills saved for the Illustrator AI Assistant and moves where they are stored, for example to Dropbox. It never changes the contents of the skill files.
+- Skills are saved as one folder each in ~/Library/Preferences/Adobe Illustrator/skills. The list shows the folder names.
+- The version and description at the top of each folder’s SKILL.md appear under the name.
+- Folders without SKILL.md show “No SKILL.md”.
+- Open Skills Folder (⇧⌘O) at the bottom right opens the skills folder (or the folder its symbolic link points to) in Finder.
+- Right-click a row to open SKILL.md or show it in Finder.
+## Storage location
+Location, below the list, shows where the skills folder is now. The button next to it depends on the state (it is also in the File menu).
+- Move Folder…: when skills is a real folder. It is moved into the folder you choose, and a symbolic link to it is left in its place. Illustrator sees it as before.
+- Change…: when skills is a symbolic link. The linked skills folder is moved to the place you choose and the link is repointed.
+- Create Link…: when skills is missing or a broken link. Nothing is moved; only a link to the folder you choose is created. Use it on another Mac to use skills you already moved to Dropbox.
+- If you choose a folder named skills, that folder is used. Otherwise the skills folder inside it is used (created if missing).
+- Every action asks for confirmation first.
+## Merging
+If the destination already has a skills folder, the two are merged before the link is pointed there.
+- Skills missing in the chosen location are copied there.
+- For a skill with the same name but different contents, the side with the newer files is kept.
+- Identical skills are left as they are (.DS_Store is ignored).
+- The current skills folder is moved whole to skills-merge-backup-<time>/source next to it. Replaced skills from the other side are kept in overwritten in the same folder. Nothing is deleted.
+- When done, the counts of copied, replaced, kept (the other side was newer) and identical skills and the backup location are shown.
+## Keeping the list current
+- The list updates automatically when the contents of the skills folder change. It is also reread when you switch back to SkillShelf.
+- To reread it yourself, choose File > Reload (⌘R).
+## Settings and shortcuts
+In Settings (⌘,) > Startup & Background you can launch at login, keep running after the window closes, show the menu bar icon and set a shortcut to show the app. All are off by default and no shortcut is set. Closing the window quits; with Keep running on, reopen from the Dock or the menu bar.
+## Permissions and data
+No special permission is needed. Files are written only when you change the storage location (moving the skills folder, merging, the backup and the symbolic link). Nothing is sent anywhere (except update checks).
+## Troubleshooting
+- “The skills folder does not exist yet”: save a skill in the Illustrator AI Assistant and the folder is created. To use skills kept in Dropbox, choose Create Link….
+- “Broken link”: the linked folder was moved, or Dropbox has not synced yet. Wait for the sync, or choose the folder again with Create Link….
+- To undo a merge: source in the backup folder is the skills folder exactly as it was before the merge.
+- The list looks out of date: choose File > Reload (⌘R).
+- Quit: SkillShelf menu > Quit SkillShelf, or ⌘Q.
+- Uninstall: move the app to the Trash. Settings are in ~/Library/Preferences/jp.dtp-transit.skillshelf.plist. Your skills and the symbolic link stay as they are.
