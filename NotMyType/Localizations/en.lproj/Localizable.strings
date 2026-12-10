@@ -655,3 +655,47 @@
 "以上" = " or higher";
 
 "先頭に ^ を付けると先頭一致で検索します（例：^AH）" = "Start with ^ to match the beginning of a name (for example, ^AH)";
+
+"ほかで使用中のフォントを保持しました（%d個）" = "Kept fonts in use elsewhere (%d)";
+
+"使用中" = "In use";
+
+"比較トレイ" = "Comparison tray";
+
+"比較に追加" = "Add to comparison";
+
+"比較から外す" = "Remove from comparison";
+
+"比較をクリア" = "Clear comparison";
+
+"リストやカードから比較するフォントを追加してください。" = "Add fonts from the list or cards to compare them.";
+
+"入手元・ライセンスメモ…" = "Source and license notes…";
+
+"入手元・ライセンスメモ" = "Source and license notes";
+
+"入手元" = "Source";
+
+"購入先" = "Purchased from";
+
+"入手元URL" = "Source URL";
+
+"利用条件URL" = "License URL";
+
+"契約・規約の版" = "Terms or agreement version";
+
+"利用条件を確認した日を記録" = "Record the date you checked the terms";
+
+"確認日" = "Checked date";
+
+"未確認" = "Unverified";
+
+"用途別の条件・メモ" = "Usage conditions and notes";
+
+"記録は利用許諾を保証しません。未確認の条件は配布元で確認してください。" = "These records do not guarantee permission. Check unverified conditions with the supplier.";
+
+"CSVレポートを書き出す…" = "Export CSV report…";
+
+"CSVを書き出しました" = "CSV exported";
+
+"CSVを書き出せませんでした" = "Could not export CSV";

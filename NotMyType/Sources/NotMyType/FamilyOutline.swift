@@ -188,6 +188,13 @@ struct FamilyOutline: NSViewRepresentable, Equatable {
             }
             toggle.isEnabled = !targets.isEmpty && !store.isBusy
             menu.addItem(.separator())
+            add(menu, L("比較に追加")) { $0.addToComparison(files) }
+            if files.contains(where: { store.comparisonIDs.contains($0.id) }) {
+                add(menu, L("比較から外す")) { $0.removeFromComparison(files) }
+            }
+            let usage = add(menu, L("入手元・ライセンスメモ…")) { $0.editingUsageNote = files.first }
+            usage.isEnabled = files.count == 1
+            menu.addItem(.separator())
             let families = store.data.families(of: files)
             let favoriteCount = families.filter { store.isFavorite($0) }.count
             let favorite = add(menu, L("お気に入り")) { $0.toggleFavorite(families) }

@@ -136,6 +136,35 @@ final class LibraryStore: ObservableObject {
     // 絞り込みの書体数と選択肢の数は、サイドバーで選んだ範囲で数えるので一緒に捨てる
     @Published var sidebar: SidebarItem = .all { didSet { guard sidebar != oldValue else { return }; shownCache = nil; faceCountCache = nil; filterCache = nil; listVersion += 1 } }
     @Published var selection = Set<String>()
+    @Published var comparisonIDs: [UUID] = []
+    @Published var showingComparison = false
+    @Published var editingUsageNote: FontFile?
+
+    var comparisonFiles: [FontFile] { files(withIDs: comparisonIDs) }
+    func addToComparison(_ files: [FontFile]) {
+        let known = Set(comparisonIDs)
+        comparisonIDs += files.map(\.id).filter { !known.contains($0) }
+    }
+    func removeFromComparison(_ files: [FontFile]) {
+        let ids = Set(files.map(\.id))
+        comparisonIDs.removeAll { ids.contains($0) }
+    }
+    func saveUsageNote(_ note: FontUsageNote, for id: UUID) {
+        guard data.files.contains(where: { $0.id == id }) else { return }
+        data.usageNotes[id.uuidString] = note
+        save()
+    }
+    func exportFontReport(_ files: [FontFile], name: String, missing: [String] = []) {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.commaSeparatedText]
+        panel.nameFieldStringValue = name + ".csv"
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            try FontReport.csv(files: files, notes: data.usageNotes, missing: missing).write(to: url, atomically: true, encoding: .utf8)
+            status = L("CSVを書き出しました")
+        } catch { message = (L("CSVを書き出せませんでした"), error.localizedDescription) }
+    }
+
     /// Explicit sidebar navigation; keep search only for Option-click.
     func selectSidebar(_ item: SidebarItem, keepingSearch: Bool? = nil) {
         guard sidebar != item else { return }
@@ -550,7 +579,7 @@ final class LibraryStore: ObservableObject {
     func files(for ids: Set<String>) -> [FontFile] {
         var result: [FontFile] = []
         var seen = Set<UUID>()
-        for family in shownFamilies {
+        for family in (showingComparison ? data.families(of: comparisonFiles) : shownFamilies) {
             let whole = ids.contains(family.id)
             for file in family.files where (whole || ids.contains(FamilyNode.fileID(file))) && seen.insert(file.id).inserted {
                 result.append(file)
@@ -707,12 +736,39 @@ final class LibraryStore: ObservableObject {
         refreshStates()
     }
 
+    @Published private(set) var activationOwnership = ActivationOwnership.load()
+
+    func setGroupActive(_ id: UUID, _ on: Bool) {
+        setActive(setFiles(id), on, owner: "set:" + id.uuidString)
+    }
+    func groupInUse(_ id: UUID, project: Bool = false) -> Bool {
+        !(activationOwnership.groups[(project ? "project:" : "set:") + id.uuidString] ?? []).isEmpty
+    }
+    private func reconcileOwnership() {
+        var membership = Dictionary(uniqueKeysWithValues: data.sets.map { ("set:" + $0.id.uuidString, Set($0.files)) })
+        for project in data.projects { membership["project:" + project.id.uuidString] = Set(project.files) }
+        activationOwnership.reconcile(membership)
+    }
+
     // MARK: アクティブ
 
-    func setActive(_ files: [FontFile], _ on: Bool) {
+    func setActive(_ files: [FontFile], _ on: Bool, owner: String? = nil) {
         // アクティブにするときは、同じ PostScript 名の重複を優先のファイルだけにする（2つ目は「同じ名前のフォントがすでに使われています」で失敗していた）
-        let files = on ? preferredAmongDuplicates(files) : files
-        guard !files.isEmpty, !isBusy else { return }
+        guard !isBusy else { return }
+        reconcileOwnership()
+        let requested = on ? preferredAmongDuplicates(files) : files
+        let alreadyActive = Set(requested.filter { isActive($0) }.map(\.id))
+        let protected = !on ? owner.map { activationOwnership.protectedIDs(excluding: $0) } ?? [] : []
+        let kept = Set(requested.map(\.id)).intersection(protected)
+        let files = requested.filter { !kept.contains($0.id) }
+        if !kept.isEmpty {
+            activationOwnership.released(kept, owner: owner)
+            activationOwnership.save()
+        }
+        guard !files.isEmpty else {
+            if !kept.isEmpty { status = L("ほかで使用中のフォントを保持しました（%d個）", kept.count) }
+            return
+        }
         isBusy = true
         fontMutationInProgress = true
         fontMutationGeneration += 1
@@ -790,8 +846,13 @@ final class LibraryStore: ObservableObject {
             }
             data = updated
         }
+        let successful = Set(stamped.keys)
+        if on { activationOwnership.activated(successful, owner: owner, alreadyActive: alreadyActive) }
+        else { activationOwnership.released(successful, owner: owner) }
+        activationOwnership.save()
         save()
         status = on ? L("%d個のファイルをアクティブにしました", changed) : L("%d個のファイルを解除しました", changed)
+        if !kept.isEmpty { status += " / " + L("ほかで使用中のフォントを保持しました（%d個）", kept.count) }
         if !failures.isEmpty {
             status += L("、失敗 %d", failures.count)
             let title = on ? L("アクティブにできなかったファイルがあります") : L("解除できなかったファイルがあります")
@@ -847,6 +908,7 @@ final class LibraryStore: ObservableObject {
         var changed = 0
         var updated = data
         updated.active.subtract(releasedIDs)
+        activationOwnership.released(releasedIDs, owner: nil)
         for (file, path) in conflicts where released.contains(path) {
             if let error = FontActivation.activate(file) {
                 failures.append("\(file.fileName) — \(error)")
@@ -858,10 +920,12 @@ final class LibraryStore: ObservableObject {
                 continue
             }
             updated.active.insert(file.id)
+            activationOwnership.activated([file.id], owner: nil, alreadyActive: [])
             if let index = updated.files.firstIndex(where: { $0.id == file.id }) { updated.files[index].activatedAt = Date() }
             changed += 1
         }
         data = updated
+        activationOwnership.save()
         save()
         refreshStates()
         status = L("%d個のファイルを強制的にアクティブにしました", changed) + (failures.isEmpty ? "" : L("、失敗 %d", failures.count))
@@ -1756,7 +1820,9 @@ final class LibraryStore: ObservableObject {
     /// プロジェクトのフォントをアクティブにする。ほかのフォントは解除しない（ユーザー指定）。
     /// 1つでも失敗したら、この操作でアクティブにしたものを解除して元に戻す。同じ名前のフォントが別の場所で使われているものは、使える状態とみなして飛ばす
     func activateProject(_ id: UUID) {
-        guard let project = project(id) else { return }
+        guard !isBusy, let project = project(id) else { return }
+        reconcileOwnership()
+        let alreadyActive = Set(projectFiles(id).filter { isActive($0) }.map(\.id))
         let targets = preferredAmongDuplicates(projectFiles(id)).filter {
             !Self.isLocked($0) && FileManager.default.fileExists(atPath: $0.path) && states[$0.id] != .active
         }
@@ -1792,12 +1858,14 @@ final class LibraryStore: ObservableObject {
         data = updated
         save()
         refreshStates()
+        activationOwnership.activated(ids.union(alreadyActive), owner: "project:" + id.uuidString, alreadyActive: alreadyActive)
+        activationOwnership.save()
         status = L("プロジェクト「%@」をアクティブにしました（%d個）", project.name, done.count)
         if !project.missing.isEmpty { status += L("、ライブラリに無いフォント %d", project.missing.count) }
     }
 
     func deactivateProject(_ id: UUID) {
-        setActive(projectFiles(id).filter { !Self.isLocked($0) }, false)
+        setActive(projectFiles(id).filter { !Self.isLocked($0) }, false, owner: "project:" + id.uuidString)
     }
 
     func deleteProject(_ id: UUID) {

@@ -6,6 +6,8 @@ for app,mod in [('NotMyType','NotMyType'),('NotMyType Lite','NotMyTypeLite')]:
  def method(name):
   a=s.index('    func '+name+'(');b=s.index('\n    ///',a);return s[a:b]
  operation=method('setActive');notification=method('scheduleFontsChanged')
+ ownership=(root/'NotMyType/Sources/NotMyType/ActivationOwnership.swift').read_text()
+ ownership=ownership[:ownership.index('    func save()')] + '    func save() {}\n}\n'
  harness=r'''import Foundation
 import CoreText
 func L(_ s: String, _ args: CVarArg...) -> String { s }
@@ -36,6 +38,9 @@ enum FontActivation {
 }
 @MainActor final class LibraryStore {
  static let shared = LibraryStore()
+ var activationOwnership = ActivationOwnership()
+ func reconcileOwnership() {}
+ func isActive(_ file: FontFile) -> Bool { data.active.contains(file.id) }
  var writes = 0
  var data = LibraryData(files:[],active:[]) { didSet { writes += 1 } }
  var isBusy = false;var fontMutationInProgress = false;var fontMutationGeneration = 0;var fontRefreshPending = false
@@ -73,12 +78,33 @@ enum FontActivation {
   store.data=LibraryData(files:activation,active:[]);store.setActive(activation,true)
   while store.isBusy { try await Task.sleep(for:.milliseconds(1)) }
   precondition(store.data.active == [activation[0].id])
+  store.activationOwnership = ActivationOwnership()
+  let a=FontFile(id:UUID(),fileName:"a",installed:false)
+  let shared=FontFile(id:UUID(),fileName:"shared",installed:false)
+  store.data=LibraryData(files:[a,shared],active:[])
+  store.setActive([a,shared],true,owner:"A")
+  while store.isBusy { try await Task.sleep(for:.milliseconds(1)) }
+  store.setActive([shared],true,owner:"B")
+  while store.isBusy { try await Task.sleep(for:.milliseconds(1)) }
+  store.setActive([a,shared],false,owner:"A")
+  while store.isBusy { try await Task.sleep(for:.milliseconds(1)) }
+  precondition(store.data.active == [shared.id])
+  precondition(store.activationOwnership.groups["A"] == nil)
+  store.setActive([shared],false,owner:"B")
+  while store.isBusy { try await Task.sleep(for:.milliseconds(1)) }
+  precondition(store.data.active.isEmpty)
+  precondition(store.activationOwnership.groups["B"] == nil)
+  print("PASS real setActive routing: shared font remains until final owner releases")
   print("PASS 2436 targets: 39 batch calls, 1 data update, 1 refresh/scan; partial failure, locked, scope separation, activation conflict")
  }
 }
 '''
+ if app != 'NotMyType':
+  start=harness.index('  store.activationOwnership = ActivationOwnership()')
+  end=harness.index('  print("PASS 2436 targets:',start)
+  harness=harness[:start]+harness[end:]
  harness=harness.replace('\\\\.','\\.')
  with tempfile.TemporaryDirectory() as d:
-  p=Path(d)/'Test.swift';p.write_text(harness)
+  p=Path(d)/'Test.swift';p.write_text(ownership + '\n' + harness)
   subprocess.run(['swiftc','-parse-as-library',str(p),'-o',d+'/test'],check=True)
   subprocess.run([d+'/test'],check=True)

@@ -80,6 +80,7 @@ struct ContentView: View {
         } message: {
             Text(store.message?.body ?? "")
         }
+        .sheet(item: $store.editingUsageNote) { file in FontUsageNoteView(file: file) }
         .onAppear { store.refreshStates() }
     }
 
@@ -337,6 +338,7 @@ private struct SidebarView: View {
                                 Button(L("プロジェクトをアクティブにする")) { store.activateProject(project.id) }
                                 Button(L("プロジェクトを解除")) { store.deactivateProject(project.id) }
                                 Divider()
+                                Button(L("CSVレポートを書き出す…")) { store.exportFontReport(store.projectFiles(project.id), name: project.name, missing: project.missing) }
                                 Button(L("読み直す")) { store.rebuildProject(project.id) }
                                 Button(L("プロジェクトを削除…")) { store.deleteProject(project.id) }
                             }
@@ -351,9 +353,10 @@ private struct SidebarView: View {
                     ForEach(store.data.sets) { set in
                         setRow(set)
                             .contextMenu {
-                                Button(L("セットをアクティブにする")) { store.setActive(store.setFiles(set.id), true) }
-                                Button(L("セットを解除")) { store.setActive(store.setFiles(set.id), false) }
+                                Button(L("セットをアクティブにする")) { store.setGroupActive(set.id, true) }
+                                Button(L("セットを解除")) { store.setGroupActive(set.id, false) }
                                 Divider()
+                                Button(L("CSVレポートを書き出す…")) { store.exportFontReport(store.setFiles(set.id), name: set.name) }
                                 Button(L("名前を変更…")) { store.renameSet(set.id) }
                                 Button(L("セットを削除…")) { store.deleteSet(set.id) }
                             }
@@ -367,16 +370,17 @@ private struct SidebarView: View {
     /// プロジェクトの行。チェックボックスでまとめてアクティブ（失敗したら元に戻す）・解除。見つからないフォントがあれば印を出す
     private func projectRow(_ project: FontProject) -> some View {
         let state = store.projectState(project.id)
+        let inUse = store.groupInUse(project.id, project: true)
         return HStack(spacing: 6) {
             Button {
-                if state == true { store.deactivateProject(project.id) } else { store.activateProject(project.id) }
+                if inUse && state != false { store.deactivateProject(project.id) } else { store.activateProject(project.id) }
             } label: {
-                Image(systemName: state == true ? "checkmark.square.fill" : state == nil ? "minus.square.fill" : "square")
+                Image(systemName: inUse && state == true ? "checkmark.square.fill" : (inUse || state != false) ? "minus.square.fill" : "square")
                     .foregroundStyle(state == false ? Color.secondary : Color.accentColor)
             }
             .buttonStyle(.borderless)
-            .help(state == true ? L("プロジェクトを解除") : L("プロジェクトをアクティブにする"))
-            .accessibilityLabel(state == true ? L("プロジェクトを解除") : L("プロジェクトをアクティブにする"))
+            .help(inUse && state != false ? L("プロジェクトを解除") : L("プロジェクトをアクティブにする"))
+            .accessibilityLabel(inUse && state != false ? L("プロジェクトを解除") : L("プロジェクトをアクティブにする"))
             HStack(spacing: 6) {
                 Label(project.name, systemImage: "doc.text").lineLimit(1)
                 Spacer()
@@ -401,17 +405,19 @@ private struct SidebarView: View {
 
     private func setRow(_ set: FontSet) -> some View {
         let state = store.setState(set.id)
+        let inUse = store.groupInUse(set.id)
         return HStack(spacing: 6) {
             Button {
-                store.setActive(store.setFiles(set.id), state != true)
+                store.setGroupActive(set.id, !(inUse && state != false))
             } label: {
-                Image(systemName: state == true ? "checkmark.square.fill" : state == nil ? "minus.square.fill" : "square")
+                Image(systemName: inUse && state == true ? "checkmark.square.fill" : (inUse || state != false) ? "minus.square.fill" : "square")
                     .foregroundStyle(state == false ? Color.secondary : Color.accentColor)
             }
             .buttonStyle(.borderless)
-            .help(state == true ? L("セットを解除") : L("セットをアクティブにする"))
-            .accessibilityLabel(state == true ? L("セットを解除") : L("セットをアクティブにする"))
+            .help(inUse && state != false ? L("セットを解除") : L("セットをアクティブにする"))
+            .accessibilityLabel(inUse && state != false ? L("セットを解除") : L("セットをアクティブにする"))
             Label(set.name, systemImage: "folder").lineLimit(1)
+            if store.groupInUse(set.id) { Text(L("使用中")).font(.caption2).foregroundStyle(.secondary) }
             Spacer()
             Text("\(store.count(.set(set.id)))").font(.caption).foregroundStyle(.secondary).monospacedDigit()
         }
@@ -520,7 +526,7 @@ private struct FamilyListView: View {
     @State private var ratingFilter = -1
 
     var body: some View {
-        let families = store.shownFamilies
+        let families = store.showingComparison ? store.data.families(of: store.comparisonFiles) : store.shownFamilies
         VStack(spacing: 0) {
             HStack {
                 Picker(L("表示"), selection: $cards) {
@@ -529,14 +535,31 @@ private struct FamilyListView: View {
                 }.pickerStyle(.segmented).frame(width: 190)
                 Spacer()
             }.padding(8)
-            if cards {
+            HStack {
+                Toggle(L("比較トレイ") + " (\(store.comparisonFiles.count))", isOn: $store.showingComparison)
+                    .toggleStyle(.button)
+                Spacer(minLength: 0)
+            }.padding(.horizontal, 8).padding(.bottom, 8)
+            HStack {
+                Button(L("比較に追加")) { store.addToComparison(store.selectedFiles) }
+                    .disabled(store.selectedFiles.isEmpty)
+                if store.showingComparison {
+                    Button(L("比較から外す")) { store.removeFromComparison(store.selectedFiles) }
+                        .disabled(store.selectedFiles.isEmpty)
+                    Button(L("比較をクリア")) { store.comparisonIDs.removeAll() }
+                        .disabled(store.comparisonIDs.isEmpty)
+                }
+                Spacer(minLength: 0)
+            }.padding(.horizontal, 8).padding(.bottom, 8)
+            if cards || store.showingComparison {
                 VStack(spacing: 8) {
-                    Picker(L("レーティング"), selection: $ratingFilter) {
+                    if !store.showingComparison { Picker(L("レーティング"), selection: $ratingFilter) {
                         Text(L("すべて")).tag(-1)
                         Text(L("未評価")).tag(0)
                         ForEach(1...5, id: \.self) { value in
                             Text(String(repeating: "★", count: value) + String(repeating: "☆", count: 5 - value) + L("以上")).tag(value)
                         }
+                    }
                     }
                     TextField(L("比較するサンプルテキスト"), text: $cardSample)
                         .textFieldStyle(.roundedBorder)
@@ -602,9 +625,12 @@ private struct FamilyListView: View {
             if store.sidebar == .duplicates { DuplicatesBar() }
             Divider()
             if families.isEmpty {
-                emptyView
-            } else if cards {
-                FontCardsView(families: families, sample: cardSample, size: cardSize, cardScale: cardScale, ratingFilter: ratingFilter)
+                if store.showingComparison {
+                    Text(L("リストやカードから比較するフォントを追加してください。"))
+                        .foregroundStyle(.secondary).padding().frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else { emptyView }
+            } else if cards || store.showingComparison {
+                FontCardsView(families: families, sample: cardSample, size: cardSize, cardScale: cardScale, ratingFilter: store.showingComparison ? -1 : ratingFilter)
             } else {
                 FamilyOutline(nodes: store.shownNodes, version: store.listVersion, selection: store.selection)
                 .equatable()

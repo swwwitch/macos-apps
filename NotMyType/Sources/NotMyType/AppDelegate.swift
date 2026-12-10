@@ -128,11 +128,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         header.isEnabled = false
         return [header] + store.data.projects.map { project in
             let state = store.projectState(project.id)
+            let inUse = store.groupInUse(project.id, project: true)
             let item = ClosureMenuItem(title: project.name) {
-                if state == true { store.deactivateProject(project.id) } else { store.activateProject(project.id) }
+                if inUse && state != false { store.deactivateProject(project.id) } else { store.activateProject(project.id) }
             }
-            item.state = state == true ? .on : state == nil ? .mixed : .off
-            item.toolTip = state == true ? L("プロジェクトを解除") : L("プロジェクトをアクティブにする")
+            item.state = inUse && state == true ? .on : (inUse || state != false) ? .mixed : .off
+            item.toolTip = inUse && state != false ? L("プロジェクトを解除") : L("プロジェクトをアクティブにする")
             return item
         }
     }

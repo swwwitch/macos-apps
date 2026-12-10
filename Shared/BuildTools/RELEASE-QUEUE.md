@@ -1758,3 +1758,13 @@ SHA-256: 7a3b23dbf14d5ab933736f602285f58831605d5b482430f4d2991fe9227086fa
 - 成功：ソース59aec266a50e9c531b35d9a03ac27b59c488aeb8をorigin/mainへpush。git ls-remoteで同SHAを照合。通常1.68.0（113）／Lite1.13.0（32）。確定ソースとビルド時manifestのソースhash一致。
 - https://github.com/swwwitch/macos-apps/commit/59aec266a50e9c531b35d9a03ac27b59c488aeb8
 - 本追記は確定後の記録のみ。公証・配布・公開とBUILD-NOTESの実機残確認は未完了。
+
+## 2026-12-10 NotMyType・Lite：比較・使用中フォント保護の実装開始
+- ユーザー指定：自由タグ・背景画像比較を除く4項目を実装。比較トレイ、入手元/ライセンスメモ、セット/プロジェクトCSVは通常版。共通フォント保護は両版（プロジェクトは通常版）。
+- 担当：開発Mac MacBook-Pro-14-2024-sw-2.local、このチャット 01a17147-6826-7911-8e42-cc45a77f2daf。開始日：2026-12-10 JST。
+- ブランチ：codex/notmytype-comparison-20261210。基点：d848afe925aa6c1e7e522c886c6690a7d2da531b。専用worktree .local/notmytype-performance-20261205 を継続利用（開始時clean）。ルートの無関係差分は保持。
+- 状態：実装中。版/build未割当。配置・公証・公開は対象外。前項の候補保留を今回の4項目について解除。
+
+- 2026-12-10T10:41:44+09:00 開発結果：4項目のソース実装・自動検証成功。通常版12件／Lite11件、実setActiveのモック検証、検索・サイドバー回帰、日英ローカライズ成功。根拠：.local/notmytype-performance-20261205/NotMyType/Tests/FEATURE-NOTES-20261210.md と FEATURE-RESULTS-20261210.txt。未コミット、版/build未割当、検証用.app作成・配置・実機UI確認・公証・公開未実施。自由タグ・画像背景比較は実装しない。
+
+- 2026-12-10 対象訂正（ユーザー明示）：今日の4機能はすべて通常版のみ。Liteの今回の変更を撤回。通常版の対象差分だけをcommitしてmainへpushする。版/build・配布状況は変更しない。

@@ -265,3 +265,14 @@ In search, AH matches anywhere and ^AH matches the start of a name, ignoring cas
 Default shortcuts: Activate Command-Shift-A; Deactivate Command-Shift-D. Saved custom shortcuts and unassigned actions are preserved.
 
 - Search runs in the background after a brief typing pause (about 0.1 seconds). New input cancels the previous search; clearing the field removes the search filter immediately.
+
+## Protecting fonts shared by sets
+A checkmark beside a set means this app is using the set. A dash means only some fonts are active, or the set has not been marked in use. If fonts become inactive externally, activate the set again. Start using it with the checkbox or Activate Set in its context menu.
+Deactivating a set keeps fonts required by other sets in use, and fonts that were active before the set was started. Explicitly deactivating individual fonts overrides this protection. Failed operations can be retried.
+Usage records survive restart on this Mac in this edition; they are not synced with the library. The app does not infer other applications' intentions. Deleting a set or changing membership does not deactivate fonts.
+Projects use the same protection mechanism.
+
+## Comparison tray, usage notes and CSV
+Choose Add to comparison in the list or cards, then open Comparison tray to compare the candidates with shared sample text, font size and card size. Candidates remain when changing search or category. Remove individual candidates or clear the tray; quitting the app clears it.
+Select one font file and choose Source and license notes in its context menu to record the supplier, purchase source, URLs, terms version, check date and usage conditions. Unverified conditions remain unverified. Notes do not guarantee permission and are not combined merely because fonts have the same name.
+Right-click a set or project and choose Export CSV report. The report includes font names, PostScript names, revisions, paths, usage notes and review status. Fonts missing from a project are included as unverified rows. The CSV is not a license certificate.

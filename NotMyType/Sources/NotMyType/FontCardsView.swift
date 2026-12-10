@@ -160,6 +160,13 @@ struct FontCardsView: View {
         Button(deactivate ? L("非アクティブにする") : L("アクティブにする")) { store.setActive(editable, !deactivate) }
             .disabled(editable.isEmpty || store.isBusy)
         Divider()
+        Button(L("比較に追加")) { store.addToComparison(files) }
+        if files.contains(where: { store.comparisonIDs.contains($0.id) }) {
+            Button(L("比較から外す")) { store.removeFromComparison(files) }
+        }
+        Button(L("入手元・ライセンスメモ…")) { store.editingUsageNote = files.first }
+            .disabled(files.count != 1)
+        Divider()
         let families = store.data.families(of: files)
         Toggle(L("お気に入り"), isOn: Binding(get: { families.allSatisfy { store.isFavorite($0) } }, set: { _ in store.toggleFavorite(families) }))
         Menu(L("セットに追加")) {
