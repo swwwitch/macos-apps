@@ -1,34 +1,29 @@
-## nmt-feature-final.log
+最終対象：通常版のみ。Liteは未変更の既存一括処理回帰のみ確認。
+
+## nmt-pro-only-tests.log
 Building for debugging...
-[2 / 5] NotMyType-product
-[3 / 6] NotMyType-product
-[5 / 9] NotMyType
-[6 / 10] NotMyType
-[11 / 15] NotMyType-product
-[13 / 16] NotMyType-product
-[17 / 20] NotMyType
-[20 / 21] PerformanceTests-product
-Build complete! (9.55秒)
-Test Suite 'All tests' started at 2026-12-10 10:41:04.426.
-Test Suite 'PerformanceTests.xctest' started at 2026-12-10 10:41:04.427.
-Test Suite 'ComparisonTests' started at 2026-12-10 10:41:04.427.
+[1 / 4]
+Build complete! (2.06秒)
+Test Suite 'All tests' started at 2026-12-10 13:19:51.088.
+Test Suite 'PerformanceTests.xctest' started at 2026-12-10 13:19:51.089.
+Test Suite 'ComparisonTests' started at 2026-12-10 13:19:51.089.
 Test Case '-[PerformanceTests.ComparisonTests testCSVQuotesNewlinesFormulaAndUnknown]' started.
-Test Case '-[PerformanceTests.ComparisonTests testCSVQuotesNewlinesFormulaAndUnknown]' passed (0.001 seconds).
+Test Case '-[PerformanceTests.ComparisonTests testCSVQuotesNewlinesFormulaAndUnknown]' passed (0.002 seconds).
 Test Case '-[PerformanceTests.ComparisonTests testFailureRetryExplicitOverrideAndMembershipRemoval]' started.
 Test Case '-[PerformanceTests.ComparisonTests testFailureRetryExplicitOverrideAndMembershipRemoval]' passed (0.000 seconds).
 Test Case '-[PerformanceTests.ComparisonTests testLegacyAndNoteRoundTripAndMergeByPathOnly]' started.
-Test Case '-[PerformanceTests.ComparisonTests testLegacyAndNoteRoundTripAndMergeByPathOnly]' passed (0.001 seconds).
+Test Case '-[PerformanceTests.ComparisonTests testLegacyAndNoteRoundTripAndMergeByPathOnly]' passed (0.003 seconds).
 Test Case '-[PerformanceTests.ComparisonTests testSharedSetsAndManualOwnership]' started.
 Test Case '-[PerformanceTests.ComparisonTests testSharedSetsAndManualOwnership]' passed (0.000 seconds).
-Test Suite 'ComparisonTests' passed at 2026-12-10 10:41:04.430.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
-Test Suite 'PerformanceTests' started at 2026-12-10 10:41:04.430.
+Test Suite 'ComparisonTests' passed at 2026-12-10 13:19:51.095.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'PerformanceTests' started at 2026-12-10 13:19:51.095.
 Test Case '-[PerformanceTests.PerformanceTests testCanceledSearchDoesNotPoisonNextIndex]' started.
-Test Case '-[PerformanceTests.PerformanceTests testCanceledSearchDoesNotPoisonNextIndex]' passed (0.354 seconds).
+Test Case '-[PerformanceTests.PerformanceTests testCanceledSearchDoesNotPoisonNextIndex]' passed (0.365 seconds).
 Test Case '-[PerformanceTests.PerformanceTests testEncodingMatchesExistingFormatAcrossEdits]' started.
-Test Case '-[PerformanceTests.PerformanceTests testEncodingMatchesExistingFormatAcrossEdits]' passed (0.001 seconds).
+Test Case '-[PerformanceTests.PerformanceTests testEncodingMatchesExistingFormatAcrossEdits]' passed (0.002 seconds).
 Test Case '-[PerformanceTests.PerformanceTests testLargeCatalogDeltaLookupCount]' started.
-Test Case '-[PerformanceTests.PerformanceTests testLargeCatalogDeltaLookupCount]' passed (0.187 seconds).
+Test Case '-[PerformanceTests.PerformanceTests testLargeCatalogDeltaLookupCount]' passed (0.183 seconds).
 Test Case '-[PerformanceTests.PerformanceTests testMissingRestoredRemovedAndChangedFiles]' started.
 Test Case '-[PerformanceTests.PerformanceTests testMissingRestoredRemovedAndChangedFiles]' passed (0.000 seconds).
 Test Case '-[PerformanceTests.PerformanceTests testRegistrationDeltaAlsoChecksDuplicates]' started.
@@ -38,93 +33,22 @@ Test Case '-[PerformanceTests.PerformanceTests testSearchNamesPrefixAndRebuild]'
 Test Case '-[PerformanceTests.PerformanceTests testUnknownAndSamePathExternalChangesForceReconciliation]' started.
 Test Case '-[PerformanceTests.PerformanceTests testUnknownAndSamePathExternalChangesForceReconciliation]' passed (0.000 seconds).
 Test Case '-[PerformanceTests.PerformanceTests testWarmEncodingBenchmarkAndRoundTrip]' started.
-Test Case '-[PerformanceTests.PerformanceTests testWarmEncodingBenchmarkAndRoundTrip]' passed (0.118 seconds).
-Test Suite 'PerformanceTests' passed at 2026-12-10 10:41:05.091.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.661 (0.662) seconds
-Test Suite 'PerformanceTests.xctest' passed at 2026-12-10 10:41:05.091.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 0.663 (0.664) seconds
-Test Suite 'All tests' passed at 2026-12-10 10:41:05.091.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 0.663 (0.665) seconds
+Test Case '-[PerformanceTests.PerformanceTests testWarmEncodingBenchmarkAndRoundTrip]' passed (0.120 seconds).
+Test Suite 'PerformanceTests' passed at 2026-12-10 13:19:51.766.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.671 (0.671) seconds
+Test Suite 'PerformanceTests.xctest' passed at 2026-12-10 13:19:51.766.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.676 (0.677) seconds
+Test Suite 'All tests' passed at 2026-12-10 13:19:51.766.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.676 (0.678) seconds
 PASS 38,000 files: one known registration delta requires 1 resolver call
-10,000 files encoding only: previous=0.043197035789489746s cached=0.00013196468353271484s bytes=3234871/2004720
+10,000 files encoding only: previous=0.0450059175491333s cached=0.0001291036605834961s bytes=3234858/2004707
 􀟈  Test run started.
 􀄵  Testing Library Version: 2403
 􀄵  Target Platform: arm64e-apple-macos14.0
 􁁛  Test run with 0 tests in 0 suites passed after 0.001 seconds.
 
 
-## nmt-lite-feature-final.log
-Building for debugging...
-[2 / 5] NotMyTypeLite-product
-[3 / 6] NotMyTypeLite-product
-[5 / 9] NotMyTypeLite
-[6 / 10] NotMyTypeLite
-[10 / 15] NotMyTypeLite-product
-[12 / 16] NotMyTypeLite-product
-[15 / 19] NotMyTypeLite
-[18 / 19] PerformanceTests-product
-Build complete! (7.42秒)
-Test Suite 'All tests' started at 2026-12-10 10:41:05.096.
-Test Suite 'PerformanceTests.xctest' started at 2026-12-10 10:41:05.097.
-Test Suite 'ComparisonTests' started at 2026-12-10 10:41:05.097.
-Test Case '-[PerformanceTests.ComparisonTests testFailureRetryExplicitOverrideAndMembershipRemoval]' started.
-Test Case '-[PerformanceTests.ComparisonTests testFailureRetryExplicitOverrideAndMembershipRemoval]' passed (0.000 seconds).
-Test Case '-[PerformanceTests.ComparisonTests testLegacyAndNoteRoundTripAndMergeByPathOnly]' started.
-Test Case '-[PerformanceTests.ComparisonTests testLegacyAndNoteRoundTripAndMergeByPathOnly]' passed (0.001 seconds).
-Test Case '-[PerformanceTests.ComparisonTests testSharedSetsAndManualOwnership]' started.
-Test Case '-[PerformanceTests.ComparisonTests testSharedSetsAndManualOwnership]' passed (0.000 seconds).
-Test Suite 'ComparisonTests' passed at 2026-12-10 10:41:05.099.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-Test Suite 'PerformanceTests' started at 2026-12-10 10:41:05.099.
-Test Case '-[PerformanceTests.PerformanceTests testCanceledSearchDoesNotPoisonNextIndex]' started.
-Test Case '-[PerformanceTests.PerformanceTests testCanceledSearchDoesNotPoisonNextIndex]' passed (0.336 seconds).
-Test Case '-[PerformanceTests.PerformanceTests testEncodingMatchesExistingFormatAcrossEdits]' started.
-Test Case '-[PerformanceTests.PerformanceTests testEncodingMatchesExistingFormatAcrossEdits]' passed (0.001 seconds).
-Test Case '-[PerformanceTests.PerformanceTests testLargeCatalogDeltaLookupCount]' started.
-Test Case '-[PerformanceTests.PerformanceTests testLargeCatalogDeltaLookupCount]' passed (0.166 seconds).
-Test Case '-[PerformanceTests.PerformanceTests testMissingRestoredRemovedAndChangedFiles]' started.
-Test Case '-[PerformanceTests.PerformanceTests testMissingRestoredRemovedAndChangedFiles]' passed (0.000 seconds).
-Test Case '-[PerformanceTests.PerformanceTests testRegistrationDeltaAlsoChecksDuplicates]' started.
-Test Case '-[PerformanceTests.PerformanceTests testRegistrationDeltaAlsoChecksDuplicates]' passed (0.000 seconds).
-Test Case '-[PerformanceTests.PerformanceTests testSearchNamesPrefixAndRebuild]' started.
-Test Case '-[PerformanceTests.PerformanceTests testSearchNamesPrefixAndRebuild]' passed (0.000 seconds).
-Test Case '-[PerformanceTests.PerformanceTests testUnknownAndSamePathExternalChangesForceReconciliation]' started.
-Test Case '-[PerformanceTests.PerformanceTests testUnknownAndSamePathExternalChangesForceReconciliation]' passed (0.000 seconds).
-Test Case '-[PerformanceTests.PerformanceTests testWarmEncodingBenchmarkAndRoundTrip]' started.
-Test Case '-[PerformanceTests.PerformanceTests testWarmEncodingBenchmarkAndRoundTrip]' passed (0.119 seconds).
-Test Suite 'PerformanceTests' passed at 2026-12-10 10:41:05.722.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.623 (0.623) seconds
-Test Suite 'PerformanceTests.xctest' passed at 2026-12-10 10:41:05.722.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 0.624 (0.625) seconds
-Test Suite 'All tests' passed at 2026-12-10 10:41:05.722.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 0.624 (0.626) seconds
-PASS 38,000 files: one known registration delta requires 1 resolver call
-10,000 files encoding only: previous=0.044338107109069824s cached=0.00011992454528808594s bytes=3234849/2004707
-􀟈  Test run started.
-􀄵  Testing Library Version: 2403
-􀄵  Target Platform: arm64e-apple-macos14.0
-􁁛  Test run with 0 tests in 0 suites passed after 0.001 seconds.
-
-
-## nmt-bulk-regression.log
+## nmt-pro-only-regression.log
 PASS real setActive routing: shared font remains until final owner releases
 PASS 2436 targets: 39 batch calls, 1 data update, 1 refresh/scan; partial failure, locked, scope separation, activation conflict
-PASS real setActive routing: shared font remains until final owner releases
 PASS 2436 targets: 39 batch calls, 1 data update, 1 refresh/scan; partial failure, locked, scope separation, activation conflict
-
-
-## nmt-prefix.log
-PASS actual search index: multi-face, localized name, metadata and prefix
-PASS actual search index: multi-face, localized name, metadata and prefix
-
-
-## nmt-sidebar.log
-NotMyType
-PASS same category: 1000 selections, 0 invalidations; selection/search preserved; Option and normal navigation correct
-NotMyType Lite
-PASS same category: 1000 selections, 0 invalidations; selection/search preserved; Option and normal navigation correct
-
-
-## nmt-search.log
-PASS latest search only; canceled late results cannot replace newer query or cleared filter
-PASS latest search only; canceled late results cannot replace newer query or cleared filter
