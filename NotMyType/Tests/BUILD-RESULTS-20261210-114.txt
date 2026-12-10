@@ -1,0 +1,49 @@
+Building for debugging...
+[1 / 4]
+Build complete! (1.62秒)
+Test Suite 'All tests' started at 2026-12-10 13:35:35.615.
+Test Suite 'PerformanceTests.xctest' started at 2026-12-10 13:35:35.615.
+Test Suite 'ComparisonTests' started at 2026-12-10 13:35:35.615.
+Test Case '-[PerformanceTests.ComparisonTests testCSVQuotesNewlinesFormulaAndUnknown]' started.
+Test Case '-[PerformanceTests.ComparisonTests testCSVQuotesNewlinesFormulaAndUnknown]' passed (0.002 seconds).
+Test Case '-[PerformanceTests.ComparisonTests testFailureRetryExplicitOverrideAndMembershipRemoval]' started.
+Test Case '-[PerformanceTests.ComparisonTests testFailureRetryExplicitOverrideAndMembershipRemoval]' passed (0.000 seconds).
+Test Case '-[PerformanceTests.ComparisonTests testLegacyAndNoteRoundTripAndMergeByPathOnly]' started.
+Test Case '-[PerformanceTests.ComparisonTests testLegacyAndNoteRoundTripAndMergeByPathOnly]' passed (0.003 seconds).
+Test Case '-[PerformanceTests.ComparisonTests testSharedSetsAndManualOwnership]' started.
+Test Case '-[PerformanceTests.ComparisonTests testSharedSetsAndManualOwnership]' passed (0.000 seconds).
+Test Suite 'ComparisonTests' passed at 2026-12-10 13:35:35.621.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'PerformanceTests' started at 2026-12-10 13:35:35.621.
+Test Case '-[PerformanceTests.PerformanceTests testCanceledSearchDoesNotPoisonNextIndex]' started.
+Test Case '-[PerformanceTests.PerformanceTests testCanceledSearchDoesNotPoisonNextIndex]' passed (0.363 seconds).
+Test Case '-[PerformanceTests.PerformanceTests testEncodingMatchesExistingFormatAcrossEdits]' started.
+Test Case '-[PerformanceTests.PerformanceTests testEncodingMatchesExistingFormatAcrossEdits]' passed (0.002 seconds).
+Test Case '-[PerformanceTests.PerformanceTests testLargeCatalogDeltaLookupCount]' started.
+Test Case '-[PerformanceTests.PerformanceTests testLargeCatalogDeltaLookupCount]' passed (0.172 seconds).
+Test Case '-[PerformanceTests.PerformanceTests testMissingRestoredRemovedAndChangedFiles]' started.
+Test Case '-[PerformanceTests.PerformanceTests testMissingRestoredRemovedAndChangedFiles]' passed (0.000 seconds).
+Test Case '-[PerformanceTests.PerformanceTests testRegistrationDeltaAlsoChecksDuplicates]' started.
+Test Case '-[PerformanceTests.PerformanceTests testRegistrationDeltaAlsoChecksDuplicates]' passed (0.000 seconds).
+Test Case '-[PerformanceTests.PerformanceTests testSearchNamesPrefixAndRebuild]' started.
+Test Case '-[PerformanceTests.PerformanceTests testSearchNamesPrefixAndRebuild]' passed (0.000 seconds).
+Test Case '-[PerformanceTests.PerformanceTests testUnknownAndSamePathExternalChangesForceReconciliation]' started.
+Test Case '-[PerformanceTests.PerformanceTests testUnknownAndSamePathExternalChangesForceReconciliation]' passed (0.000 seconds).
+Test Case '-[PerformanceTests.PerformanceTests testWarmEncodingBenchmarkAndRoundTrip]' started.
+Test Case '-[PerformanceTests.PerformanceTests testWarmEncodingBenchmarkAndRoundTrip]' passed (0.124 seconds).
+Test Suite 'PerformanceTests' passed at 2026-12-10 13:35:36.284.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.662 (0.663) seconds
+Test Suite 'PerformanceTests.xctest' passed at 2026-12-10 13:35:36.284.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.667 (0.669) seconds
+Test Suite 'All tests' passed at 2026-12-10 13:35:36.284.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.667 (0.669) seconds
+PASS 38,000 files: one known registration delta requires 1 resolver call
+10,000 files encoding only: previous=0.04742991924285889s cached=0.00010800361633300781s bytes=3234865/2004714
+􀟈  Test run started.
+􀄵  Testing Library Version: 2403
+􀄵  Target Platform: arm64e-apple-macos14.0
+􁁛  Test run with 0 tests in 0 suites passed after 0.001 seconds.
+
+PASS real setActive routing: shared font remains until final owner releases
+PASS 2436 targets: 39 batch calls, 1 data update, 1 refresh/scan; partial failure, locked, scope separation, activation conflict
+PASS 2436 targets: 39 batch calls, 1 data update, 1 refresh/scan; partial failure, locked, scope separation, activation conflict

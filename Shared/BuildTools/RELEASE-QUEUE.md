@@ -1770,3 +1770,10 @@ SHA-256: 7a3b23dbf14d5ab933736f602285f58831605d5b482430f4d2991fe9227086fa
 - 2026-12-10 対象訂正（ユーザー明示）：今日の4機能はすべて通常版のみ。Liteの今回の変更を撤回。通常版の対象差分だけをcommitしてmainへpushする。版/build・配布状況は変更しない。
 
 - 2026-12-10 通常版のみGitHub確定：ソース6abb5f7f1d6f8028e38ef7672da5379a91ed5f4dをmainへpushし、git ls-remoteで一致確認。通常版12テスト再実行成功。Liteの差分なし。一括処理のモック回帰・日英翻訳確認成功。版/build変更・検証用.app作成・配置・公証・公開なし。
+
+## 2026-12-10 通常版1.69.0（114）開発検証開始
+- 対象：通常版のみ。担当Mac MacBook-Pro-14-2024-sw-2.local。ブランチcodex/notmytype-comparison-20261210、基点581ab9e8f4b0fd8fccfc861f58bb17abea514081。開始時clean。
+- GitHub macos-apps Release・/Applications・Latest Buildsは1.68.0（113）。個別swwwitch/NotMyTypeは取得不可。次版1.69.0（114）を割当。Lite32は変更しない。
+- 設定・ライブラリ保全先：.local/notmytype-performance-20261205/.qa-114-backup。NO_DEPLOY=1でビルド、配布先は更新しない。
+
+- 2026-12-10 通常版1.69.0（114）開発ビルド・署名・12テスト・ローカライズ成功。起動と既存ライブラリ表示確認。CUA操作タイムアウトのため変更機能・再表示・終了の実機確認は未完了（工程2全体未完了）。BUILD-NOTES-20261210-114.md、BUILD-MANIFEST-20261210-114.json参照。配布先113とLite32は変更なし。
