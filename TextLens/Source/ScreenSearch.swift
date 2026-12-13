@@ -1,6 +1,9 @@
 import AppKit
 import Vision
 import ScreenCaptureKit
+import os
+
+let searchLog = Logger(subsystem: "jp.dtp-transit.textlens", category: "ScreenSearch")
 
 /// One recognized line on one screen. Boxes are in screen coordinates (Cocoa, lower-left origin).
 struct ScreenLine {
@@ -159,6 +162,7 @@ final class SearchPanel: NSPanel {
         Task {
             do {
                 let shots = try await ScreenReader.capture()
+                searchLog.info("captured \(shots.count, privacy: .public) screens")
                 guard id == session else { return }
                 show(frames: shots.map(\.frame))
                 let mark = scan
@@ -166,8 +170,10 @@ final class SearchPanel: NSPanel {
                 // A scroll during the first read schedules a re-read that replaces this result.
                 guard id == session, isOpen, mark == scan else { return }
                 lines = found; reading = false
+                searchLog.info("recognized \(found.map(\.count).reduce(0, +), privacy: .public) lines")
                 update()
             } catch {
+                searchLog.error("open failed: \(String(describing: error), privacy: .public)")
                 guard id == session else { return }
                 reading = false; failed = true
                 if isOpen { update() } else { NSSound.beep() }
@@ -230,6 +236,7 @@ final class SearchPanel: NSPanel {
     }
 
     func close() {
+        searchLog.info("close (open: \(self.isOpen, privacy: .public))")
         session += 1
         reading = false; scrolling = false
         rereadWork?.cancel(); rereadWork = nil
