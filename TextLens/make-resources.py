@@ -9,7 +9,7 @@ explanation|説明|Explanation|说明|설명
 ocr.settings|文字認識後の整形ルール|Formatting After Recognition|文字识别后的格式规则|문자 인식 후 서식 규칙
 ocr.keepLines|認識した文字の改行を保持し、コピー前に整形します。|Recognized line breaks are preserved; formatting is applied before copying.|保留识别的换行，并在拷贝前应用格式。|인식한 줄바꿈을 유지하고 복사 전에 서식을 적용합니다.
 heading|文字認識の結果と整形|Recognized Text and Formatting|识别文字与格式处理|인식한 텍스트와 서식
-subtitle|選んだ範囲の文字を読み取り、結果と整形ルールを確認します。|Read text in a selected area and review the result and formatting rules.|识别所选区域的文字，查看结果和格式规则。|선택한 영역의 텍스트를 읽고 결과와 서식 규칙을 확인합니다.
+subtitle|画面内の文字を検索したり、選んだ範囲の文字を読み取ってコピーしたりします。|Search text on the screen, or read text in a selected area and copy it.|搜索屏幕上的文字，或识别所选区域的文字并拷贝。|화면의 텍스트를 검색하거나 선택한 영역의 텍스트를 읽어 복사합니다.
 pane.ocr|文字認識|Text Recognition|文字识别|문자 인식
 activity|最近の処理|Recent Activity|最近的处理|최근 처리
 activityEmpty|まだありません。履歴は保存せず、終了すると消えます。|None yet. Not saved; cleared when the app quits.|暂无。不会保存，退出应用时清除。|아직 없습니다. 저장하지 않으며 앱을 종료하면 지워집니다.
@@ -35,14 +35,14 @@ log.ocr|%d文字を読み取ってコピーしました|Recognized and copied %d
 perm.screen|画面収録|Screen Recording|录屏|화면 기록
 perm.allowed|許可済み|Allowed|已允许|허용됨
 perm.notAllowed|未許可|Not allowed|未允许|허용되지 않음
-perm.screenDetail|画面上の選択範囲を撮影するために使います。画像ファイルの文字認識には不要です。|Used to capture a selected screen area. Not needed for image files.|用于截取屏幕所选区域。识别图像文件不需要此权限。|선택한 화면 영역을 촬영하는 데 사용합니다. 이미지 파일 인식에는 필요 없습니다.
+perm.screenDetail|選んだ範囲の撮影と、画面内の文字の検索に使います。画像ファイルの文字認識には不要です。|Used to capture a selected area and to search text on the screen. Not needed for image files.|用于截取所选区域和搜索屏幕上的文字。识别图像文件不需要此权限。|선택한 영역을 촬영하고 화면의 텍스트를 검색하는 데 사용합니다. 이미지 파일 인식에는 필요 없습니다.
 perm.request|許可を求める|Request Permission|请求权限|권한 요청
 perm.openSettings|画面収録の設定を開く|Open Screen Recording Settings|打开录屏设置|화면 기록 설정 열기
 hotkeyTab|ホットキー|Hotkeys|快捷键|단축키
 hotkey.ocr|範囲を選んで文字認識|Recognize Text in Area|选择区域识别文字|영역을 선택해 문자 인식
 hotkey.ocrDetail|どのアプリからでも、範囲を選んで文字を読み取ります（TextLensの起動中）。|Selects an area and reads its text from any app (while TextLens is running).|在任何应用中选择区域并识别文字（TextLens 运行时）。|어느 앱에서든 영역을 선택해 텍스트를 읽습니다(TextLens 실행 중).
 notifyToggle|文字認識の結果を通知|Notify about recognition results|通知文字识别结果|문자 인식 결과 알림
-aboutDetail|画面や画像の文字を読み取り、整形してコピーします。|Recognize text in screen areas and images, format it and copy it.|识别屏幕区域和图像中的文字，整理并拷贝。|화면 영역과 이미지의 텍스트를 인식하고 정리하여 복사합니다.
+aboutDetail|画面内の文字を検索し、画面や画像の文字を読み取って整形・コピーします。|Search text on the screen, and recognize, format and copy text in screen areas and images.|搜索屏幕上的文字，识别屏幕区域和图像中的文字并整理、拷贝。|화면의 텍스트를 검색하고 화면 영역과 이미지의 텍스트를 인식해 정리·복사합니다.
 resident|ウインドウを閉じても常駐|Keep running after closing the window|关闭窗口后继续运行|윈도우를 닫아도 계속 실행
 residentDetail|閉じた後もDockやメニューバーから再表示できます。オフにすると閉じたときに終了します。|Reopen from the Dock or menu bar. When off, closing the window quits.|可从 Dock 或菜单栏再次打开。关闭此项时，关闭窗口即退出。|Dock 또는 메뉴 막대에서 다시 열 수 있습니다. 끄면 창을 닫을 때 종료됩니다.
 launchShortcut|アプリ起動のホットキー|App launch keyboard shortcut|启动应用快捷键|앱 실행 키보드 단축키
@@ -77,9 +77,20 @@ cancel|キャンセル|Cancel|取消|취소
 ok|OK|OK|好|확인
 generalTab|一般|General|通用|일반
 drop.ocr|画像ファイルをドロップして文字認識（原本は変更しません）。|Drop an image file to recognize text (the original is unchanged).|拖入图像文件识别文字（不修改原件）。|이미지 파일을 놓아 텍스트를 인식합니다(원본은 변경하지 않습니다).
-excluded.detail|対象外アプリが前面の間は、文字認識のホットキーを登録せず、そのアプリへキーを通します。|While an excluded app is in front, the recognition hotkey is unregistered so the key reaches that app.|排除的应用在前台时取消注册识别快捷键，让按键传递给该应用。|제외한 앱이 앞에 있으면 인식 단축키 등록을 해제하여 키가 해당 앱에 전달되도록 합니다.
+excluded.detail|対象外アプリが前面の間は、文字認識と画面内検索のホットキーを登録せず、そのアプリへキーを通します。|While an excluded app is in front, the recognition and screen search hotkeys are unregistered so the keys reach that app.|排除的应用在前台时取消注册识别和屏幕搜索快捷键，让按键传递给该应用。|제외한 앱이 앞에 있으면 인식 및 화면 검색 단축키 등록을 해제하여 키가 해당 앱에 전달되도록 합니다.
 sharing.detail|文字認識後の整形と結果表示の設定を共有します。|Shares recognition formatting and result display preferences.|共享识别后的格式和结果显示设置。|인식 후 서식과 결과 표시 설정을 공유합니다.
 sharing.perMac|ログイン起動・常駐・ホットキー・対象外アプリ・通知はMacごとに設定します。|Login, residency, hotkeys, excluded apps and notifications are per Mac.|登录启动、常驻、快捷键、排除应用和通知按 Mac 设置。|로그인 실행, 상주, 단축키, 제외 앱 및 알림은 Mac마다 설정합니다.
+search.button|画面内の文字を検索|Search Text on Screen|搜索屏幕上的文字|화면의 텍스트 검색
+search.menu|画面内の文字を検索…|Search Text on Screen…|搜索屏幕上的文字…|화면의 텍스트 검색…
+search.detail|画面全体を読み取り、入力した語句と一致する箇所を強調表示します。画像・PDF・動画の中の文字も対象です。Tab・Returnで次へ、⇧Tab・⇧Returnで前へ移動し、Escかほかの場所をクリックすると閉じます。読み取った文字は保存しません。画面収録の許可が必要です。|Reads the whole screen and highlights where the typed text appears, including text inside images, PDFs and video. Tab or Return moves to the next match, Shift-Tab or Shift-Return to the previous one; Escape or a click elsewhere closes. Recognized text is not saved. Screen Recording permission is required.|读取整个屏幕并高亮与输入内容一致的位置，包括图像、PDF 和视频中的文字。Tab 或 Return 移到下一个，⇧Tab 或 ⇧Return 移到上一个；按 Esc 或点按其他位置即关闭。不保存识别的文字。需要录屏权限。|화면 전체를 읽어 입력한 텍스트와 일치하는 곳을 강조합니다. 이미지, PDF, 동영상 속 텍스트도 포함합니다. Tab 또는 Return으로 다음, ⇧Tab 또는 ⇧Return으로 이전으로 이동하고 Esc나 다른 곳을 클릭하면 닫힙니다. 인식한 텍스트는 저장하지 않습니다. 화면 기록 권한이 필요합니다.
+search.placeholder|画面内を検索|Search the screen|搜索屏幕|화면 검색
+search.reading|読み取り中…|Reading…|正在读取…|읽는 중…
+search.count|%d / %d件|%d of %d|%d / %d|%d / %d
+search.none|見つかりません|Not found|未找到|찾을 수 없음
+search.failed|画面を読み取れませんでした|Could not read the screen|无法读取屏幕|화면을 읽지 못했습니다
+search.hint|⇥ 次へ　⇧⇥ 前へ　⎋ 閉じる|⇥ Next   ⇧⇥ Previous   ⎋ Close|⇥ 下一个　⇧⇥ 上一个　⎋ 关闭|⇥ 다음   ⇧⇥ 이전   ⎋ 닫기
+hotkey.search|画面内の文字を検索|Search Text on Screen|搜索屏幕上的文字|화면의 텍스트 검색
+hotkey.searchDetail|どのアプリからでも、画面全体の文字を読み取って検索します（TextLensの起動中）。検索中にもう一度押すと閉じます。初期値の⇧⌘`は、macOSの「前のウインドウへ」と重なります。|Reads and searches all text on the screen from any app (while TextLens is running). Press again during a search to close it. The default, Shift-Command-`, overlaps the macOS shortcut for cycling back through windows.|在任何应用中读取并搜索整个屏幕的文字（TextLens 运行时）。搜索时再次按下即关闭。默认的 ⇧⌘` 与 macOS 的反向切换窗口重叠。|어느 앱에서든 화면 전체의 텍스트를 읽어 검색합니다(TextLens 실행 중). 검색 중에 다시 누르면 닫힙니다. 기본값 ⇧⌘`는 macOS의 이전 윈도우로 이동과 겹칩니다.
 busy.quit|文字認識の終了を待ってから終了してください。範囲選択はEscで取り消せます。|Wait for recognition to finish before quitting. Press Esc to cancel area selection.|请等待识别结束后退出。按 Esc 取消区域选择。|인식이 끝난 후 종료하세요. Esc로 영역 선택을 취소할 수 있습니다.'''
 # Shared menu / settings rows carry {APP}.
 rows = rows.replace('{APP}', APP)

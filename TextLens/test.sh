@@ -4,7 +4,7 @@ set -euo pipefail
 cd "${0:A:h}"
 stage=$(mktemp -d /private/tmp/TextLens-test.XXXXXX)
 trap 'rm -rf "$stage"' EXIT
-xcrun swiftc -swift-version 5 -module-cache-path "$stage/cache" Source/Naming.swift Tests/main.swift -o "$stage/tests"
+xcrun swiftc -swift-version 5 -module-cache-path "$stage/cache" Source/Naming.swift Source/ScreenMatch.swift Tests/main.swift -o "$stage/tests"
 "$stage/tests"
 python3 make-resources.py >/dev/null
 python3 - <<'PY'
@@ -35,3 +35,9 @@ xcrun swiftc -swift-version 5 -module-cache-path "$stage/cache" -framework AppKi
 
 xcrun swiftc -parse-as-library -swift-version 5 -module-cache-path "$stage/cache" -framework AppKit -framework Vision -framework VisionKit Source/Services.swift Tests/Comparison.swift -o "$stage/comparison"
 "$stage/comparison" "$stage"
+
+# Screen search: recognize a generated "screen" and check that hits land where the text was drawn
+cp Tests/screensearch.swift "$stage/main.swift"
+xcrun swiftc -swift-version 5 -target arm64-apple-macosx13.0 -module-cache-path "$stage/cache" -framework AppKit -framework Vision -framework ScreenCaptureKit \
+  Source/Naming.swift Source/ScreenMatch.swift Source/ScreenSearch.swift "$stage/main.swift" -o "$stage/screensearch" 2>/dev/null
+"$stage/screensearch" | grep -v '^LINE'

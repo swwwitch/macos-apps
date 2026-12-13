@@ -51,11 +51,19 @@ struct Activity: Identifiable {
     @Published var ocrHotkeyEnabled = UserDefaults.standard.object(forKey: "ocrHotkeyEnabled") as? Bool ?? true { didSet { defaults.set(ocrHotkeyEnabled, forKey: "ocrHotkeyEnabled"); registerHotkeys() } }
     @Published var ocrCombo: KeyCombo? = Model.combo("ocrHotkey", Model.defaultOCRCombo) { didSet { store(ocrCombo, "ocrHotkey"); registerHotkeys() } }
     @Published var ocrHotkeyRegistered = true
+    // Screen search: ⇧⌘` by default (per Mac, like the recognition hotkey).
+    static let defaultSearchCombo = KeyCombo(code: UInt32(kVK_ANSI_Grave), modifiers: KeyCombo.command | KeyCombo.shift)
+    static let searchHotkeyFieldID = "searchHotkey"
+    @Published var searchHotkeyEnabled = UserDefaults.standard.object(forKey: "searchHotkeyEnabled") as? Bool ?? true { didSet { defaults.set(searchHotkeyEnabled, forKey: "searchHotkeyEnabled"); registerHotkeys() } }
+    @Published var searchCombo: KeyCombo? = Model.combo("searchHotkey", Model.defaultSearchCombo) { didSet { store(searchCombo, "searchHotkey"); registerHotkeys() } }
+    @Published var searchHotkeyRegistered = true
     let hotkeys = HotkeySet(signature: "TxLn")
     func registerHotkeys() {
         hotkeys.unregisterAll()
-        ocrHotkeyRegistered = true
-        if !ExcludedApps.shared.excludes(NSWorkspace.shared.frontmostApplication?.bundleIdentifier), ocrHotkeyEnabled, let ocrCombo { ocrHotkeyRegistered = hotkeys.register(2, ocrCombo) == noErr }
+        ocrHotkeyRegistered = true; searchHotkeyRegistered = true
+        guard !ExcludedApps.shared.excludes(NSWorkspace.shared.frontmostApplication?.bundleIdentifier) else { return }
+        if ocrHotkeyEnabled, let ocrCombo { ocrHotkeyRegistered = hotkeys.register(2, ocrCombo) == noErr }
+        if searchHotkeyEnabled, let searchCombo { searchHotkeyRegistered = hotkeys.register(3, searchCombo) == noErr }
     }
 }
 
@@ -63,8 +71,26 @@ struct Activity: Identifiable {
 @MainActor final class Engine {
     let model: Model
     let notice = NoticePanel()
+    let screenSearch = ScreenSearch()
     init(model: Model) { self.model = model }
-    func stop() { notice.close() }
+    func stop() { notice.close(); screenSearch.close() }
+
+    /// ⇧⌘`: read the whole screen and highlight the typed text. Pressing it again closes the search.
+    func searchScreen() {
+        if screenSearch.isOpen { screenSearch.close(); return }
+        guard !ExcludedApps.shared.excludes(NSWorkspace.shared.frontmostApplication?.bundleIdentifier) else { return }
+        guard requireScreenRecording() else { return }
+        screenSearch.open()
+    }
+    private func requireScreenRecording() -> Bool {
+        guard !AreaCapture.allowed else { return true }
+        notice.show(seconds: 12) {
+            TextNotice(title: L("ocr.needsPermission"), symbol: "lock", text: L("ocr.needsPermissionDetail"), isError: true,
+                       action: (L("ocr.allow"), { [weak self] in self?.notice.close(); CGRequestScreenCaptureAccess(); SystemSettings.openScreenRecording() }))
+        }
+        model.log("lock", L("ocr.needsPermission"), error: true)
+        return false
+    }
     func dropFiles(_ urls: [URL]) {
         guard !model.recognizing, let url = urls.first else { return }
         model.recognizing = true
@@ -84,14 +110,7 @@ struct Activity: Identifiable {
     func recognizeArea() {
         guard !ExcludedApps.shared.excludes(NSWorkspace.shared.frontmostApplication?.bundleIdentifier) else { return }
         guard !model.recognizing else { return }
-        guard AreaCapture.allowed else {
-            notice.show(seconds: 12) {
-                TextNotice(title: L("ocr.needsPermission"), symbol: "lock", text: L("ocr.needsPermissionDetail"), isError: true,
-                           action: (L("ocr.allow"), { [weak self] in self?.notice.close(); CGRequestScreenCaptureAccess(); SystemSettings.openScreenRecording() }))
-            }
-            model.log("lock", L("ocr.needsPermission"), error: true)
-            return
-        }
+        guard requireScreenRecording() else { return }
         model.recognizing = true
         let join = model.joinJapanese, parens = model.fullwidthParens
         Task.detached(priority: .userInitiated) {
@@ -172,7 +191,8 @@ final class GrowingHostingView<Content: View>: NSHostingView<Content> {
         buildMenus()
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 640), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
         window.title = "TextLens"; window.titleVisibility = .hidden
-        let host = GrowingHostingView(rootView: MainView(model: model, dropFiles: { [weak self] in self?.engine.dropFiles($0) }, recognize: { [weak self] in self?.engine.recognizeArea() }))
+        let host = GrowingHostingView(rootView: MainView(model: model, dropFiles: { [weak self] in self?.engine.dropFiles($0) }, recognize: { [weak self] in self?.engine.recognizeArea() },
+                                                         search: { [weak self] in self?.engine.searchScreen() }))
         host.sizingOptions = [.minSize]
         window.contentView = host
         window.delegate = self; window.isReleasedWhenClosed = false
@@ -181,6 +201,7 @@ final class GrowingHostingView<Content: View>: NSHostingView<Content> {
         if !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(window.frame) }) { window.center() }
         model.hotkeys.action = { [weak self] number in
             if number == 2 { self?.engine.recognizeArea() }
+            if number == 3 { self?.engine.searchScreen() }
         }
         model.registerHotkeys()
         ExcludedApps.shared.configure(explanation: L("excluded.detail"))
@@ -205,9 +226,12 @@ final class GrowingHostingView<Content: View>: NSHostingView<Content> {
     func statusItems() -> [NSMenuItem] {
         let item = NSMenuItem(title: L("recognizeMenu"), action: #selector(recognize), keyEquivalent: "")
         item.target = self
-        return [item]
+        let search = NSMenuItem(title: L("search.menu"), action: #selector(searchScreen), keyEquivalent: "")
+        search.target = self
+        return [item, search]
     }
     @objc func recognize() { engine.recognizeArea() }
+    @objc func searchScreen() { engine.searchScreen() }
 
     @objc func show() { guard let window else { return }; NSApp.activate(ignoringOtherApps: true); if window.isMiniaturized { window.deminiaturize(nil) }; window.makeKeyAndOrderFront(nil) }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
@@ -269,6 +293,7 @@ final class GrowingHostingView<Content: View>: NSHostingView<Content> {
         let file = NSMenu(title: L("fileMenu")); let fileItem = NSMenuItem(title: L("fileMenu"), action: nil, keyEquivalent: ""); fileItem.submenu = file; bar.addItem(fileItem)
         add(file, L("openMainWindow"), #selector(show), "0"); file.addItem(.separator())
         add(file, L("recognizeMenu"), #selector(recognize), "")
+        add(file, L("search.menu"), #selector(searchScreen), "")
         file.addItem(.separator())
         file.addItem(withTitle: L("close"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
         let edit = NSMenu(title: L("editMenu")); let editItem = NSMenuItem(title: L("editMenu"), action: nil, keyEquivalent: ""); editItem.submenu = edit; bar.addItem(editItem)

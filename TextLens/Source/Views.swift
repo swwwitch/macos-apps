@@ -13,6 +13,7 @@ struct MainView: View {
     @ObservedObject var model: Model
     let dropFiles: ([URL]) -> Void
     let recognize: () -> Void
+    let search: () -> Void
 
     var body: some View {
         ScrollView {
@@ -27,6 +28,8 @@ struct MainView: View {
             }
             Group {
                 VStack(alignment: .leading, spacing: 14) {
+                    screenSearch
+                    Divider()
                     ocr
                     Divider()
                     OCRFormattingView(model: model)
@@ -62,6 +65,16 @@ struct MainView: View {
                 }
             }
             return !providers.isEmpty
+        }
+    }
+
+    private var screenSearch: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Button(action: search) { Label(L("search.button"), systemImage: "text.magnifyingglass") }
+                if let combo = model.searchCombo, model.searchHotkeyEnabled { Text(combo.label).font(.callout).foregroundColor(.secondary) }
+            }
+            DisclosureGroup(L("explanation")) { Text(L("search.detail")).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true) }
         }
     }
 
@@ -159,6 +172,14 @@ struct SettingsView: View {
                                     registered: model.ocrHotkeyRegistered, isEnabled: model.ocrHotkeyEnabled)
                         DisclosureGroup(L("explanation")) {
                             Text(L("hotkey.ocrDetail")).font(.caption).foregroundColor(.secondary)
+                        }
+                        Divider().padding(.vertical, 4)
+                        Text(L("hotkey.search"))
+                        Toggle(HotkeyText.enable, isOn: $model.searchHotkeyEnabled)
+                        HotkeyField(id: Model.searchHotkeyFieldID, combo: $model.searchCombo, defaultCombo: Model.defaultSearchCombo, allowsClear: true,
+                                    registered: model.searchHotkeyRegistered, isEnabled: model.searchHotkeyEnabled)
+                        DisclosureGroup(L("explanation")) {
+                            Text(L("hotkey.searchDetail")).font(.caption).foregroundColor(.secondary)
                         }
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }
