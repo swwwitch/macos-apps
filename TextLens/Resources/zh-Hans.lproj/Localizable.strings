@@ -77,7 +77,7 @@
 "sharing.perMac" = "登录启动、常驻、快捷键、排除应用和通知按 Mac 设置。";
 "search.button" = "搜索屏幕上的文字";
 "search.menu" = "搜索屏幕上的文字…";
-"search.detail" = "读取整个屏幕并高亮与输入内容一致的位置，包括图像、PDF 和视频中的文字。Tab 或 Return 移到下一个，⇧Tab 或 ⇧Return 移到上一个；按 Esc 或点按其他位置即关闭。不保存识别的文字。需要录屏权限。";
+"search.detail" = "读取整个屏幕并高亮与输入内容一致的位置，包括图像、PDF 和视频中的文字。Tab 或 Return 移到下一个，⇧Tab 或 ⇧Return 移到上一个；按 Esc 或点按其他位置即关闭。滚动后，停止时会自动重新读取。不保存识别的文字。需要录屏权限。";
 "search.placeholder" = "搜索屏幕";
 "search.reading" = "正在读取…";
 "search.count" = "%d / %d";

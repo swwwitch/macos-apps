@@ -22,15 +22,16 @@ enum ScreenReader {
         (screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber).map { CGDirectDisplayID($0.uint32Value) }
     }
 
-    /// Screens in NSScreen order, each with its image. Our own windows are not on screen yet when this runs.
-    static func capture() async throws -> [Shot] {
+    /// Screens in NSScreen order, each with its image. `excluding`: our own overlay and search field, when re-reading.
+    static func capture(excluding windowIDs: Set<CGWindowID> = []) async throws -> [Shot] {
         let screens = await MainActor.run { NSScreen.screens.map { (displayID($0), $0.frame, $0.backingScaleFactor) } }
         if #available(macOS 14, *) {
             let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+            let ours = content.windows.filter { windowIDs.contains($0.windowID) }
             var shots: [Shot] = []
             for (id, frame, scale) in screens {
                 guard let id, let display = content.displays.first(where: { $0.displayID == id }) else { continue }
-                let filter = SCContentFilter(display: display, excludingWindows: [])
+                let filter = SCContentFilter(display: display, excludingWindows: ours)
                 let configuration = SCStreamConfiguration()
                 configuration.width = Int(frame.width * scale)
                 configuration.height = Int(frame.height * scale)
@@ -140,6 +141,10 @@ final class SearchPanel: NSPanel {
     private var previousApp: NSRunningApplication?
     private var session = 0
     private var resignObserver: NSObjectProtocol?
+    private var scrollMonitor: Any?
+    private var rereadWork: DispatchWorkItem?
+    private var scrolling = false
+    private var scan = 0   // bumped by every scroll, so a re-read that started before it is thrown away
     var isOpen: Bool { panel != nil }
     private static let maxHits = 500
 
@@ -156,13 +161,10 @@ final class SearchPanel: NSPanel {
                 let shots = try await ScreenReader.capture()
                 guard id == session else { return }
                 show(frames: shots.map(\.frame))
-                let found = try await withThrowingTaskGroup(of: (Int, [ScreenLine]).self) { group in
-                    for (i, shot) in shots.enumerated() { group.addTask { (i, try await ScreenReader.recognize(shot)) } }
-                    var all = Array(repeating: [ScreenLine](), count: shots.count)
-                    for try await (i, result) in group { all[i] = result }
-                    return all
-                }
-                guard id == session, isOpen else { return }
+                let mark = scan
+                let found = try await Self.recognize(shots)
+                // A scroll during the first read schedules a re-read that replaces this result.
+                guard id == session, isOpen, mark == scan else { return }
                 lines = found; reading = false
                 update()
             } catch {
@@ -173,9 +175,66 @@ final class SearchPanel: NSPanel {
         }
     }
 
+    private static func recognize(_ shots: [ScreenReader.Shot]) async throws -> [[ScreenLine]] {
+        try await withThrowingTaskGroup(of: (Int, [ScreenLine]).self) { group in
+            for (i, shot) in shots.enumerated() { group.addTask { (i, try await ScreenReader.recognize(shot)) } }
+            var all = Array(repeating: [ScreenLine](), count: shots.count)
+            for try await (i, result) in group { all[i] = result }
+            return all
+        }
+    }
+
+    // MARK: re-reading after a scroll
+
+    /// Any scroll (wheel or trackpad, including momentum) hides the now-misplaced highlights.
+    /// Once scrolling has been quiet for a moment, the screen is read again and the search repeated.
+    private func scrolled() {
+        guard isOpen else { return }
+        scan += 1
+        scrolling = true
+        rereadWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in self?.reread() }
+        rereadWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: work)
+        redraw()
+    }
+
+    private func reread() {
+        guard isOpen else { return }
+        let id = session, mark = scan
+        let previous = hits.isEmpty ? nil : hits[current]
+        reading = true; scrolling = false; failed = false
+        redraw()
+        var mine = Set(overlays.map { CGWindowID($0.windowNumber) })
+        if let panel { mine.insert(CGWindowID(panel.windowNumber)) }
+        // Before macOS 14 the capture cannot leave windows out: hide the search field for that moment
+        // (the overlay draws nothing while reading).
+        let legacy: Bool
+        if #available(macOS 14, *) { legacy = false } else { legacy = true }
+        if legacy { panel?.alphaValue = 0 }
+        Task {
+            defer { if legacy { self.panel?.alphaValue = 1 } }
+            do {
+                let shots = try await ScreenReader.capture(excluding: mine)
+                if legacy { panel?.alphaValue = 1 }
+                let found = try await Self.recognize(shots)
+                guard id == session, mark == scan, isOpen else { return }
+                lines = found; reading = false
+                update(near: previous)
+            } catch {
+                guard id == session, mark == scan, isOpen else { return }
+                reading = false; failed = true
+                update()
+            }
+        }
+    }
+
     func close() {
         session += 1
-        reading = false
+        reading = false; scrolling = false
+        rereadWork?.cancel(); rereadWork = nil
+        if let scrollMonitor { NSEvent.removeMonitor(scrollMonitor) }
+        scrollMonitor = nil
         if let resignObserver { NotificationCenter.default.removeObserver(resignObserver) }
         resignObserver = nil
         let wasKey = panel?.isKeyWindow ?? false
@@ -214,6 +273,10 @@ final class SearchPanel: NSPanel {
         field.currentEditor()?.selectAll(nil)
         resignObserver = NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.close() }
+        }
+        // Scrolling goes to the window under the pointer even while the search field has the keyboard.
+        scrollMonitor = NSEvent.addGlobalMonitorForEvents(matching: .scrollWheel) { [weak self] _ in
+            MainActor.assumeIsolated { self?.scrolled() }
         }
         update()
     }
@@ -273,7 +336,7 @@ final class SearchPanel: NSPanel {
 
     // MARK: searching
 
-    private func update() {
+    private func update(near previous: ScreenHit? = nil) {
         let query = field.stringValue
         hits = []
         if !reading, !ScreenMatch.folded(query).isEmpty {
@@ -296,27 +359,33 @@ final class SearchPanel: NSPanel {
             return a.rect.minX < b.rect.minX
         }
         current = 0
+        if let previous, !hits.isEmpty {
+            func distance(_ h: ScreenHit) -> CGFloat {
+                h.screenIndex != previous.screenIndex ? .greatestFiniteMagnitude : hypot(h.rect.midX - previous.rect.midX, h.rect.midY - previous.rect.midY)
+            }
+            current = hits.indices.min(by: { distance(hits[$0]) < distance(hits[$1]) }) ?? 0
+        }
         redraw()
     }
 
     private func step(_ delta: Int) {
-        guard !hits.isEmpty else { NSSound.beep(); return }
+        guard !reading, !scrolling, !hits.isEmpty else { NSSound.beep(); return }
         current = (current + delta + hits.count) % hits.count
         redraw()
     }
 
     private func redraw() {
         let query = field.stringValue
-        let active = !ScreenMatch.folded(query).isEmpty && !reading
+        let active = !ScreenMatch.folded(query).isEmpty && !reading && !scrolling
         for (i, view) in views.enumerated() {
             let frame = frames[i]
             let mine = hits.enumerated().filter { $0.element.screenIndex == i }
-            view.hits = mine.map { $0.element.rect.offsetBy(dx: -frame.minX, dy: -frame.minY) }
+            view.hits = active ? mine.map { $0.element.rect.offsetBy(dx: -frame.minX, dy: -frame.minY) } : []
             view.current = mine.firstIndex(where: { $0.offset == current })
             view.dim = active && !hits.isEmpty
         }
-        if reading { spinner.startAnimation(nil) } else { spinner.stopAnimation(nil) }
-        status.stringValue = reading ? L("search.reading")
+        if reading || scrolling { spinner.startAnimation(nil) } else { spinner.stopAnimation(nil) }
+        status.stringValue = reading || scrolling ? L("search.reading")
             : failed ? L("search.failed")
             : !active ? ""
             : hits.isEmpty ? L("search.none")
