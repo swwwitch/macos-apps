@@ -140,6 +140,7 @@ struct OCRFormattingView: View {
 }
 
 struct SettingsView: View {
+    @AppStorage(ScreenSearch.dimKey) private var searchDim = ScreenSearch.defaultDim
     @ObservedObject var model: Model
     @AppStorage("resident") var resident = true
     var body: some View {
@@ -185,6 +186,12 @@ struct SettingsView: View {
                 }
                 SettingsSection(NotificationPreferences.title) {
                     NotificationPermissionView(enabled: $model.notify, toggleTitle: L("notifyToggle"))
+                }
+                SettingsSection(L("search.button")) {
+                    HStack {
+                        Slider(value: $searchDim, in: 0...100, step: 1) { Text(L("search.dim")) }
+                        Text("\(Int(searchDim))%").monospacedDigit().frame(width: 46, alignment: .trailing)
+                    }
                 }
                 SettingsSection(L("resultDisplay")) {
                     Toggle(L("ocr.panel"), isOn: $model.showOCRPanel)

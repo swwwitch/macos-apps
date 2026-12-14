@@ -17,3 +17,19 @@ check(spans("ガ", "カ") == [], "voiced marks are not ignored")
 check(spans(" ", "a b").isEmpty && spans("", "abc").isEmpty, "blank query finds nothing")
 check(spans("文字", "😀文字😀") == ["文字"], "ranges stay on character boundaries")
 print("PASS: screen search matching ignores case, width and OCR spaces")
+
+check(spans("abc", "Ａ Bｃ") == ["Ａ Bｃ"], "default combined match")
+for mask in 0..<8 {
+    let options = ScreenMatch.Options(matchCase: mask & 1 != 0, ignoreSpaces: mask & 2 == 0, matchWidth: mask & 4 != 0)
+    func matches(_ q: String, _ t: String) -> Bool {
+        !ScreenMatch.ranges(of: q, in: t, options: options).isEmpty
+    }
+    check(matches("a", "A") == !options.matchCase, "case")
+    check(matches("ab", "a b") == options.ignoreSpaces, "text spaces")
+    check(matches("a　b", "ab") == options.ignoreSpaces, "query spaces")
+    check(matches("カ", "ｶ") == !options.matchWidth, "kana width")
+    check(matches("A", "Ａ") == !options.matchWidth, "Latin width")
+    check(matches("abc", "Ａ Bｃ") == (mask == 0), "combined")
+    check(matches("Ａ Bｃ", "Ａ Bｃ"), "exact")
+}
+print("PASS: all eight screen search option combinations")

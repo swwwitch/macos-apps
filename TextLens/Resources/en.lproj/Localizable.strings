@@ -78,6 +78,10 @@
 "search.button" = "Search Text on Screen";
 "search.menu" = "Search Text on Screen…";
 "search.detail" = "Reads the whole screen and highlights where the typed text appears, including text inside images, PDFs and video. Tab or Return moves to the next match, Shift-Tab or Shift-Return to the previous one; Escape or a click elsewhere closes. After scrolling, the screen is read again automatically once it stops. Recognized text is not saved. Screen Recording permission is required.";
+"search.dim" = "Background dimming";
+"search.case" = "Match case";
+"search.spaces" = "Ignore spaces";
+"search.width" = "Match character width";
 "search.placeholder" = "Search the screen";
 "search.reading" = "Reading…";
 "search.count" = "%d of %d";

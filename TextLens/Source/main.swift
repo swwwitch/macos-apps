@@ -261,7 +261,9 @@ final class GrowingHostingView<Content: View>: NSHostingView<Content> {
             settings!.title = L("settingsWindow"); settings!.contentView = hosting; settings!.contentMinSize = NSSize(width: 560, height: 600); settings!.isReleasedWhenClosed = false; settings!.center()
         }
         StartupWindow.userRequestedWindow()
-        settings!.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
+        NSApp.activate(ignoringOtherApps: true)
+        if settings!.isMiniaturized { settings!.deminiaturize(nil) }
+        settings!.makeKeyAndOrderFront(nil)
     }
     @objc func showHelp() {
         if helpWindow == nil {

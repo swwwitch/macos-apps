@@ -78,6 +78,10 @@
 "search.button" = "画面内の文字を検索";
 "search.menu" = "画面内の文字を検索…";
 "search.detail" = "画面全体を読み取り、入力した語句と一致する箇所を強調表示します。画像・PDF・動画の中の文字も対象です。Tab・Returnで次へ、⇧Tab・⇧Returnで前へ移動し、Escかほかの場所をクリックすると閉じます。スクロールすると、止まったところで自動で読み直します。読み取った文字は保存しません。画面収録の許可が必要です。";
+"search.dim" = "背景の暗さ";
+"search.case" = "大文字と小文字を区別";
+"search.spaces" = "スペースを無視";
+"search.width" = "全角・半角を区別";
 "search.placeholder" = "画面内を検索";
 "search.reading" = "読み取り中…";
 "search.count" = "%d / %d件";

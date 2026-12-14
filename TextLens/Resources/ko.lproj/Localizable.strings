@@ -78,6 +78,10 @@
 "search.button" = "화면의 텍스트 검색";
 "search.menu" = "화면의 텍스트 검색…";
 "search.detail" = "화면 전체를 읽어 입력한 텍스트와 일치하는 곳을 강조합니다. 이미지, PDF, 동영상 속 텍스트도 포함합니다. Tab 또는 Return으로 다음, ⇧Tab 또는 ⇧Return으로 이전으로 이동하고 Esc나 다른 곳을 클릭하면 닫힙니다. 스크롤하면 멈춘 뒤 자동으로 다시 읽습니다. 인식한 텍스트는 저장하지 않습니다. 화면 기록 권한이 필요합니다.";
+"search.dim" = "배경 어둡기";
+"search.case" = "대소문자 구분";
+"search.spaces" = "공백 무시";
+"search.width" = "전각·반각 구분";
 "search.placeholder" = "화면 검색";
 "search.reading" = "읽는 중…";
 "search.count" = "%d / %d";

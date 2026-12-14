@@ -97,16 +97,16 @@ enum ScreenReader {
 final class HitView: NSView {
     var hits: [CGRect] = [] { didSet { needsDisplay = true } }   // in view coordinates
     var current: Int? { didSet { needsDisplay = true } }
-    var dim = false { didSet { needsDisplay = true } }
+    var dim: CGFloat = 0 { didSet { needsDisplay = true } }
     override var isFlipped: Bool { false }
 
     override func draw(_ dirtyRect: NSRect) {
         let rects = hits.map { $0.insetBy(dx: -3, dy: -2) }
-        if dim {
+        if dim > 0 {
             let shade = NSBezierPath(rect: bounds)
             for r in rects { shade.append(NSBezierPath(roundedRect: r, xRadius: 4, yRadius: 4)) }
             shade.windingRule = .evenOdd
-            NSColor.black.withAlphaComponent(0.28).setFill()
+            NSColor.black.withAlphaComponent(dim).setFill()
             shade.fill()
         }
         for (i, r) in rects.enumerated() {
@@ -141,7 +141,10 @@ final class SearchPanel: NSPanel {
     private var failed = false
     private var hits: [ScreenHit] = []
     private var current = 0
-    private var previousApp: NSRunningApplication?
+    nonisolated static let dimKey = "searchDimPercent"
+    nonisolated static let defaultDim = 35.0
+    private var options = ScreenMatch.Options()
+    private var dim: CGFloat = 0
     private var session = 0
     private var resignObserver: NSObjectProtocol?
     private var scrollMonitor: Any?
@@ -158,7 +161,8 @@ final class SearchPanel: NSPanel {
         session += 1
         let id = session
         reading = true; failed = false; lines = []; hits = []
-        previousApp = NSWorkspace.shared.frontmostApplication
+        let percent = UserDefaults.standard.object(forKey: Self.dimKey) as? Double ?? Self.defaultDim
+        dim = min(100, max(0, percent)) / 100
         Task {
             do {
                 let shots = try await ScreenReader.capture()
@@ -244,15 +248,10 @@ final class SearchPanel: NSPanel {
         scrollMonitor = nil
         if let resignObserver { NotificationCenter.default.removeObserver(resignObserver) }
         resignObserver = nil
-        let wasKey = panel?.isKeyWindow ?? false
         panel?.delegate = nil
         panel?.orderOut(nil); panel = nil
         overlays.forEach { $0.orderOut(nil) }
         overlays = []; views = []; lines = []; hits = []
-        // Give the keyboard back to the app the user was in (unless they already clicked into another one).
-        if wasKey, NSApp.isActive, let previousApp, previousApp.processIdentifier != ProcessInfo.processInfo.processIdentifier {
-            previousApp.activate()
-        }
     }
 
     // MARK: windows
@@ -261,6 +260,7 @@ final class SearchPanel: NSPanel {
         self.frames = frames
         for frame in frames {
             let window = NSPanel(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+            window.hidesOnDeactivate = false
             window.level = .statusBar
             window.backgroundColor = .clear; window.isOpaque = false; window.hasShadow = false
             window.ignoresMouseEvents = true
@@ -274,7 +274,7 @@ final class SearchPanel: NSPanel {
         }
         let panel = makePanel()
         self.panel = panel
-        NSApp.activate(ignoringOtherApps: true)
+        // A nonactivating panel takes keyboard focus without raising our main window.
         panel.makeKeyAndOrderFront(nil)
         panel.makeFirstResponder(field)
         field.currentEditor()?.selectAll(nil)
@@ -289,8 +289,8 @@ final class SearchPanel: NSPanel {
     }
 
     private func makePanel() -> SearchPanel {
-        let size = NSSize(width: 520, height: 78)
-        let panel = SearchPanel(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless], backing: .buffered, defer: false)
+        let size = NSSize(width: 520, height: 108)
+        let panel = SearchPanel(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.level = .popUpMenu
         panel.backgroundColor = .clear; panel.isOpaque = false; panel.hasShadow = true
         panel.isMovableByWindowBackground = true
@@ -310,9 +310,9 @@ final class SearchPanel: NSPanel {
             appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
                 ? NSColor(srgbRed: 0.78, green: 0.56, blue: 0.14, alpha: 1) : NSColor(srgbRed: 0.55, green: 0.38, blue: 0.04, alpha: 1)
         }
-        icon.frame = NSRect(x: 16, y: 36, width: 26, height: 26)
+        icon.frame = NSRect(x: 16, y: 66, width: 26, height: 26)
 
-        field.frame = NSRect(x: 50, y: 34, width: 246, height: 30)
+        field.frame = NSRect(x: 50, y: 64, width: 246, height: 30)
         field.isBordered = false; field.drawsBackground = false; field.focusRingType = .none
         field.font = .systemFont(ofSize: 20)
         field.placeholderString = L("search.placeholder")
@@ -320,9 +320,9 @@ final class SearchPanel: NSPanel {
         field.delegate = self
         field.setAccessibilityLabel(L("search.placeholder"))
 
-        status.frame = NSRect(x: 300, y: 40, width: 180, height: 20)
+        status.frame = NSRect(x: 300, y: 70, width: 180, height: 20)
         status.alignment = .right; status.font = .monospacedDigitSystemFont(ofSize: 13, weight: .regular); status.textColor = .secondaryLabelColor
-        spinner.style = .spinning; spinner.controlSize = .small; spinner.frame = NSRect(x: 488, y: 42, width: 16, height: 16)
+        spinner.style = .spinning; spinner.controlSize = .small; spinner.frame = NSRect(x: 488, y: 72, width: 16, height: 16)
         spinner.isDisplayedWhenStopped = false
 
         let hint = NSTextField(labelWithString: L("search.hint"))
@@ -330,6 +330,23 @@ final class SearchPanel: NSPanel {
         hint.frame = NSRect(x: 50, y: 10, width: 454, height: 16)
 
         for view in [icon, field, status, spinner, hint] as [NSView] { background.addSubview(view) }
+        let row = NSStackView()
+        row.orientation = .horizontal
+        row.spacing = 14
+        for (title, key) in [(L("search.case"), \ScreenMatch.Options.matchCase),
+                             (L("search.spaces"), \.ignoreSpaces),
+                             (L("search.width"), \.matchWidth)] {
+            let button = NSButton(checkboxWithTitle: title, target: nil, action: nil)
+            button.controlSize = .small
+            button.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+            button.state = options[keyPath: key] ? .on : .off
+            button.action = #selector(changeOption(_:))
+            button.target = self
+            button.tag = row.arrangedSubviews.count
+            row.addArrangedSubview(button)
+        }
+        row.frame = NSRect(origin: NSPoint(x: 50, y: 36), size: row.fittingSize)
+        background.addSubview(row)
         panel.contentView = background
 
         // Top centre of the screen with the pointer.
@@ -341,15 +358,27 @@ final class SearchPanel: NSPanel {
         return panel
     }
 
+    @objc private func changeOption(_ sender: NSButton) {
+        let enabled = sender.state == .on
+        switch sender.tag {
+        case 0: options.matchCase = enabled
+        case 1: options.ignoreSpaces = enabled
+        case 2: options.matchWidth = enabled
+        default: return
+        }
+        update()
+        panel?.makeFirstResponder(field)
+    }
+
     // MARK: searching
 
     private func update(near previous: ScreenHit? = nil) {
         let query = field.stringValue
         hits = []
-        if !reading, !ScreenMatch.folded(query).isEmpty {
+        if !reading, !ScreenMatch.folded(query, options: options).isEmpty {
             outer: for (screen, screenLines) in lines.enumerated() {
                 for line in screenLines {
-                    for range in ScreenMatch.ranges(of: query, in: line.text) {
+                    for range in ScreenMatch.ranges(of: query, in: line.text, options: options) {
                         let rect = line.box(range) ?? line.lineBox
                         hits.append(ScreenHit(screenIndex: screen, rect: rect))
                         if hits.count >= Self.maxHits { break outer }
@@ -383,13 +412,13 @@ final class SearchPanel: NSPanel {
 
     private func redraw() {
         let query = field.stringValue
-        let active = !ScreenMatch.folded(query).isEmpty && !reading && !scrolling
+        let active = !ScreenMatch.folded(query, options: options).isEmpty && !reading && !scrolling
         for (i, view) in views.enumerated() {
             let frame = frames[i]
             let mine = hits.enumerated().filter { $0.element.screenIndex == i }
             view.hits = active ? mine.map { $0.element.rect.offsetBy(dx: -frame.minX, dy: -frame.minY) } : []
             view.current = mine.firstIndex(where: { $0.offset == current })
-            view.dim = active && !hits.isEmpty
+            view.dim = active && !hits.isEmpty ? dim : 0
         }
         if reading || scrolling { spinner.startAnimation(nil) } else { spinner.stopAnimation(nil) }
         status.stringValue = reading || scrolling ? L("search.reading")

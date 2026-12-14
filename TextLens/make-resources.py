@@ -83,6 +83,10 @@ sharing.perMac|ログイン起動・常駐・ホットキー・対象外アプ�
 search.button|画面内の文字を検索|Search Text on Screen|搜索屏幕上的文字|화면의 텍스트 검색
 search.menu|画面内の文字を検索…|Search Text on Screen…|搜索屏幕上的文字…|화면의 텍스트 검색…
 search.detail|画面全体を読み取り、入力した語句と一致する箇所を強調表示します。画像・PDF・動画の中の文字も対象です。Tab・Returnで次へ、⇧Tab・⇧Returnで前へ移動し、Escかほかの場所をクリックすると閉じます。スクロールすると、止まったところで自動で読み直します。読み取った文字は保存しません。画面収録の許可が必要です。|Reads the whole screen and highlights where the typed text appears, including text inside images, PDFs and video. Tab or Return moves to the next match, Shift-Tab or Shift-Return to the previous one; Escape or a click elsewhere closes. After scrolling, the screen is read again automatically once it stops. Recognized text is not saved. Screen Recording permission is required.|读取整个屏幕并高亮与输入内容一致的位置，包括图像、PDF 和视频中的文字。Tab 或 Return 移到下一个，⇧Tab 或 ⇧Return 移到上一个；按 Esc 或点按其他位置即关闭。滚动后，停止时会自动重新读取。不保存识别的文字。需要录屏权限。|화면 전체를 읽어 입력한 텍스트와 일치하는 곳을 강조합니다. 이미지, PDF, 동영상 속 텍스트도 포함합니다. Tab 또는 Return으로 다음, ⇧Tab 또는 ⇧Return으로 이전으로 이동하고 Esc나 다른 곳을 클릭하면 닫힙니다. 스크롤하면 멈춘 뒤 자동으로 다시 읽습니다. 인식한 텍스트는 저장하지 않습니다. 화면 기록 권한이 필요합니다.
+search.dim|背景の暗さ|Background dimming|背景暗度|배경 어둡기
+search.case|大文字と小文字を区別|Match case|区分大小写|대소문자 구분
+search.spaces|スペースを無視|Ignore spaces|忽略空格|공백 무시
+search.width|全角・半角を区別|Match character width|区分全角和半角|전각·반각 구분
 search.placeholder|画面内を検索|Search the screen|搜索屏幕|화면 검색
 search.reading|読み取り中…|Reading…|正在读取…|읽는 중…
 search.count|%d / %d件|%d of %d|%d / %d|%d / %d
