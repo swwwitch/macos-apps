@@ -225,7 +225,10 @@ enum FormatAction: CaseIterable {
                 MarkdownFormat.moveParagraph(text, selection: selection, up: up)
                     ?? TextEdit(range: NSRange(location: selection.location, length: 0), replacement: "", selection: selection)
             }
-        case .link: store.format(title) { MarkdownFormat.link($0, selection: $1, image: false) }
+        case .link:
+            let pasteboard = NSPasteboard.general
+            let clipboard = pasteboard.string(forType: .URL) ?? pasteboard.string(forType: .string)
+            store.format(title) { MarkdownFormat.link($0, selection: $1, image: false, clipboard: clipboard) }
         case .image: store.format(title) { MarkdownFormat.link($0, selection: $1, image: true) }
         case .horizontalRule: store.format(title) { MarkdownFormat.horizontalRule($0, selection: $1) }
         case .newParagraph: store.format(title) { MarkdownFormat.newParagraph($0, selection: $1) }

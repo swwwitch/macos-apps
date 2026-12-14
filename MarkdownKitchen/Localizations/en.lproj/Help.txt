@@ -81,7 +81,7 @@ Choose from the Format menu in the menu bar or from the source’s right-click m
 - **Ordered List** (⇧⌘7 or ⌥⌘5), **Unordered List** (⇧⌘8 or ⌥⌘6), **Blockquote** (⇧⌘9): toggle the paragraph at the cursor; if it already has that form, it is turned back. **Fenced Code Block** (⌥⌘8): wraps the selected lines (or the current line) in ```; choosing again removes the fences.
 - **Shift Right** (⌥⌘]) and **Shift Left** (⌥⌘[): move the selected lines by two spaces.
 - **Move Paragraph Up** (⌃⇧↑) and **Move Paragraph Down** (⌃⇧↓): swap the paragraph at the cursor (a block separated by blank lines; all selected paragraphs) with the one before or after. The blank lines between stay in place.
-- **Link** (⌘K) and **Image** (⇧⌘I): make the selection [text](https://) with “https://” selected; a selected URL becomes [](URL).
+- **Link** (⌘K) uses the copied URL for the selected text. With no selection, type the label inside []. Without a copied URL, or for **Image** (⇧⌘I), the editor uses a selected URL or selects “https://” for editing.
 - **Horizontal Rule**: inserts --- after the current line (or on it, if blank), with blank lines around it. Assign a key in the Hotkeys tab of Settings.
 - **New Paragraph** (⌘↩): starts a new paragraph after a blank line below the current line.
 - **Copy HTML** (⌥⌘C, in the Edit menu and the right-click menu): copies the whole HTML shown in the preview.

@@ -63,9 +63,27 @@ enum MarkdownFormat {
         return left == marker && right == marker
     }
 
-    /// [選択](https://) を入れて「https://」を選ぶ。選択がURLなら [](URL) にして [] の中へ
-    static func link(_ text: String, selection: NSRange, image: Bool) -> TextEdit {
+    private static func clipboardURL(_ value: String?) -> String? {
+        guard let raw = value?.trimmingCharacters(in: .whitespacesAndNewlines),
+              raw.rangeOfCharacter(from: .whitespacesAndNewlines.union(.controlCharacters)) == nil,
+              let url = URLComponents(string: raw), let scheme = url.scheme?.lowercased() else { return nil }
+        switch scheme {
+        case "http", "https": guard let host = url.host, !host.isEmpty else { return nil }
+        case "mailto": guard url.path.contains("@") else { return nil }
+        default: return nil
+        }
+        // Parentheses can prematurely close the Markdown destination.
+        return raw.replacingOccurrences(of: "(", with: "%28").replacingOccurrences(of: ")", with: "%29")
+    }
+
+    static func link(_ text: String, selection: NSRange, image: Bool, clipboard: String? = nil) -> TextEdit {
         let selected = (text as NSString).substring(with: selection)
+        if !image, let destination = clipboardURL(clipboard) {
+            let replacement = "[\(selected)](\(destination))"
+            let offset = selected.isEmpty ? 1 : replacement.utf16.count
+            return TextEdit(range: selection, replacement: replacement,
+                            selection: NSRange(location: selection.location + offset, length: 0))
+        }
         let bang = image ? "!" : ""
         if selected.range(of: #"^(https?://|mailto:)\S+$"#, options: .regularExpression) != nil {
             let replacement = bang + "[](" + selected + ")"

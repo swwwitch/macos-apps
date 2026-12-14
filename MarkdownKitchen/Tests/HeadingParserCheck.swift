@@ -133,6 +133,18 @@ expectFormat(applied("ab", MarkdownFormat.toggleWrap("ab", selection: NSRange(lo
 expectFormat(applied("x", MarkdownFormat.toggleComment("x", selection: NSRange(location: 0, length: 1))), "<!-- x -->", "x", "comment")
 expectFormat(applied("見る", MarkdownFormat.link("見る", selection: NSRange(location: 0, length: 2), image: false)), "[見る](https://)", "https://", "link")
 let url = "https://x.jp/"
+let label = NSRange(location: 1, length: 2)
+let copiedLink = MarkdownFormat.link("a🍎b", selection: label, image: false, clipboard: " https://x.jp/記事?q=1&b=2#top\n")
+expectFormat(applied("a🍎b", copiedLink), "a[🍎](https://x.jp/記事?q=1&b=2#top)b", "", "clipboard link")
+if copiedLink.selection.location != 1 + copiedLink.replacement.utf16.count { failures += 1 }
+let emptyLink = MarkdownFormat.link("ab", selection: NSRange(location: 1, length: 0), image: false, clipboard: url)
+expectFormat(applied("ab", emptyLink), "a[](https://x.jp/)b", "", "clipboard without label")
+if emptyLink.selection != NSRange(location: 2, length: 0) { failures += 1 }
+for invalid in ["", "https://", "https://x.jp/ other", "javascript:alert(1)", "text\nhttps://x.jp"] {
+    expectFormat(applied("abc", MarkdownFormat.link("abc", selection: label, image: false, clipboard: invalid)), "a[bc](https://)", "https://", "invalid clipboard")
+}
+expectFormat(applied("abc", MarkdownFormat.link("abc", selection: label, image: true, clipboard: url)), "a![bc](https://)", "https://", "ignore clipboard for images")
+expectFormat(applied(url, MarkdownFormat.link(url, selection: NSRange(location: 0, length: 13), image: false, clipboard: "http://example.org/a)")), "[https://x.jp/](http://example.org/a%29)", "", "clipboard takes priority")
 expectFormat(applied(url, MarkdownFormat.link(url, selection: NSRange(location: 0, length: 13), image: true)), "![](https://x.jp/)", "", "image from url")
 let doc2 = "前\n## 古い見出し\n後"
 expectFormat(applied(doc2, MarkdownFormat.setBlock(doc2, selection: NSRange(location: 4, length: 0), to: .heading(3))), "前\n### 古い見出し\n後", "### 古い見出し", "heading 3")

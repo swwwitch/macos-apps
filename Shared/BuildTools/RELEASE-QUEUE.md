@@ -1,5 +1,13 @@
 # リリースキュー
 
+## 2026-12-14 MarkdownKitchen：⌘KでクリップボードのURLをリンク先に設定
+
+- 受付：2026-12-14 JST。本チャット「MarkdownKitchen クリップボードのURLがあるとき、⌘ + KでそのURLを設定して」。
+- 要望：⌘K「リンク」の実行時、クリップボードにURLがあれば選択文字列をリンクテキストにして `[選択文字列](コピーしたURL)` を挿入する。未選択なら `[](コピーしたURL)` の角括弧内にカーソルを置く。URLがなければ従来の動作を維持する。画像挿入は変更しない。
+- 開発中：2026-12-14 14:52 JST、開発Mac MacBook-Pro-14-2024-sw（MacBook-Pro-14-2024-sw-2.local）、codex/markdownkitchen-link-20261214、基点 d1ae39c79086f341e1e3412e8fe986bf1bb1c3f8。⌘K対応、ビルド更新・commit・push指示あり。対象SHAは本項を追加したコミット。
+- 通常版 1.47.9（132）：NO_DEPLOY=1、開発用アドホック署名、codesign --verify --deep --strict、test.sh（⌘Kの選択・未選択・無効入力・画像除外、4言語ほか）成功。共通部品の同期は本アプリ分のみ反映。自動更新feed未設定。
+- 開発用 MarkdownKitchen/build/manifest-132.json SHA-256 3da6adf697c8731b9e6f7586dfa34e4501915d178707dbe589e21df2d018e170、実行ファイル SHA-256 c59f01817a81e4d7a4f0e917da86cd8d1d4ec5a529e0993885289823d53e58f8。既存版起動中のため新ビルドのGUI・設定復元は未確認。公証・配置・公開未実施。
+
 ## 2026-12-07 SkillShelf：新規 v1.0.0（build 1）
 
 - 受付・開発：2026-12-07 JST。本チャット（「ネイティブアプリ化」→「スキル管理全体をMacアプリに」）。開発Mac MacBook-Pro-14-2024-sw、ブランチ `claude/skillshelf-20261207`（基点 `d4e14ee91fd6570ac1bd6119412d93a0722fc4ab`）。対象SHAはこの記録を含むコミット。

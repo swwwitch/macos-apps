@@ -131,7 +131,7 @@ final class SettingsWindow {
         AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation()
         if window == nil {
             let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 520, height: 400),
-                                  styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
+                                  styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
             window.title = L("設定")
             window.isReleasedWhenClosed = false
             // Resizable from the designed size upward; the hosting view reports only its minimum.
@@ -144,6 +144,7 @@ final class SettingsWindow {
             self.window = window
         }
         NSApp.activate(ignoringOtherApps: true)
+        if let window, window.isMiniaturized { window.deminiaturize(nil) }
         window?.makeKeyAndOrderFront(nil)
     }
 
