@@ -1679,6 +1679,10 @@ struct ManualControlsView: View {
                             Text(L("管理者認証とMacの再起動が必要です。入力ソースなど、ほかのテキストカーソル表示にも影響します。OFFにすると変更前の設定に戻します。この設定はプリセットに保存されません。"))
                                 .font(.system(size: 10)).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
 
+                            if !CapsLockIndicator.canReadSystemState {
+                                Text(L("システム設定を直接読み取れないため、このアプリで最後に確認できた状態を表示します。")).font(.system(size: 10)).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                            }
+
                             HStack(spacing: 8) {
                                 Toggle(L("アプリ切り替え時にほかを隠す"), isOn: $settings.hideOthersOnSwitch)
                                 Spacer(minLength: 4)

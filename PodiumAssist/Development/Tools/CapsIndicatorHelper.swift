@@ -76,6 +76,7 @@ struct CapsIndicatorStore {
                 try FileManager.default.createDirectory(atPath: path, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o755])
             }
             try CapsIndicatorStore(target: URL(fileURLWithPath: paths[4]), backup: URL(fileURLWithPath: paths[7])).change(hide: CommandLine.arguments[1] == "hide")
+            print(CommandLine.arguments[1] == "hide" ? "hidden" : "restored")
         } catch { fputs("Unable to change Caps Lock indicator settings.\n", stderr); exit(3) }
     }
 }

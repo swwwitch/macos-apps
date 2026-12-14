@@ -326,3 +326,5 @@
 "Keynoteの再生方式を切り替えます。スライドショーは開始しません。" = "Changes the Keynote playback mode without starting the slideshow.";
 
 "状態を更新" = "Refresh Status";
+
+"システム設定を直接読み取れないため、このアプリで最後に確認できた状態を表示します。" = "The protected system setting cannot be read directly. The last state confirmed by this app is shown.";
