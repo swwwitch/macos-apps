@@ -7,7 +7,7 @@ final class MenuShortcuts: ObservableObject {
     static let shared = MenuShortcuts()
 
     enum Command: String, CaseIterable {
-        case addFonts, newSet, newProject, activate, deactivate, reveal, remove, togglePreview
+        case addFonts, newSet, newProject, activate, deactivate, reveal, remove, togglePreview, allFonts
 
         var title: String {
             switch self {
@@ -18,6 +18,7 @@ final class MenuShortcuts: ObservableObject {
             case .deactivate: return L("非アクティブにする")
             case .reveal: return L("Finderで表示")
             case .remove: return L("ライブラリから取り除く…")
+            case .allFonts: return L("すべてのフォント")
             case .togglePreview: return L("プレビューを隠す・表示")
             }
         }
@@ -32,6 +33,7 @@ final class MenuShortcuts: ObservableObject {
             case .deactivate: return KeyCombo(code: UInt32(kVK_ANSI_D), modifiers: KeyCombo.command | KeyCombo.shift)
             case .reveal: return KeyCombo(code: UInt32(kVK_ANSI_R), modifiers: KeyCombo.command)
             case .remove: return KeyCombo(code: UInt32(kVK_Delete), modifiers: KeyCombo.command)
+            case .allFonts: return nil
             case .togglePreview: return KeyCombo(code: UInt32(kVK_ANSI_P), modifiers: KeyCombo.command | KeyCombo.option)
             }
         }

@@ -1779,3 +1779,15 @@ SHA-256: 7a3b23dbf14d5ab933736f602285f58831605d5b482430f4d2991fe9227086fa
 - 2026-12-10 通常版1.69.0（114）開発ビルド・署名・12テスト・ローカライズ成功。起動と既存ライブラリ表示確認。CUA操作タイムアウトのため変更機能・再表示・終了の実機確認は未完了（工程2全体未完了）。BUILD-NOTES-20261210-114.md、BUILD-MANIFEST-20261210-114.json参照。配布先113とLite32は変更なし。
 
 - GitHub確定：通常版1.69.0（114）のソースコミット4b7abd7054dc56db176d1f1120b62001bdad470eをmainへpushし、remote SHA一致確認。ビルド時ソースhash一致。実機操作の残項目は未完了のまま、公証・配布へ進めない。
+
+## 2026-12-14T02:31:12+09:00 NotMyType・Lite 検索と表示操作
+- 開発Mac MacBook-Pro-14-2024-sw-2.local、codex/notmytype-comparison-20261210、基点a5bb57e1、チャット01a17147-6826-7911-8e42-cc45a77f2daf。既存.qa-114-backupを保持。
+- 両版で非アクティブ化後の0件時に検索語を解除。「すべてのフォント」への移動キーを設定可能に。通常版の比較操作を横1行に整理。ソース作業中、版・build未割当。
+- 2026-12-14 ソース反映済み。通常版12件・Lite8件、非同期検索の完了順と消去条件、ナビゲーション、キー設定、大量解除、日英ローカライズの検査成功。検証用.app更新・実機UI確認・配布・pushは未実施。
+
+## 2026-12-14T02:53:23+09:00 NotMyType 1.70.0（115）・Lite 1.14.0（33）検証ビルド開始
+- 開発Mac MacBook-Pro-14-2024-sw-2.local、codex/notmytype-comparison-20261210、main基点a5bb57e1＋12月14日の未コミット変更。GitHubタグ・配置版113/32。実行中114と既存32を保持し、.local/notmytype-verify-20261214-115-33 でNO_DEPLOY=1。
+- 2026-12-14T02:54:45+09:00 検証用115・33作成成功。Universal両CPU、Bundle ID、版、Apple Distribution署名deep/strict、日英、正本とのソースhash一致。通常版FontDB 10361件。起動・配置・公証・公開未実施。前記出力先の各版-manifest.jsonと.logを参照。
+
+## 2026-12-14T12:27:23+09:00 NotMyType 115・Lite 33 開発検証とmain確定
+- MacBook-Pro-14-2024-sw-2.local、codex/notmytype-comparison-20261210、基点a5bb57e1、最新main bf94f9a0。配布済み114/32、再採番なし。既存114の追記は別作業のため保全。バックアップ .local/notmytype-verify-20261214-115-33/qa-final。

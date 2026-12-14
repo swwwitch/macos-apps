@@ -93,7 +93,7 @@ final class LibraryStore: ObservableObject {
     /// 状態は重複の優先に関わらないので、重複の控えは残す（8,000件の組み分けを切り替えのたびにやり直さない）
     @Published private(set) var states: [UUID: FontState] = [:] { didSet { invalidate(keepDuplicates: true) } }
     // 絞り込みの書体数と選択肢の数は、サイドバーで選んだ範囲で数えるので一緒に捨てる
-    @Published var sidebar: SidebarItem = .all { didSet { guard sidebar != oldValue else { return }; shownCache = nil; faceCountCache = nil; filterCache = nil; listVersion += 1 } }
+    @Published var sidebar: SidebarItem = .all { didSet { guard sidebar != oldValue else { return }; deactivationSearch = nil; shownCache = nil; faceCountCache = nil; filterCache = nil; listVersion += 1 } }
     @Published var selection = Set<String>()
     /// Explicit sidebar navigation; keep search only for Option-click.
     func selectSidebar(_ item: SidebarItem, keepingSearch: Bool? = nil) {
@@ -104,14 +104,14 @@ final class LibraryStore: ObservableObject {
         if !selection.isEmpty { selection.removeAll() }
     }
 
-    @Published var searchText = "" { didSet { guard searchText != oldValue else { return }; scheduleSearch() } }
+    @Published var searchText = "" { didSet { guard searchText != oldValue else { return }; deactivationSearch = nil; scheduleSearch() } }
     /// 検索オプションの絞り込み：文字セット（"—" は文字セットの名前が無いもの）・形式・種類・ファミリーの書体数・収録文字数。nil は絞り込まない
-    @Published var charsetFilter: String? { didSet { shownCache = nil; listVersion += 1 } }
-    @Published var formatFilter: String? { didSet { shownCache = nil; listVersion += 1 } }
-    @Published var kindFilter: FontKind? { didSet { shownCache = nil; listVersion += 1 } }
-    @Published var faceCountFilter: FaceCountRange? { didSet { shownCache = nil; listVersion += 1 } }
-    @Published var characterCountFilter: CharacterCountRange? { didSet { shownCache = nil; listVersion += 1 } }
-    @Published var variantFilters: [VariantFilter: Bool] = [:] { didSet { shownCache = nil; listVersion += 1 } }
+    @Published var charsetFilter: String? { didSet { deactivationSearch = nil; shownCache = nil; listVersion += 1 } }
+    @Published var formatFilter: String? { didSet { deactivationSearch = nil; shownCache = nil; listVersion += 1 } }
+    @Published var kindFilter: FontKind? { didSet { deactivationSearch = nil; shownCache = nil; listVersion += 1 } }
+    @Published var faceCountFilter: FaceCountRange? { didSet { deactivationSearch = nil; shownCache = nil; listVersion += 1 } }
+    @Published var characterCountFilter: CharacterCountRange? { didSet { deactivationSearch = nil; shownCache = nil; listVersion += 1 } }
+    @Published var variantFilters: [VariantFilter: Bool] = [:] { didSet { deactivationSearch = nil; shownCache = nil; listVersion += 1 } }
     var hasFilter: Bool {
         charsetFilter != nil || formatFilter != nil || kindFilter != nil || faceCountFilter != nil || characterCountFilter != nil || !variantFilters.isEmpty
     }
@@ -160,13 +160,36 @@ final class LibraryStore: ObservableObject {
         filterCache = nil
     }
 
+    // A file edit restarts the index search. Only evaluate the final, refreshed list.
+    private enum SearchPhase { case mutating, awaitingStates, awaitingResults }
+    private var deactivationSearch: SearchPhase?
+    private var searchInFlight = false
+
+    private func beginSearchCheck(deactivating: Bool) {
+        deactivationSearch = nil
+        guard deactivating, !FontSearchQuery(searchText).isEmpty, !shownFiles.isEmpty else { return }
+        deactivationSearch = .mutating
+    }
+
+    private func finishSearchCheck(changed: Bool) {
+        if deactivationSearch == .mutating { deactivationSearch = changed ? .awaitingStates : nil }
+    }
+
+    private func checkEmptySearch(statesUpdated: Bool) {
+        if statesUpdated && deactivationSearch == .awaitingStates { deactivationSearch = .awaitingResults }
+        guard deactivationSearch == .awaitingResults, !searchInFlight else { return }
+        deactivationSearch = nil
+        if shownFiles.isEmpty { searchText = "" }
+    }
+
     private func scheduleSearch() {
         searchTask?.cancel()
         searchGeneration += 1
+        searchInFlight = !FontSearchQuery(searchText).isEmpty
         searchIDs = []
         shownCache = nil
         listVersion += 1
-        guard !FontSearchQuery(searchText).isEmpty else { return }
+        guard searchInFlight else { return }
         let text = searchText, files = data.files, revision = filesRevision
         let generation = searchGeneration
         let index = searchIndex
@@ -176,9 +199,11 @@ final class LibraryStore: ObservableObject {
                 let ids = try await index.search(text, files: files, revision: revision)
                 try Task.checkCancellation()
                 guard let self, generation == self.searchGeneration else { return }
+                self.searchInFlight = false
                 self.searchIDs = ids
                 self.shownCache = nil
                 self.listVersion += 1
+                self.checkEmptySearch(statesUpdated: false)
             } catch is CancellationError { } catch { assertionFailure("Unexpected search error: \(error)") }
         }
     }
@@ -612,6 +637,7 @@ final class LibraryStore: ObservableObject {
         // アクティブにするときは、同じ PostScript 名の重複を優先のファイルだけにする（2つ目は「同じ名前のフォントがすでに使われています」で失敗していた）
         let files = on ? preferredAmongDuplicates(files) : files
         guard !files.isEmpty, !isBusy else { return }
+        beginSearchCheck(deactivating: !on)
         isBusy = true
         fontMutationInProgress = true
         fontMutationGeneration += 1
@@ -690,6 +716,7 @@ final class LibraryStore: ObservableObject {
             data = updated
         }
         save()
+        finishSearchCheck(changed: !stamped.isEmpty)
         status = on ? L("%d個のファイルをアクティブにしました", changed) : L("%d個のファイルを解除しました", changed)
         if !failures.isEmpty {
             status += L("、失敗 %d", failures.count)
@@ -1484,6 +1511,7 @@ final class LibraryStore: ObservableObject {
                 }
                 store.stateSnapshot = next
                 if store.states != next.states { store.states = next.states }
+                store.checkEmptySearch(statesUpdated: true)
             }
         }
     }

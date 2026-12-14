@@ -41,6 +41,8 @@ enum FontActivation {
  var activationOwnership = ActivationOwnership()
  func reconcileOwnership() {}
  func isActive(_ file: FontFile) -> Bool { data.active.contains(file.id) }
+ func beginSearchCheck(deactivating: Bool) {}
+ func finishSearchCheck(changed: Bool) {}
  var writes = 0
  var data = LibraryData(files:[],active:[]) { didSet { writes += 1 } }
  var isBusy = false;var fontMutationInProgress = false;var fontMutationGeneration = 0;var fontRefreshPending = false

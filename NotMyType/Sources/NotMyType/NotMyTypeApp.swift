@@ -44,8 +44,10 @@ struct NotMyTypeApp: App {
                 UpdateMenuItems()
                 #endif
             }
-            // No tab bar or View menu: the app has a single main window.
-            CommandGroup(replacing: .toolbar) {}
+            // Keep the All Fonts command in the View menu.
+            CommandGroup(replacing: .toolbar) {
+                AllFontsCommand()
+            }
             // Replaces SwiftUI's "New Window" ⌘N so only one main window can exist.
             CommandGroup(replacing: .newItem) {
                 Button(L("メインウインドウを開く")) { appDelegate.showWindow() }
@@ -280,5 +282,18 @@ private enum SingleInstanceLaunch {
             RunLoop.main.run(until: Date().addingTimeInterval(2))
         }
         exit(0)
+    }
+}
+
+private struct AllFontsCommand: View {
+    @ObservedObject private var shortcuts = MenuShortcuts.shared
+    var body: some View {
+        Button(L("すべてのフォント")) {
+            let store = LibraryStore.shared
+            FontCardPresentation.shared.card = nil
+            store.showingComparison = false
+            store.selectSidebar(.all, keepingSearch: false)
+        }
+        .keyboardShortcut(shortcuts.shortcut(.allFonts))
     }
 }

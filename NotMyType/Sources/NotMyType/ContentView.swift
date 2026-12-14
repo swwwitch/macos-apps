@@ -528,29 +528,12 @@ private struct FamilyListView: View {
     var body: some View {
         let families = store.showingComparison ? store.data.families(of: store.comparisonFiles) : store.shownFamilies
         VStack(spacing: 0) {
-            HStack {
-                Picker(L("表示"), selection: $cards) {
-                    Text(L("通常表示")).tag(false)
-                    Text(L("カード表示")).tag(true)
-                }.pickerStyle(.segmented).frame(width: 190)
-                Spacer()
-            }.padding(8)
-            HStack {
-                Toggle(L("比較トレイ") + " (\(store.comparisonFiles.count))", isOn: $store.showingComparison)
-                    .toggleStyle(.button)
-                Spacer(minLength: 0)
-            }.padding(.horizontal, 8).padding(.bottom, 8)
-            HStack {
-                Button(L("比較に追加")) { store.addToComparison(store.selectedFiles) }
-                    .disabled(store.selectedFiles.isEmpty)
-                if store.showingComparison {
-                    Button(L("比較から外す")) { store.removeFromComparison(store.selectedFiles) }
-                        .disabled(store.selectedFiles.isEmpty)
-                    Button(L("比較をクリア")) { store.comparisonIDs.removeAll() }
-                        .disabled(store.comparisonIDs.isEmpty)
-                }
-                Spacer(minLength: 0)
-            }.padding(.horizontal, 8).padding(.bottom, 8)
+            ViewThatFits(in: .horizontal) {
+                displayControls(compact: false).fixedSize(horizontal: true, vertical: false)
+                displayControls(compact: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(8)
             if cards || store.showingComparison {
                 VStack(spacing: 8) {
                     if !store.showingComparison { Picker(L("レーティング"), selection: $ratingFilter) {
@@ -638,6 +621,47 @@ private struct FamilyListView: View {
             }
         }
         .background(Color(nsColor: .textBackgroundColor))
+    }
+
+    private func displayControls(compact: Bool) -> some View {
+        HStack(spacing: 6) {
+            if !compact { Text(L("表示")) }
+            Picker(L("表示"), selection: $cards) {
+                if compact {
+                    Image(systemName: "list.bullet").accessibilityLabel(L("通常表示")).tag(false)
+                    Image(systemName: "square.grid.2x2").accessibilityLabel(L("カード表示")).tag(true)
+                } else {
+                    Text(L("通常表示")).tag(false)
+                    Text(L("カード表示")).tag(true)
+                }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .fixedSize()
+            .onChange(of: cards) { store.showingComparison = false }
+            let title = L("比較トレイ") + " (\(store.comparisonFiles.count))"
+            Toggle(isOn: $store.showingComparison) {
+                if compact { HStack(spacing: 3) { Image(systemName: "tray"); Text(String(store.comparisonFiles.count)) } }
+                else { Text(title) }
+            }
+            .toggleStyle(.button).help(title).accessibilityLabel(title)
+            if store.showingComparison {
+                trayButton(L("比較から外す"), "minus", compact) { store.removeFromComparison(store.selectedFiles) }
+                    .disabled(store.selection.isEmpty)
+                trayButton(L("比較をクリア"), "xmark", compact) { store.comparisonIDs.removeAll() }
+                    .disabled(store.comparisonIDs.isEmpty)
+            } else {
+                trayButton(L("比較に追加"), "plus", compact) { store.addToComparison(store.selectedFiles) }
+                    .disabled(store.selection.isEmpty)
+            }
+        }
+        .lineLimit(1)
+    }
+
+    private func trayButton(_ title: String, _ symbol: String, _ compact: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            if compact { Image(systemName: symbol) } else { Text(title) }
+        }.help(title).accessibilityLabel(title)
     }
 
     @ViewBuilder private var emptyView: some View {

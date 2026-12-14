@@ -276,3 +276,7 @@ Projects use the same protection mechanism.
 Choose Add to comparison in the list or cards, then open Comparison tray to compare the candidates with shared sample text, font size and card size. Candidates remain when changing search or category. Remove individual candidates or clear the tray; quitting the app clears it.
 Select one font file and choose Source and license notes in its context menu to record the supplier, purchase source, URLs, terms version, check date and usage conditions. Unverified conditions remain unverified. Notes do not guarantee permission and are not combined merely because fonts have the same name.
 Right-click a set or project and choose Export CSV report. The report includes font names, PostScript names, revisions, paths, usage notes and review status. Fonts missing from a project are included as unverified rows. The CSV is not a license certificate.
+
+## Search and All Fonts
+When deactivation removes the last search result, the search field clears. Search options stay in place.
+In Settings → Hotkeys → All Fonts, assign a shortcut to navigate to All Fonts in the sidebar. No shortcut is assigned by default.

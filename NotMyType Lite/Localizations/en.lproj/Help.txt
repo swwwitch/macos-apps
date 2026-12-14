@@ -179,3 +179,7 @@ In search, AH matches anywhere and ^AH matches the start of a name, ignoring cas
 Default shortcuts: Activate Command-Shift-A; Deactivate Command-Shift-D. Saved custom shortcuts and unassigned actions are preserved.
 
 - Search runs in the background after a brief typing pause (about 0.1 seconds). New input cancels the previous search; clearing the field removes the search filter immediately.
+
+## Search and All Fonts
+When deactivation removes the last search result, the search field clears. Search options stay in place.
+In Settings → Hotkeys → All Fonts, assign a shortcut to navigate to All Fonts in the sidebar. No shortcut is assigned by default.
