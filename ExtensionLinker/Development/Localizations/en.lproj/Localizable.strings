@@ -32,7 +32,7 @@
 "%@件の既定アプリを変更しますか？" = "Change %@ default apps?";
 "キャンセル" = "Cancel";
 "変更を適用" = "Apply Changes";
-"対象（すべてのカテゴリ）: %@\n\nmacOSのファイルタイプ単位で、全ロールに適用します。同じタイプの別の拡張子（例: .jpg と .jpeg）にも反映されます。未インストールの行はスキップします。" = "All categories: %@\n\nApplies to all roles for each macOS file type. Other extensions of the same type (such as .jpg and .jpeg) are also affected. Rows with uninstalled apps are skipped.";
+"対象（すべてのカテゴリ）: %@\n\nmacOSのファイルタイプ単位で、開くアプリを変更します。同じタイプの別の拡張子（例: .jpg と .jpeg）にも反映されます。未インストールの行はスキップします。" = "All categories: %@\n\nChanges the opening application for each macOS file type. Other extensions of the same type (such as .jpg and .jpeg) are also affected. Rows with uninstalled apps are skipped.";
 ".html / .htm を変更すると、macOSの既定のWebブラウザも同じアプリに変わり、メールなどのリンク（http/https）もそのアプリで開きます。ブラウザーのままにしたい場合は、Finderで「このアプリケーションで開く」を使ってください。" = "Changing .html / .htm also makes this app the default web browser in macOS, so links in Mail and elsewhere (http/https) open in it too. To keep your browser, use Open With in the Finder instead.";
 "関連付ける拡張子を選択" = "Choose Extensions to Associate";
 "未設定" = "Not configured";

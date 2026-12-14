@@ -113,12 +113,18 @@ enum AssociationService {
            app.bundleID.caseInsensitiveCompare(id) == .orderedSame { return app }
         return Application.find(id)
     }
-    // Same Launch Services operation as `duti -s <bundle-id> <extension> all`.
     static func set(_ app: Application, for type: UTType) async throws {
+        #if !APP_STORE
+        if type.identifier == "public.avif" {
+            // On macOS 26 the public setter can acknowledge without changing the
+            // AVIF opener. Reuse the backed-up, verified transaction used for
+            // Adobe version choices; it restores the record if verification fails.
+            try await VersionPinning.apply([.init(bundleID: app.bundleID, version: nil, types: [type.identifier])])
+            return
+        }
+        #endif
         let result = LSSetDefaultRoleHandlerForContentType(type.identifier as CFString, .all, app.bundleID as CFString)
         guard result == noErr else { throw NSError(domain: NSOSStatusErrorDomain, code: Int(result)) }
-        // `.all` means any suitable opening role when reading. Requiring shell
-        // would falsely reject document apps that do not execute this content.
         let confirmed = await verify(expected: app.bundleID) {
             LSCopyDefaultRoleHandlerForContentType(type.identifier as CFString, .all)?.takeRetainedValue() as String?
         }
@@ -128,7 +134,7 @@ enum AssociationService {
     }
     static func verify(expected: String, attempts: Int = 50, delay: UInt64 = 100_000_000, read: () -> String?) async -> Bool {
         for attempt in 0..<max(1, attempts) {
-            if read() == expected { return true }
+            if let actual = read(), actual.caseInsensitiveCompare(expected) == .orderedSame { return true }
             if attempt + 1 < attempts {
                 do { try await Task.sleep(nanoseconds: delay) }
                 catch { return false }

@@ -12,6 +12,12 @@ final class VerificationTests: XCTestCase {
         let verified = await AssociationService.verify(expected: "com.adobe.Photoshop", delay: 0) { "com.adobe.Photoshop" }
         XCTAssertTrue(verified)
     }
+    func testBundleIdentifierCaseNormalization() async {
+        let verified = await AssociationService.verify(expected: "com.adobe.Photoshop", attempts: 1, delay: 0) { "com.adobe.photoshop" }
+        XCTAssertTrue(verified)
+        let other = await AssociationService.verify(expected: "com.adobe.Photoshop", attempts: 1, delay: 0) { "com.adobe.PhotoshopBeta" }
+        XCTAssertFalse(other)
+    }
     func testDelayedPropagation() async {
         var reads = 0
         let verified = await AssociationService.verify(expected: "chosen", delay: 0) {
