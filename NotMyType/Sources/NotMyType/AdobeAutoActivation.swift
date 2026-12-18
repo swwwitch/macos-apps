@@ -56,7 +56,8 @@ final class AdobeAutoActivation {
         }
         var targets: [FontFile] = []
         var seen = Set<UUID>()
-        for name in names where !Self.isAvailable(name) {
+        let disabled = FontworksRecovery.disabled(in: store.data, saved: FontworksRecovery.saved())
+        for name in names where !disabled.contains(name) && !Self.isAvailable(name) {
             guard let file = byPostScript[name], !LibraryStore.isLocked(file), seen.insert(file.id).inserted else { continue }
             targets.append(file)
         }

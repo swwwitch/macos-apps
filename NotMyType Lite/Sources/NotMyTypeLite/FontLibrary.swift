@@ -753,6 +753,7 @@ extension LibraryData {
         // スマートセットは条件だけなので id で合わせる（ファイルの id は持たない）
         for smartSet in other.smartSets where !smartSets.contains(where: { $0.id == smartSet.id }) { smartSets.append(smartSet) }
         active.formUnion(other.active.compactMap { idMap[$0] })
+        reconcileActivation(with: other)
         favorites.formUnion(other.favorites)
         // 規則は場所の組で合わせる。こちらに逆向きの規則があれば、こちらを残す
         for rule in other.folderRules where !folderRules.contains(where: {

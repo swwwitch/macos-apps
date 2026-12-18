@@ -18,6 +18,7 @@ Hidden font files and fonts inside hidden folders are included. Finder visibilit
 - The folders are also read at launch. Files removed from a folder appear in "Missing".
 
 ### Activating and Deactivating
+- With restore at launch enabled, the first launch after a Mac restart checks for LETS registrations for about two minutes. Previously deactivated faces are deactivated again when their PostScript names match FOT- OTF or TTF files directly in ~/Library/Fonts/. Faces reactivated in this app stay enabled.
 - Click the checkbox at the left of a family to activate or deactivate it. Double-clicking also toggles it.
 - Families with two or more files have a ▶ at the left. Expand it to list each style (file), and use its checkbox to switch only that style. A family with only some styles active shows “–”. Files such as .ttc that hold several styles switch as one file.
 - Select several families and click "Activate" (⇧⌘A) or "Deactivate" (⇧⌘D) to switch them together.

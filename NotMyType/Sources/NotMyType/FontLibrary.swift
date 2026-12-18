@@ -804,6 +804,7 @@ extension LibraryData {
         // スマートセットは条件だけなので id で合わせる（ファイルの id は持たない）
         for smartSet in other.smartSets where !smartSets.contains(where: { $0.id == smartSet.id }) { smartSets.append(smartSet) }
         active.formUnion(other.active.compactMap { idMap[$0] })
+        reconcileActivation(with: other)
         favorites.formUnion(other.favorites)
         for (oldID, newID) in idMap where usageNotes[newID.uuidString] == nil {
             usageNotes[newID.uuidString] = other.usageNotes[oldID.uuidString]

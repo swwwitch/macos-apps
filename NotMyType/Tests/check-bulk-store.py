@@ -24,6 +24,7 @@ actor Mock {
  static let shared = Mock(); var calls = 0; var scopes = Set<UInt32>()
  func hit(_ scope:CTFontManagerScope) { calls += 1;scopes.insert(scope.rawValue) }
 }
+enum FontworksRecovery { static func remember(_ files:[FontFile]) {} }
 enum BulkFontUnregistration { static let batchSize = 64 }
 enum FontActivation {
  static func deactivateBatch(_ files:[FontFile],scope:CTFontManagerScope) async -> [UUID:String] {

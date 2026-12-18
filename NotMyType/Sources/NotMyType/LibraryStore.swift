@@ -864,12 +864,15 @@ final class LibraryStore: ObservableObject {
         }
         // 日時は一度にまとめて書く（data を書き換えるたびに一覧の控えが捨てられるため）
         if !stamped.isEmpty {
+            var remembered: [FontFile] = []
             var updated = data
             if on { updated.active.formUnion(activeChanges) } else { updated.active.subtract(activeChanges) }
             for index in updated.files.indices {
                 guard let date = stamped[updated.files[index].id] else { continue }
                 if on { updated.files[index].activatedAt = date } else { updated.files[index].deactivatedAt = date }
+                remembered.append(updated.files[index])
             }
+            FontworksRecovery.remember(remembered)
             data = updated
         }
         let successful = Set(stamped.keys)
@@ -935,6 +938,7 @@ final class LibraryStore: ObservableObject {
         var changed = 0
         var updated = data
         updated.active.subtract(releasedIDs)
+        for i in updated.files.indices where releasedIDs.contains(updated.files[i].id) { updated.files[i].deactivatedAt = Date() }
         activationOwnership.released(releasedIDs, owner: nil)
         for (file, path) in conflicts where released.contains(path) {
             if let error = FontActivation.activate(file) {
@@ -948,7 +952,10 @@ final class LibraryStore: ObservableObject {
             }
             updated.active.insert(file.id)
             activationOwnership.activated([file.id], owner: nil, alreadyActive: [])
-            if let index = updated.files.firstIndex(where: { $0.id == file.id }) { updated.files[index].activatedAt = Date() }
+            if let index = updated.files.firstIndex(where: { $0.id == file.id }) {
+                updated.files[index].activatedAt = Date()
+                FontworksRecovery.remember([updated.files[index]])
+            }
             changed += 1
         }
         data = updated
@@ -991,16 +998,68 @@ final class LibraryStore: ObservableObject {
     func restoreActiveFonts() {
         guard UserDefaults.standard.bool(forKey: Self.restoreAtLaunchKey) else { return }
         let files = data.files.filter { data.active.contains($0.id) && !Self.isInstalled($0) }
-        var missing = 0
+        var missing = 0, failed = 0
         for file in files {
             if !FileManager.default.fileExists(atPath: file.path) { missing += 1; continue }
-            _ = FontActivation.activate(file)
+            if FontActivation.activate(file) != nil { failed += 1 }
         }
         if !files.isEmpty {
-            status = L("前回アクティブだった%d個のファイルを戻しました", files.count - missing)
+            status = L("前回アクティブだった%d個のファイルを戻しました", files.count - missing - failed)
+            if failed > 0 { status += L("、失敗 %d", failed) }
             if missing > 0 { status += L("、見つからない %d", missing) }
         }
         refreshStates()
+        recoverFontworksAtLogin()
+    }
+
+    /// LETS registers asynchronously after login. Limit reconciliation to a
+    /// short startup window once per boot, never a continuous font watcher.
+    private func recoverFontworksAtLogin() {
+        let defaults = UserDefaults.standard
+        let bootKey = "fontworks.checkedBoot.v1"
+        var boot = timeval()
+        var size = MemoryLayout<timeval>.size
+        guard sysctlbyname("kern.boottime", &boot, &size, nil, 0) == 0 else { return }
+        let token = String(boot.tv_sec)
+        guard defaults.string(forKey: bootKey) != token else { return }
+        Task { @MainActor in
+            for delay in [2, 8, 20, 90] {
+                do { try await Task.sleep(for: .seconds(delay)) } catch { return }
+                guard defaults.bool(forKey: Self.restoreAtLaunchKey) else { return }
+                guard !isBusy, !fontMutationInProgress, !loadFailed else { continue }
+                let snapshot = data
+                let generation = fontMutationGeneration
+                let revision = filesRevision
+                let urls = await Task.detached(priority: .utility) {
+                    let off = FontworksRecovery.disabled(in: snapshot, saved: FontworksRecovery.saved())
+                    return FontworksRecovery.targets(off)
+                }.value
+                guard !isBusy, !fontMutationInProgress, generation == fontMutationGeneration,
+                      revision == filesRevision, snapshot.active == data.active,
+                      defaults.bool(forKey: Self.restoreAtLaunchKey) else { continue }
+                if !urls.isEmpty { await disableRestoredFontworks(urls) }
+            }
+            defaults.set(token, forKey: bootKey)
+        }
+    }
+
+    private func disableRestoredFontworks(_ urls: [URL]) async {
+        isBusy = true
+        fontMutationInProgress = true
+        fontMutationGeneration += 1
+        defer {
+            fontMutationInProgress = false
+            isBusy = false
+            scheduleFontsChanged()
+        }
+        var failures = 0
+        let count = BulkFontUnregistration.batchSize
+        for start in stride(from: 0, to: urls.count, by: count) {
+            let batch = Array(urls[start..<min(start + count, urls.count)])
+            let errors = await BulkFontUnregistration.unregister(batch, scope: .persistent)
+            failures += errors.count
+        }
+        if failures > 0 { status = L("解除できなかったファイルがあります") + L("、失敗 %d", failures) }
     }
 
     func deactivateAllOnQuit() {
@@ -1882,6 +1941,7 @@ final class LibraryStore: ObservableObject {
             updated.files[index].activatedAt = now
             if !Self.isInstalled(updated.files[index]) { updated.active.insert(updated.files[index].id) }
         }
+        FontworksRecovery.remember(updated.files.filter { ids.contains($0.id) })
         data = updated
         save()
         refreshStates()
@@ -2343,7 +2403,8 @@ final class LibraryStore: ObservableObject {
     func reloadIfSharedChanged() {
         guard sharedFolder != nil else { return }
         let url = libraryURL
-        guard let date = modification(of: url), date != knownModification, let loaded = read(url) else { return }
+        guard let date = modification(of: url), date != knownModification, var loaded = read(url) else { return }
+        loaded.reconcileActivation(with: data)
         knownModification = date
         let before = data.active
         let oldFiles = data.files
