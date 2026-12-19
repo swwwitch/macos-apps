@@ -1,0 +1,2 @@
+"CFBundleDisplayName" = "DriveLedger";
+"NSRemovableVolumesUsageDescription" = "DriveLedger 会读取此驱动器上文件的名称、大小和日期以创建目录。不会向驱动器写入任何数据。";

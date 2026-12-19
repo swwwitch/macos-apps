@@ -1,0 +1,2 @@
+"CFBundleDisplayName" = "DriveLedger";
+"NSRemovableVolumesUsageDescription" = "DriveLedger reads the names, sizes and dates of the files on this drive to create its catalog. Nothing is written to the drive.";

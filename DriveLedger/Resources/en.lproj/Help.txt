@@ -1,0 +1,45 @@
+## Basics
+DriveLedger records the names, sizes and modification dates of the files and folders on your external hard drives and SSDs (a catalog), so you can search them even when the drives are not connected.
+1. Connect a drive and click Create Catalog. The first time, macOS asks for access to removable volumes; allow it.
+2. When it finishes, you can disconnect the drive.
+3. Type part of a file or folder name in the field at the top to search all drives.
+## Searching
+- Separate words with spaces to find only names that contain all of them.
+- Upper and lower case, and full-width and half-width characters, are treated as the same. You can also search by extension, such as .ai.
+- The buttons below the field narrow the results to folders, images, video, Adobe files and so on. You can use a button without typing anything.
+- Select a drive on the left to search only that drive.
+- Click a column heading to sort by name, size or date. When there are many results, the first 5,000 in that order are shown.
+- Press ⌘F to go to the search field and Esc to clear it.
+## Browsing
+Select a drive on the left and leave the search field empty to see the contents of its folders.
+- Open a folder with a double-click or Return. Press ⌘↑ to go up one level, or click a name in the path above the table.
+- For a search result, File > Show Location in Catalog (⌘L) opens the folder that contains it.
+## Opening files
+When the drive is connected, double-click a file or choose Show in Finder (⇧⌘R) to show it in Finder, or press ⌘O to open it. When it is not connected, the app tells you which drive you need, with your note.
+## Notes
+Select a drive to write a note at the bottom left, such as where it is kept. “Second shelf, blue case” helps you find the right drive quickly.
+## Updating a catalog
+A catalog shows the drive as it was when the catalog was created. After adding or deleting files, connect the drive and click Update Catalog (⌘R).
+- If you stop it or the drive is disconnected, the previous catalog is kept.
+- In Settings > Catalogs you can update automatically when a drive is connected (off by default).
+- To remove a catalog, choose File > Delete Catalog…. It is moved to the Trash, and the drive itself is not touched.
+## Ejecting a drive
+Click the eject button to the right of the drive name in the list, or select the drive and choose File > Eject Drive (⌘E).
+- If the drive is in use, the name of the app using it is shown when known.
+- If one drive has several volumes, only the selected volume is ejected. The app tells you what is left; eject all of them before disconnecting.
+- You cannot eject a drive while its catalog is being created or updated. Click Stop first.
+## What is not recorded
+- Hidden files and folders, the trash, system folders made by macOS or Windows, and the Time Machine folder Backups.backupdb.
+- The contents of packages such as apps and photo libraries. Each is recorded as one file. You can include their contents in Settings > Catalogs.
+- The contents of files, and thumbnails.
+- External drives, USB sticks and SD cards are supported. Internal drives, network drives and disk images are not.
+## Settings and shortcuts
+In Settings (⌘,) > Startup & Background you can launch at login, keep running after the window closes, show the menu bar icon and set a shortcut to show the app. All are off or unset by default. In Notifications you can be notified when a catalog is finished.
+## Permissions and data
+Drives are only read; nothing is written to them. Catalogs are stored on this Mac in ~/Library/Application Support/DriveLedger/Catalogs and are not sent anywhere (except update checks).
+## Troubleshooting
+- “The drive could not be read”: turn on Removable Volumes for DriveLedger in System Settings > Privacy & Security > Files & Folders.
+- “Items could not be read”: these are folders you have no permission for, and so on. Everything else is recorded.
+- A drive is missing from the list: check that it appears in Finder.
+- An erased drive is treated as a different drive. Delete the old catalog.
+- Quit: DriveLedger > Quit DriveLedger (⌘Q). If Keep running is off, closing the window also quits.

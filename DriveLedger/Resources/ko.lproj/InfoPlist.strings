@@ -1,0 +1,2 @@
+"CFBundleDisplayName" = "DriveLedger";
+"NSRemovableVolumesUsageDescription" = "카탈로그를 만들기 위해 이 드라이브의 파일 이름, 크기, 날짜를 읽습니다. 드라이브에는 아무것도 쓰지 않습니다.";

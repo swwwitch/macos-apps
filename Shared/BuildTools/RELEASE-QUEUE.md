@@ -1,5 +1,11 @@
 # リリースキュー
 
+## 2026-12-19 DriveLedger：新規 v1.0.0（build 1）
+
+- 受付・開発：2026-12-19 JST。本チャット（「外付けHDD（SSD）のカタログ作成アプリ」「Eject機能を付けて」）。開発Mac MacBook-Pro-14-2024-sw、ブランチ `claude/driveledger-20261219`（基点 `d1ae39c79086f341e1e3412e8fe986bf1bb1c3f8`）。対象SHAはこの記録を含むコミット。
+- 内容：外付けドライブのカタログ作成・オフライン検索・閲覧・メモ・取り出し。test.sh PASS、build.sh で build/ まで（配置なし）。
+- 公証・配置・公開は未実施。開始条件：ユーザーの指示。
+
 ## 2026-12-07 SkillShelf：新規 v1.0.0（build 1）
 
 - 受付・開発：2026-12-07 JST。本チャット（「ネイティブアプリ化」→「スキル管理全体をMacアプリに」）。開発Mac MacBook-Pro-14-2024-sw、ブランチ `claude/skillshelf-20261207`（基点 `d4e14ee91fd6570ac1bd6119412d93a0722fc4ab`）。対象SHAはこの記録を含むコミット。
