@@ -6,7 +6,9 @@
 - 開発：開発Mac MacBook-Pro-14-2024-sw、ブランチ `claude/driveledger-20261219`。配布済み版なし（GitHub Release・Latest Builds とも DriveLedger はない）。
 - 内容：左の一覧に容量とメモを常に表示。取り出しの途中で終了すると装置の取り出しが終わらないことがあるのを修正。
 - 検証：test.sh（単体テスト、4言語121キー）PASS、build.sh（build/ まで）。実機確認の内容は DriveLedger/BASELINE-CHECKLIST.md。
-- 状態：工程2まで完了、公証待ち。対象SHA：2dfce6fe7356cd4d345935e1dd3a8136e2adea27。`/Applications`（開発Mac）は 1.0.0（1）のまま。
+- 状態：工程2まで完了、公証待ち。対象SHA：2dfce6fe7356cd4d345935e1dd3a8136e2adea27。
+- 2026-12-19、ユーザーの指示で開発Macの `/Applications` を 1.0.0（1）から 1.0.1（2）に置き換え（担当分離の例外。ソース 2dfce6fe、チーム証明書の署名、公証なし）。内容の一致・署名・起動・カタログの保持を確認。実行ファイルのSHA-256：ca04d2117815fc8a8deef0dea9bf7226b9637ac142800cda822727ab2d0c1501。1.0.0 の控えは作業ツリーの `.local/app-backups/DriveLedger-1.0.0-1-20261219`。
+- 公証・Latest Builds への配置・公開は未実施。
 
 ## 2026-12-19 DriveLedger：新規 v1.0.0（build 1）
 
