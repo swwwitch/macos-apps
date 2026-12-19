@@ -1,5 +1,13 @@
 # リリースキュー
 
+## 2026-12-19 DriveLedger：v1.0.1（build 2）容量とメモを一覧に常時表示
+
+- 受付：2026-12-19 JST。本チャット（「容量とメモを常に表示して」）。続けて工程1・2の実行を指示。
+- 開発：開発Mac MacBook-Pro-14-2024-sw、ブランチ `claude/driveledger-20261219`。配布済み版なし（GitHub Release・Latest Builds とも DriveLedger はない）。
+- 内容：左の一覧に容量とメモを常に表示。取り出しの途中で終了すると装置の取り出しが終わらないことがあるのを修正。
+- 検証：test.sh（単体テスト、4言語121キー）PASS、build.sh（build/ まで）。実機確認の内容は DriveLedger/BASELINE-CHECKLIST.md。
+- 状態：工程2まで完了、公証待ち。対象SHA：2dfce6fe7356cd4d345935e1dd3a8136e2adea27。`/Applications`（開発Mac）は 1.0.0（1）のまま。
+
 ## 2026-12-19 DriveLedger：新規 v1.0.0（build 1）
 
 - 受付・開発：2026-12-19 JST。本チャット（「外付けHDD（SSD）のカタログ作成アプリ」「Eject機能を付けて」）。開発Mac MacBook-Pro-14-2024-sw、ブランチ `claude/driveledger-20261219`（基点 `d1ae39c79086f341e1e3412e8fe986bf1bb1c3f8`）。対象SHAはこの記録を含むコミット。
