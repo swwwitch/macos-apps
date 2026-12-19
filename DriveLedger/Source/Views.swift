@@ -151,6 +151,7 @@ struct DriveRow: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(drive.name).font(.system(size: 13)).lineLimit(1).truncationMode(.middle)
                 Text(detail).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                if !note.isEmpty { Text(note).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(2) }
             }
             .accessibilityElement(children: .combine)
             Spacer(minLength: 0)
@@ -169,8 +170,11 @@ struct DriveRow: View {
         if let scan { return LF("drive.scanning", number(scan.count)) }
         if model.ejecting.contains(drive.id) { return L("drive.ejecting") }
         let state = L(drive.isConnected ? "drive.connected" : "drive.disconnected")
-        return drive.catalog == nil ? state + L("drive.separator") + L("drive.noCatalog") : state
+        return drive.capacity > 0 ? state + L("drive.separator") + byteText(drive.capacity) : state
     }
+
+    /// 同じ名前のドライブを見分けられるよう、メモを常に出す（カタログがなければそのこと）
+    private var note: String { drive.catalog == nil ? L("drive.noCatalog") : drive.memo }
 }
 
 /// 選んだドライブの概要・メモ・カタログの操作
@@ -181,8 +185,7 @@ struct DriveDetail: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             VStack(alignment: .leading, spacing: 3) {
-                let capacity = drive.volume?.capacity ?? drive.catalog?.info.capacity ?? 0
-                if capacity > 0 { line(LF("drive.capacity", byteText(capacity), byteText(drive.volume?.free ?? drive.catalog?.info.free ?? 0))) }
+                if drive.capacity > 0 { line(LF("drive.capacity", byteText(drive.capacity), byteText(drive.volume?.free ?? drive.catalog?.info.free ?? 0))) }
                 if let format = drive.volume?.format ?? drive.catalog?.info.format, !format.isEmpty { line(format) }
                 if let info = drive.catalog?.info {
                     line(LF("drive.counts", number(info.files), number(info.folders)))

@@ -20,7 +20,7 @@ DriveLedgerは、外付けのHDDやSSDに入っているファイルとフォル
 ## ファイルを開く
 ドライブをつないでいるときは、ファイルのダブルクリックか［Finder で表示］（⇧⌘R）でFinderに表示し、⌘Oで開きます。つないでいないときは、どのドライブが必要かとメモを表示します。
 ## メモ
-ドライブを選ぶと、左下に保管場所などのメモを書けます。「棚の2段目、青いケース」のように書いておくと、必要なドライブをすぐ取り出せます。
+ドライブを選ぶと、左下に保管場所などのメモを書けます。「棚の2段目、青いケース」のように書いておくと、必要なドライブをすぐ取り出せます。メモは容量と一緒に左の一覧にも表示するので、同じ名前のドライブも見分けられます。
 ## カタログを更新する
 カタログは作成したときの内容です。ファイルを足したり消したりしたら、ドライブをつないで［カタログを更新］（⌘R）を押してください。
 - 途中で中止したり、ドライブが外れたりしても、前のカタログは残ります。
@@ -66,7 +66,7 @@ Select a drive on the left and leave the search field empty to see the contents 
 ## Opening files
 When the drive is connected, double-click a file or choose Show in Finder (⇧⌘R) to show it in Finder, or press ⌘O to open it. When it is not connected, the app tells you which drive you need, with your note.
 ## Notes
-Select a drive to write a note at the bottom left, such as where it is kept. “Second shelf, blue case” helps you find the right drive quickly.
+Select a drive to write a note at the bottom left, such as where it is kept. “Second shelf, blue case” helps you find the right drive quickly. The note also appears in the list with the capacity, so you can tell drives with the same name apart.
 ## Updating a catalog
 A catalog shows the drive as it was when the catalog was created. After adding or deleting files, connect the drive and click Update Catalog (⌘R).
 - If you stop it or the drive is disconnected, the previous catalog is kept.
@@ -112,7 +112,7 @@ DriveLedger 会记录外置硬盘和 SSD 中文件与文件夹的名称、大小
 ## 打开文件
 驱动器已连接时，连按文件或选择“在访达中显示”（⇧⌘R）可在访达中显示，按 ⌘O 可打开。未连接时，会显示需要哪个驱动器以及您的备注。
 ## 备注
-选择驱动器后，可在左下方填写存放位置等备注。例如写上“第二层架子，蓝色盒子”，就能很快找到所需的驱动器。
+选择驱动器后，可在左下方填写存放位置等备注。例如写上“第二层架子，蓝色盒子”，就能很快找到所需的驱动器。备注会与容量一起显示在左侧列表中，因此同名的驱动器也能区分。
 ## 更新目录
 目录反映的是创建时的内容。添加或删除文件后，请连接驱动器并点按“更新目录”（⌘R）。
 - 即使中途停止或驱动器断开，以前的目录也会保留。
@@ -158,7 +158,7 @@ DriveLedger는 외장 HDD와 SSD에 들어 있는 파일과 폴더의 이름, �
 ## 파일 열기
 드라이브가 연결되어 있으면 파일을 이중 클릭하거나 'Finder에서 보기'(⇧⌘R)로 Finder에 표시하고, ⌘O로 엽니다. 연결되어 있지 않으면 어떤 드라이브가 필요한지와 메모를 표시합니다.
 ## 메모
-드라이브를 선택하면 왼쪽 아래에 보관 장소 등의 메모를 쓸 수 있습니다. '선반 두 번째 칸, 파란 상자'처럼 적어 두면 필요한 드라이브를 바로 꺼낼 수 있습니다.
+드라이브를 선택하면 왼쪽 아래에 보관 장소 등의 메모를 쓸 수 있습니다. '선반 두 번째 칸, 파란 상자'처럼 적어 두면 필요한 드라이브를 바로 꺼낼 수 있습니다. 메모는 용량과 함께 왼쪽 목록에도 표시되므로 이름이 같은 드라이브도 구분할 수 있습니다.
 ## 카탈로그 업데이트
 카탈로그는 만들었을 때의 내용입니다. 파일을 추가하거나 삭제했으면 드라이브를 연결하고 '카탈로그 업데이트'(⌘R)를 누르세요.
 - 도중에 중지하거나 드라이브가 분리되어도 이전 카탈로그는 남습니다.

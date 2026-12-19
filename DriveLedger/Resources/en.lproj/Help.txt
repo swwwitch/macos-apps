@@ -17,7 +17,7 @@ Select a drive on the left and leave the search field empty to see the contents 
 ## Opening files
 When the drive is connected, double-click a file or choose Show in Finder (⇧⌘R) to show it in Finder, or press ⌘O to open it. When it is not connected, the app tells you which drive you need, with your note.
 ## Notes
-Select a drive to write a note at the bottom left, such as where it is kept. “Second shelf, blue case” helps you find the right drive quickly.
+Select a drive to write a note at the bottom left, such as where it is kept. “Second shelf, blue case” helps you find the right drive quickly. The note also appears in the list with the capacity, so you can tell drives with the same name apart.
 ## Updating a catalog
 A catalog shows the drive as it was when the catalog was created. After adding or deleting files, connect the drive and click Update Catalog (⌘R).
 - If you stop it or the drive is disconnected, the previous catalog is kept.

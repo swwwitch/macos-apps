@@ -20,6 +20,7 @@ struct Drive: Identifiable {
     var memo = ""
     var name: String { volume?.name ?? catalog?.info.name ?? "" }
     var isConnected: Bool { volume != nil }
+    var capacity: Int64 { volume?.capacity ?? catalog?.info.capacity ?? 0 }
 }
 
 struct Status: Equatable {
@@ -135,8 +136,12 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /// 取り出しが終わったら1回だけ呼ぶ（終了を待たせるため）
+    var onEjectFinished: (() -> Void)?
+
     private func ejected(_ id: String, _ name: String, _ remaining: [String], _ error: NSError?) {
         ejecting.remove(id)
+        if ejecting.isEmpty { onEjectFinished?(); onEjectFinished = nil }
         refreshDrives(); refresh()
         guard let error else {
             status = remaining.isEmpty ? Status(text: LF("status.ejected", name))

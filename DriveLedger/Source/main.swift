@@ -101,7 +101,13 @@ enum SingleInstance {
             model.cancelAll()
         }
         model.flushMemos()
-        return .terminateNow
+        guard !model.ejecting.isEmpty else { return .terminateNow }
+        // 途中で終わると、ボリュームは外れても装置が取り出されずに残る。終わるまで（最長10秒）待つ
+        var replied = false
+        let reply = { if !replied { replied = true; NSApp.reply(toApplicationShouldTerminate: true) } }
+        model.onEjectFinished = reply
+        DispatchQueue.main.asyncAfter(deadline: .now() + 10) { reply() }
+        return .terminateLater
     }
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) { completionHandler([]) }
