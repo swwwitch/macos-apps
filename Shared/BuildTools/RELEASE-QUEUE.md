@@ -17,7 +17,7 @@
 - 例外配置の確認：起動、キー監視の動作開始（アクセシビリティの許可は継続）、`disabledCommands` が previous.shift だけ（⌃PはON、⌃⇧PはOFF）であること、HotkeyManifestの⇧付きの書き出しを確認。この設定は設定の共有にも反映済み。暫定対応の「前の行へ」OFFは終了。Default Folder Xでの⌃⇧Pの登録は、ユーザーが実機で成功を確認（2026-12-21）。⌃Pの実際のキー操作は未確認。
 - バックアップ：`~/Git/macos-apps/.local/release-backups/controlmate-1.3.2-build6-20261221`（1.3.2のアプリと設定）。
 - ルールの例外（2026-12-21 05:02 JST、ユーザー依頼「InputMaestroも配置してください」）：開発Mac MacBook-Pro-14-2024-sw の `/Applications` だけに、公証前の InputMaestro 0.1.4（5）を配置。成果物は上記の対象SHA・実行ファイルSHA-256と一致。署名は置換前の 0.1.3（4）の Developer ID から Apple Distribution に変わった。Latest Builds（0.1.3のまま）・DMG・GitHub Releaseには書き込んでいない。
-- InputMaestroの確認：`/Applications` からの起動、`disabledCommands` が previous.shift だけであること、HotkeyManifestの⇧付きの書き出しを確認。キー監視は配置直後の時点で動いておらず、ユーザーによるアクセシビリティの許可し直し待ち。ログイン項目は Latest Builds の 0.1.3 を指したまま（未変更）。
+- InputMaestroの確認：`/Applications` からの起動、`disabledCommands` が previous.shift だけであること、HotkeyManifestの⇧付きの書き出しを確認。キー監視は配置直後の時点で動いておらず、ユーザーによるアクセシビリティの許可し直し待ち。ログイン項目は Latest Builds の 0.1.3 から `/Applications` の 0.1.4 に変更済み（2026-12-21、ユーザー承認）。
 - InputMaestroのバックアップ：`~/Git/macos-apps/.local/release-backups/inputmaestro-0.1.3-build4-20261221`（0.1.3のアプリと設定）。
 - 公証後の作業：この開発Macの ControlMate・InputMaestro も公証済みの版に置き換える。署名が Developer ID に変わるため、アクセシビリティの許可し直しが必要になる見込み。
 
