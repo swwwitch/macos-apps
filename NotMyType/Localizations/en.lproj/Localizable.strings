@@ -699,3 +699,11 @@
 "CSVを書き出しました" = "CSV exported";
 
 "CSVを書き出せませんでした" = "Could not export CSV";
+"フォント名をコピー" = "Copy Font Name";
+"PostScript名をコピー" = "Copy PostScript Name";
+"スマート非アクティブ" = "Smart Deactivation";
+"起動時に一致するフォントを非アクティブにする" = "Deactivate matching fonts at launch";
+"先頭一致の条件を1行に1つ入力します。対象はファイル単位です。" = "Enter one prefix per line. Deactivation applies to entire files.";
+"対象を確認…" = "Review Matches…";
+"条件を初期値に戻す" = "Reset Prefixes";
+"対象ファイル（%d件）" = "Matching files (%d)";

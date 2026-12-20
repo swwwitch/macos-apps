@@ -49,6 +49,7 @@ private struct FontSettingsView: View {
                 Toggle(L("終了するときにすべて解除する"), isOn: $deactivate)
                 note(L("オフのときは、終了してもログアウトするまでアクティブのままです。"))
             }
+            SmartDeactivationSettings()
             WatchFoldersSection()
             FontFileHandlerSection()
             FontServicesSection()
@@ -61,6 +62,8 @@ private struct FontSettingsView: View {
                 }
             }
             Button(L("初期値に戻す")) {
+                UserDefaults.standard.removeObject(forKey: SmartDeactivation.enabledKey)
+                UserDefaults.standard.removeObject(forKey: SmartDeactivation.rulesKey)
                 restore = true; deactivate = false; sample = LibraryStore.defaultSampleText
             }
         }

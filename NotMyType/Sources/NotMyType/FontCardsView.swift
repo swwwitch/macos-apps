@@ -197,6 +197,9 @@ struct FontCardsView: View {
         if case .project(let id) = store.sidebar { Button(L("プロジェクトから外す")) { store.removeFromProject(id, files) } }
         Button(L("ライブラリから取り除く…")) { store.remove(files) }
         Divider()
+        Button(L("フォント名をコピー")) { FontNameCopy.copy(files, postScript: false) }
+        Button(L("PostScript名をコピー")) { FontNameCopy.copy(files, postScript: true) }
+        Divider()
         Button(L("Finderで表示")) { store.revealInFinder(files) }
         if store.hasDuplicates(files) { Button(L("選んだフォントを優先にする")) { store.preferSelected(files) } }
     }

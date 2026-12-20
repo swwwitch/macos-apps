@@ -204,6 +204,9 @@ struct FamilyOutline: NSViewRepresentable, Equatable {
                 add(menu, L("このセットから外す")) { $0.removeFromSet(id, files) }
             }
             menu.addItem(.separator())
+            add(menu, L("フォント名をコピー")) { _ in FontNameCopy.copy(files, postScript: false) }
+            add(menu, L("PostScript名をコピー")) { _ in FontNameCopy.copy(files, postScript: true) }
+            menu.addItem(.separator())
             add(menu, L("Finderで表示")) { $0.revealInFinder(files) }
             add(menu, L("ライブラリから取り除く…")) { $0.remove(files) }
             if !store.conflictingFiles(files).isEmpty {

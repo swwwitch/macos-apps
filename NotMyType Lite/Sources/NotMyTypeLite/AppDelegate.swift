@@ -17,6 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         StartupWindow.captureLaunch()
         // ログアウトでアクティブが外れるので、ログイン時の起動でも戻す
         LibraryStore.shared.restoreActiveFonts()
+        LibraryStore.shared.startSmartDeactivation()
         LibraryStore.shared.scanUserFonts()
         LibraryStore.shared.fillMetadata()
         WatchFolders.shared.start()

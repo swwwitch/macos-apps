@@ -29,7 +29,7 @@ final class MenuShortcuts: ObservableObject {
             case .newSet: return KeyCombo(code: UInt32(kVK_ANSI_N), modifiers: KeyCombo.command | KeyCombo.shift)
             case .activate: return KeyCombo(code: UInt32(kVK_ANSI_A), modifiers: KeyCombo.command | KeyCombo.shift)
             case .deactivate: return KeyCombo(code: UInt32(kVK_ANSI_D), modifiers: KeyCombo.command | KeyCombo.shift)
-            case .reveal: return KeyCombo(code: UInt32(kVK_ANSI_R), modifiers: KeyCombo.command)
+            case .reveal: return KeyCombo(code: UInt32(kVK_ANSI_R), modifiers: KeyCombo.command | KeyCombo.option)
             case .remove: return KeyCombo(code: UInt32(kVK_Delete), modifiers: KeyCombo.command)
             case .allFonts: return nil
             case .togglePreview: return KeyCombo(code: UInt32(kVK_ANSI_P), modifiers: KeyCombo.command | KeyCombo.option)

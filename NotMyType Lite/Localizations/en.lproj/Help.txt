@@ -18,6 +18,8 @@ Hidden font files and fonts inside hidden folders are included. Finder visibilit
 - The folders are also read at launch. Files removed from a folder appear in "Missing".
 
 ### Activating and Deactivating
+- In Settings → Fonts → Smart Deactivation, enter one prefix per line. Review Matches lets you deactivate files immediately. When enabled (off by default), the app checks for late registrations for about two minutes after launch.
+- Right-click the selection to copy font names or PostScript names, one face per line.
 - With restore at launch enabled, the first launch after a Mac restart checks for LETS registrations for about two minutes. Previously deactivated faces are deactivated again when their PostScript names match FOT- OTF or TTF files directly in ~/Library/Fonts/. Faces reactivated in this app stay enabled.
 - Click the checkbox at the left of a family to activate or deactivate it. Double-clicking also toggles it.
 - Families with two or more files have a ▶ at the left. Expand it to list each style (file), and use its checkbox to switch only that style. A family with only some styles active shows “–”. Files such as .ttc that hold several styles switch as one file.
@@ -110,7 +112,7 @@ Open Settings with the Settings button in the main window (⌘,).
 - **⇧⌘N**: New Set
 - **⇧⌘A**: Activate
 - **⇧⌘D**: Deactivate
-- **⌘R**: Show in Finder
+- **⌥⌘R**: Show in Finder
 - **⌥⌘P**: Hide or show the preview
 - **⌘⌫**: Remove from Library
 - The keys above can be changed under Hotkeys in Settings (the defaults are shown).

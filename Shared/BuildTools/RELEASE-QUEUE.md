@@ -1797,3 +1797,6 @@ SHA-256: 7a3b23dbf14d5ab933736f602285f58831605d5b482430f4d2991fe9227086fa
 ## 2026-12-18T13:57:17+0900 NotMyType・Lite 再起動後の解除状態保持
 - 開発Mac MacBook-Pro-14-2024-sw-3.local、codex/notmytype-comparison-20261210、基点 c3f790fe。元チャット01a17147-6826-7911-8e42-cc45a77f2dafのビルド更新指示。同期競合・ログイン時の同名書体を調査修正、両版検証ビルド作業中。
 - 2026-12-18T14:13:05+0900 通常版1.70.1（116）・Lite 1.14.1（34）検証ビルド成功。NO_DEPLOY=1、.local/notmytype-verify-20261218-116-34。Universal、署名deep/strict、日英、Swiftテスト15件・11件、一括解除と登録範囲のテスト成功。実データでの読み取り専用判定は通常版785件・Lite0件。実解除・再起動検証、配置、公証、公開は未実施。
+
+## 2026-12-20T21:32:45+0900 NotMyType・Lite 開発Mac MacBook-Pro-14-2024-sw-3.local codex/notmytype-comparison-20261210 基点7c3b8ab3 スマート非アクティブ、名前コピー、Finderキー変更の検証ビルドとpush開始（01a17147-6826-7911-8e42-cc45a77f2daf）
+- 2026-12-20T21:36:29+0900 通常版1.71.0（117）・Lite1.15.0（35）3件実装。スマート非アクティブは初期オフ、6条件の編集・確認・手動解除・起動後の再確認に対応。名前のコピーとFinder既定キー⌘⌥R。Swift 17件・13件、キー設定、一括解除、日英、Universal、Apple Distribution署名検証成功。NO_DEPLOY=1、.local/notmytype-verify-20261220-117-35。旧114の記録は保全。実機UI・ログイン後検証、配置、公証、公開は未実施。
