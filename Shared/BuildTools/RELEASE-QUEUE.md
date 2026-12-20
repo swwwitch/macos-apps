@@ -1,5 +1,19 @@
 # リリースキュー
 
+## 2026-12-21 ControlMate・InputMaestro：⌃Pを残して⌃⇧Pだけ置き換えない
+
+- 受付：2026-12-21 JST。本チャット（「⌃⇧PをDefault Folder Xに設定できません」→「⌃Pは残して、⌃⇧Pだけ置き換えないようにして」）。状態：公証待ち（工程1・2完了、工程3以降は未着手）。
+- 開発開始：2026-12-21 00:20 JST（ユーザー「ビルドを更新」）。開発Mac MacBook-Pro-14-2024-sw、ブランチ claude/controlmate-shift-20261221、基点 f42e61a6c0517897d449750b3048b7e6570e1cbd（origin/codex/inputmaestro-integration-20261101）。push・リモート照合済み。対象SHA 23693df5ecf05ee1ea389fd7c9dc6dddecedb99c。
+- 原因：「前の行へ」は `carriesShift` のため、⌃⇧Pも⇧↑に置き換える（Sources/Commands.swift）。設定［キー］のスイッチは⌃Pと⌃⇧Pを分けられない。
+- 要望：⌃P→↑は維持し、⌃⇧Pは置き換えずにそのまま渡す。
+- 実装案：`carriesShift` のキー（⌃F・B・N・P・A・E・I）に「⇧付きも置き換える」のスイッチを個別に設ける。初期値はONで、既存の動作と設定を保持する。OFFのIDは `disabledCommands` に「previous.shift」の形で保存し、設定の共有の対象にする。
+- あわせて直す点：HotkeyManifest に⇧付きの組み合わせが書き出されず、HotkeyHoundで⌃⇧Pを調べても出てこない。ONのときだけ⇧付きも書き出す。
+- 確認事項：⌃⇧PのOFF時に⌃Pが効くこと、Default Folder Xでの登録と、Finder・ほかのアプリのダイアログボックスでの動作。4言語の文言・ヘルプ・READMEの「⇧で選択」も更新する。
+- 注意：InputMaestroの最新ソース（0.1.3 build 4）は codex/inputmaestro-integration-20261101 にあり、main には未統合。このブランチを基点にする。
+- 暫定対応：ユーザーのMacのControlMateは「前の行へ」をOFFにしてある（2026-12-20、ユーザー承認）。新版の配置後に「前の行へ」をON、⇧付きだけOFFにする。InputMaestroはONのまま（ユーザー指定）。
+- 開発検証結果：ControlMate 1.4.0（7）、InputMaestro 0.1.4（5）。配置なしのarm64ビルド、Apple Distribution署名のcodesign検証、両アプリの自動テストと4言語の整合が成功。実行ファイルSHA-256：ControlMate 9cf2a98b623f4c505e59019bee2a0ed097b9c95e843d4468d0b07a92eb6e30f8、InputMaestro 5e9a2c6c296a3b4c3cc041f4ef21ab12fb97041cb019b63a9a0f17a40d5f6656。
+- 未確認：完成アプリの起動、実際のキー操作、Default Folder Xとの併用、設定の保存・復元、HotkeyHoundでの表示。公証・配置・公開、main統合は未実施。
+
 ## 2026-11-01 InputMaestro：ControlMateとFnNumpadの統合アプリを新設
 
 - 公証Macの権限設定待ち。ユーザーは先の許可操作が別Macだったと訂正し、公証Macで設定予定。note新規公開も明示承認済み。Safariで下書きnd338830e0d2eを本文・共通見出し画像付きで保存。公開・DMG添付は実機確認後。
