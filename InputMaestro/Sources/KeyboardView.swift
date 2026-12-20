@@ -141,6 +141,7 @@ struct KeyCapView: View {
         return commands.map { command in
             let labels = command.key == Int64(key.code ?? 0) ? [command.label] : command.alternates.filter { $0.code == Int64(key.code ?? 0) }.map(\.label)
             return labels.joined(separator: " / ") + " " + command.title + (isOn(command) ? "" : " (" + L("kb.off") + ")")
+                + (isOn(command) && command.carriesShift && !model.shiftOn(command) ? "\n" + command.shiftLabel + " (" + L("kb.off") + ")" : "")
         }.joined(separator: "\n")
     }
     var background: Color {

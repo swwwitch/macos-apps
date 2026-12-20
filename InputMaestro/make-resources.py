@@ -161,6 +161,7 @@ T = {
                           '켜기: Caps Lock을 누르고 있는 동안 아래 표에 없는 키도 ⌃를 붙여 보냅니다(터미널의 ⌃C, 그대로 전달할 앱의 ⌃F 등). '
                           '제외할 앱에서도 작동합니다. 위에서 Caps Lock을 고른 키보드만 해당합니다.'),
     'capsAsControlNote': ('（Caps Lock は常に ⌃）', ' (Caps Lock always ⌃)', '（Caps Lock 始终为 ⌃）', ' (Caps Lock은 항상 ⌃)'),
+    'shiftVariant': ('%@（⇧付き）', '%@ (with ⇧)', '%@（加按 ⇧）', '%@(⇧ 추가)'),
     'column.function': ('機能', 'Function', '功能', '기능'),
     'column.standard': ('デフォルト', 'Default', '默认', '기본'),
     'column.extended': ('拡張（このアプリのみ）', 'Extended (this app only)', '扩展（仅本应用）', '확장(이 앱만)'),
@@ -168,10 +169,10 @@ T = {
     'category.keySend': ('キー送信', 'Key sending', '发送按键', '키 보내기'),
     'category.editing': ('テキスト編集', 'Text editing', '文本编辑', '텍스트 편집'),
     'category.killYank': ('Kill/Yank', 'Kill/Yank', 'Kill/Yank', 'Kill/Yank'),
-    'category.cursor.hint': ('⇧を足すと、選択しながら移動します。⌃A／⌃E は段落の先頭・末尾へ動きます（macOS 標準と同じ）。',
-                             'Add ⇧ to select while moving. ⌃A / ⌃E go to the start / end of the paragraph, as in macOS.',
-                             '加按 ⇧ 可边移动边选择。⌃A／⌃E 移到段落开头／末尾（与 macOS 相同）。',
-                             '⇧를 더하면 선택하면서 이동합니다. ⌃A / ⌃E는 단락 처음 / 끝으로 이동합니다(macOS와 같음).'),
+    'category.cursor.hint': ('⇧を足すと、選択しながら移動します。⌃⇧のキーをほかのアプリで使うときは、⇧付きだけをオフにします。⌃A／⌃E は段落の先頭・末尾へ動きます（macOS 標準と同じ）。',
+                             'Add ⇧ to select while moving. To use a ⌃⇧ key in another app, turn off only its ⇧ switch. ⌃A / ⌃E go to the start / end of the paragraph, as in macOS.',
+                             '加按 ⇧ 可边移动边选择。如要在其他应用中使用 ⌃⇧ 组合键，只需关闭带 ⇧ 的开关。⌃A／⌃E 移到段落开头／末尾（与 macOS 相同）。',
+                             '⇧를 더하면 선택하면서 이동합니다. ⌃⇧ 키를 다른 앱에서 쓰려면 ⇧가 붙은 스위치만 끕니다. ⌃A / ⌃E는 단락 처음 / 끝으로 이동합니다(macOS와 같음).'),
     'category.keySend.hint': ('⌃J は日本語入力の変換を確定してから右へ移動します。',
                               '⌃J confirms the input method\'s text, then moves right.',
                               '⌃J 先确认输入法的文字，再向右移动。', '⌃J는 입력기의 변환을 확정한 뒤 오른쪽으로 이동합니다.'),
@@ -283,6 +284,7 @@ HELP_JA = '''## 使い方
 ## キーの一覧
 ### Emacs の基本操作
 - ⌃F／⌃B／⌃N／⌃P：右・左・下・上へ。⇧を足すと選択しながら移動
+- ⌃⇧P などをほかのアプリのショートカットに使うときは、設定の［編集キー］で⇧付きだけをオフにします。⌃P はそのまま使えます
 - ⌃A／⌃E：段落の先頭・末尾へ（macOS 標準と同じ）
 - ⌃D：後ろの1文字を削除
 - ⌃K：行末までカットして控える（行末では改行をカット）
@@ -355,6 +357,7 @@ HELP_EN = '''## Getting started
 ## Keys
 ### Basic Emacs keys
 - ⌃F / ⌃B / ⌃N / ⌃P: right, left, down, up. Add ⇧ to select while moving
+- To use ⌃⇧P or similar as another app's shortcut, turn off only the ⇧ switch in Settings > Editing keys. ⌃P keeps working
 - ⌃A / ⌃E: start / end of the paragraph, as in macOS
 - ⌃D: delete the next character
 - ⌃K: cut to end of line into the kill buffer (at the end, the line break)
@@ -427,6 +430,7 @@ HELP_ZH = '''## 使用方法
 ## 按键一览
 ### Emacs 基本操作
 - ⌃F／⌃B／⌃N／⌃P：向右、左、下、上。加按 ⇧ 可边移动边选择
+- 如要将 ⌃⇧P 等用作其他应用的快捷键，请在设置的“编辑按键”中只关闭带 ⇧ 的开关。⌃P 仍可使用
 - ⌃A／⌃E：段落开头／末尾（与 macOS 相同）
 - ⌃D：删除后一个字符
 - ⌃K：剪切到行尾并暂存（在行尾时剪切换行）
@@ -494,6 +498,7 @@ HELP_KO = '''## 사용 방법
 ## 키 목록
 ### Emacs 기본 조작
 - ⌃F / ⌃B / ⌃N / ⌃P: 오른쪽, 왼쪽, 아래, 위. ⇧를 더하면 선택하면서 이동
+- ⌃⇧P 등을 다른 앱의 단축키로 쓰려면 설정 > 편집 키에서 ⇧가 붙은 스위치만 끕니다. ⌃P는 그대로 쓸 수 있습니다
 - ⌃A / ⌃E: 단락 처음 / 끝(macOS와 같음)
 - ⌃D: 뒤의 한 글자 삭제
 - ⌃K: 행 끝까지 오려 보관(행 끝에서는 줄바꿈)

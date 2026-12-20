@@ -23,6 +23,18 @@ precondition(up.getIntegerValueField(.keyboardEventKeycode) == 0x53 && up.type =
 let f = route(event(3, true, [.maskControl]))!
 precondition(f.getIntegerValueField(.keyboardEventKeycode) == 124, "control F still moves right")
 _ = route(event(3, false, []))
+let up1 = route(event(35, true, [.maskControl, .maskShift]))!
+precondition(up1.getIntegerValueField(.keyboardEventKeycode) == 126 && up1.flags.contains(.maskShift), "control shift P selects upward by default")
+_ = route(event(35, false, []))
+tap.update(TapState(active: true, commands: CommandTable.resolved(bundleID: nil, passthrough: [:], disabled: ["previous.shift"]), ansiTrigger: .control, jisTrigger: .control))
+let shiftP = event(35, true, [.maskControl, .maskShift])
+precondition(route(shiftP) === shiftP && shiftP.getIntegerValueField(.keyboardEventKeycode) == 35 && shiftP.flags.contains([.maskControl, .maskShift]), "control shift P passes unchanged when its switch is off")
+let shiftPUp = event(35, false, [.maskControl, .maskShift])
+precondition(route(shiftPUp) === shiftPUp, "its release passes too")
+let plainP = route(event(35, true, [.maskControl]))!
+precondition(plainP.getIntegerValueField(.keyboardEventKeycode) == 126 && !plainP.flags.contains(.maskShift), "control P still moves up")
+_ = route(event(35, false, []))
+tap.update(TapState(active: true, commands: CommandTable.all, ansiTrigger: .control, jisTrigger: .control))
 let synthetic = event(0x26, true, [.maskSecondaryFn], marker: KeyTap.marker)
 precondition(route(synthetic) === synthetic, "synthetic output not converted twice")
 tap.numpad.update(NumpadState(active: false))

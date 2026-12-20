@@ -18,6 +18,15 @@ check(CommandTable.match(code: 7, mods: .command, in: all)?.id == "copyToLineSta
 check(CommandTable.match(code: 40, mods: .shift, in: all) == nil, "⌃⇧K is left alone")
 check(CommandTable.match(code: 126, mods: [], in: all) == nil, "⌃↑ stays with Mission Control")
 check(CommandTable.match(code: 126, mods: .shift, in: all)?.id == "moveParagraphUp", "⌃⇧↑")
+// The ⇧ variant has its own switch: ⌃⇧P passes, ⌃P and the other ⇧ variants stay; ⌃P off takes both.
+let noShiftP = CommandTable.resolved(bundleID: nil, passthrough: [:], disabled: ["previous.shift"])
+check(CommandTable.match(code: 35, mods: [], in: noShiftP)?.id == "previous", "⌃P stays")
+check(CommandTable.match(code: 35, mods: .shift, in: noShiftP) == nil, "⌃⇧P passes")
+check(CommandTable.match(code: 45, mods: .shift, in: noShiftP)?.id == "next", "⌃⇧N unaffected")
+let noP = CommandTable.resolved(bundleID: nil, passthrough: [:], disabled: ["previous"])
+check(CommandTable.match(code: 35, mods: [], in: noP) == nil && CommandTable.match(code: 35, mods: .shift, in: noP) == nil, "⌃P off takes ⌃⇧P")
+check(CommandTable.match(code: 35, mods: .shift, in: CommandTable.resolved(bundleID: nil, passthrough: [:], disabled: []))?.id == "previous", "⌃⇧P on by default")
+check(all.first { $0.id == "previous" }?.shiftID == "previous.shift" && all.first { $0.id == "previous" }?.shiftLabel == "⌃⇧P", "⇧ variant ID and label")
 // No two commands on the same key and modifiers.
 var seen = Set<String>()
 for command in all { check(seen.insert("\(command.key)-\(command.mods.rawValue)").inserted, "duplicate \(command.label)") }

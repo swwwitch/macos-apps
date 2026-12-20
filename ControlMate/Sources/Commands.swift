@@ -85,6 +85,9 @@ struct Command: Identifiable, Equatable {
     var ignoresPassthrough = false
     var action: Action
     var label: String { "⌃" + mods.symbols + keyLabel }
+    /// The ⇧ variant of a carriesShift command has its own switch, kept in disabledCommands under this ID.
+    var shiftID: String { id + ".shift" }
+    var shiftLabel: String { "⌃" + mods.union(.shift).symbols + keyLabel }
 }
 
 enum CommandTable {
@@ -205,6 +208,8 @@ enum CommandTable {
             if isBrowser && (command.id == "tab" || command.id == "killLine") { return nil }
             if !command.ignoresPassthrough, let bundleID, passthrough[command.group]?.contains(where: { $0.caseInsensitiveCompare(bundleID) == .orderedSame }) == true { return nil }
             var command = command
+            // ⇧ variant off: ⌃⇧+key reaches the app (and other apps' hotkeys) unchanged; ⌃+key is still replaced.
+            if disabled.contains(command.shiftID) { command.carriesShift = false }
             switch native[command.id] {
             case .skip: return nil
             case .action(let action): command.action = action

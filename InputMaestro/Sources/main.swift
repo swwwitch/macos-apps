@@ -158,6 +158,9 @@ final class Model: ObservableObject {
         })
     }
 
+    /// The ⇧ variant follows its own switch, and goes off with the command.
+    func shiftOn(_ command: Command) -> Bool { command.carriesShift && !disabled.contains(command.id) && !disabled.contains(command.shiftID) }
+
     var passthrough: [KeyGroup: [String]] { passLists.mapValues(\.ids) }
 
     /// Starts the tap once Accessibility is granted and gives it the commands for the front app.
@@ -204,6 +207,11 @@ final class Model: ObservableObject {
             items.append(.init(id: command.id, title: L("cmd." + command.id), keyCode: Int(command.key), modifiers: modifiers,
                                enabled: enabled && !paused && !disabled.contains(command.id), scope: "except",
                                apps: ExcludedApps.shared.ids + (passLists[command.group]?.ids ?? [])))
+            if command.carriesShift {
+                items.append(.init(id: command.shiftID, title: String(format: L("shiftVariant"), L("cmd." + command.id)), keyCode: Int(command.key), modifiers: modifiers | 512,
+                                   enabled: enabled && !paused && shiftOn(command), scope: "except",
+                                   apps: ExcludedApps.shared.ids + (passLists[command.group]?.ids ?? [])))
+            }
         }
         if let combo = ocr.combo { items.append(.init(id: "ocr.hotkey", title: L("ocrTab"), keyCode: Int(combo.code), modifiers: Int(combo.modifiers), enabled: ocr.enabled && !paused, scope: "except", apps: ExcludedApps.shared.ids)) }
         for item in SymbolDefinitions.all {
@@ -404,6 +412,13 @@ struct KeyTable: View {
                 Toggle(isOn: model.command(command.id)) {
                     Text(command.label).font(.system(size: 12, weight: .semibold, design: .monospaced))
                 }.accessibilityLabel(command.label + " " + command.title)
+                if command.carriesShift {
+                    Toggle(isOn: model.command(command.shiftID)) {
+                        Text(command.shiftLabel).font(.system(size: 12, weight: .semibold, design: .monospaced))
+                    }
+                    .disabled(model.disabled.contains(command.id))
+                    .accessibilityLabel(command.shiftLabel + " " + String(format: L("shiftVariant"), command.title))
+                }
                 ForEach(Array(command.alternates.enumerated()), id: \.offset) { _, shortcut in
                     Toggle(isOn: model.command(command.id)) {
                         Text(shortcut.label).font(.system(size: 12, weight: .semibold, design: .monospaced))

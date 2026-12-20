@@ -68,3 +68,10 @@
 ### ローカル利用版の更新（2026-10-26 13:32 JST）
 
 ユーザーの「ControlMate更新してください」により、既存と同じApple Distribution署名の1.3.1 (5)を/ApplicationsとDropbox Latest Buildsへ配置。deploy_both.pyが両旧版をShared/Backups/Build/20261026-133216-146396へ保全し、Bundle ID・版/build・署名・内容一致を確認。設定データの変更なし。/Applications/ControlMate.app/Contents/MacOS/ControlMateの起動を確認。公証・公開配布とChrome等の実機キー操作は未確認。
+
+## 2026-12-21：⇧付きの置き換えを個別にオフ（1.4.0 / build 7）
+
+- 自動テスト：test.sh成功。⌃⇧PだけをOFFにすると⌃⇧Pは通し、⌃Pと⌃⇧Nは従来どおり。⌃PをOFFにすると⇧付きも通す。初期値は従来動作。4言語の文言の整合を確認。
+- ビルド：配置なしで成功。Apple Distribution（PL9S9PXX96）のローカル署名、codesign --verify --deep --strict成功。実行ファイルSHA-256 9cf2a98b623f4c505e59019bee2a0ed097b9c95e843d4468d0b07a92eb6e30f8。
+- 表示：設定表の部品だけを画像にして確認。
+- 未確認：完成アプリの起動、実際のキー操作、Default Folder Xとの併用、設定の保存・復元、HotkeyHoundでの表示。公証・配置・公開は未実施。

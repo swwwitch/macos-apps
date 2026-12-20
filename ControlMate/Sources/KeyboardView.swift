@@ -143,7 +143,10 @@ struct KeyCapView: View {
     var tooltip: String {
         if isTrigger { return L("kb.triggerHelp") }
         guard !commands.isEmpty else { return caption }
-        return commands.map { $0.label + " " + $0.title + (isOn($0) ? "" : " (" + L("kb.off") + ")") }.joined(separator: "\n")
+        return commands.map { command in
+            command.label + " " + command.title + (isOn(command) ? "" : " (" + L("kb.off") + ")")
+                + (isOn(command) && command.carriesShift && !model.shiftOn(command) ? "\n" + command.shiftLabel + " (" + L("kb.off") + ")" : "")
+        }.joined(separator: "\n")
     }
     var background: Color {
         if isTrigger { return Color.accentColor.opacity(model.enabled ? 0.85 : 0.35) }

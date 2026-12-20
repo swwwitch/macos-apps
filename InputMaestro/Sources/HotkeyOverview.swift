@@ -22,6 +22,9 @@ struct ShortcutSummary: Identifiable {
             let on = enabled && !disabled.contains(command.id)
             let mods: (Mods) -> UInt32 = { 4096 | ($0.contains(.shift) ? 512 : 0) | ($0.contains(.command) ? 256 : 0) | ($0.contains(.option) ? 2048 : 0) }
             rows.append(row(command.id, command.title, L("editingTab"), KeyCombo(code: UInt32(command.key), modifiers: mods(command.mods)), on, false, settings: 2))
+            if command.carriesShift {
+                rows.append(row(command.shiftID, String(format: L("shiftVariant"), command.title), L("editingTab"), KeyCombo(code: UInt32(command.key), modifiers: mods(command.mods.union(.shift))), enabled && shiftOn(command), false, settings: 2))
+            }
             for (index, key) in command.alternates.enumerated() {
                 rows.append(row(command.id + ".\(index)", command.title, L("editingTab"), KeyCombo(code: UInt32(key.code), modifiers: mods(key.mods)), on, false, settings: 2))
             }
