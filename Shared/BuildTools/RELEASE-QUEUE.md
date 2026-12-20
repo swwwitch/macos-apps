@@ -13,6 +13,10 @@
 - 暫定対応：ユーザーのMacのControlMateは「前の行へ」をOFFにしてある（2026-12-20、ユーザー承認）。新版の配置後に「前の行へ」をON、⇧付きだけOFFにする。InputMaestroはONのまま（ユーザー指定）。
 - 開発検証結果：ControlMate 1.4.0（7）、InputMaestro 0.1.4（5）。配置なしのarm64ビルド、Apple Distribution署名のcodesign検証、両アプリの自動テストと4言語の整合が成功。実行ファイルSHA-256：ControlMate 9cf2a98b623f4c505e59019bee2a0ed097b9c95e843d4468d0b07a92eb6e30f8、InputMaestro 5e9a2c6c296a3b4c3cc041f4ef21ab12fb97041cb019b63a9a0f17a40d5f6656。
 - 未確認：完成アプリの起動、実際のキー操作、Default Folder Xとの併用、設定の保存・復元、HotkeyHoundでの表示。公証・配置・公開、main統合は未実施。
+- ルールの例外（2026-12-21 02:52 JST、ユーザー承認「はい、ControlMateだけ先に配置してください」）：開発Mac MacBook-Pro-14-2024-sw の `/Applications` だけに、公証前の ControlMate 1.4.0（7）を配置。成果物は上記の対象SHA・実行ファイルSHA-256と一致、署名は Apple Distribution（置換前の 1.3.2（6）と同じ）。Latest Builds・DMG・GitHub Releaseには書き込んでいない。InputMaestroは未配置。
+- 例外配置の確認：起動、キー監視の動作開始（アクセシビリティの許可は継続）、`disabledCommands` が previous.shift だけ（⌃PはON、⌃⇧PはOFF）であること、HotkeyManifestの⇧付きの書き出しを確認。この設定は設定の共有にも反映済み。暫定対応の「前の行へ」OFFは終了。実際のキー操作とDefault Folder Xでの登録は未確認。
+- バックアップ：`~/Git/macos-apps/.local/release-backups/controlmate-1.3.2-build6-20261221`（1.3.2のアプリと設定）。
+- 公証後の作業：この開発Macの ControlMate も公証済みの版に置き換える。署名が Developer ID に変わるため、アクセシビリティの許可し直しが必要になる見込み。
 
 ## 2026-11-01 InputMaestro：ControlMateとFnNumpadの統合アプリを新設
 
