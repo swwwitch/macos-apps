@@ -54,6 +54,7 @@
 | QuickIconExporter | アイコンを透過PNGで保存 | [Development/Sources/IconDrop](QuickIconExporter/Development/Sources/IconDrop/) | [Development/build-app.sh](QuickIconExporter/Development/build-app.sh) | [リポジトリ](https://github.com/swwwitch/QuickIconExporter) |
 | BreaklineTrimmer（旧 TrimBreakline） | 画像の一部を取り除いて詰め、切り口に省略線を引いて透過PNGで書き出す（Illustratorスクリプト TrimWithBreakLine の移植） | [Source](BreaklineTrimmer/Source/) | [build.sh](BreaklineTrimmer/build.sh) | [リポジトリ](https://github.com/swwwitch/BreaklineTrimmer) |
 | YohakuTrimmer | 画像の余白（四辺の同じ色）を削除 | [Development/Sources](YohakuTrimmer/Development/Sources/) | [Development/build.sh](YohakuTrimmer/Development/build.sh) | [リポジトリ](https://github.com/swwwitch/YohakuTrimmer) |
+| [ReMynd](https://remyndai.com) | MacとAIエージェントのためのローカル写真記憶アプリ。 | - | - | - |
 
 ## ファイルの置き場所
 
