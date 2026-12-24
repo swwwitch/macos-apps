@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "AvifDrop";
+"NSDesktopFolderUsageDescription" = "AvifDrop saves the converted images next to the originals.";
+"NSDocumentsFolderUsageDescription" = "AvifDrop saves the converted images next to the originals.";
+"NSDownloadsFolderUsageDescription" = "AvifDrop saves the converted images next to the originals.";
+"NSRemovableVolumesUsageDescription" = "AvifDrop saves the converted images next to the originals.";
+"NSNetworkVolumesUsageDescription" = "AvifDrop saves the converted images next to the originals.";

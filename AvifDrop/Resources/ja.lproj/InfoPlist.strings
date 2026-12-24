@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "AvifDrop";
+"NSDesktopFolderUsageDescription" = "変換した画像を、元の画像と同じ場所に保存します。";
+"NSDocumentsFolderUsageDescription" = "変換した画像を、元の画像と同じ場所に保存します。";
+"NSDownloadsFolderUsageDescription" = "変換した画像を、元の画像と同じ場所に保存します。";
+"NSRemovableVolumesUsageDescription" = "変換した画像を、元の画像と同じ場所に保存します。";
+"NSNetworkVolumesUsageDescription" = "変換した画像を、元の画像と同じ場所に保存します。";

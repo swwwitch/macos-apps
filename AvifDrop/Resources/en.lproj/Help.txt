@@ -1,0 +1,27 @@
+## Basics
+Drop images or folders on the window to convert them to AVIF right away.
+- You can also drop them on the AvifDrop icon in the Dock, or use File > Choose Files… (⌘O).
+- Dropping a folder converts every image in it, including subfolders.
+- Results are saved next to the originals as “original name.avif”. If that name is taken, “-2”, “-3” and so on is added. Nothing is overwritten.
+- Originals are never changed or deleted.
+## Quality
+Choose from 30 to 95 with the slider (65 by default). Lower numbers make smaller files, higher numbers look finer. Changes apply to the next images you drop.
+- Full color detail (4:4:4) is kept so colored text and logos stay sharp.
+- As a guide, use 50–65 for photos, and 75 or more for gradients and small text.
+## What is kept
+- Transparency and RGB color profiles are kept. CMYK and grayscale images are converted to sRGB.
+- Images with 16 bits per channel are saved with 10 bits.
+- Dates, locations and other metadata are not saved. Photo orientation is applied to the image.
+- For animated GIFs and multipage TIFFs, only the first frame is converted. HDR brightness is not kept.
+- AVIF, PDF, SVG and Illustrator files are not converted.
+## Stopping
+Stop cancels the images that are still waiting. Images already being converted are finished and saved.
+## Settings and shortcuts
+In Settings (⌘,), the startup tab has login launch, staying open after the window closes, the menu bar icon and a shortcut that shows the app. The sharing tab shares the quality setting with your other Macs.
+## Privacy
+Everything is converted on this Mac and images are never sent anywhere. macOS may ask for access the first time a result is saved to the Desktop or Documents folder.
+## Troubleshooting
+- “Could not save next to the original”: the location is not writable. Copy the image elsewhere and try again. If you denied access, turn on AvifDrop in System Settings > Privacy & Security > Files & Folders.
+- “Larger than the original”: the image was already heavily compressed. Lower the quality or keep the original.
+- To quit: AvifDrop > Quit AvifDrop (⌘Q). Closing the window also quits unless the app is set to keep running.
+- To remove: move the app to the Trash.
