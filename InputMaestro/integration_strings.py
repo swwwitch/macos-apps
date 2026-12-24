@@ -106,6 +106,8 @@ T.update({
 'search.none': ('該当する設定はありません', 'No matching settings', '没有匹配的设置', '일치하는 설정 없음'),
 'search.launch': ('ログイン 起動 常駐 Dock アクセシビリティ 画面収録', 'Login launch background Dock accessibility screen recording', '登录 启动 后台 Dock 辅助功能 屏幕录制', '로그인 시작 상주 Dock 손쉬운 사용 화면 기록'),
 'search.permissions': ('アクセシビリティ 画面収録 許可 権限', 'Accessibility screen recording permission', '辅助功能 屏幕录制 许可 权限', '손쉬운 사용 화면 기록 허용 권한'),
+'editing.all': ('すべて', 'All', '全部', '모두'),
+'editing.allHelp': ('［すべて］では⌃K・⌃Yを含む全編集キーをそのまま渡します。テンキー入力と文字認識は引き続き使えます。', 'All passes every editing key through, including ⌃K and ⌃Y. Keypad and OCR remain available.', '“全部”直接传递所有编辑按键，包括⌃K和⌃Y。数字键盘和文字识别仍可用。', '모두는 ⌃K와 ⌃Y를 포함한 모든 편집 키를 그대로 전달합니다. 숫자 키패드와 문자 인식은 계속 사용할 수 있습니다.'),
 'compat.allFeatures': ('全機能を対象外にするアプリ', 'Apps Excluded from All Features', '所有功能排除的应用', '모든 기능에서 제외할 앱'),
 'editingPassthrough': ('編集キーだけ素通しにするアプリ', 'Apps That Keep Their Own Editing Keys', '仅直接传递编辑按键的应用', '편집 키만 그대로 전달할 앱'),
 'excluded.explanation': ('ここに登録したアプリでは、すべての機能の自動処理と機能ホットキーを停止します。', 'All automatic features and feature hotkeys are disabled in these apps.', '在这些应用中停止所有自动处理与功能快捷键。', '등록한 앱에서는 모든 자동 처리와 기능 단축키를 중지합니다.'),

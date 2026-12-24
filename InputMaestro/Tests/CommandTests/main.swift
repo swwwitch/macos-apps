@@ -34,6 +34,26 @@ for command in all { check(seen.insert("\(command.key)-\(command.mods.rawValue)"
 check(CommandTable.right.flags.contains(.maskNumericPad) && CommandTable.right.flags.contains(.maskSecondaryFn), "arrow flags")
 check(Stroke(code: 8, mods: .command, label: "").flags == .maskCommand, "⌘C flags")
 
+let suite = "InputMaestro.tests." + UUID().uuidString
+let prefs = UserDefaults(suiteName: suite)!
+for group in KeyGroup.allCases {
+    prefs.set([group == .basic ? "Common" : "common", group.rawValue], forKey: group.passthroughKey)
+}
+prefs.set(["common", "assist", "com.adobe.Illustrator"], forKey: KeyGroup.assist.passthroughKey)
+CommandTable.migrateEditingLists(prefs)
+let moved = prefs.stringArray(forKey: CommandTable.allEditingKey) ?? []
+check(moved == ["com.adobe.illustrator", "Common"], "Move common apps and Illustrator once")
+for group in KeyGroup.allCases {
+    check(prefs.stringArray(forKey: group.passthroughKey) == [group.rawValue], "Keep individual entries")
+}
+for id in ["COM.ADOBE.ILLUSTRATOR", "common"] {
+    check(CommandTable.resolved(bundleID: id, passthrough: [:], disabled: [], allEditing: moved).isEmpty, "Pass all editing keys")
+}
+prefs.set([String](), forKey: CommandTable.allEditingKey)
+CommandTable.migrateEditingLists(prefs)
+check(prefs.stringArray(forKey: CommandTable.allEditingKey) == [], "Respect removal on relaunch")
+prefs.removePersistentDomain(forName: suite)
+
 // Per-app resolution: pass-through groups dropped, VS Code's own keys swapped in, case-insensitive IDs.
 let chrome = CommandTable.resolved(bundleID: "com.google.Chrome", passthrough: CommandTable.initialPassthrough, disabled: [])
 check(!chrome.contains { $0.group == .basic && !$0.ignoresPassthrough } && !chrome.contains { $0.group == .paragraph }, "Chrome passes basic and paragraph keys")

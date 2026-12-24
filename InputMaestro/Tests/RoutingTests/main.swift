@@ -62,3 +62,15 @@ precondition(route(event(123, false, [])) == nil)
 let withoutControl = event(124, true, [.maskShift])
 precondition(route(withoutControl) === withoutControl, "alias does not consume shift arrow without control")
 print("PASS: added Control-arrow shortcut routing with Caps Lock trigger setting")
+
+tap.update(TapState(active: false, commands: [], ansiTrigger: .control, jisTrigger: .control))
+tap.numpad.update(NumpadState(active: true, ansiTrigger: .fn, jisTrigger: .fn))
+for code: CGKeyCode in [40, 16, 3] {
+    for down in [true, false] {
+        let original = event(code, down, [.maskControl])
+        precondition(route(original) === original && original.flags.contains(.maskControl))
+    }
+}
+precondition(route(event(0x26, true, [.maskSecondaryFn]))?.getIntegerValueField(.keyboardEventKeycode) == 0x53)
+_ = route(event(0x26, false, []))
+print("PASS: editing disabled, control K/Y/F unchanged and keypad enabled")

@@ -200,8 +200,31 @@ enum CommandTable {
         "com.kagi.kagimacos", "org.waterfox.waterfox",
     ]
 
+    static let allEditingKey = "passthrough.all"
+    static let illustrator = "com.adobe.illustrator"
+
+    static func migrateEditingLists(_ defaults: UserDefaults) {
+        guard defaults.object(forKey: allEditingKey) == nil else { return }
+        let lists = Dictionary(uniqueKeysWithValues: KeyGroup.allCases.map {
+            ($0, defaults.stringArray(forKey: $0.passthroughKey) ?? initialPassthrough[$0] ?? [])
+        })
+        var moved = [illustrator]
+        var seen = Set([illustrator.lowercased()])
+        for id in lists[.basic] ?? [] {
+            let key = id.lowercased()
+            if lists.values.allSatisfy({ $0.contains { $0.lowercased() == key } }),
+               seen.insert(key).inserted { moved.append(id) }
+        }
+        defaults.set(moved, forKey: allEditingKey)
+        for (group, ids) in lists {
+            let remaining = ids.filter { !seen.contains($0.lowercased()) }
+            if remaining != ids { defaults.set(remaining, forKey: group.passthroughKey) }
+        }
+    }
+
     /// The commands for one app: native keys swapped in, groups passed through and commands turned off left out.
-    static func resolved(bundleID: String?, passthrough: [KeyGroup: [String]], disabled: Set<String>) -> [Command] {
+    static func resolved(bundleID: String?, passthrough: [KeyGroup: [String]], disabled: Set<String>, allEditing: [String] = []) -> [Command] {
+        if let bundleID, allEditing.contains(where: { $0.caseInsensitiveCompare(bundleID) == .orderedSame }) { return [] }
         let isBrowser = bundleID.map { browserBundleIDs.contains($0.lowercased()) } ?? false
         let native = bundleID.flatMap { id in overrides.first { $0.key.caseInsensitiveCompare(id) == .orderedSame }?.value } ?? [:]
         return all.compactMap { command in

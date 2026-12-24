@@ -11,14 +11,18 @@ func L(_ key: String) -> String { NSLocalizedString(key, comment: "") }
 /// Per Mac, like the shared 「対象外アプリ」 list.
 @MainActor
 final class PassList: ObservableObject {
-    let group: KeyGroup
+    let group: KeyGroup?
+    let key: String
+    let initial: [String]
     @Published private(set) var ids: [String]
     @Published private(set) var rejected: [String] = []
     var onChange: (() -> Void)?
 
-    init(group: KeyGroup) {
+    init(group: KeyGroup?) {
         self.group = group
-        ids = UserDefaults.standard.stringArray(forKey: group.passthroughKey) ?? CommandTable.initialPassthrough[group] ?? []
+        key = group?.passthroughKey ?? CommandTable.allEditingKey
+        initial = group.map { CommandTable.initialPassthrough[$0] ?? [] } ?? [CommandTable.illustrator]
+        ids = UserDefaults.standard.stringArray(forKey: key) ?? initial
     }
     func contains(_ bundleID: String?) -> Bool {
         guard let bundleID else { return false }
@@ -36,8 +40,8 @@ final class PassList: ObservableObject {
         save()
     }
     func remove(_ selection: Set<String>) { ids.removeAll { selection.contains($0) }; rejected = []; save() }
-    func reset() { ids = CommandTable.initialPassthrough[group] ?? []; rejected = []; save() }
-    private func save() { UserDefaults.standard.set(ids, forKey: group.passthroughKey); onChange?() }
+    func reset() { ids = initial; rejected = []; save() }
+    private func save() { UserDefaults.standard.set(ids, forKey: key); onChange?() }
 }
 
 @MainActor
@@ -71,6 +75,10 @@ final class Model: ObservableObject {
     @Published var excludedFront: String?
     /// The last editing command that could not be carried out.
     @Published var lastFailure: String?
+    let allEditing: PassList = {
+        CommandTable.migrateEditingLists(.standard)
+        return PassList(group: nil)
+    }()
     let passLists = Dictionary(uniqueKeysWithValues: KeyGroup.allCases.map { ($0, PassList(group: $0)) })
     let tap = KeyTap()
     let integration = IntegrationModel()
@@ -110,7 +118,7 @@ final class Model: ObservableObject {
         actions.canPerform = { [weak self] in !(self?.paused ?? true) }
         tap.onAction = { action, extend, pid in actions.perform(action, extend: extend, pid: pid) }
         actions.onResult = { [weak self] failure in self?.lastFailure = failure }
-        for list in passLists.values { list.onChange = { [weak self] in self?.refresh() } }
+        for list in [allEditing] + Array(passLists.values) { list.onChange = { [weak self] in self?.refresh() } }
         // Event-driven (B13): app switches, returning to InputMaestro, and changes to the Accessibility list.
         observers.append(NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.refresh() }
@@ -180,10 +188,11 @@ final class Model: ObservableObject {
         // Keys typed into InputMaestro itself (hotkey fields) are never replaced.
         let blocked = ExcludedApps.shared.blocksHotkeys(bundleID: front?.bundleIdentifier, pid: front?.processIdentifier)
         tap.numpad.update(NumpadState(active: integration.numpadEnabled && !integration.numpadConflict && !paused && !blocked, groups: integration.groups, ansiTrigger: integration.ansiTrigger, jisTrigger: integration.jisTrigger, capsAsControl: false))
-        tap.update(TapState(active: enabled && !integration.controlConflict && !paused && !blocked,
-                            commands: CommandTable.resolved(bundleID: front?.bundleIdentifier, passthrough: passthrough, disabled: disabled),
+        let editingActive = enabled && !integration.controlConflict && !paused && !blocked && !allEditing.contains(front?.bundleIdentifier)
+        tap.update(TapState(active: editingActive,
+                            commands: CommandTable.resolved(bundleID: front?.bundleIdentifier, passthrough: passthrough, disabled: disabled, allEditing: allEditing.ids),
                             frontPID: front?.processIdentifier ?? 0, ansiTrigger: ansiTrigger, jisTrigger: jisTrigger,
-                            capsAsControl: enabled && !integration.controlConflict && !paused && !blocked && capsAsControl,
+                            capsAsControl: editingActive && capsAsControl,
                             googleArrows: symbols.arrowsEnabled && symbols.arrowMode == .google && !paused && !blocked && !CommaTyper.inputMethodActive))
         registerHotkeys()
     }
@@ -206,11 +215,11 @@ final class Model: ObservableObject {
             let modifiers = 4096 | (command.mods.contains(.shift) ? 512 : 0) | (command.mods.contains(.command) ? 256 : 0)
             items.append(.init(id: command.id, title: L("cmd." + command.id), keyCode: Int(command.key), modifiers: modifiers,
                                enabled: enabled && !paused && !disabled.contains(command.id), scope: "except",
-                               apps: ExcludedApps.shared.ids + (passLists[command.group]?.ids ?? [])))
+                               apps: ExcludedApps.shared.ids + allEditing.ids + (passLists[command.group]?.ids ?? [])))
             if command.carriesShift {
                 items.append(.init(id: command.shiftID, title: String(format: L("shiftVariant"), L("cmd." + command.id)), keyCode: Int(command.key), modifiers: modifiers | 512,
                                    enabled: enabled && !paused && shiftOn(command), scope: "except",
-                                   apps: ExcludedApps.shared.ids + (passLists[command.group]?.ids ?? [])))
+                                   apps: ExcludedApps.shared.ids + allEditing.ids + (passLists[command.group]?.ids ?? [])))
             }
         }
         if let combo = ocr.combo { items.append(.init(id: "ocr.hotkey", title: L("ocrTab"), keyCode: Int(combo.code), modifiers: Int(combo.modifiers), enabled: ocr.enabled && !paused, scope: "except", apps: ExcludedApps.shared.ids)) }
@@ -221,7 +230,7 @@ final class Model: ObservableObject {
         for command in CommandTable.all {
             for (index, shortcut) in command.alternates.enumerated() {
                 let modifiers = 4096 | (shortcut.mods.contains(.shift) ? 512 : 0) | (shortcut.mods.contains(.command) ? 256 : 0)
-                items.append(.init(id: command.id + ".alternate." + String(index), title: L("cmd." + command.id), keyCode: Int(shortcut.code), modifiers: modifiers, enabled: enabled && !paused && !disabled.contains(command.id), scope: "except", apps: ExcludedApps.shared.ids + (passLists[command.group]?.ids ?? [])))
+                items.append(.init(id: command.id + ".alternate." + String(index), title: L("cmd." + command.id), keyCode: Int(shortcut.code), modifiers: modifiers, enabled: enabled && !paused && !disabled.contains(command.id), scope: "except", apps: ExcludedApps.shared.ids + allEditing.ids + (passLists[command.group]?.ids ?? [])))
             }
         }
         HotkeyManifest.publish(items)
@@ -241,7 +250,7 @@ final class Model: ObservableObject {
     }
 
     /// The group's keys are replaced in the target app.
-    func groupActive(_ group: KeyGroup) -> Bool { enabled && excludedFront == nil && !(passLists[group]?.contains(targetBundleID) ?? false) }
+    func groupActive(_ group: KeyGroup) -> Bool { enabled && excludedFront == nil && !allEditing.contains(targetBundleID) && !(passLists[group]?.contains(targetBundleID) ?? false) }
 
     var triggerSummary: String {
         let summary = String(format: L("triggerSummary"), ansiTrigger.title, jisTrigger.title)
@@ -333,6 +342,7 @@ struct MainView: View {
     /// 「Notes：すべて置き換え」 or which groups pass through there.
     private var targetText: String {
         if let excluded = model.excludedFront { return String(format: L("target.excluded"), excluded) }
+        if model.allEditing.contains(model.targetBundleID) { return String(format: L("target.passing"), model.targetName, L("editing.all")) }
         let passing = KeyGroup.allCases.filter { model.passLists[$0]?.contains(model.targetBundleID) ?? false }
         if passing.isEmpty { return String(format: L("target.all"), model.targetName) }
         return String(format: L("target.passing"), model.targetName, passing.map(\.title).joined(separator: L("listSeparator")))
@@ -358,7 +368,7 @@ struct PassListView: View {
                 }
             }
             .frame(height: 130)
-            .accessibilityLabel(list.group.title)
+            .accessibilityLabel(list.group?.title ?? L("editing.all"))
             HStack {
                 Button(L("pass.add")) { add() }
                 Button(L("pass.remove")) { list.remove(selection); selection = [] }.disabled(selection.isEmpty)
@@ -484,6 +494,10 @@ struct Preferences: View {
                 SettingsSection(L("compat.allFeatures")) { ExcludedAppsView() }
                 Text(L("editingPassthrough")).font(.headline)
                 DisclosureGroup(L("explanation")) { Text(L("passExplanation")).fixedSize(horizontal: false, vertical: true) }
+                SettingsSection(L("editing.all")) {
+                    Text(L("editing.allHelp")).font(.caption).foregroundColor(.secondary)
+                    PassListView(list: model.allEditing)
+                }
                 ForEach(KeyGroup.allCases) { group in
                     SettingsSection(group.title) {
                         Text(group.keyList).font(.system(size: 12, design: .monospaced)).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
