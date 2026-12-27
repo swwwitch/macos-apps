@@ -688,7 +688,7 @@ Illustratorの主要な環境設定（一般・選択範囲・アンカー表示
 アピアランス（タブ・パレット）
 Illustratorの効果・パスファインダー・複合シェイプ・複合パス・線端などを、パレットのボタンとホットキーで実行します。
 - パレット：Illustratorが前面のとき ⌃A（初期値、設定の［ホットキー］で変更）で表示／非表示。メインウインドウの［アピアランス］ボタン・メニューからも。Illustratorが前面のときだけ表示され、クリックしてもIllustratorの選択は変わりません。
-- 名前の後ろに「…」がある項目はダイアログボックスを開きます。ドロップシャドウ・パスのオフセット・長方形・楕円形・角丸長方形・ジグザグ・ラフは、アピアランスタブで決めた値でダイアログボックスなしに効果を付けます（長さはドキュメントの単位）。パレットでOption＋クリックするとIllustratorのダイアログボックスを開きます。
+- 名前の後ろに「…」がある項目はダイアログボックスを開きます。ドロップシャドウ・長方形・楕円形・角丸長方形・ジグザグ・ラフは、アピアランスタブで決めた値でダイアログボックスなしに効果を付けます（長さはドキュメントの単位）。パレットでOption＋クリックするとIllustratorのダイアログボックスを開きます。
 - アピアランスタブ：左の一覧のチェックでパレットに表示、右で実行・カラー（Finderのタグの7色）・項目ごとのホットキー・効果の値・スクリプトファイルの場所、「しくみ」で実行の手順と送るExtendScriptを確認できます。
 - 項目のホットキーは、パレットを表示していてIllustratorが前面のときだけ使えます（修飾キーなしのキーも可）。文字入力中（文字ツール・ダイアログボックス表示中）は⌘・⌃を含まないキーを実行せず文字として入力させます（アクセシビリティが必要、設定の［ホットキー］で切り替え）。
 - 結果（実行しなかった理由を含む）はタブとパレットの下に表示します。⌥W（すべてのパレットを閉じる）でアピアランスパレットも閉じます。
@@ -776,7 +776,7 @@ Reset… under Reset Illustrator Settings asks first, quits the running Illustra
 Appearance (tab and palette)
 Runs Illustrator effects, Pathfinder, compound shapes, compound paths, caps and more from palette buttons and hotkeys.
 - Palette: press ⌃A (default; change it in Settings › Hotkeys) while Illustrator is in front to show or hide it, or use the Appearance button or menu. It appears only while Illustrator is in front, and clicking it keeps Illustrator's selection.
-- Items ending with “…” open a dialog box. Drop Shadow, Offset Path, Rectangle, Ellipse, Rounded Rectangle, Zig Zag and Roughen are applied without a dialog box using the values set in the Appearance tab (lengths in document units). Option-click in the palette opens Illustrator's dialog box.
+- Items ending with “…” open a dialog box. Drop Shadow, Rectangle, Ellipse, Rounded Rectangle, Zig Zag and Roughen are applied without a dialog box using the values set in the Appearance tab (lengths in document units). Option-click in the palette opens Illustrator's dialog box.
 - Appearance tab: check items on the left to show them in the palette; on the right run them and set the color (seven Finder tag colors), each item's hotkey, effect values and script file location. How It Works shows the steps and the ExtendScript sent.
 - Item hotkeys work only while the palette is shown and Illustrator is in front (keys without modifiers are allowed). While typing (a type tool or a dialog box), keys without ⌘ or ⌃ are typed instead (needs Accessibility; switch it in Settings › Hotkeys).
 - Results, including why nothing ran, appear below the tab and the palette. ⌥W (close all palettes) also closes the Appearance palette.
@@ -864,7 +864,7 @@ AI 助手技能：在同步标签中查看技能及管理存储位置。右键�
 外观（标签页与面板）
 通过面板按钮和快捷键执行 Illustrator 的效果、路径查找器、复合形状、复合路径、端点等操作。
 - 面板：Illustrator 位于前台时按 ⌃A（默认，可在设置的“快捷键”中更改）显示或隐藏，也可使用主窗口的“外观”按钮或菜单。仅在 Illustrator 位于前台时显示，单击不会改变 Illustrator 的选择。
-- 名称后带“…”的项目会打开对话框。投影、位移路径、矩形、椭圆、圆角矩形、波纹效果和粗糙化使用外观标签中设定的数值、不显示对话框直接添加效果（长度为文档单位）。在面板中按住 Option 单击会打开 Illustrator 的对话框。
+- 名称后带“…”的项目会打开对话框。投影、矩形、椭圆、圆角矩形、波纹效果和粗糙化使用外观标签中设定的数值、不显示对话框直接添加效果（长度为文档单位）。在面板中按住 Option 单击会打开 Illustrator 的对话框。
 - 外观标签：左侧列表中勾选的项目显示在面板中；右侧可执行并设置颜色（访达标签的 7 种颜色）、各项目的快捷键、效果数值和脚本文件位置，在“工作原理”中可查看执行步骤和发送的 ExtendScript。
 - 项目快捷键仅在显示面板且 Illustrator 位于前台时可用（可使用不带修饰键的按键）。输入文字时（文字工具或对话框），不含 ⌘ 或 ⌃ 的按键不执行而作为文字输入（需要辅助功能权限，可在设置的“快捷键”中切换）。
 - 结果（包括未执行的原因）显示在标签页和面板下方。⌥W（关闭所有面板）也会关闭外观面板。
@@ -952,7 +952,7 @@ Illustrator 설정 초기화의 초기화…는 확인한 뒤 실행 중인 Illu
 모양(탭·팔레트)
 Illustrator의 효과, 패스파인더, 복합 모양, 컴파운드 패스, 단면 등을 팔레트 버튼과 단축키로 실행합니다.
 - 팔레트: Illustrator가 앞에 있을 때 ⌃A(기본값, 설정의 [단축키]에서 변경)로 보기/가리기. 메인 윈도우의 [모양] 버튼이나 메뉴로도 표시할 수 있습니다. Illustrator가 앞에 있을 때만 표시되며 클릭해도 Illustrator의 선택은 바뀌지 않습니다.
-- 이름 뒤에 “…”가 있는 항목은 대화상자를 엽니다. 그림자 만들기, 패스 이동, 사각형, 타원, 둥근 사각형, 지그재그, 거칠게 하기는 모양 탭에서 정한 값으로 대화상자 없이 효과를 적용합니다(길이는 문서 단위). 팔레트에서 Option+클릭하면 Illustrator 대화상자를 엽니다.
+- 이름 뒤에 “…”가 있는 항목은 대화상자를 엽니다. 그림자 만들기, 사각형, 타원, 둥근 사각형, 지그재그, 거칠게 하기는 모양 탭에서 정한 값으로 대화상자 없이 효과를 적용합니다(길이는 문서 단위). 팔레트에서 Option+클릭하면 Illustrator 대화상자를 엽니다.
 - 모양 탭: 왼쪽 목록에서 체크한 항목이 팔레트에 표시되고, 오른쪽에서 실행·색상(Finder 태그 7색)·항목별 단축키·효과 값·스크립트 파일 위치를 설정하며, “작동 방식”에서 실행 순서와 보내는 ExtendScript를 볼 수 있습니다.
 - 항목 단축키는 팔레트가 표시되어 있고 Illustrator가 앞에 있을 때만 작동합니다(보조 키 없는 키도 가능). 텍스트 입력 중(문자 도구·대화상자)에는 ⌘나 ⌃가 없는 키를 실행하지 않고 문자로 입력합니다(손쉬운 사용 권한 필요, 설정의 [단축키]에서 전환).
 - 결과(실행하지 않은 이유 포함)는 탭과 팔레트 아래에 표시됩니다. ⌥W(모든 팔레트 닫기)로 모양 팔레트도 닫습니다.

@@ -1355,3 +1355,6 @@ PodiumAssist 3.3.19（91）・MightyEdit 0.3.4（117）の配布版実機確認�
 - ユーザーが既存「macOSアプリのリリース作業」への依頼を明示許可。公証Macの同チャット（01a16bb3-a7cc-76c1-b27f-c7ab19a4f8da、remote-control:env_e_6ac05aff10f88330a7affbabf4b86f99）へ工程3〜12の公証・DMG・配置・GitHub／note公開・公開ダウンロード検証・一覧／Projects更新を送信成功。
 - 確定対象54b4e675bd03b806ee2b23d144646c52d2ddd7f5、codex/vectorassist-build-20261101、通常版2.22.1（86）、jp.dtp-transit.vectormate。旧85／455cf149の未送信引継ぎ指定を今回86で置き換えた。再採番なし。
 - 開発Mac MacBook-Pro-14-2024-sw.localからの送信記録。実行Mac名・開始日時・重複作業・各工程の証跡は公証担当で確認／記録する。送信成功を工程完了と扱わない。工程3以降の成功はこの時点では未確認。86の実ログイン・物理⌘Tab・実適用の未確認事項も伝達済み。
+
+### 2026-12-27 VectorMate 2.25.1（91）確定作業
+- 本チャット / MacBookPro13-M5-2025.local。今回限定の開発担当兼任・版/build確定・commit/pushをユーザーが明示許可。配布済み90を含む61563a80基点、専用枝codex/vectormate-offset-dialog-20261227、無関係な差分なし。変更: パスのオフセットでダイアログを開き確定/取消を待つ。既存Skills/ドラッグパンを保持。実機・公証・配置・公開は後続検証待ち。

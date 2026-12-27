@@ -121,8 +121,8 @@ enum Catalog {
         Command(id: "rotate3D", section: .threeD, action: .menu("Live Adobe Geometry3D Rotate", dialog: true)),
         Command(id: "outlineObject", section: .path, action: .menu("Live Outline Object", dialog: false), defaultKey: key(37)),               // ⇧L
         Command(id: "outlineStroke", section: .path, action: .menu("Live Outline Stroke", dialog: false), defaultKey: key(31)),               // ⇧O
-        Command(id: "offsetPath", section: .path, action: .effect(.offsetPath),
-                params: [length("offset", 1), ParamSpec(key: "join", kind: .join, defaultValue: 2, range: 0...2)], defaultKey: key(1)),      // ⇧S
+        Command(id: "offsetPath", section: .path, action: .menu("Live Offset Path", dialog: true),
+                defaultKey: key(1)),      // ⇧S
         Command(id: "pfAdd", section: .pathfinder, action: .menu("Live Pathfinder Add", dialog: false), defaultKey: key(35)),                 // ⇧P
         Command(id: "pfIntersect", section: .pathfinder, action: .menu("Live Pathfinder Intersect", dialog: false)),
         Command(id: "pfExclude", section: .pathfinder, action: .menu("Live Pathfinder Exclude", dialog: false)),

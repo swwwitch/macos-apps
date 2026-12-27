@@ -20,3 +20,18 @@ for command in commands {
 // The new sign-inversion key must not shadow an appearance command's default.
 precondition(!commands.compactMap(\.defaultKey).contains { $0.code == 27 && $0.modifiers == DefaultKey.control })
 print("Appearance: 49 unique commands, \(scripts) generated scripts parsed; Control-minus is free")
+
+func expect(_ condition: Bool, _ message: String) { precondition(condition, message) }
+// Offset Path must open Illustrator's dialog for both ordinary and Option execution.
+let offsetCommand = Catalog.all.first { $0.id == "offsetPath" }!
+expect(offsetCommand.opensDialog, "Offset Path advertises its dialog")
+expect(offsetCommand.params.isEmpty, "Offset Path does not offer unused immediate-apply values")
+expect(offsetCommand.defaultKey == DefaultKey(code: 1, modifiers: DefaultKey.shift), "Offset Path preserves its hotkey")
+for optionDialog in [false, true] {
+    let offsetSource = ScriptBuilder.source(for: offsetCommand, values: ["offset": 99], dialog: optionDialog)!
+    expect(offsetSource.contains("app.executeMenuCommand(\"Live Offset Path\");"), "Offset Path opens the effect dialog")
+    expect(!offsetSource.contains("applyEffect"), "Offset Path never silently applies stored values")
+}
+
+
+print("Offset Path dialog regression passed")
