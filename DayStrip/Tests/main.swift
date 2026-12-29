@@ -65,4 +65,20 @@ check(Weather.url(latitude: 35.6895, longitude: 139.6917).query!.hasPrefix("lati
 let things = try ThingsTask.parse(Data(#"{"ids":["a","b"],"names":["1","2"],"statuses":["open","completed"],"due":[0,null]}"#.utf8))
 check(things.map(\.id) == ["a"] && things[0].due == Date(timeIntervalSince1970: 0), "Things：未完了だけ")
 check((try? ThingsTask.parse(Data(#"{"ids":["a","b"],"names":["1"],"statuses":["open","open"],"due":[null,null]}"#.utf8))) == nil, "Things：数が合わない返事は使わない")
+var jst = Calendar(identifier: .gregorian); jst.timeZone = TimeZone(identifier: "Asia/Tokyo")!
+let draftDay = jst.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 15))!
+var draft = EventDraft(title: " ", day: draftDay, startMinute: 21 * 60, endMinute: 5 * 60, calendarID: "a")
+check(!draft.isValid, "件名が空なら追加できない")
+draft.title = "朝まで"
+check(draft.isValid && draft.interval(jst)! == (jst.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 21))!, jst.date(from: DateComponents(year: 2027, month: 1, day: 1, hour: 5))!), "終わりが早い時刻なら翌日（年またぎ）")
+draft.endMinute = 21 * 60
+check(!draft.isValid && draft.interval(jst) == nil, "長さ0は追加できない")
+draft.isAllDay = true
+check(draft.isValid && draft.interval(jst)!.start == jst.startOfDay(for: draftDay) && draft.interval(jst)!.end == jst.startOfDay(for: draftDay), "終日")
+draft.calendarID = nil
+check(!draft.isValid, "保存先がなければ追加できない")
+func drag(_ a: CGFloat, _ b: CGFloat) -> [Int] { let r = EventDraft.minutes(from: a, to: b, hourHeight: 24, hours: 8..<23); return [r.start, r.end] }
+check(drag(0, 0) == [480, 540] && drag(37, 38) == [570, 630], "クリックは30分刻みで1時間")
+check(drag(24, 70) == [540, 660] && drag(70, 24) == [540, 660], "ドラッグは上下どちらからでも")
+check(drag(359, 359) == [1350, 1410] && drag(-50, 900) == [480, 1380], "表の端に収める")
 print("PASS: \(count) checks")

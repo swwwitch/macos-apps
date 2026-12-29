@@ -81,6 +81,40 @@ enum WeekLayout {
     }
 }
 
+// MARK: - 予定の追加
+
+/// 入力中の予定。時刻は 0:00 からの分。終わりが始まりより前なら、翌日の時刻とみなす
+struct EventDraft: Equatable {
+    var title = ""
+    var day: Date
+    var startMinute: Int
+    var endMinute: Int
+    var isAllDay = false
+    var calendarID: String?
+
+    /// 件名のほかはそろっているか。変換中の件名は、［追加］を押した時点で確定してから確かめる
+    var canSubmit: Bool { calendarID != nil && (isAllDay || startMinute != endMinute) }
+    var isValid: Bool { canSubmit && !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+    func interval(_ calendar: Calendar) -> (start: Date, end: Date)? {
+        let base = calendar.startOfDay(for: day)
+        if isAllDay { return (base, base) }   // EventKit の終日は、終わりの日を含む
+        guard startMinute != endMinute, let next = calendar.date(byAdding: .day, value: 1, to: base),
+              let start = calendar.date(bySettingHour: startMinute / 60, minute: startMinute % 60, second: 0, of: base),
+              let end = calendar.date(bySettingHour: endMinute / 60, minute: endMinute % 60, second: 0, of: endMinute < startMinute ? next : base) else { return nil }
+        return (start, end)
+    }
+
+    /// 表の上の位置（始点・終点）から時間帯を決める。30分刻み、クリックだけなら1時間
+    static func minutes(from a: CGFloat, to b: CGFloat, hourHeight: CGFloat, hours: Range<Int>) -> (start: Int, end: Int) {
+        let limit = hours.count * 2
+        func slot(_ y: CGFloat) -> Int { min(limit - 1, max(0, Int((y / hourHeight * 2).rounded(.down)))) }
+        let first = slot(min(a, b)), last = slot(max(a, b))
+        let end = abs(a - b) < 4 ? first + 2 : last + 1
+        return (hours.lowerBound * 60 + first * 30, (hours.lowerBound * 60 + end * 30) % 1440)
+    }
+}
+
 // MARK: - マイルストーン
 
 /// 日付は「2027-01-05」の形で持つ。時差のある場所へ移っても日がずれない

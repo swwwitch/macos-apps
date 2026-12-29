@@ -1,10 +1,10 @@
 import AppKit
 import EventKit
 
-/// macOS のカレンダーに登録されている予定を読む（書き込みはしない）
+/// macOS のカレンダーに登録されている予定を読み、新しい予定を追加する（既存の予定の変更・削除はしない）
 @MainActor final class CalendarStore: ObservableObject {
     enum Access { case unknown, granted, denied }
-    struct Source: Identifiable, Equatable { let id: String; let title: String; let account: String; let color: UInt32 }
+    struct Source: Identifiable, Equatable { let id: String; let title: String; let account: String; let color: UInt32; var isWritable = false }
 
     @Published private(set) var access = Access.unknown
     @Published private(set) var events: [DayEvent] = []
@@ -18,6 +18,12 @@ import EventKit
     @Published private(set) var month = Date()
     @Published private(set) var selected = Date()
     @Published private(set) var now = Date()
+    /// 入力中の新しい予定
+    @Published var draft: EventDraft?
+    @Published private(set) var saveError: String?
+    var onEdit: (() -> Void)?
+    var commitText: (() -> Void)?
+    private var added: [DayEvent] = []   // 見本モードで追加したもの
 
     var calendar: Calendar { Calendar.autoupdatingCurrent }
     private let store = EKEventStore()
@@ -73,7 +79,7 @@ import EventKit
     func reload() {
         loading?.cancel()
         guard access == .granted else { events = []; today = []; weekEvents = []; sources = []; return }
-        guard !Self.demo else { events = demoEvents(); today = events; weekEvents = events; return }
+        guard !Self.demo else { sources = Self.demoSources; events = demoEvents() + added; today = events; weekEvents = events; return }
         let grid = days, calendar = calendar, store = store, hidden = hidden, start = calendar.startOfDay(for: Date())
         let week = self.week
         guard let monday = week.first, let sunday = week.last, let weekEnd = calendar.date(byAdding: .day, value: 1, to: sunday) else { return }
@@ -81,7 +87,7 @@ import EventKit
         loading = Task {
             let result = await Task.detached(priority: .userInitiated) { () -> ([Source], [DayEvent], [DayEvent], [DayEvent]) in
                 let all = store.calendars(for: .event)
-                let sources = all.map { Source(id: $0.calendarIdentifier, title: $0.title, account: $0.source?.title ?? "", color: Self.rgb($0.cgColor)) }
+                let sources = all.map { Source(id: $0.calendarIdentifier, title: $0.title, account: $0.source?.title ?? "", color: Self.rgb($0.cgColor), isWritable: $0.allowsContentModifications) }
                     .sorted { ($0.account, $0.title) < ($1.account, $1.title) }
                 let shown = all.filter { !hidden.contains($0.calendarIdentifier) }
                 guard !shown.isEmpty else { return (sources, [], [], []) }   // 空の配列を渡すと、すべてのカレンダーが対象になる
@@ -95,6 +101,9 @@ import EventKit
 
     /// 画面写真・表示の確認用（起動の引数 -demoEvents YES）。実際の予定は読まない
     private static let demo = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)["demoEvents"] != nil
+    private static let demoSources = [Source(id: "a", title: "仕事", account: "Google（仕事用）", color: 0x4A90D9, isWritable: true), Source(id: "b", title: "セミナー・イベント", account: "Google（仕事用）", color: 0xE0A81C, isWritable: true),
+        Source(id: "c", title: "とても長い名前のカレンダーが入ったときに折り返しや省略がどうなるかの確認用", account: "Google（仕事用）", color: 0xC65BC0, isWritable: true), Source(id: "d", title: "家族", account: "iCloud", color: 0x63B35C, isWritable: true),
+        Source(id: "e", title: "ホーム", account: "iCloud", color: 0x9A7FC0, isWritable: true), Source(id: "f", title: "日本の祝日", account: "その他", color: 0xD0504A)]
     private func demoEvents() -> [DayEvent] {
         let base = calendar.startOfDay(for: Date())
         func make(_ day: Int, _ from: Double, _ hours: Double, _ title: String, _ color: UInt32, _ place: String? = nil) -> DayEvent {
@@ -137,6 +146,54 @@ import EventKit
         guard let day = calendar.date(byAdding: .day, value: delta * 7, to: selected) else { return }
         select(day)
     }
+    // MARK: 予定の追加
+
+    /// 書き込めるカレンダーを、アカウントごとに。追加した予定が見えるよう、表示しているものだけ
+    var writableAccounts: [(name: String, calendars: [Source])] {
+        let writable = sources.filter { $0.isWritable && !hidden.contains($0.id) }
+        return Dictionary(grouping: writable, by: \.account).map { ($0.key, $0.value) }.sorted { $0.0 < $1.0 }
+    }
+    func beginDraft(day: Date, start: Int, end: Int) {
+        saveError = nil
+        let choices = writableAccounts.flatMap(\.calendars).map(\.id)
+        // 前回の保存先 → macOS の「デフォルトのカレンダー」→ 先頭
+        let last = UserDefaults.standard.string(forKey: "newEventCalendar"), standard = Self.demo ? nil : store.defaultCalendarForNewEvents?.calendarIdentifier
+        let target = [last, standard].compactMap { $0 }.first(where: choices.contains) ?? choices.first
+        if target == nil { saveError = L("new.noCalendar") }
+        draft = EventDraft(title: draft?.title ?? "", day: day, startMinute: start, endMinute: end, calendarID: draft?.calendarID ?? target)
+        onEdit?()
+    }
+    /// ［＋］から：選んでいる日の、次の正時
+    func beginDraft() {
+        let hour = min(22, max(8, calendar.component(.hour, from: Date()) + 1))
+        beginDraft(day: selected, start: hour * 60, end: (hour + 1) * 60)
+    }
+    func cancelDraft() { if draft != nil { commitText?() }; draft = nil; saveError = nil }
+    func saveDraft() {
+        commitText?()   // 変換中の文字を確定する
+        DispatchQueue.main.async { [weak self] in MainActor.assumeIsolated { self?.save() } }
+    }
+    private func save() {
+        guard draft?.isValid != false else { saveError = L("new.needsTitle"); onEdit?(); return }
+        guard let draft, let id = draft.calendarID, let time = draft.interval(calendar) else { return }
+        let title = draft.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        if Self.demo {
+            added.append(DayEvent(id: UUID().uuidString, title: title, start: time.start, end: draft.isAllDay ? time.start.addingTimeInterval(86399) : time.end, isAllDay: draft.isAllDay, color: sources.first { $0.id == id }?.color ?? 0))
+        } else {
+            guard let target = store.calendar(withIdentifier: id), target.allowsContentModifications else { saveError = L("new.failed"); return }
+            let event = EKEvent(eventStore: store)
+            event.calendar = target; event.title = title
+            event.isAllDay = draft.isAllDay; event.startDate = time.start; event.endDate = time.end
+            do { try store.save(event, span: .thisEvent, commit: true) } catch {
+                saveError = L("new.failed") + "\n" + error.localizedDescription
+                return   // 入力は残す
+            }
+            UserDefaults.standard.set(id, forKey: "newEventCalendar")
+        }
+        cancelDraft()
+        select(draft.day); reload()
+    }
+
     func moveMonth(_ delta: Int) {
         guard let first = calendar.dateInterval(of: .month, for: month)?.start, let moved = calendar.date(byAdding: .month, value: delta, to: first) else { return }
         month = moved; reload()

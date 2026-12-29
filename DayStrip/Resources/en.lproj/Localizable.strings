@@ -56,6 +56,18 @@
 "week.other" = "%@ – %@";
 "week.other.hours" = "All day +";
 "week.more" = "%d more";
+"new.title" = "Add Event";
+"new.name" = "Title";
+"new.start" = "Start";
+"new.end" = "End";
+"new.nextDay" = "Next day";
+"new.allDay" = "All day";
+"new.calendar" = "Account and calendar";
+"new.cancel" = "Cancel";
+"new.add" = "Add";
+"new.failed" = "The event could not be added.";
+"new.needsTitle" = "Enter a title.";
+"new.noCalendar" = "No calendar can be written to.";
 "milestones.title" = "Upcoming Talks (Countdown)";
 "milestones.tab" = "Talks";
 "milestones.days" = "%dd";
@@ -91,7 +103,7 @@
 "access.granted" = "Allowed";
 "access.unknown" = "Not asked yet";
 "access.open" = "Open Calendar Access Settings";
-"access.detail" = "DayStrip only reads events. It never adds, changes, deletes or sends them.";
+"access.detail" = "Used to show events and to add events from the week view. Existing events are never changed or deleted.";
 "calendars.title" = "Calendars to Show";
 "calendars.none" = "No calendars.";
 "sync.note" = "Exports and syncs the Display settings and upcoming talks.";

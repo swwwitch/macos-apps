@@ -56,6 +56,18 @@
 "week.other" = "%@ ~ %@ 일정";
 "week.other.hours" = "종일 등";
 "week.more" = "외 %d개";
+"new.title" = "일정 추가";
+"new.name" = "제목";
+"new.start" = "시작";
+"new.end" = "종료";
+"new.nextDay" = "다음 날";
+"new.allDay" = "하루 종일";
+"new.calendar" = "저장할 계정과 캘린더";
+"new.cancel" = "취소";
+"new.add" = "추가";
+"new.failed" = "일정을 추가할 수 없습니다.";
+"new.needsTitle" = "제목을 입력하세요.";
+"new.noCalendar" = "쓸 수 있는 캘린더가 없습니다.";
 "milestones.title" = "세미나 출연 예정(카운트다운)";
 "milestones.tab" = "세미나 출연";
 "milestones.days" = "%d일";
@@ -91,7 +103,7 @@
 "access.granted" = "허용됨";
 "access.unknown" = "아직 확인하지 않음";
 "access.open" = "캘린더 접근 설정 열기";
-"access.detail" = "일정을 읽기만 하며 추가, 변경, 삭제하거나 전송하지 않습니다.";
+"access.detail" = "일정을 표시하고 주간 보기에서 일정을 추가하는 데 사용합니다. 기존 일정은 변경하거나 삭제하지 않습니다.";
 "calendars.title" = "표시할 캘린더";
 "calendars.none" = "캘린더가 없습니다.";
 "sync.note" = "'표시' 설정과 세미나 출연 예정을 내보내고 동기화합니다.";

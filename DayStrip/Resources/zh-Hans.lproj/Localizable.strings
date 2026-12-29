@@ -56,6 +56,18 @@
 "week.other" = "%@ – %@的日程";
 "week.other.hours" = "全天等";
 "week.more" = "还有 %d 项";
+"new.title" = "添加日程";
+"new.name" = "标题";
+"new.start" = "开始";
+"new.end" = "结束";
+"new.nextDay" = "次日";
+"new.allDay" = "全天";
+"new.calendar" = "保存到的账户和日历";
+"new.cancel" = "取消";
+"new.add" = "添加";
+"new.failed" = "无法添加日程。";
+"new.needsTitle" = "请输入标题。";
+"new.noCalendar" = "没有可写入的日历。";
 "milestones.title" = "讲座出演安排（倒计时）";
 "milestones.tab" = "讲座出演";
 "milestones.days" = "%d天";
@@ -91,7 +103,7 @@
 "access.granted" = "已允许";
 "access.unknown" = "尚未确认";
 "access.open" = "打开日历访问设置";
-"access.detail" = "仅读取日程，不会添加、更改、删除或发送。";
+"access.detail" = "用于显示日程，以及从周视图添加日程。不会更改或删除已有日程。";
 "calendars.title" = "要显示的日历";
 "calendars.none" = "没有日历。";
 "sync.note" = "导出并同步“显示”设置和讲座出演安排。";

@@ -63,6 +63,18 @@ week.this|今週の予定|This Week|本周日程|이번 주 일정
 week.other|%@〜%@の予定|%@ – %@|%@ – %@的日程|%@ ~ %@ 일정
 week.other.hours|終日など|All day +|全天等|종일 등
 week.more|ほか%d件|%d more|还有 %d 项|외 %d개
+new.title|予定を追加|Add Event|添加日程|일정 추가
+new.name|件名|Title|标题|제목
+new.start|開始|Start|开始|시작
+new.end|終了|End|结束|종료
+new.nextDay|翌日|Next day|次日|다음 날
+new.allDay|終日|All day|全天|하루 종일
+new.calendar|保存先のアカウントとカレンダー|Account and calendar|保存到的账户和日历|저장할 계정과 캘린더
+new.cancel|キャンセル|Cancel|取消|취소
+new.add|追加|Add|添加|추가
+new.failed|予定を追加できませんでした。|The event could not be added.|无法添加日程。|일정을 추가할 수 없습니다.
+new.needsTitle|件名を入力してください。|Enter a title.|请输入标题。|제목을 입력하세요.
+new.noCalendar|書き込めるカレンダーがありません。|No calendar can be written to.|没有可写入的日历。|쓸 수 있는 캘린더가 없습니다.
 milestones.title|セミナー出演予定（カウントダウン）|Upcoming Talks (Countdown)|讲座出演安排（倒计时）|세미나 출연 예정(카운트다운)
 milestones.tab|セミナー出演予定|Talks|讲座出演|세미나 출연
 milestones.days|%d日|%dd|%d天|%d일
@@ -98,7 +110,7 @@ access.title|カレンダーへのアクセス|Calendar Access|日历访问权�
 access.granted|許可済み|Allowed|已允许|허용됨
 access.unknown|未確認|Not asked yet|尚未确认|아직 확인하지 않음
 access.open|カレンダーのアクセス設定を開く|Open Calendar Access Settings|打开日历访问设置|캘린더 접근 설정 열기
-access.detail|予定を読むだけで、追加・変更・削除はしません。予定の内容をどこにも送信しません。|DayStrip only reads events. It never adds, changes, deletes or sends them.|仅读取日程，不会添加、更改、删除或发送。|일정을 읽기만 하며 추가, 변경, 삭제하거나 전송하지 않습니다.
+access.detail|予定の表示と、週の予定からの追加に使います。すでにある予定の変更・削除はしません。|Used to show events and to add events from the week view. Existing events are never changed or deleted.|用于显示日程，以及从周视图添加日程。不会更改或删除已有日程。|일정을 표시하고 주간 보기에서 일정을 추가하는 데 사용합니다. 기존 일정은 변경하거나 삭제하지 않습니다.
 calendars.title|表示するカレンダー|Calendars to Show|要显示的日历|표시할 캘린더
 calendars.none|カレンダーがありません。|No calendars.|没有日历。|캘린더가 없습니다.
 sync.note|「表示」の設定とセミナー出演予定を書き出し・同期します。|Exports and syncs the Display settings and upcoming talks.|导出并同步“显示”设置和讲座出演安排。|'표시' 설정과 세미나 출연 예정을 내보내고 동기화합니다.
@@ -140,7 +152,7 @@ assert len({r[0] for r in table}) == len(table), 'duplicate key'
 from help_text import HELP
 # Shown by macOS when it asks for access to calendars and location.
 USAGE = {
-    'CalendarsFullAccess': ['予定を表示するために使います。予定の変更はしません。', 'DayStrip shows your events. It never changes them.', 'DayStrip 用于显示您的日程，不会更改日程。', '일정을 표시하는 데 사용합니다. 일정은 변경하지 않습니다.'],
+    'CalendarsFullAccess': ['予定の表示と追加に使います。すでにある予定の変更・削除はしません。', 'DayStrip shows your events and adds new ones. It never changes or deletes existing events.', 'DayStrip 用于显示和添加日程，不会更改或删除已有日程。', '일정을 표시하고 추가하는 데 사용합니다. 기존 일정은 변경하거나 삭제하지 않습니다.'],
     'Location': ['現在地の天気を表示するために使います。', 'DayStrip shows the weather where you are.', 'DayStrip 用于显示当前位置的天气。', '현재 위치의 날씨를 표시하는 데 사용합니다.'],
 }
 USAGE['AppleEvents'] = ['Thingsの「今日」のタスクを表示するために使います。タスクの変更はしません。', 'DayStrip shows your Today list from Things. It never changes it.', 'DayStrip 用于显示 Things 的“今天”列表，不会更改待办事项。', "Things의 '오늘' 할 일을 표시하는 데 사용합니다. 할 일은 변경하지 않습니다."]

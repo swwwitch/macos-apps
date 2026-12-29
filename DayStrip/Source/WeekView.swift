@@ -4,6 +4,7 @@ import SwiftUI
 /// 週の予定。横に7日、縦に時刻
 struct WeekCard: View {
     @ObservedObject var store: CalendarStore
+    @State private var drag: (day: Date, from: CGFloat, to: CGFloat)?
     private let gutter: CGFloat = 38, hours = WeekLayout.hours
 
     var body: some View {
@@ -14,6 +15,10 @@ struct WeekCard: View {
             HStack {
                 Text(title(days, calendar)).font(.system(size: 13, weight: .semibold))
                 Spacer()
+                if !store.writableAccounts.isEmpty {
+                    Button { store.beginDraft() } label: { Image(systemName: "plus").font(.system(size: 12, weight: .medium)).frame(width: 24, height: 18).contentShape(Rectangle()) }
+                        .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("new.title")).accessibilityLabel(L("new.title"))
+                }
             }.frame(height: 18)
             HStack(spacing: 0) {
                 Color.clear.frame(width: gutter, height: 1)
@@ -41,6 +46,8 @@ struct WeekCard: View {
         }
         .padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        // 選んだ日の列を隠さない側に出す
+        .overlay(alignment: (days.firstIndex { calendar.isDate($0, inSameDayAs: store.draft?.day ?? $0) } ?? 0) < 4 ? .trailing : .leading) { NewEventForm(store: store).padding(.horizontal, 16) }
     }
 
     private func title(_ days: [Date], _ calendar: Calendar) -> String {
@@ -78,12 +85,31 @@ struct WeekCard: View {
         }.padding(.horizontal, 2).frame(maxWidth: .infinity)
     }
 
+    /// ドラッグ中・入力中の時間帯（時）。表の範囲に収める
+    private func pending(_ day: Date, _ hourHeight: CGFloat, _ calendar: Calendar) -> (start: CGFloat, end: CGFloat)? {
+        let time: (start: Int, end: Int)
+        if let drag { guard drag.day == day else { return nil }; time = EventDraft.minutes(from: drag.from, to: drag.to, hourHeight: hourHeight, hours: hours) }
+        else if let draft = store.draft, !draft.isAllDay, calendar.isDate(draft.day, inSameDayAs: day) { time = (draft.startMinute, draft.endMinute) }
+        else { return nil }
+        let start = max(CGFloat(time.start) / 60, CGFloat(hours.lowerBound)), end = time.end < time.start ? CGFloat(hours.upperBound) : min(CGFloat(time.end) / 60, CGFloat(hours.upperBound))
+        return end > start ? (start, end) : nil
+    }
+
     private func column(_ day: Date, _ blocks: [WeekLayout.Block], _ hourHeight: CGFloat, _ calendar: Calendar) -> some View {
         GeometryReader { proxy in
             let width = proxy.size.width - 5
             ZStack(alignment: .topLeading) {
                 ForEach(hours.lowerBound...hours.upperBound, id: \.self) { hour in Rectangle().fill(.white.opacity(0.13)).frame(height: 1).offset(y: CGFloat(hour - hours.lowerBound) * hourHeight) }
                 Rectangle().fill(.white.opacity(0.13)).frame(width: 1)
+                // 空いている所のクリック・ドラッグで、予定を追加
+                Color.clear.contentShape(Rectangle()).gesture(DragGesture(minimumDistance: 0)
+                    .onChanged { drag = (day, $0.startLocation.y, $0.location.y) }
+                    .onEnded { value in
+                        drag = nil
+                        guard !store.writableAccounts.isEmpty else { return }
+                        let time = EventDraft.minutes(from: value.startLocation.y, to: value.location.y, hourHeight: hourHeight, hours: hours)
+                        store.beginDraft(day: day, start: time.start, end: time.end)
+                    }).accessibilityHidden(true)
                 // 件名を読めるよう、現在時刻の線は予定の下に敷く
                 if calendar.isDate(day, inSameDayAs: store.now) {
                     let hour = store.now.timeIntervalSince(calendar.startOfDay(for: store.now)) / 3600
@@ -98,6 +124,11 @@ struct WeekCard: View {
                     WeekBlock(block: block, height: height, isPast: block.event.end <= store.now) { store.open(block.event) }
                         .frame(width: slot - 1, height: height)
                         .offset(x: 2 + slot * CGFloat(block.column), y: (CGFloat(block.start) - CGFloat(hours.lowerBound)) * hourHeight + 1)
+                }
+                if let range = pending(day, hourHeight, calendar) {
+                    RoundedRectangle(cornerRadius: 5).fill(mustard.opacity(0.35)).overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(mustard, lineWidth: 1.5))
+                        .frame(width: width - 1, height: max(8, (range.end - range.start) * hourHeight - 1.5)).offset(x: 2, y: (range.start - CGFloat(hours.lowerBound)) * hourHeight + 1)
+                        .allowsHitTesting(false).accessibilityHidden(true)
                 }
             }
         }.frame(height: CGFloat(hours.count) * hourHeight).frame(maxWidth: .infinity)

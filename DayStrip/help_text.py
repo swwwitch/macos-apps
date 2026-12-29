@@ -15,6 +15,9 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 「今週の予定」には、1週間の予定を8:00〜23:00の表で表示します。それより早い・遅い予定は、終日の予定と一緒に日付の下に出ます。パネルの上にカーソルがあるときに、Nキーで翌週、Pキーで前の週に切り替わります。別の週の日付をクリックしても切り替わります。［今日］で戻ります。設定の「表示」でオフにできます。
 - 点のある日には予定があります。祝日のカレンダーを登録していると、祝日を赤で表示します。
 - 予定をクリックすると、カレンダーAppで開きます。
+- 予定を追加するには、「今週の予定」の空いている時間をクリックします。ドラッグすると、時間の長さを決められます。右上の［＋］からも追加できます。件名を入力し、保存先のアカウントとカレンダーを選んで［追加］を押します。次からは、前回の保存先が選ばれています。
+- 終了を開始より早い時刻にすると、翌日までの予定になります。
+- 保存先に出るのは、表示しているカレンダーのうち、書き込めるものです。追加した予定の変更・削除は、カレンダーAppで行います。
 - 表示するカレンダーは、設定の「カレンダー」で選べます。辞退した予定は表示しません。
 ## Thingsのタスク
 Thingsが入っているMacでは、「今日」のタスクをパネルの下に表示します。初回に［Thingsと連携…］を押して許可してください。
@@ -28,7 +31,7 @@ Thingsが入っているMacでは、「今日」のタスクをパネルの下�
 設定は、パネルの歯車のボタンか、上端の表示の右クリックから開きます。「起動・常駐」で、ログイン時の起動、メニューバーのアイコン、パネルを開閉するホットキーを選べます。
 上端の表示は、録画・スクリーンショットに写りません。録画・画面共有の間は画面からも消えるので、パネルはホットキーで開いてください。開いたパネルは写ります。写すときは、設定の「表示」でオフにします。
 ## 権限とデータ
-- カレンダー：予定の表示に使います。読むだけで、変更も送信もしません。
+- カレンダー：予定の表示と追加に使います。すでにある予定の変更・削除はしません。追加した予定は、選んだアカウントのカレンダーに保存・同期されます。
 - 位置情報：「現在地を使う」をオンにしたときだけ使います。
 - 天気の取得のため、約1km単位に丸めた緯度・経度をOpen-Meteoに送信します。入力した地名と現在地の地名は、Appleのサービスで調べます。
 - 天気の情報：Open-Meteo.com（CC BY 4.0）
@@ -53,6 +56,9 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
 - Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
 - Click an event to open it in Calendar.
+- To add an event, click an empty time in This Week, or drag to set its length. You can also click +. Enter a title, choose the account and calendar, then click Add. Your last choice is selected next time.
+- An end time earlier than the start time means the next day.
+- You can choose any calendar that is shown and can be written to. Change or delete events in Calendar.
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
 ## To-dos from Things
 If Things is installed, its Today list appears at the bottom of the panel. The first time, click Connect to Things… and allow access.
@@ -66,7 +72,7 @@ Counts the days to your talks at the bottom right of the panel, up to 5, nearest
 Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
 The menu bar display is left out of recordings and screenshots. While you record or share the screen it also disappears from your screen, so open the panel with its shortcut. The open panel is captured. To include the display, change this in Settings > Display.
 ## Privacy
-- Calendars: used to show events. They are only read, never changed or sent.
+- Calendars: used to show and add events. Existing events are never changed or deleted. Events you add are saved to, and synced with, the account you choose.
 - Location: used only when you turn on “Use my current location”.
 - The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service.
 - Weather data by Open-Meteo.com (CC BY 4.0)
@@ -91,6 +97,9 @@ The menu bar display is left out of recordings and screenshots. While you record
 - “本周日程”显示一周内 8:00 至 23:00 的日程。更早或更晚的日程与全天日程一起显示在日期下方。指针位于面板上时，按 N 键切换到下一周，按 P 键切换到上一周，也可点按其他周的日期。点按“今天”返回。可在设置的“显示”中关闭。
 - 带圆点的日期有日程。如已订阅节假日日历，节假日以红色显示。
 - 点按日程可在“日历”中打开。
+- 要添加日程，请在“本周日程”中点按空闲时间，拖移可设定时长，也可点按“+”。输入标题，选择要保存到的账户和日历，然后点按“添加”。下次会自动选中上次使用的日历。
+- 结束时间早于开始时间时，视为次日。
+- 可选择正在显示且可写入的日历。更改或删除日程请在“日历”中进行。
 - 可在设置的“日历”中选择要显示的日历。已拒绝的日程不显示。
 ## Things 待办事项
 如果 Mac 上装有 Things，面板底部会显示“今天”列表。首次使用时请点按“连接 Things…”并允许访问。
@@ -104,7 +113,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 点按面板中的齿轮按钮，或右键点按顶部显示区域可打开设置。在启动标签页中，可以选择登录时启动、菜单栏图标以及打开和关闭面板的快捷键。
 顶部显示不会出现在录屏和截屏中。录屏或共享屏幕期间，屏幕上也不显示，请使用快捷键打开面板。打开的面板会被拍到。如需包含，可在设置的“显示”中关闭此选项。
 ## 权限与数据
-- 日历：用于显示日程。仅读取，不会更改或发送。
+- 日历：用于显示和添加日程。不会更改或删除已有日程。添加的日程会保存并同步到所选账户的日历。
 - 位置：仅在开启“使用当前位置”时使用。
 - 为获取天气，会将精确到约 1 公里的经纬度发送至 Open-Meteo。地名通过 Apple 的服务查询。
 - 天气数据：Open-Meteo.com（CC BY 4.0）
@@ -129,6 +138,9 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - '이번 주 일정'은 한 주의 8:00~23:00 일정을 표시합니다. 더 이르거나 늦은 일정은 종일 일정과 함께 날짜 아래에 표시합니다. 포인터가 패널 위에 있을 때 N 키를 누르면 다음 주, P 키를 누르면 이전 주로 바뀝니다. 다른 주의 날짜를 클릭해도 됩니다. '오늘'로 돌아옵니다. 설정의 '표시'에서 끌 수 있습니다.
 - 점이 있는 날에는 일정이 있습니다. 공휴일 캘린더를 구독하면 공휴일을 빨간색으로 표시합니다.
 - 일정을 클릭하면 캘린더 앱에서 엽니다.
+- 일정을 추가하려면 이번 주 일정에서 빈 시간을 클릭합니다. 드래그하면 길이를 정할 수 있으며 +를 눌러도 됩니다. 제목을 입력하고 저장할 계정과 캘린더를 선택한 뒤 '추가'를 누릅니다. 다음에는 마지막으로 사용한 캘린더가 선택됩니다.
+- 종료 시간이 시작 시간보다 이르면 다음 날로 처리합니다.
+- 표시 중이며 쓸 수 있는 캘린더를 선택할 수 있습니다. 일정의 변경과 삭제는 캘린더 앱에서 합니다.
 - 표시할 캘린더는 설정의 '캘린더'에서 선택합니다. 거절한 일정은 표시하지 않습니다.
 ## Things 할 일
 Things가 설치된 Mac에서는 패널 아래쪽에 '오늘' 할 일을 표시합니다. 처음에는 'Things 연결…'을 눌러 허용하세요.
@@ -142,7 +154,7 @@ Things가 설치된 Mac에서는 패널 아래쪽에 '오늘' 할 일을 표시�
 패널의 톱니바퀴 버튼이나 위쪽 표시의 오른쪽 클릭으로 설정을 엽니다. 시작 탭에서 로그인 시 실행, 메뉴 막대 아이콘, 패널을 여닫는 단축키를 선택할 수 있습니다.
 위쪽 표시는 화면 기록과 스크린샷에 찍히지 않습니다. 화면을 기록하거나 공유하는 동안에는 화면에서도 사라지므로 단축키로 패널을 여세요. 열린 패널은 찍힙니다. 포함하려면 설정의 '표시'에서 끄세요.
 ## 권한과 데이터
-- 캘린더: 일정을 표시하는 데 사용합니다. 읽기만 하며 변경하거나 전송하지 않습니다.
+- 캘린더: 일정을 표시하고 추가하는 데 사용합니다. 기존 일정은 변경하거나 삭제하지 않습니다. 추가한 일정은 선택한 계정의 캘린더에 저장되고 동기화됩니다.
 - 위치: '현재 위치 사용'을 켰을 때만 사용합니다.
 - 날씨를 가져오기 위해 약 1km 단위로 반올림한 위도와 경도를 Open-Meteo에 전송합니다. 지명은 Apple 서비스로 찾습니다.
 - 날씨 정보: Open-Meteo.com(CC BY 4.0)

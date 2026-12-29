@@ -56,6 +56,18 @@
 "week.other" = "%@〜%@の予定";
 "week.other.hours" = "終日など";
 "week.more" = "ほか%d件";
+"new.title" = "予定を追加";
+"new.name" = "件名";
+"new.start" = "開始";
+"new.end" = "終了";
+"new.nextDay" = "翌日";
+"new.allDay" = "終日";
+"new.calendar" = "保存先のアカウントとカレンダー";
+"new.cancel" = "キャンセル";
+"new.add" = "追加";
+"new.failed" = "予定を追加できませんでした。";
+"new.needsTitle" = "件名を入力してください。";
+"new.noCalendar" = "書き込めるカレンダーがありません。";
 "milestones.title" = "セミナー出演予定（カウントダウン）";
 "milestones.tab" = "セミナー出演予定";
 "milestones.days" = "%d日";
@@ -91,7 +103,7 @@
 "access.granted" = "許可済み";
 "access.unknown" = "未確認";
 "access.open" = "カレンダーのアクセス設定を開く";
-"access.detail" = "予定を読むだけで、追加・変更・削除はしません。予定の内容をどこにも送信しません。";
+"access.detail" = "予定の表示と、週の予定からの追加に使います。すでにある予定の変更・削除はしません。";
 "calendars.title" = "表示するカレンダー";
 "calendars.none" = "カレンダーがありません。";
 "sync.note" = "「表示」の設定とセミナー出演予定を書き出し・同期します。";

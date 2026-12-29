@@ -32,13 +32,16 @@ private final class StripHost: NSHostingView<AnyView> {
 private final class StripWindow: NSPanel {
     var cancel: (() -> Void)?
     var moveWeek: ((Int) -> Void)?
+    var isEditing: (() -> Bool)?
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
     /// N：翌週、P：前の週。日本語入力がオンでも効くよう、変換に渡る前に受ける
     override func sendEvent(_ event: NSEvent) {
         if event.type == .keyDown, event.modifierFlags.intersection([.command, .control, .option]).isEmpty {
-            if event.keyCode == 53 { cancel?(); return }   // Esc：中身の SwiftUI からは cancelOperation が届かない
-            if let delta = Self.weekDelta(event) { moveWeek?(delta); return }
+            // 日本語入力の変換中の Esc は、変換の取り消しに使う
+            let isComposing = (firstResponder as? NSTextView)?.hasMarkedText() == true
+            if event.keyCode == 53, !isComposing { cancel?(); return }   // Esc：中身の SwiftUI からは cancelOperation が届かない
+            if isEditing?() != true, let delta = Self.weekDelta(event) { moveWeek?(delta); return }
         }
         super.sendEvent(event)
     }
@@ -62,6 +65,9 @@ private final class StripWindow: NSPanel {
     private var hiddenFromCapture = false
     private var started = false
     var onMoveWeek: ((Int) -> Void)?
+    /// 予定を入力中か。入力中は、カーソルが外れても閉じず、キーも返さない
+    var isEditing: () -> Bool = { false }
+    var cancelEditing: (() -> Void)?
     var onOpen: (() -> Void)?
     var onClose: (() -> Void)?
 
@@ -81,7 +87,8 @@ private final class StripWindow: NSPanel {
         panel.hidesOnDeactivate = false; panel.becomesKeyOnlyIfNeeded = true; panel.isReleasedWhenClosed = false
         panel.appearance = NSAppearance(named: .darkAqua)
         panel.title = "DayStrip"
-        panel.cancel = { [weak self] in self?.close() }
+        panel.cancel = { [weak self] in guard let self else { return }; self.isEditing() ? self.cancelEditing?() : self.close() }
+        panel.isEditing = { [weak self] in self?.isEditing() ?? false }
         panel.moveWeek = { [weak self] in self?.onMoveWeek?($0) }
     }
 
@@ -166,14 +173,14 @@ private final class StripWindow: NSPanel {
         } else if inside, !panel.isKeyWindow {
             // カーソルがパネルの上にある間だけ、キーを受け取る
             later(0.18) { [weak self] in if let self, self.state.isOpen, self.mouseInside { self.panel.makeKey() } }
-        } else if !inside, state.isOpen {
+        } else if !inside, state.isOpen, !isEditing() {
             if state.pinned { releaseKey() } else { closeSoon() }
         }
     }
     private func closeSoon() {
         guard !state.pinned else { return }
         later(0.35) { [weak self] in
-            guard let self, self.state.isOpen, !self.state.pinned, !self.mouseInside else { return }
+            guard let self, self.state.isOpen, !self.state.pinned, !self.mouseInside, !self.isEditing() else { return }
             self.close()
         }
     }
@@ -184,6 +191,12 @@ private final class StripWindow: NSPanel {
     }
     private var mouseInside: Bool { panel.frame.insetBy(dx: -2, dy: -2).contains(NSEvent.mouseLocation) }
 
+    /// 変換中の文字を確定し、日本語入力の側にも残さない（残すと次の入力に混ざる）
+    func commitText() {
+        guard let text = panel.firstResponder as? NSTextView, text.hasMarkedText() else { return }
+        text.unmarkText(); text.inputContext?.discardMarkedText()
+    }
+    func takeKey() { if state.isOpen { panel.makeKey() } }
     func toggle() { state.isOpen ? close() : open(takingKey: true) }
 
     /// takingKey：キー操作で開いたとき。Esc で閉じられるようにする
@@ -199,7 +212,7 @@ private final class StripWindow: NSPanel {
             // ほかの場所をクリックしたら閉じる（マウスの監視に権限は要らない）
             if outside == nil {
                 outside = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
-                    MainActor.assumeIsolated { guard let self, !self.state.pinned, !self.mouseInside else { return }; self.close() }
+                    MainActor.assumeIsolated { guard let self, !self.state.pinned, !self.mouseInside, !self.isEditing() else { return }; self.close() }
                 }
             }
         }
