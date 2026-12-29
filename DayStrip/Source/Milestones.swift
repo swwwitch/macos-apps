@@ -12,7 +12,7 @@ import SwiftUI
     init() { load() }
     func load() {
         if demo {
-            items = [(0, "原稿の締め切り"), (6, "サロンイベントに出演"), (17, "新しい講座の告知を開始"), (45, "とても長い名前のマイルストーンが入ったときに末尾が省略されるかの確認用"), (100, "確定申告"), (120, "6件目"), (-3, "終わったもの")]
+            items = [(0, "原稿の締め切り"), (6, "サロンイベントに出演"), (17, "新しい講座の告知を開始"), (45, "とても長い名前のセミナーが入ったときに末尾が省略されるかの確認用"), (100, "確定申告"), (120, "6件目"), (-3, "終わったもの")]
                 .map { Milestone(id: "\($0.0)", day: Milestone.text(Calendar.current.date(byAdding: .day, value: $0.0, to: Date())!), title: $0.1) }
         } else { items = (UserDefaults.standard.array(forKey: Self.key) as? [[String: String]] ?? []).compactMap(Milestone.init) }
     }

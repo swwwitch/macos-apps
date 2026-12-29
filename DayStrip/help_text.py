@@ -3,7 +3,7 @@
 HELP = {
  "ja": """## 基本操作
 画面の上端の中央に、天気と次の予定の時刻を小さく表示します。カーソルを合わせるかクリックすると、天気・カレンダー・今日の予定が開きます。
-- カーソルを外すか、ほかの場所をクリックすると閉じます。Escでも閉じます（キー操作やクリックで開いたとき）。
+- カーソルを外すか、ほかの場所をクリックすると閉じます。Escでも閉じます。
 - ピンのボタンを押すと、開いたままになります。
 - 今日の残りの予定がないときは、時刻の代わりに日付を表示します。
 - フルスクリーンのアプリの上には表示しません。複数のディスプレイでは、メニューバーのある主ディスプレイに表示します。
@@ -12,7 +12,7 @@ HELP = {
 ## カレンダーと予定
 macOSの「カレンダー」に登録されている予定を表示します。GoogleカレンダーやExchangeは、システム設定＞インターネットアカウントに追加すると表示できます。
 - 日付をクリックすると、その日の予定に切り替わります。［今日］で戻ります。
-- 「今週の予定」には、1週間の予定を8:00〜23:00の表で表示します。それより早い・遅い予定は、終日の予定と一緒に日付の下に出ます。別の週の日付をクリックすると、その週に切り替わります。設定の「表示」でオフにできます。
+- 「今週の予定」には、1週間の予定を8:00〜23:00の表で表示します。それより早い・遅い予定は、終日の予定と一緒に日付の下に出ます。パネルの上にカーソルがあるときに、Nキーで翌週、Pキーで前の週に切り替わります。別の週の日付をクリックしても切り替わります。［今日］で戻ります。設定の「表示」でオフにできます。
 - 点のある日には予定があります。祝日のカレンダーを登録していると、祝日を赤で表示します。
 - 予定をクリックすると、カレンダーAppで開きます。
 - 表示するカレンダーは、設定の「カレンダー」で選べます。辞退した予定は表示しません。
@@ -22,10 +22,11 @@ Thingsが入っているMacでは、「今日」のタスクをパネルの下�
 - タスクをクリックすると、Thingsで開きます。DayStripからは完了・変更できません。
 - Thingsが起動しているときだけ読み込み、パネルが開いている間は1分ごとに更新します。
 - 表示しないときは、設定の「表示」でオフにします。
-## マイルストーン
-大切な日までの日数を、パネルの右下に近い順で5件まで表示します。［＋］を押すと設定が開き、日付とタイトルを追加・変更・削除できます。日付を過ぎたものは表示しません。
+## セミナー出演予定（カウントダウン）
+セミナーに出演する日までの日数を、パネルの右下に近い順で5件まで表示します。［＋］を押すと設定が開き、日付とタイトルを追加・変更・削除できます。日付を過ぎたものは表示しません。
 ## 設定とホットキー
 設定は、パネルの歯車のボタンか、上端の表示の右クリックから開きます。「起動・常駐」で、ログイン時の起動、メニューバーのアイコン、パネルを開閉するホットキーを選べます。
+上端の表示は、録画・スクリーンショットに写りません（画面には表示されたままです）。開いたパネルは写ります。写すときは、設定の「表示」でオフにします。
 ## 権限とデータ
 - カレンダー：予定の表示に使います。読むだけで、変更も送信もしません。
 - 位置情報：「現在地を使う」をオンにしたときだけ使います。
@@ -40,7 +41,7 @@ Thingsが入っているMacでは、「今日」のタスクをパネルの下�
 """,
  "en": """## Basics
 A small display at the top center of the screen shows the weather and the time of your next event. Point at it or click it to open the weather, calendar and today's events.
-- Move the pointer away or click elsewhere to close it. Esc also closes it when you opened it with a click or a key.
+- Move the pointer away or click elsewhere to close it. Esc also closes it.
 - Click the pin to keep it open.
 - When nothing is left today, the date is shown instead of a time.
 - It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
@@ -49,7 +50,7 @@ Shows the current temperature and conditions, today's high, low and chance of ra
 ## Calendar and events
 Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
 - Click a date to see its events. Click Today to return.
-- This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. Click a date in another week to switch to it. You can turn it off in Settings > Display.
+- This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
 - Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
 - Click an event to open it in Calendar.
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
@@ -59,10 +60,11 @@ If Things is installed, its Today list appears at the bottom of the panel. The f
 - Click a to-do to open it in Things. DayStrip cannot complete or change it.
 - To-dos are read only while Things is running, and every minute while the panel is open.
 - To hide them, turn them off in Settings > Display.
-## Milestones
-Counts the days to important dates at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
+## Upcoming Talks (Countdown)
+Counts the days to your talks at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
 ## Settings and shortcuts
 Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
+The menu bar display is left out of recordings and screenshots, though it stays visible on your screen. The open panel is captured. To include the display, change this in Settings > Display.
 ## Privacy
 - Calendars: used to show events. They are only read, never changed or sent.
 - Location: used only when you turn on “Use my current location”.
@@ -77,7 +79,7 @@ Open Settings with the gear in the panel, or by right-clicking the display. The 
 """,
  "zh-Hans": """## 基本操作
 屏幕顶部中央会以小尺寸显示天气和下一日程的时间。将指针移到上面或点按，即可打开天气、日历和今日日程。
-- 移开指针或点按其他位置即可关闭。通过点按或按键打开时，也可按 Esc 关闭。
+- 移开指针或点按其他位置即可关闭。也可按 Esc 关闭。
 - 点按图钉按钮可保持打开。
 - 今天没有剩余日程时，显示日期而不是时间。
 - 不会显示在全屏应用上方。使用多台显示器时，显示在带菜单栏的主显示器上。
@@ -86,7 +88,7 @@ Open Settings with the gear in the panel, or by right-clicking the display. The 
 ## 日历与日程
 显示 macOS“日历”中的日程。要显示 Google 日历或 Exchange，请在“系统设置”>“互联网账户”中添加账户。
 - 点按日期可查看当天日程。点按“今天”返回。
-- “本周日程”显示一周内 8:00 至 23:00 的日程。更早或更晚的日程与全天日程一起显示在日期下方。点按其他周的日期可切换。可在设置的“显示”中关闭。
+- “本周日程”显示一周内 8:00 至 23:00 的日程。更早或更晚的日程与全天日程一起显示在日期下方。指针位于面板上时，按 N 键切换到下一周，按 P 键切换到上一周，也可点按其他周的日期。点按“今天”返回。可在设置的“显示”中关闭。
 - 带圆点的日期有日程。如已订阅节假日日历，节假日以红色显示。
 - 点按日程可在“日历”中打开。
 - 可在设置的“日历”中选择要显示的日历。已拒绝的日程不显示。
@@ -96,10 +98,11 @@ Open Settings with the gear in the panel, or by right-clicking the display. The 
 - 点按待办事项可在 Things 中打开。DayStrip 不能完成或更改。
 - 仅在 Things 运行时读取，面板打开期间每分钟更新一次。
 - 如不需要，可在设置的“显示”中关闭。
-## 里程碑
-在面板右下方按由近及远的顺序显示距重要日期的天数，最多 5 项。点按“+”可在设置中添加、更改或删除日期和标题。已过日期的不显示。
+## 讲座出演安排（倒计时）
+在面板右下方按由近及远的顺序显示距讲座出演日的天数，最多 5 项。点按“+”可在设置中添加、更改或删除日期和标题。已过日期的不显示。
 ## 设置与快捷键
 点按面板中的齿轮按钮，或右键点按顶部显示区域可打开设置。在启动标签页中，可以选择登录时启动、菜单栏图标以及打开和关闭面板的快捷键。
+顶部显示不会出现在录屏和截屏中（屏幕上仍会显示）。打开的面板会被拍到。如需包含，可在设置的“显示”中关闭此选项。
 ## 权限与数据
 - 日历：用于显示日程。仅读取，不会更改或发送。
 - 位置：仅在开启“使用当前位置”时使用。
@@ -114,7 +117,7 @@ Open Settings with the gear in the panel, or by right-clicking the display. The 
 """,
  "ko": """## 기본 조작
 화면 위쪽 가운데에 날씨와 다음 일정의 시간을 작게 표시합니다. 포인터를 올리거나 클릭하면 날씨, 캘린더, 오늘 일정이 열립니다.
-- 포인터를 치우거나 다른 곳을 클릭하면 닫힙니다. 클릭이나 키로 열었을 때는 Esc로도 닫을 수 있습니다.
+- 포인터를 치우거나 다른 곳을 클릭하면 닫힙니다. Esc로도 닫을 수 있습니다.
 - 핀 버튼을 누르면 열린 상태로 유지됩니다.
 - 오늘 남은 일정이 없으면 시간 대신 날짜를 표시합니다.
 - 전체 화면 앱 위에는 표시하지 않습니다. 디스플레이가 여러 개이면 메뉴 막대가 있는 주 디스플레이에 표시합니다.
@@ -123,7 +126,7 @@ Open Settings with the gear in the panel, or by right-clicking the display. The 
 ## 캘린더와 일정
 macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Exchange는 시스템 설정 > 인터넷 계정에 추가하면 표시됩니다.
 - 날짜를 클릭하면 그날의 일정을 표시합니다. '오늘'로 돌아옵니다.
-- '이번 주 일정'은 한 주의 8:00~23:00 일정을 표시합니다. 더 이르거나 늦은 일정은 종일 일정과 함께 날짜 아래에 표시합니다. 다른 주의 날짜를 클릭하면 그 주로 바뀝니다. 설정의 '표시'에서 끌 수 있습니다.
+- '이번 주 일정'은 한 주의 8:00~23:00 일정을 표시합니다. 더 이르거나 늦은 일정은 종일 일정과 함께 날짜 아래에 표시합니다. 포인터가 패널 위에 있을 때 N 키를 누르면 다음 주, P 키를 누르면 이전 주로 바뀝니다. 다른 주의 날짜를 클릭해도 됩니다. '오늘'로 돌아옵니다. 설정의 '표시'에서 끌 수 있습니다.
 - 점이 있는 날에는 일정이 있습니다. 공휴일 캘린더를 구독하면 공휴일을 빨간색으로 표시합니다.
 - 일정을 클릭하면 캘린더 앱에서 엽니다.
 - 표시할 캘린더는 설정의 '캘린더'에서 선택합니다. 거절한 일정은 표시하지 않습니다.
@@ -133,10 +136,11 @@ Things가 설치된 Mac에서는 패널 아래쪽에 '오늘' 할 일을 표시�
 - 할 일을 클릭하면 Things에서 엽니다. DayStrip에서는 완료하거나 변경할 수 없습니다.
 - Things가 실행 중일 때만 읽으며, 패널이 열려 있는 동안 1분마다 업데이트합니다.
 - 표시하지 않으려면 설정의 '표시'에서 끄세요.
-## 마일스톤
-중요한 날까지 남은 일수를 패널 오른쪽 아래에 가까운 순서로 5개까지 표시합니다. +를 누르면 설정에서 날짜와 제목을 추가, 변경, 삭제할 수 있습니다. 지난 항목은 표시하지 않습니다.
+## 세미나 출연 예정(카운트다운)
+세미나에 출연하는 날까지 남은 일수를 패널 오른쪽 아래에 가까운 순서로 5개까지 표시합니다. +를 누르면 설정에서 날짜와 제목을 추가, 변경, 삭제할 수 있습니다. 지난 항목은 표시하지 않습니다.
 ## 설정과 단축키
 패널의 톱니바퀴 버튼이나 위쪽 표시의 오른쪽 클릭으로 설정을 엽니다. 시작 탭에서 로그인 시 실행, 메뉴 막대 아이콘, 패널을 여닫는 단축키를 선택할 수 있습니다.
+위쪽 표시는 화면 기록과 스크린샷에 찍히지 않습니다(화면에는 계속 표시됩니다). 열린 패널은 찍힙니다. 포함하려면 설정의 '표시'에서 끄세요.
 ## 권한과 데이터
 - 캘린더: 일정을 표시하는 데 사용합니다. 읽기만 하며 변경하거나 전송하지 않습니다.
 - 위치: '현재 위치 사용'을 켰을 때만 사용합니다.

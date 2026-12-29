@@ -1,6 +1,6 @@
 ## Basics
 A small display at the top center of the screen shows the weather and the time of your next event. Point at it or click it to open the weather, calendar and today's events.
-- Move the pointer away or click elsewhere to close it. Esc also closes it when you opened it with a click or a key.
+- Move the pointer away or click elsewhere to close it. Esc also closes it.
 - Click the pin to keep it open.
 - When nothing is left today, the date is shown instead of a time.
 - It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
@@ -9,7 +9,7 @@ Shows the current temperature and conditions, today's high, low and chance of ra
 ## Calendar and events
 Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
 - Click a date to see its events. Click Today to return.
-- This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. Click a date in another week to switch to it. You can turn it off in Settings > Display.
+- This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
 - Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
 - Click an event to open it in Calendar.
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
@@ -19,10 +19,11 @@ If Things is installed, its Today list appears at the bottom of the panel. The f
 - Click a to-do to open it in Things. DayStrip cannot complete or change it.
 - To-dos are read only while Things is running, and every minute while the panel is open.
 - To hide them, turn them off in Settings > Display.
-## Milestones
-Counts the days to important dates at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
+## Upcoming Talks (Countdown)
+Counts the days to your talks at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
 ## Settings and shortcuts
 Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
+The menu bar display is left out of recordings and screenshots, though it stays visible on your screen. The open panel is captured. To include the display, change this in Settings > Display.
 ## Privacy
 - Calendars: used to show events. They are only read, never changed or sent.
 - Location: used only when you turn on “Use my current location”.

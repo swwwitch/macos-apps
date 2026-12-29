@@ -132,6 +132,11 @@ import EventKit
         selected = day
         if !calendar.isDate(day, equalTo: month, toGranularity: .month) { month = day; reload() } else if week.first != before { reload() }
     }
+    /// 前後の週の同じ曜日へ
+    func moveWeek(_ delta: Int) {
+        guard let day = calendar.date(byAdding: .day, value: delta * 7, to: selected) else { return }
+        select(day)
+    }
     func moveMonth(_ delta: Int) {
         guard let first = calendar.dateInterval(of: .month, for: month)?.start, let moved = calendar.date(byAdding: .month, value: delta, to: first) else { return }
         month = moved; reload()

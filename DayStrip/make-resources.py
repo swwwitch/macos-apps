@@ -56,18 +56,21 @@ tasks.link|Thingsと連携…|Connect to Things…|连接 Things…|Things 연�
 tasks.denied|Thingsの読み取りが許可されていません。システム設定の「オートメーション」でDayStripのThingsをオンにしてください。|Access to Things is off. Turn on Things under DayStrip in Automation in System Settings.|未允许访问 Things。请在系统设置的“自动化”中打开 DayStrip 下的 Things。|Things 접근이 허용되지 않았습니다. 시스템 설정의 '자동화'에서 DayStrip의 Things를 켜세요.
 tasks.failed|Thingsのタスクを読み込めませんでした。|Could not load to-dos from Things.|无法读取 Things 中的待办事项。|Things의 할 일을 불러올 수 없습니다.
 tasks.due|期限 %@|Deadline: %@|截止日期 %@|마감일 %@
+display.capture|録画・スクリーンショットに上端の表示を含めない|Leave the menu bar display out of recordings and screenshots|录屏和截屏时不包含顶部显示|화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음
+display.captureHint|画面には表示されたままです。開いたパネルは写ります。|It stays visible on your screen. The open panel is still captured.|屏幕上仍会显示。打开的面板会被拍到。|화면에는 계속 표시됩니다. 열린 패널은 찍힙니다.
 display.week|今週の予定を表示|Show this week’s events|显示本周日程|이번 주 일정 표시
 week.this|今週の予定|This Week|本周日程|이번 주 일정
 week.other|%@〜%@の予定|%@ – %@|%@ – %@的日程|%@ ~ %@ 일정
 week.other.hours|終日など|All day +|全天等|종일 등
 week.more|ほか%d件|%d more|还有 %d 项|외 %d개
-milestones.title|マイルストーン|Milestones|里程碑|마일스톤
+milestones.title|セミナー出演予定（カウントダウン）|Upcoming Talks (Countdown)|讲座出演安排（倒计时）|세미나 출연 예정(카운트다운)
+milestones.tab|セミナー出演予定|Talks|讲座出演|세미나 출연
 milestones.days|%d日|%dd|%d天|%d일
 milestones.left|あと%d日|%d days left|还有 %d 天|%d일 남음
-milestones.none|これからのマイルストーンはありません|No upcoming milestones|没有即将到来的里程碑|예정된 마일스톤 없음
+milestones.none|セミナー出演予定はありません|No upcoming talks|没有讲座出演安排|세미나 출연 예정 없음
 milestones.add|追加|Add|添加|추가
-milestones.edit|マイルストーンを追加・編集|Add or edit milestones|添加或编辑里程碑|마일스톤 추가 및 편집
-milestones.show|マイルストーンを表示|Show milestones|显示里程碑|마일스톤 표시
+milestones.edit|セミナー出演予定を追加・編集|Add or edit talks|添加或编辑讲座出演安排|세미나 출연 예정 추가 및 편집
+milestones.show|セミナー出演予定を表示|Show upcoming talks|显示讲座出演安排|세미나 출연 예정 표시
 milestones.date|日付|Date|日期|날짜
 milestones.name|タイトル|Title|标题|제목
 milestones.delete|削除|Delete|删除|삭제
@@ -98,7 +101,7 @@ access.open|カレンダーのアクセス設定を開く|Open Calendar Access S
 access.detail|予定を読むだけで、追加・変更・削除はしません。予定の内容をどこにも送信しません。|DayStrip only reads events. It never adds, changes, deletes or sends them.|仅读取日程，不会添加、更改、删除或发送。|일정을 읽기만 하며 추가, 변경, 삭제하거나 전송하지 않습니다.
 calendars.title|表示するカレンダー|Calendars to Show|要显示的日历|표시할 캘린더
 calendars.none|カレンダーがありません。|No calendars.|没有日历。|캘린더가 없습니다.
-sync.note|「表示」の設定とマイルストーンを書き出し・同期します。|Exports and syncs the Display settings and milestones.|导出并同步“显示”设置和里程碑。|'표시' 설정과 마일스톤을 내보내고 동기화합니다.
+sync.note|「表示」の設定とセミナー出演予定を書き出し・同期します。|Exports and syncs the Display settings and upcoming talks.|导出并同步“显示”设置和讲座出演安排。|'표시' 설정과 세미나 출연 예정을 내보내고 동기화합니다.
 sync.perMac|起動・常駐、ホットキー、天気の場所、表示するカレンダーはMacごとです。|Startup, shortcuts, the weather location and the calendars to show stay on each Mac.|启动与后台、快捷键、天气地点和要显示的日历按每台 Mac 保存。|시작 및 백그라운드, 단축키, 날씨 위치, 표시할 캘린더는 Mac마다 따로 저장됩니다.
 aboutDetail|天気・カレンダー・今日の予定を画面の上端に表示します。天気：Open-Meteo.com（CC BY 4.0）|Shows the weather, a calendar and today’s events at the top of the screen. Weather data by Open-Meteo.com (CC BY 4.0)|在屏幕顶部显示天气、日历和今日日程。天气：Open-Meteo.com（CC BY 4.0）|화면 위쪽에 날씨, 캘린더, 오늘 일정을 표시합니다. 날씨: Open-Meteo.com(CC BY 4.0)
 openMainWindow|メインウインドウを開く|Open Main Window|打开主窗口|메인 윈도우 열기
