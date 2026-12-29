@@ -1,0 +1,113 @@
+import AppKit
+import SwiftUI
+
+struct Explanation: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View { Text(text).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true) }
+}
+
+struct SettingsView: View {
+    let weather: WeatherStore
+    let calendar: CalendarStore
+    @ObservedObject var launcher: AppLauncherHotkey
+
+    var body: some View {
+        SettingsTabs(sections: [
+            (SettingsUI.launchTitle, AnyView(SettingsSection(SettingsUI.launchTitle) {
+                LoginAtLaunchView().fixedSize(horizontal: false, vertical: true)
+                MenuBarPresenceView()
+                Text(SettingsUI.shortcutTitle).padding(.top, 4)
+                Toggle(HotkeyText.enable, isOn: $launcher.enabled)
+                HotkeyField(id: AppLauncherHotkey.fieldID, combo: $launcher.combo, allowsClear: true, registered: launcher.registered, isEnabled: launcher.enabled)
+                Explanation(L("appHotkeyHint"))
+            })),
+            (SettingsUI.displayTitle, AnyView(DisplaySettings())),
+            (L("tab.weather"), AnyView(WeatherSettings(store: weather))),
+            (L("tab.calendar"), AnyView(CalendarSettings(store: calendar))),
+            (SettingsSync.shared.tabTitle, AnyView(SettingsSharingView())),
+            (AboutSection.title, AnyView(AboutView())),
+        ])
+        .frame(minWidth: 620, maxWidth: .infinity, minHeight: 460, maxHeight: .infinity)
+    }
+}
+
+private struct DisplaySettings: View {
+    @AppStorage("hoverOpens") private var hoverOpens = true
+    @AppStorage("compactTitle") private var compactTitle = false
+    var body: some View {
+        SettingsSection(SettingsUI.displayTitle) {
+            Toggle(L("display.hover"), isOn: $hoverOpens)
+            Explanation(L("display.hoverHint"))
+            Toggle(L("display.title"), isOn: $compactTitle).padding(.top, 4)
+            Explanation(L("display.titleHint"))
+        }
+    }
+}
+
+private struct WeatherSettings: View {
+    @ObservedObject var store: WeatherStore
+    @State private var query = ""
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            SettingsSection(L("place.title")) {
+                Text(LF("place.current", store.placeName))
+                HStack {
+                    TextField(L("place.prompt"), text: $query).textFieldStyle(.roundedBorder).frame(maxWidth: 260).onSubmit { store.search(query) }.accessibilityLabel(L("place.prompt"))
+                    Button(L("place.set")) { store.search(query) }.disabled(query.trimmingCharacters(in: .whitespaces).isEmpty || store.placeState == .searching)
+                }
+                Toggle(L("place.useCurrent"), isOn: Binding(get: { store.usesCurrentLocation }, set: { store.setUsesCurrentLocation($0) }))
+                switch store.placeState {
+                case .idle: EmptyView()
+                case .searching, .locating: HStack(spacing: 6) { ProgressView().controlSize(.small); Text(L("place.searching")) }
+                case .notFound: warning(L("place.notFound"))
+                case .failed: warning(L("place.failed"))
+                case .denied:
+                    warning(L("place.denied"))
+                    Button(L("place.openSettings")) { NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_LocationServices")!) }
+                }
+            }
+            SettingsSection(L("source.title")) {
+                Link("Weather data by Open-Meteo.com (CC BY 4.0)", destination: URL(string: "https://open-meteo.com/")!)
+                Explanation(L("source.detail"))
+            }
+        }
+    }
+}
+
+private struct CalendarSettings: View {
+    @ObservedObject var store: CalendarStore
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            SettingsSection(L("access.title")) {
+                switch store.access {
+                case .granted: Label(L("access.granted"), systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                case .unknown:
+                    Label(L("access.unknown"), systemImage: "questionmark.circle")
+                    Button(L("events.allow")) { store.requestAccess() }
+                case .denied: warning(L("events.denied"))
+                }
+                if store.access != .unknown { Button(L("access.open")) { store.openPrivacySettings() } }
+                Explanation(L("access.detail"))
+            }
+            if store.access == .granted {
+                SettingsSection(L("calendars.title")) {
+                    if store.sources.isEmpty { Text(L("calendars.none")).foregroundStyle(.secondary) }
+                    ForEach(store.sources) { source in
+                        Toggle(isOn: Binding(get: { !store.hidden.contains(source.id) }, set: { store.setShown(source.id, $0) })) {
+                            HStack(spacing: 6) {
+                                Circle().fill(Color(rgb: source.color)).frame(width: 9, height: 9)
+                                Text(source.title)
+                                Text(source.account).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private func warning(_ text: String) -> some View {
+    Label { Text(text) } icon: { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange) }.fixedSize(horizontal: false, vertical: true)
+}

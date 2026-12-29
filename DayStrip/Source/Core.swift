@@ -1,0 +1,131 @@
+import Foundation
+
+func L(_ key: String) -> String { NSLocalizedString(key, comment: "") }
+func LF(_ key: String, _ args: CVarArg...) -> String { String(format: L(key), arguments: args) }
+
+// MARK: - 予定
+
+struct DayEvent: Identifiable, Equatable {
+    let id: String
+    let title: String
+    let start: Date
+    let end: Date
+    let isAllDay: Bool
+    var location: String? = nil
+    var color: UInt32 = 0xE0A81C        // RGB
+    var isHoliday = false
+    var link: URL? = nil
+
+    /// その日に少しでもかかるか。0:00 ちょうどに終わる予定は、その日に含めない
+    func covers(_ day: Date, _ calendar: Calendar) -> Bool {
+        let from = calendar.startOfDay(for: day)
+        guard let to = calendar.date(byAdding: .day, value: 1, to: from) else { return false }
+        return start < to && (end > from || start >= from)
+    }
+}
+
+enum Agenda {
+    /// 終日が先、あとは開始の早い順
+    static func events(on day: Date, from all: [DayEvent], _ calendar: Calendar) -> [DayEvent] {
+        all.filter { $0.covers(day, calendar) }.sorted {
+            if $0.isAllDay != $1.isAllDay { return $0.isAllDay }
+            return $0.start == $1.start ? $0.title < $1.title : $0.start < $1.start
+        }
+    }
+    /// 今日これから始まる、いちばん早い予定（終日は除く）
+    static func next(after now: Date, in all: [DayEvent], _ calendar: Calendar) -> DayEvent? {
+        all.filter { !$0.isAllDay && $0.start > now && calendar.isDate($0.start, inSameDayAs: now) }.min { $0.start < $1.start }
+    }
+}
+
+// MARK: - 月の表
+
+enum MonthGrid {
+    /// その月を含む6週間（42日）。週の始まりは calendar.firstWeekday に従う
+    static func days(of month: Date, _ calendar: Calendar) -> [Date] {
+        guard let first = calendar.dateInterval(of: .month, for: month)?.start else { return [] }
+        let lead = (calendar.component(.weekday, from: first) - calendar.firstWeekday + 7) % 7
+        return (0..<42).compactMap { calendar.date(byAdding: .day, value: $0 - lead, to: first) }
+    }
+    static func weekdaySymbols(_ calendar: Calendar) -> [(symbol: String, weekday: Int)] {
+        (0..<7).map { let index = (calendar.firstWeekday - 1 + $0) % 7; return (calendar.veryShortStandaloneWeekdaySymbols[index], index + 1) }
+    }
+}
+
+// MARK: - 天気
+
+enum Sky: String {
+    case clear, partly, cloudy, fog, drizzle, rain, heavyRain, sleet, snow, thunder
+
+    /// WMO の天気コード（Open-Meteo の weather_code）
+    init(code: Int) {
+        switch code {
+        case 0, 1: self = .clear
+        case 2: self = .partly
+        case 45, 48: self = .fog
+        case 51, 53, 55: self = .drizzle
+        case 61, 63, 80, 81: self = .rain
+        case 65, 82: self = .heavyRain
+        case 56, 57, 66, 67: self = .sleet
+        case 71, 73, 75, 77, 85, 86: self = .snow
+        case 95, 96, 99: self = .thunder
+        default: self = .cloudy
+        }
+    }
+    func symbol(day: Bool) -> String {
+        switch self {
+        case .clear: return day ? "sun.max.fill" : "moon.stars.fill"
+        case .partly: return day ? "cloud.sun.fill" : "cloud.moon.fill"
+        case .cloudy: return "cloud.fill"
+        case .fog: return "cloud.fog.fill"
+        case .drizzle: return "cloud.drizzle.fill"
+        case .rain: return "cloud.rain.fill"
+        case .heavyRain: return "cloud.heavyrain.fill"
+        case .sleet: return "cloud.sleet.fill"
+        case .snow: return "cloud.snow.fill"
+        case .thunder: return "cloud.bolt.rain.fill"
+        }
+    }
+    var name: String { L("sky." + rawValue) }
+}
+
+struct Weather: Equatable {
+    struct Hour: Equatable, Identifiable { let id: Int; let label: String; let temperature: Double; let sky: Sky; let isDay: Bool }
+    let temperature: Double
+    let sky: Sky
+    let isDay: Bool
+    let high: Double
+    let low: Double
+    let rainChance: Int?
+    let hours: [Hour]
+    var fetched = Date()
+
+    static func url(latitude: Double, longitude: Double) -> URL {
+        // 約1km単位に丸めて送る
+        let position = String(format: "latitude=%.2f&longitude=%.2f", locale: Locale(identifier: "en_US_POSIX"), latitude, longitude)
+        return URL(string: "https://api.open-meteo.com/v1/forecast?\(position)&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1&forecast_hours=13")!
+    }
+
+    static func parse(_ data: Data) throws -> Weather {
+        struct Reply: Decodable {
+            struct Current: Decodable { let temperature_2m: Double; let weather_code: Int; let is_day: Int }
+            struct Hourly: Decodable { let time: [String]; let temperature_2m: [Double?]; let weather_code: [Int?]; let is_day: [Int?] }
+            struct Daily: Decodable { let temperature_2m_max: [Double?]; let temperature_2m_min: [Double?]; let precipitation_probability_max: [Int?]? }
+            let current: Current; let hourly: Hourly; let daily: Daily
+        }
+        let reply = try JSONDecoder().decode(Reply.self, from: data)
+        let now = reply.current, count = min(reply.hourly.time.count, reply.hourly.temperature_2m.count, reply.hourly.weather_code.count, reply.hourly.is_day.count)
+        // いまの時間を除き、3時間おきに4つ
+        let hours: [Hour] = stride(from: 3, to: count, by: 3).prefix(4).compactMap { index in
+            guard let temperature = reply.hourly.temperature_2m[index], let code = reply.hourly.weather_code[index],
+                  let hour = Int(reply.hourly.time[index].suffix(5).prefix(2)) else { return nil }
+            return Hour(id: index, label: "\(hour)", temperature: temperature, sky: Sky(code: code), isDay: reply.hourly.is_day[index] != 0)
+        }
+        return Weather(temperature: now.temperature_2m, sky: Sky(code: now.weather_code), isDay: now.is_day != 0,
+                       high: (reply.daily.temperature_2m_max.first ?? nil) ?? now.temperature_2m,
+                       low: (reply.daily.temperature_2m_min.first ?? nil) ?? now.temperature_2m,
+                       rainChance: reply.daily.precipitation_probability_max?.first ?? nil, hours: hours)
+    }
+    /// −0° と表示しない
+    static func degrees(_ value: Double) -> String { "\(Int(value.rounded()))°" }
+}

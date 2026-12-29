@@ -1,0 +1,313 @@
+import AppKit
+import SwiftUI
+
+let mustard = Color(.sRGB, red: 1, green: 0.79, blue: 0.2)
+private let softRed = Color(.sRGB, red: 1, green: 0.47, blue: 0.43), softBlue = Color(.sRGB, red: 0.5, green: 0.72, blue: 1)
+
+struct Actions {
+    let settings: () -> Void
+    let help: () -> Void
+    let quit: () -> Void
+}
+
+struct StripView: View {
+    @ObservedObject var state: StripState
+    @ObservedObject var weather: WeatherStore
+    @ObservedObject var calendar: CalendarStore
+    let actions: Actions
+    let toggle: () -> Void
+    let measured: (CGFloat) -> Void
+
+    private var size: CGSize { state.isOpen ? state.openSize : CGSize(width: state.compactWidth, height: state.barHeight) }
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            UnevenRoundedRectangle(bottomLeadingRadius: state.isOpen ? 24 : 10, bottomTrailingRadius: state.isOpen ? 24 : 10, style: .continuous).fill(.black)
+            open.frame(width: state.openSize.width, height: state.openSize.height).opacity(state.isOpen ? 1 : 0).allowsHitTesting(state.isOpen).accessibilityHidden(!state.isOpen)
+            CompactView(state: state, weather: weather, calendar: calendar, open: toggle)
+                .fixedSize()
+                .background(GeometryReader { proxy in Color.clear.onAppear { measured(proxy.size.width) }.onChange(of: proxy.size.width) { _, width in measured(width) } })
+                .opacity(state.isOpen ? 0 : 1).allowsHitTesting(!state.isOpen).accessibilityHidden(state.isOpen)
+        }
+        .frame(width: size.width, height: size.height, alignment: .top)
+        .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: state.isOpen ? 24 : 10, bottomTrailingRadius: state.isOpen ? 24 : 10, style: .continuous))
+        .contextMenu {
+            Button(L("settings"), action: actions.settings)
+            Button(L("help"), action: actions.help)
+            Divider()
+            Button(L("quit"), action: actions.quit)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .foregroundStyle(.white)
+        .environment(\.colorScheme, .dark)
+    }
+
+    private var open: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 4) {
+                Spacer()
+                BarButton(symbol: state.pinned ? "pin.fill" : "pin", label: L(state.pinned ? "strip.unpin" : "strip.pin"), active: state.pinned) { state.pinned.toggle() }
+                BarButton(symbol: "gearshape", label: L("settings"), action: actions.settings)
+            }
+            .padding(.horizontal, 14).frame(height: state.barHeight)
+            HStack(spacing: 8) {
+                WeatherCard(store: weather, settings: actions.settings).frame(width: 212)
+                MonthCard(store: calendar).frame(width: 226)
+                EventsCard(store: calendar, isOpen: state.isOpen)
+            }
+            .frame(width: StripState.cards.width, height: StripState.cards.height)
+            .padding(.bottom, 12)
+        }
+    }
+}
+
+private struct BarButton: View {
+    let symbol: String, label: String
+    var active = false
+    let action: () -> Void
+    @State private var hovering = false
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: symbol).font(.system(size: 11, weight: .medium)).foregroundStyle(active ? mustard : .white.opacity(hovering ? 1 : 0.7))
+                .frame(width: 24, height: 20).background(.white.opacity(hovering ? 0.16 : 0), in: RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).onHover { hovering = $0 }.help(label).accessibilityLabel(label)
+    }
+}
+
+/// 閉じているときの表示：天気と気温、次の予定の時刻（なければ日付）
+private struct CompactView: View {
+    @ObservedObject var state: StripState
+    @ObservedObject var weather: WeatherStore
+    @ObservedObject var calendar: CalendarStore
+    let open: () -> Void
+    @AppStorage("compactTitle") private var showsTitle = false
+
+    var body: some View {
+        Button(action: open) {
+            HStack(spacing: 0) {
+                HStack(spacing: 5) {
+                    if let now = weather.weather {
+                        Image(systemName: now.sky.symbol(day: now.isDay)).symbolRenderingMode(.multicolor)
+                        Text(Weather.degrees(now.temperature)).monospacedDigit()
+                    } else { Image(systemName: "cloud").opacity(0.6) }
+                }
+                // ノッチのある画面では、ノッチの左右に分ける
+                if state.notchWidth > 0 { Color.clear.frame(width: state.notchWidth + 12, height: 1) }
+                else { Rectangle().fill(.white.opacity(0.25)).frame(width: 1, height: 11).padding(.horizontal, 9) }
+                HStack(spacing: 5) {
+                    if let next = calendar.next {
+                        Circle().fill(Color(rgb: next.color)).frame(width: 7, height: 7)
+                        Text(next.start, format: .dateTime.hour().minute()).monospacedDigit()
+                        if showsTitle { Text(next.title).lineLimit(1).truncationMode(.tail).frame(maxWidth: 140).fixedSize(horizontal: true, vertical: false) }
+                    } else { Text(calendar.now, format: .dateTime.day().weekday(.abbreviated)) }
+                }
+            }
+            .font(.system(size: 12, weight: .medium)).padding(.horizontal, 14).frame(height: state.barHeight).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L("strip.open"))
+        .accessibilityValue([weather.weather.map { "\($0.sky.name) \(Weather.degrees($0.temperature))" }, calendar.next.map { $0.start.formatted(date: .omitted, time: .shortened) }].compactMap { $0 }.joined(separator: ", "))
+    }
+}
+
+private struct Card<Content: View>: View {
+    var fill = AnyShapeStyle(Color.white.opacity(0.1))
+    @ViewBuilder let content: () -> Content
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0, content: content)
+            .padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(fill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+}
+
+// MARK: - 天気
+
+private struct WeatherCard: View {
+    @ObservedObject var store: WeatherStore
+    let settings: () -> Void
+
+    var body: some View {
+        Card(fill: AnyShapeStyle(LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom))) {
+            Button(action: settings) {
+                HStack(spacing: 3) {
+                    Text(store.placeName).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                    if store.usesCurrentLocation { Image(systemName: "location.fill").font(.system(size: 9)) }
+                }.contentShape(Rectangle())
+            }.buttonStyle(.plain).help(L("weather.change"))
+            if let now = store.weather {
+                HStack(alignment: .center) {
+                    Text(Weather.degrees(now.temperature)).font(.system(size: 42, weight: .light)).monospacedDigit()
+                    Spacer()
+                    Image(systemName: now.sky.symbol(day: now.isDay)).symbolRenderingMode(.multicolor).font(.system(size: 30)).accessibilityHidden(true)
+                }
+                HStack(spacing: 6) {
+                    Text(now.sky.name).fontWeight(.medium)
+                    Spacer(minLength: 0)
+                    Text("↑\(Weather.degrees(now.high)) ↓\(Weather.degrees(now.low))").accessibilityLabel(LF("weather.range", Weather.degrees(now.high), Weather.degrees(now.low)))
+                    if let rain = now.rainChance { HStack(spacing: 1) { Image(systemName: "drop.fill").font(.system(size: 8)); Text("\(rain)%") }.accessibilityElement(children: .ignore).accessibilityLabel(LF("weather.rain", "\(rain)%")).help(LF("weather.rain", "\(rain)%")) }
+                }.font(.system(size: 11)).monospacedDigit().lineLimit(1)
+                Spacer(minLength: 0)
+                HStack(spacing: 0) {
+                    ForEach(now.hours) { hour in
+                        VStack(spacing: 4) {
+                            Text(LF("weather.hour", hour.label)).foregroundStyle(.white.opacity(0.75))
+                            Image(systemName: hour.sky.symbol(day: hour.isDay)).symbolRenderingMode(.multicolor).font(.system(size: 13)).frame(height: 15).accessibilityLabel(hour.sky.name)
+                            Text(Weather.degrees(hour.temperature)).fontWeight(.medium)
+                        }.frame(maxWidth: .infinity).accessibilityElement(children: .combine)
+                    }
+                }.font(.system(size: 10.5)).monospacedDigit()
+            } else {
+                Spacer()
+                VStack(spacing: 8) {
+                    if store.failed {
+                        Text(L("weather.failed")).font(.system(size: 12)).multilineTextAlignment(.center)
+                        Button(L("weather.retry")) { store.refresh() }.controlSize(.small)
+                    } else { ProgressView().controlSize(.small) }
+                }.frame(maxWidth: .infinity)
+                Spacer()
+            }
+        }
+    }
+    private var colors: [Color] {
+        guard let now = store.weather else { return [.white.opacity(0.1), .white.opacity(0.1)] }
+        func pair(_ a: UInt32, _ b: UInt32) -> [Color] { [Color(rgb: a), Color(rgb: b)] }
+        switch now.sky {
+        case .clear, .partly: return now.isDay ? pair(0x1F63A8, 0x2F7DB8) : pair(0x141B3C, 0x2B3566)
+        case .snow, .sleet: return pair(0x3C5068, 0x566E86)
+        case .thunder: return pair(0x2A2540, 0x40395C)
+        case .drizzle, .rain, .heavyRain: return pair(0x243447, 0x3A5068)
+        default: return now.isDay ? pair(0x445465, 0x5B6B7B) : pair(0x252D3A, 0x3A4452)
+        }
+    }
+}
+
+// MARK: - カレンダー
+
+private struct MonthCard: View {
+    @ObservedObject var store: CalendarStore
+    var body: some View {
+        let calendar = store.calendar
+        Card {
+            HStack(spacing: 2) {
+                Text(store.month, format: .dateTime.year().month(.wide)).font(.system(size: 13, weight: .semibold))
+                Spacer()
+                if !store.isTodaySelected || !calendar.isDate(store.month, equalTo: store.now, toGranularity: .month) {
+                    Button(L("calendar.today")) { store.showToday() }.buttonStyle(.plain).font(.system(size: 11, weight: .medium)).foregroundStyle(mustard).padding(.trailing, 4)
+                }
+                arrow("chevron.left", L("calendar.previous"), -1)
+                arrow("chevron.right", L("calendar.next"), 1)
+            }.frame(height: 18)
+            Spacer(minLength: 4)
+            HStack(spacing: 0) {
+                ForEach(MonthGrid.weekdaySymbols(calendar), id: \.weekday) { day in
+                    Text(day.symbol).font(.system(size: 9.5, weight: .medium)).foregroundStyle(tint(day.weekday, false).opacity(0.75)).frame(maxWidth: .infinity)
+                }
+            }.accessibilityHidden(true)
+            let days = store.days
+            VStack(spacing: 0) {
+                ForEach(0..<6, id: \.self) { week in
+                    HStack(spacing: 0) { ForEach(days.dropFirst(week * 7).prefix(7), id: \.self) { cell($0, calendar) } }
+                }
+            }.padding(.top, 2)
+        }
+    }
+    private func arrow(_ symbol: String, _ label: String, _ delta: Int) -> some View {
+        Button { store.moveMonth(delta) } label: { Image(systemName: symbol).font(.system(size: 10, weight: .bold)).frame(width: 20, height: 18).contentShape(Rectangle()) }
+            .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(label).accessibilityLabel(label)
+    }
+    private func tint(_ weekday: Int, _ holiday: Bool) -> Color { holiday || weekday == 1 ? softRed : weekday == 7 ? softBlue : .white }
+
+    private func cell(_ day: Date, _ calendar: Calendar) -> some View {
+        let events = Agenda.events(on: day, from: store.events, calendar)
+        let isToday = calendar.isDate(day, inSameDayAs: store.now), isSelected = calendar.isDate(day, inSameDayAs: store.selected)
+        let inMonth = calendar.isDate(day, equalTo: store.month, toGranularity: .month)
+        return Button { store.select(day) } label: {
+            Text("\(calendar.component(.day, from: day))").font(.system(size: 11, weight: isToday ? .bold : .regular)).monospacedDigit()
+                .foregroundStyle(isToday ? .black : tint(calendar.component(.weekday, from: day), events.contains(where: \.isHoliday)))
+                .frame(width: 24, height: 17)
+                .background { if isToday { Capsule().fill(mustard) } else if isSelected { Capsule().strokeBorder(.white.opacity(0.7), lineWidth: 1) } }
+                .overlay(alignment: .bottom) { if events.contains(where: { !$0.isHoliday }) { Circle().fill(isToday ? mustard : .white.opacity(0.75)).frame(width: 3, height: 3).offset(y: 4) } }
+                .padding(.bottom, 5).frame(maxWidth: .infinity).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).opacity(inMonth ? 1 : 0.35)
+        .accessibilityLabel(day.formatted(.dateTime.month(.wide).day().weekday(.wide)))
+        .accessibilityValue(events.isEmpty ? "" : LF("calendar.count", events.count))
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+// MARK: - 予定
+
+private struct EventsCard: View {
+    @ObservedObject var store: CalendarStore
+    let isOpen: Bool
+    var body: some View {
+        Card {
+            HStack {
+                if store.isTodaySelected { Text(L("events.today")) }
+                else { Text(LF("events.day", store.selected.formatted(.dateTime.month().day().weekday(.abbreviated)))) }
+                Spacer()
+                Button { store.openCalendarApp() } label: { Image(systemName: "calendar").font(.system(size: 11)).frame(width: 20, height: 18).contentShape(Rectangle()) }
+                    .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("events.openApp")).accessibilityLabel(L("events.openApp"))
+            }.font(.system(size: 13, weight: .semibold)).frame(height: 18)
+            switch store.access {
+            case .granted:
+                let events = store.selectedEvents
+                if events.isEmpty { message(L("events.none")) }
+                else {
+                    // 終わった予定が多い日も、進行中か次の予定から見えるようにする
+                    let current = store.isTodaySelected ? events.first { !$0.isAllDay && $0.end > store.now }?.id : nil
+                    ScrollViewReader { proxy in
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 3) { ForEach(events) { event in EventRow(event: event, now: store.now) { store.open(event) }.id(event.id) } }
+                        }
+                        .onAppear { if let current { proxy.scrollTo(current, anchor: .top) } }
+                        .onChange(of: current) { _, id in if let id { proxy.scrollTo(id, anchor: .top) } }
+                        .onChange(of: isOpen) { _, open in if open, let current { proxy.scrollTo(current, anchor: .top) } }
+                    }.padding(.top, 8)
+                }
+            case .unknown: message(L("events.ask"), button: L("events.allow"))
+            case .denied: message(L("events.denied"), button: L("events.openSettings"))
+            }
+        }
+    }
+    private func message(_ text: String, button: String? = nil) -> some View {
+        VStack(spacing: 10) {
+            Text(text).font(.system(size: 12)).foregroundStyle(.white.opacity(0.8)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            if let button { Button(button) { store.requestAccess() }.controlSize(.small) }
+        }.frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+private struct EventRow: View {
+    let event: DayEvent
+    let now: Date
+    let open: () -> Void
+    @State private var hovering = false
+    var body: some View {
+        let running = !event.isAllDay && event.start <= now && event.end > now
+        Button(action: open) {
+            HStack(spacing: 8) {
+                RoundedRectangle(cornerRadius: 1.5).fill(Color(rgb: event.color)).frame(width: 3)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(event.title).font(.system(size: 12, weight: .medium)).lineLimit(1)
+                    HStack(spacing: 6) {
+                        if event.isAllDay { Text(L("events.allDay")) }
+                        else { Text(event.start.formatted(date: .omitted, time: .shortened) + "–" + event.end.formatted(date: .omitted, time: .shortened)).monospacedDigit() }
+                        if running { Text(L("events.now")).fontWeight(.semibold).foregroundStyle(mustard) }
+                        if let location = event.location, !location.isEmpty { Text(location).lineLimit(1) }
+                    }.font(.system(size: 10.5)).foregroundStyle(.white.opacity(0.7))
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.vertical, 3).padding(.horizontal, 4).background(.white.opacity(hovering ? 0.12 : 0), in: RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).onHover { hovering = $0 }.opacity(event.end <= now ? 0.5 : 1).help(event.title).accessibilityElement(children: .combine)
+    }
+}
+
+extension Color {
+    init(rgb: UInt32) { self.init(.sRGB, red: Double(rgb >> 16 & 255) / 255, green: Double(rgb >> 8 & 255) / 255, blue: Double(rgb & 255) / 255) }
+}

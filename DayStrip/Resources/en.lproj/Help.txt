@@ -1,0 +1,27 @@
+## Basics
+A small display at the top center of the screen shows the weather and the time of your next event. Point at it or click it to open the weather, calendar and today's events.
+- Move the pointer away or click elsewhere to close it. Esc also closes it when you opened it with a click or a key.
+- Click the pin to keep it open.
+- When nothing is left today, the date is shown instead of a time.
+- It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
+## Weather
+Shows the current temperature and conditions, today's high, low and chance of rain, and a forecast every 3 hours. The default location is Tokyo. Click the location name to open Settings and enter a place or use your current location.
+## Calendar and events
+Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
+- Click a date to see its events. Click Today to return.
+- Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
+- Click an event to open it in Calendar.
+- Choose which calendars to show in Settings > Calendar. Declined events are hidden.
+## Settings and shortcuts
+Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
+## Privacy
+- Calendars: used to show events. They are only read, never changed or sent.
+- Location: used only when you turn on “Use my current location”.
+- The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service.
+- Weather data by Open-Meteo.com (CC BY 4.0)
+## Troubleshooting
+- No events: give DayStrip Full Access in System Settings > Privacy & Security > Calendars.
+- No weather: check your network connection. DayStrip tries again every 5 minutes.
+- Overlapping menus: in apps with many menus, the display may cover some of them.
+- To quit: right-click the display and choose Quit DayStrip.
+- To remove: quit, then move the app to the Trash.

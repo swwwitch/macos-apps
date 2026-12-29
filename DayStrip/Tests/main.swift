@@ -1,0 +1,43 @@
+import Foundation
+var count = 0
+func check(_ condition: Bool, _ name: String) { count += 1; if !condition { print("FAIL: \(name)"); exit(1) } }
+var calendar = Calendar(identifier: .gregorian)
+calendar.timeZone = TimeZone(identifier: "Asia/Tokyo")!; calendar.locale = Locale(identifier: "ja_JP"); calendar.firstWeekday = 1
+func at(_ y: Int, _ m: Int, _ d: Int, _ h: Int = 0, _ min: Int = 0, _ s: Int = 0) -> Date { calendar.date(from: DateComponents(year: y, month: m, day: d, hour: h, minute: min, second: s))! }
+func event(_ id: String, _ a: Date, _ b: Date, all: Bool = false) -> DayEvent { DayEvent(id: id, title: id, start: a, end: b, isAllDay: all) }
+
+// 月の表
+let december = MonthGrid.days(of: at(2026, 12, 30), calendar)
+check(december.count == 42 && december[0] == at(2026, 11, 29) && december[41] == at(2027, 1, 9), "2026年12月（日曜始まり）")
+calendar.firstWeekday = 2
+check(MonthGrid.days(of: at(2026, 12, 30), calendar)[0] == at(2026, 11, 30), "月曜始まり")
+check(MonthGrid.days(of: at(2026, 11, 1), calendar)[6] == at(2026, 11, 1), "1日が日曜で月曜始まり")
+check(MonthGrid.weekdaySymbols(calendar).map(\.weekday) == [2, 3, 4, 5, 6, 7, 1], "曜日の並び")
+calendar.firstWeekday = 1
+check(MonthGrid.weekdaySymbols(calendar).first?.symbol == "日", "日曜")
+
+// 予定
+let day = at(2026, 12, 30)
+let night = event("night", at(2026, 12, 29, 22), at(2026, 12, 30, 1)), midnight = event("midnight", at(2026, 12, 29, 22), at(2026, 12, 30))
+let holiday = event("holiday", at(2026, 12, 30), at(2026, 12, 30, 23, 59, 59), all: true), trip = event("trip", at(2026, 12, 28), at(2026, 12, 31, 23, 59, 59), all: true)
+let morning = event("morning", at(2026, 12, 30, 9), at(2026, 12, 30, 10)), evening = event("evening", at(2026, 12, 30, 21), at(2026, 12, 30, 22)), instant = event("instant", at(2026, 12, 30), at(2026, 12, 30))
+let tomorrow = event("tomorrow", at(2026, 12, 31, 8), at(2026, 12, 31, 9))
+let all = [evening, tomorrow, morning, trip, midnight, night, holiday, instant]
+check(Agenda.events(on: day, from: all, calendar).map(\.id) == ["trip", "holiday", "night", "instant", "morning", "evening"], "その日の予定と並び")
+check(!holiday.covers(at(2026, 12, 31), calendar), "終日は翌日に出ない")
+check(Agenda.next(after: at(2026, 12, 30, 9, 30), in: all, calendar)?.id == "evening", "次の予定")
+check(Agenda.next(after: at(2026, 12, 30, 21), in: all, calendar) == nil, "明日の予定は「次」に出さない")
+
+// 天気
+let json = """
+{"current":{"time":"2026-12-30T06:00","temperature_2m":-0.4,"weather_code":65,"is_day":0},
+"hourly":{"time":["2026-12-30T06:00","2026-12-30T07:00","2026-12-30T08:00","2026-12-30T09:00","2026-12-30T10:00","2026-12-30T11:00","2026-12-30T12:00"],"temperature_2m":[1,2,3,4,5,6,null],"weather_code":[0,0,0,2,0,0,0],"is_day":[0,0,1,1,1,1,1]},
+"daily":{"temperature_2m_max":[9.1],"temperature_2m_min":[-2.6],"precipitation_probability_max":[null]}}
+"""
+let weather = try Weather.parse(Data(json.utf8))
+check(weather.sky == .heavyRain && !weather.isDay && weather.rainChance == nil, "現在の天気")
+check(weather.hours.map(\.label) == ["9"] && weather.hours[0].sky == .partly, "3時間おき・欠けた値は飛ばす")
+check(Weather.degrees(weather.temperature) == "0°" && Weather.degrees(weather.low) == "-3°", "気温の丸め")
+check((try? Weather.parse(Data("{\"error\":true}".utf8))) == nil, "エラーの返事")
+check(Weather.url(latitude: 35.6895, longitude: 139.6917).query!.hasPrefix("latitude=35.69&longitude=139.69&"), "位置は丸めて送る")
+print("PASS: \(count) checks")

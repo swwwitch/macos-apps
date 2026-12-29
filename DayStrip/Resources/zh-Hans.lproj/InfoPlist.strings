@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "DayStrip";
+"NSCalendarsFullAccessUsageDescription" = "DayStrip 用于显示您的日程，不会更改日程。";
+"NSLocationUsageDescription" = "DayStrip 用于显示当前位置的天气。";
+"NSLocationWhenInUseUsageDescription" = "DayStrip 用于显示当前位置的天气。";

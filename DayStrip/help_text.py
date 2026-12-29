@@ -1,0 +1,116 @@
+# -*- coding: utf-8 -*-
+# DayStrip help (markup rendered by Shared/AppStandards/HelpDocument.swift). Keep the 4 languages parallel.
+HELP = {
+ "ja": """## 基本操作
+画面の上端の中央に、天気と次の予定の時刻を小さく表示します。カーソルを合わせるかクリックすると、天気・カレンダー・今日の予定が開きます。
+- カーソルを外すか、ほかの場所をクリックすると閉じます。Escでも閉じます（キー操作やクリックで開いたとき）。
+- ピンのボタンを押すと、開いたままになります。
+- 今日の残りの予定がないときは、時刻の代わりに日付を表示します。
+- フルスクリーンのアプリの上には表示しません。複数のディスプレイでは、メニューバーのある主ディスプレイに表示します。
+## 天気
+現在の気温と天気、今日の最高・最低気温と降水確率、3時間おきの予報を表示します。初期値は東京です。場所の名前をクリックすると設定が開き、地名の入力か現在地で変更できます。
+## カレンダーと予定
+macOSの「カレンダー」に登録されている予定を表示します。GoogleカレンダーやExchangeは、システム設定＞インターネットアカウントに追加すると表示できます。
+- 日付をクリックすると、その日の予定に切り替わります。［今日］で戻ります。
+- 点のある日には予定があります。祝日のカレンダーを登録していると、祝日を赤で表示します。
+- 予定をクリックすると、カレンダーAppで開きます。
+- 表示するカレンダーは、設定の「カレンダー」で選べます。辞退した予定は表示しません。
+## 設定とホットキー
+設定は、パネルの歯車のボタンか、上端の表示の右クリックから開きます。「起動・常駐」で、ログイン時の起動、メニューバーのアイコン、パネルを開閉するホットキーを選べます。
+## 権限とデータ
+- カレンダー：予定の表示に使います。読むだけで、変更も送信もしません。
+- 位置情報：「現在地を使う」をオンにしたときだけ使います。
+- 天気の取得のため、約1km単位に丸めた緯度・経度をOpen-Meteoに送信します。入力した地名と現在地の地名は、Appleのサービスで調べます。
+- 天気の情報：Open-Meteo.com（CC BY 4.0）
+## 困ったときは
+- 予定が出ない：システム設定＞プライバシーとセキュリティ＞カレンダーで、DayStripを「フルアクセス」にします。
+- 天気が出ない：ネットワーク接続を確認してください。5分ごとに自動で再試行します。
+- アプリのメニューと重なる：メニューの多いアプリでは、上端の表示が一部のメニューに重なることがあります。
+- 終了：上端の表示を右クリックして［DayStripを終了］を選びます。
+- 削除：終了してから、アプリをゴミ箱に入れます。
+""",
+ "en": """## Basics
+A small display at the top center of the screen shows the weather and the time of your next event. Point at it or click it to open the weather, calendar and today's events.
+- Move the pointer away or click elsewhere to close it. Esc also closes it when you opened it with a click or a key.
+- Click the pin to keep it open.
+- When nothing is left today, the date is shown instead of a time.
+- It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
+## Weather
+Shows the current temperature and conditions, today's high, low and chance of rain, and a forecast every 3 hours. The default location is Tokyo. Click the location name to open Settings and enter a place or use your current location.
+## Calendar and events
+Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
+- Click a date to see its events. Click Today to return.
+- Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
+- Click an event to open it in Calendar.
+- Choose which calendars to show in Settings > Calendar. Declined events are hidden.
+## Settings and shortcuts
+Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
+## Privacy
+- Calendars: used to show events. They are only read, never changed or sent.
+- Location: used only when you turn on “Use my current location”.
+- The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service.
+- Weather data by Open-Meteo.com (CC BY 4.0)
+## Troubleshooting
+- No events: give DayStrip Full Access in System Settings > Privacy & Security > Calendars.
+- No weather: check your network connection. DayStrip tries again every 5 minutes.
+- Overlapping menus: in apps with many menus, the display may cover some of them.
+- To quit: right-click the display and choose Quit DayStrip.
+- To remove: quit, then move the app to the Trash.
+""",
+ "zh-Hans": """## 基本操作
+屏幕顶部中央会以小尺寸显示天气和下一日程的时间。将指针移到上面或点按，即可打开天气、日历和今日日程。
+- 移开指针或点按其他位置即可关闭。通过点按或按键打开时，也可按 Esc 关闭。
+- 点按图钉按钮可保持打开。
+- 今天没有剩余日程时，显示日期而不是时间。
+- 不会显示在全屏应用上方。使用多台显示器时，显示在带菜单栏的主显示器上。
+## 天气
+显示当前气温和天气、今日最高和最低气温、降水概率，以及每 3 小时的预报。默认地点为东京。点按地点名称可打开设置，输入地名或使用当前位置。
+## 日历与日程
+显示 macOS“日历”中的日程。要显示 Google 日历或 Exchange，请在“系统设置”>“互联网账户”中添加账户。
+- 点按日期可查看当天日程。点按“今天”返回。
+- 带圆点的日期有日程。如已订阅节假日日历，节假日以红色显示。
+- 点按日程可在“日历”中打开。
+- 可在设置的“日历”中选择要显示的日历。已拒绝的日程不显示。
+## 设置与快捷键
+点按面板中的齿轮按钮，或右键点按顶部显示区域可打开设置。在启动标签页中，可以选择登录时启动、菜单栏图标以及打开和关闭面板的快捷键。
+## 权限与数据
+- 日历：用于显示日程。仅读取，不会更改或发送。
+- 位置：仅在开启“使用当前位置”时使用。
+- 为获取天气，会将精确到约 1 公里的经纬度发送至 Open-Meteo。地名通过 Apple 的服务查询。
+- 天气数据：Open-Meteo.com（CC BY 4.0）
+## 疑难解答
+- 不显示日程：请在“系统设置”>“隐私与安全性”>“日历”中将 DayStrip 设为“完全访问”。
+- 不显示天气：请检查网络连接。每 5 分钟自动重试。
+- 与菜单重叠：在菜单较多的应用中，可能会遮挡部分菜单。
+- 退出：右键点按顶部显示区域，选择“退出 DayStrip”。
+- 删除：退出后将应用移到废纸篓。
+""",
+ "ko": """## 기본 조작
+화면 위쪽 가운데에 날씨와 다음 일정의 시간을 작게 표시합니다. 포인터를 올리거나 클릭하면 날씨, 캘린더, 오늘 일정이 열립니다.
+- 포인터를 치우거나 다른 곳을 클릭하면 닫힙니다. 클릭이나 키로 열었을 때는 Esc로도 닫을 수 있습니다.
+- 핀 버튼을 누르면 열린 상태로 유지됩니다.
+- 오늘 남은 일정이 없으면 시간 대신 날짜를 표시합니다.
+- 전체 화면 앱 위에는 표시하지 않습니다. 디스플레이가 여러 개이면 메뉴 막대가 있는 주 디스플레이에 표시합니다.
+## 날씨
+현재 기온과 날씨, 오늘의 최고·최저 기온과 강수 확률, 3시간 간격 예보를 표시합니다. 기본 위치는 도쿄입니다. 위치 이름을 클릭하면 설정이 열리며, 지명을 입력하거나 현재 위치를 사용할 수 있습니다.
+## 캘린더와 일정
+macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Exchange는 시스템 설정 > 인터넷 계정에 추가하면 표시됩니다.
+- 날짜를 클릭하면 그날의 일정을 표시합니다. '오늘'로 돌아옵니다.
+- 점이 있는 날에는 일정이 있습니다. 공휴일 캘린더를 구독하면 공휴일을 빨간색으로 표시합니다.
+- 일정을 클릭하면 캘린더 앱에서 엽니다.
+- 표시할 캘린더는 설정의 '캘린더'에서 선택합니다. 거절한 일정은 표시하지 않습니다.
+## 설정과 단축키
+패널의 톱니바퀴 버튼이나 위쪽 표시의 오른쪽 클릭으로 설정을 엽니다. 시작 탭에서 로그인 시 실행, 메뉴 막대 아이콘, 패널을 여닫는 단축키를 선택할 수 있습니다.
+## 권한과 데이터
+- 캘린더: 일정을 표시하는 데 사용합니다. 읽기만 하며 변경하거나 전송하지 않습니다.
+- 위치: '현재 위치 사용'을 켰을 때만 사용합니다.
+- 날씨를 가져오기 위해 약 1km 단위로 반올림한 위도와 경도를 Open-Meteo에 전송합니다. 지명은 Apple 서비스로 찾습니다.
+- 날씨 정보: Open-Meteo.com(CC BY 4.0)
+## 문제 해결
+- 일정이 보이지 않음: 시스템 설정 > 개인정보 보호 및 보안 > 캘린더에서 DayStrip을 '전체 접근'으로 설정하세요.
+- 날씨가 보이지 않음: 네트워크 연결을 확인하세요. 5분마다 자동으로 다시 시도합니다.
+- 메뉴와 겹침: 메뉴가 많은 앱에서는 일부 메뉴를 가릴 수 있습니다.
+- 종료: 위쪽 표시를 오른쪽 클릭하고 'DayStrip 종료'를 선택합니다.
+- 삭제: 종료한 뒤 앱을 휴지통에 넣으세요.
+""",
+}

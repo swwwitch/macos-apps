@@ -1,0 +1,26 @@
+# DayStrip
+
+天気・カレンダー・今日の予定を、画面上端の中央に表示する Mac アプリ。
+
+- 閉じているときは天気と次の予定の時刻だけ。カーソルを合わせるかクリックで開く。ピンで開いたままにできる。
+- 予定は macOS の「カレンダー」から読む（EventKit、読み取りだけ）。
+- 天気は Open-Meteo（APIキー不要）。初期値は東京、地名か現在地に変更できる。30分ごとに更新。
+- 画面はメニューバーのある主ディスプレイだけ。フルスクリーンのアプリには重ねない。
+
+## 外部との通信
+
+- api.open-meteo.com：約1km単位に丸めた緯度・経度だけ。
+- 地名の検索：Apple（CLGeocoder）。
+- Weather data by Open-Meteo.com（CC BY 4.0）。無料の API は非営利の利用が条件なので、有料で配布するときは契約か別の情報元が必要。
+
+## ビルド
+
+```
+./test.sh     # 月の表・予定・天気の単体テスト＋4言語のキー確認
+./build.sh    # build/DayStrip.app（開発Macはここまで）
+```
+
+- Bundle ID：jp.dtp-transit.daystrip
+- 対応：macOS 14 以降（Apple Silicon）
+- Hardened Runtime で署名するときも DayStrip.entitlements（カレンダー・位置情報）が必要
+- サポート：© 2026 swwwitch

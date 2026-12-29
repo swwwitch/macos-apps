@@ -1,0 +1,146 @@
+import AppKit
+import SwiftUI
+
+/// 画面上端の中央に出す黒いパネル。閉じているときはメニューバーの高さの小さな表示、開くと3つの欄を出す
+@MainActor final class StripState: ObservableObject {
+    @Published var isOpen = false
+    @Published var pinned = UserDefaults.standard.bool(forKey: "pinned") { didSet { UserDefaults.standard.set(pinned, forKey: "pinned") } }
+    @Published var barHeight: CGFloat = 24
+    @Published var notchWidth: CGFloat = 0
+    @Published var compactWidth: CGFloat = 200
+    static let cards = CGSize(width: 780, height: 196)
+    var openSize: CGSize { CGSize(width: Self.cards.width + 24, height: barHeight + Self.cards.height + 12) }
+}
+
+private final class StripHost: NSHostingView<AnyView> {
+    var hover: ((Bool) -> Void)?
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        for area in trackingAreas where area.owner === self && area.userInfo?["strip"] != nil { removeTrackingArea(area) }
+        addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self, userInfo: ["strip": true]))
+    }
+    override func mouseEntered(with event: NSEvent) { super.mouseEntered(with: event); hover?(true) }
+    override func mouseExited(with event: NSEvent) { super.mouseExited(with: event); hover?(false) }
+}
+
+private final class StripWindow: NSPanel {
+    var cancel: (() -> Void)?
+    override var canBecomeKey: Bool { true }
+    override var canBecomeMain: Bool { false }
+    override func cancelOperation(_ sender: Any?) { cancel?() }
+    override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }   // メニューバーに重ねる
+}
+
+@MainActor final class StripController {
+    let state = StripState()
+    private let panel = StripWindow(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+    private var pending: DispatchWorkItem?
+    private var shrink: DispatchWorkItem?
+    private var outside: Any?
+    var onOpen: (() -> Void)?
+    var onClose: (() -> Void)?
+
+    init(content: (StripController) -> AnyView) {
+        panel.isOpaque = false; panel.backgroundColor = .clear; panel.hasShadow = false
+        panel.level = .statusBar
+        panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]   // フルスクリーンのアプリには重ねない
+        panel.hidesOnDeactivate = false; panel.becomesKeyOnlyIfNeeded = true; panel.isReleasedWhenClosed = false
+        panel.appearance = NSAppearance(named: .darkAqua)
+        panel.title = "DayStrip"
+        let host = StripHost(rootView: content(self))
+        host.sizingOptions = []
+        host.hover = { [weak self] in self?.hover($0) }
+        panel.contentView = host
+        panel.cancel = { [weak self] in self?.close() }
+        NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.layout() } }
+    }
+
+    func start() {
+        state.isOpen = state.pinned
+        layout()
+        panel.orderFrontRegardless()
+        if state.isOpen { onOpen?() }
+    }
+
+    /// メニューバーのあるディスプレイ
+    private var screen: NSScreen? { NSScreen.screens.first }
+
+    func layout() {
+        guard let screen else { return }
+        let notch = screen.safeAreaInsets.top
+        // メニューバーを自動で隠す設定では、visibleFrame との差が0になる
+        state.barHeight = max(24, notch, screen.frame.maxY - screen.visibleFrame.maxY - 1)
+        state.notchWidth = notch > 0 ? max(0, screen.frame.width - (screen.auxiliaryTopLeftArea?.width ?? 0) - (screen.auxiliaryTopRightArea?.width ?? 0)) : 0
+        place()
+    }
+    func setCompactWidth(_ width: CGFloat) {
+        guard abs(width - state.compactWidth) > 0.5 else { return }
+        state.compactWidth = width
+        if !state.isOpen, shrink == nil { place() }
+    }
+    private func place() {
+        guard let screen else { return }
+        let size = state.isOpen ? state.openSize : CGSize(width: ceil(state.compactWidth), height: state.barHeight)
+        let width = min(size.width, screen.frame.width)
+        panel.setFrame(NSRect(x: (screen.frame.midX - width / 2).rounded(), y: screen.frame.maxY - size.height, width: width, height: size.height), display: true)
+    }
+
+    // MARK: 開閉
+
+    private func hover(_ inside: Bool) {
+        pending?.cancel(); pending = nil
+        if inside, !state.isOpen {
+            guard UserDefaults.standard.bool(forKey: "hoverOpens") else { return }
+            // 通り過ぎただけでは開かない
+            later(0.18) { [weak self] in if self?.mouseInside == true { self?.open() } }
+        } else if !inside, state.isOpen { closeSoon() }
+    }
+    private func closeSoon() {
+        guard !state.pinned else { return }
+        later(0.35) { [weak self] in
+            guard let self, self.state.isOpen, !self.state.pinned, !self.mouseInside else { return }
+            self.close()
+        }
+    }
+    private func later(_ delay: Double, _ work: @escaping @MainActor () -> Void) {
+        let item = DispatchWorkItem { MainActor.assumeIsolated { work() } }
+        pending = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: item)
+    }
+    private var mouseInside: Bool { panel.frame.insetBy(dx: -2, dy: -2).contains(NSEvent.mouseLocation) }
+
+    func toggle() { state.isOpen ? close() : open(takingKey: true) }
+
+    /// takingKey：キー操作で開いたとき。Esc で閉じられるようにする
+    func open(takingKey: Bool = false) {
+        pending?.cancel(); shrink?.cancel(); shrink = nil
+        if !state.isOpen {
+            onOpen?()
+            // 先にウインドウを広げ、中身だけを動かす
+            let size = state.openSize
+            if let screen { let width = min(size.width, screen.frame.width); panel.setFrame(NSRect(x: (screen.frame.midX - width / 2).rounded(), y: screen.frame.maxY - size.height, width: width, height: size.height), display: true) }
+            withAnimation(Self.animation) { state.isOpen = true }
+            // ほかの場所をクリックしたら閉じる（マウスの監視に権限は要らない）
+            if outside == nil {
+                outside = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
+                    MainActor.assumeIsolated { guard let self, !self.state.pinned, !self.mouseInside else { return }; self.close() }
+                }
+            }
+        }
+        panel.orderFrontRegardless()
+        if takingKey { panel.makeKey() }
+    }
+    func close() {
+        pending?.cancel(); pending = nil
+        guard state.isOpen else { return }
+        state.pinned = false
+        if let outside { NSEvent.removeMonitor(outside) }; outside = nil
+        withAnimation(Self.animation) { state.isOpen = false }
+        if panel.isKeyWindow { panel.resignKey(); panel.orderOut(nil); panel.orderFrontRegardless() }   // 元のアプリにキー入力を返す
+        let item = DispatchWorkItem { [weak self] in MainActor.assumeIsolated { self?.shrink = nil; self?.place(); self?.onClose?() } }
+        shrink = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + (Self.animation == nil ? 0 : 0.32), execute: item)
+    }
+    static var animation: Animation? { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? nil : .snappy(duration: 0.28) }
+}

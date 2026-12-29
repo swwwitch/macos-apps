@@ -1,0 +1,122 @@
+# -*- coding: utf-8 -*-
+from pathlib import Path
+import json
+root = Path(__file__).parent
+APP = 'DayStrip'
+# Japanese, English, Simplified Chinese, Korean. All UI keys share one validated table.
+rows = '''
+strip.open|DayStripを開く|Open DayStrip|打开 DayStrip|DayStrip 열기
+strip.pin|開いたままにする|Keep Open|保持打开|열린 상태로 유지
+strip.unpin|開いたままにするのをやめる|Stop Keeping Open|取消保持打开|열린 상태 유지 해제
+tab.weather|天気|Weather|天气|날씨
+tab.calendar|カレンダー|Calendar|日历|캘린더
+sky.clear|晴れ|Clear|晴|맑음
+sky.partly|晴れ時々くもり|Partly Cloudy|多云|구름 조금
+sky.cloudy|くもり|Cloudy|阴|흐림
+sky.fog|霧|Fog|雾|안개
+sky.drizzle|小雨|Drizzle|毛毛雨|이슬비
+sky.rain|雨|Rain|雨|비
+sky.heavyRain|強い雨|Heavy Rain|大雨|강한 비
+sky.sleet|みぞれ|Sleet|雨夹雪|진눈깨비
+sky.snow|雪|Snow|雪|눈
+sky.thunder|雷雨|Thunderstorm|雷雨|뇌우
+weather.tokyo|東京|Tokyo|东京|도쿄
+weather.here|現在地|Current Location|当前位置|현재 위치
+weather.change|場所を変更|Change location|更改地点|위치 변경
+weather.failed|天気を取得できませんでした。|Could not load the weather.|无法获取天气。|날씨를 가져올 수 없습니다.
+weather.retry|再試行|Try Again|重试|다시 시도
+weather.range|最高%@、最低%@|High %@, low %@|最高 %@，最低 %@|최고 %@, 최저 %@
+weather.rain|今日の降水確率 %@|Chance of rain today: %@|今日降水概率 %@|오늘 강수 확률 %@
+weather.hour|%@時|%@:00|%@时|%@시
+calendar.today|今日|Today|今天|오늘
+calendar.previous|前の月|Previous Month|上个月|이전 달
+calendar.next|次の月|Next Month|下个月|다음 달
+calendar.count|予定 %d件|Events: %d|%d 个日程|일정 %d개
+event.untitled|名称未設定|Untitled|未命名|제목 없음
+events.today|今日の予定|Today|今日日程|오늘 일정
+events.day|%@の予定|%@|%@的日程|%@ 일정
+events.none|予定はありません|No Events|没有日程|일정 없음
+events.allDay|終日|All day|全天|종일
+events.now|進行中|Now|进行中|진행 중
+events.openApp|カレンダーAppを開く|Open Calendar|打开“日历”|캘린더 앱 열기
+events.ask|予定を表示するには、\\nカレンダーへのアクセスを許可してください。|Allow access to your calendars to show events.|要显示日程，请允许访问日历。|일정을 표시하려면 캘린더 접근을 허용하세요.
+events.allow|アクセスを許可…|Allow Access…|允许访问…|접근 허용…
+events.denied|カレンダーへのフルアクセスが許可されていません。システム設定でDayStripをフルアクセスにしてください。|Full access to calendars is off. Give DayStrip full access in System Settings.|未允许完全访问日历。请在系统设置中允许 DayStrip 完全访问。|캘린더 전체 접근이 허용되지 않았습니다. 시스템 설정에서 DayStrip에 전체 접근을 허용하세요.
+events.openSettings|システム設定を開く|Open System Settings|打开系统设置|시스템 설정 열기
+display.hover|カーソルを合わせると開く|Open when the pointer is over it|指针悬停时打开|포인터를 올리면 열기
+display.hoverHint|オフにすると、クリックかホットキーで開きます。|When off, click it or use the shortcut to open.|关闭后，点按或使用快捷键打开。|끄면 클릭하거나 단축키로 엽니다.
+display.title|閉じているときに、次の予定の件名も表示|Show the next event’s title when closed|收起时也显示下一日程的标题|닫혀 있을 때 다음 일정의 제목도 표시
+display.titleHint|画面共有や配信で件名が見えないよう、初期値はオフです。オフでも時刻は表示します。|Off by default so titles stay private while you share your screen. The time is always shown.|默认关闭，以免在共享屏幕时泄露标题。时间始终显示。|화면 공유 중에 제목이 보이지 않도록 기본값은 꺼짐입니다. 시간은 항상 표시합니다.
+place.title|場所|Location|地点|위치
+place.current|現在の設定：%@|Showing: %@|当前设置：%@|현재 설정: %@
+place.prompt|市区町村名など|City or town|城市或地区|도시 또는 지역
+place.set|設定|Set|设定|설정
+place.useCurrent|現在地を使う|Use my current location|使用当前位置|현재 위치 사용
+place.searching|場所を調べています…|Looking up the location…|正在查找地点…|위치를 찾는 중…
+place.notFound|場所が見つかりませんでした。都道府県名を付けてお試しください。|Location not found. Try adding the region or country.|找不到该地点。请尝试加上省份或国家。|위치를 찾을 수 없습니다. 지역이나 국가 이름을 붙여 보세요.
+place.failed|場所を調べられませんでした。ネットワーク接続を確認してください。|Could not look up the location. Check your network connection.|无法查找地点。请检查网络连接。|위치를 찾을 수 없습니다. 네트워크 연결을 확인하세요.
+place.denied|位置情報の利用が許可されていません。|Location access is off.|未允许使用定位服务。|위치 접근이 허용되지 않았습니다.
+place.openSettings|位置情報サービスの設定を開く|Open Location Services Settings|打开定位服务设置|위치 서비스 설정 열기
+source.title|天気の情報元|Weather Source|天气数据来源|날씨 정보 출처
+source.detail|30分ごとに更新します。送信するのは、約1km単位に丸めた緯度・経度だけです。|Updated every 30 minutes. Only the latitude and longitude, rounded to about 1 km, are sent.|每 30 分钟更新一次。仅发送精确到约 1 公里的经纬度。|30분마다 업데이트합니다. 약 1km 단위로 반올림한 위도와 경도만 전송합니다.
+access.title|カレンダーへのアクセス|Calendar Access|日历访问权限|캘린더 접근
+access.granted|許可済み|Allowed|已允许|허용됨
+access.unknown|未確認|Not asked yet|尚未确认|아직 확인하지 않음
+access.open|カレンダーのアクセス設定を開く|Open Calendar Access Settings|打开日历访问设置|캘린더 접근 설정 열기
+access.detail|予定を読むだけで、追加・変更・削除はしません。予定の内容をどこにも送信しません。|DayStrip only reads events. It never adds, changes, deletes or sends them.|仅读取日程，不会添加、更改、删除或发送。|일정을 읽기만 하며 추가, 변경, 삭제하거나 전송하지 않습니다.
+calendars.title|表示するカレンダー|Calendars to Show|要显示的日历|표시할 캘린더
+calendars.none|カレンダーがありません。|No calendars.|没有日历。|캘린더가 없습니다.
+sync.note|「表示」の設定を書き出し・同期します。|Exports and syncs the Display settings.|导出并同步“显示”设置。|'표시' 설정을 내보내고 동기화합니다.
+sync.perMac|起動・常駐、ホットキー、天気の場所、表示するカレンダーはMacごとです。|Startup, shortcuts, the weather location and the calendars to show stay on each Mac.|启动与后台、快捷键、天气地点和要显示的日历按每台 Mac 保存。|시작 및 백그라운드, 단축키, 날씨 위치, 표시할 캘린더는 Mac마다 따로 저장됩니다.
+aboutDetail|天気・カレンダー・今日の予定を画面の上端に表示します。天気：Open-Meteo.com（CC BY 4.0）|Shows the weather, a calendar and today’s events at the top of the screen. Weather data by Open-Meteo.com (CC BY 4.0)|在屏幕顶部显示天气、日历和今日日程。天气：Open-Meteo.com（CC BY 4.0）|화면 위쪽에 날씨, 캘린더, 오늘 일정을 표시합니다. 날씨: Open-Meteo.com(CC BY 4.0)
+openMainWindow|メインウインドウを開く|Open Main Window|打开主窗口|메인 윈도우 열기
+settings|設定…|Settings…|设置…|설정…
+settingsWindow|設定|Settings|设置|설정
+help|{APP}ヘルプ|{APP} Help|{APP} 帮助|{APP} 도움말
+helpMenu|ヘルプ|Help|帮助|도움말
+quit|{APP}を終了|Quit {APP}|退出 {APP}|{APP} 종료
+hide|{APP}を隠す|Hide {APP}|隐藏 {APP}|{APP} 가리기
+hideOthers|ほかを隠す|Hide Others|隐藏其他|기타 가리기
+showAll|すべてを表示|Show All|全部显示|모두 보기
+services|サービス|Services|服务|서비스
+fileMenu|ファイル|File|文件|파일
+close|ウインドウを閉じる|Close Window|关闭窗口|윈도우 닫기
+editMenu|編集|Edit|编辑|편집
+undo|取り消す|Undo|撤销|실행 취소
+redo|やり直す|Redo|重做|실행 복귀
+cut|カット|Cut|剪切|오려두기
+copy|コピー|Copy|拷贝|복사하기
+paste|ペースト|Paste|粘贴|붙여넣기
+selectAll|すべてを選択|Select All|全选|모두 선택
+windowMenu|ウインドウ|Window|窗口|윈도우
+minimize|しまう|Minimize|最小化|최소화
+zoom|拡大／縮小|Zoom|缩放|확대/축소
+bringAllToFront|すべてを手前に移動|Bring All to Front|前置全部窗口|모두 앞으로 가져오기
+about|{APP}について|About {APP}|关于 {APP}|{APP}에 관하여
+appHotkeyHint|どのアプリからでも、押すとパネルを開き、もう一度押すと閉じます。{APP}の起動中に使えます。|Press it in any app to open the panel, and again to close it. Works while {APP} is running.|在任何应用中按下即可打开面板，再按一次关闭。仅在 {APP} 运行时可用。|어느 앱에서든 누르면 패널을 열고, 다시 누르면 닫습니다. {APP}이 실행 중일 때 사용할 수 있습니다.
+'''
+# Shared menu / settings rows carry {APP}.
+rows = rows.replace('{APP}', APP)
+table = [[cell.replace('\\n', '\n') for cell in line.split('|')] for line in rows.splitlines() if line]  # \\n in a row is a line break
+assert all(len(r) == 5 for r in table), [r[0] for r in table if len(r) != 5]
+assert len({r[0] for r in table}) == len(table), 'duplicate key'
+
+# Help text lives in help_text.py (markup rendered by Shared/AppStandards/HelpDocument.swift).
+from help_text import HELP
+# Shown by macOS when it asks for access to calendars and location.
+USAGE = {
+    'CalendarsFullAccess': ['予定を表示するために使います。予定の変更はしません。', 'DayStrip shows your events. It never changes them.', 'DayStrip 用于显示您的日程，不会更改日程。', '일정을 표시하는 데 사용합니다. 일정은 변경하지 않습니다.'],
+    'Location': ['現在地の天気を表示するために使います。', 'DayStrip shows the weather where you are.', 'DayStrip 用于显示当前位置的天气。', '현재 위치의 날씨를 표시하는 데 사용합니다.'],
+}
+USAGE['LocationWhenInUse'] = USAGE['Location']
+# Only touch files that change, so a build and a test can run at the same time.
+def write(path, text):
+    if not path.exists() or path.read_text() != text: path.write_text(text)
+for i, lang in enumerate(['ja', 'en', 'zh-Hans', 'ko']):
+    p = root / 'Resources' / f'{lang}.lproj'
+    p.mkdir(parents=True, exist_ok=True)
+    write(p / 'Localizable.strings', '\n'.join(f'{json.dumps(r[0], ensure_ascii=False)} = {json.dumps(r[i + 1], ensure_ascii=False)};' for r in table) + '\n')
+    usage = ''.join(f'"NS{k}UsageDescription" = {json.dumps(v[i], ensure_ascii=False)};\n' for k, v in USAGE.items())
+    write(p / 'InfoPlist.strings', f'"CFBundleDisplayName" = "{APP}";\n' + usage)
+    write(p / 'Help.txt', HELP[lang])
+print('resources written')

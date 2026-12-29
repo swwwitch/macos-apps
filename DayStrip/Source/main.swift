@@ -1,0 +1,148 @@
+import AppKit
+import SwiftUI
+import Carbon
+
+/// The hotkey that shows the main window from any app while DayStrip runs (per Mac). No default.
+@MainActor final class AppLauncherHotkey: ObservableObject {
+    static let fieldID = "appHotkey"
+    private let defaults = UserDefaults.standard
+    let keys = HotkeySet(signature: "DySt")
+    @Published var enabled = UserDefaults.standard.object(forKey: "appHotkeyEnabled") as? Bool ?? true {
+        didSet { defaults.set(enabled, forKey: "appHotkeyEnabled"); register() }
+    }
+    @Published var combo: KeyCombo? = {
+        guard let data = UserDefaults.standard.data(forKey: "appHotkey") else { return nil }
+        return data.isEmpty ? nil : try? JSONDecoder().decode(KeyCombo.self, from: data)
+    }() { didSet { defaults.set(combo.flatMap { try? JSONEncoder().encode($0) } ?? Data(), forKey: "appHotkey"); register() } }
+    @Published var registered = true
+    func register() {
+        keys.unregisterAll()
+        guard enabled, let combo else { registered = true; return }
+        registered = keys.register(1, combo) == noErr
+    }
+}
+
+/// 同じ Mac で2つ同時に動かさない（ほぼ同時に開いたときも、ロックを取れた1つだけが続ける）
+enum SingleInstance {
+    private static var descriptor: Int32 = -1
+    static func acquire() -> Bool {
+        let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("DayStrip")
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        descriptor = open(folder.appendingPathComponent(".lock").path, O_CREAT | O_RDWR, 0o600)
+        guard descriptor >= 0 else { return true }
+        return flock(descriptor, LOCK_EX | LOCK_NB) == 0
+    }
+}
+
+@MainActor final class Delegate: NSObject, NSApplicationDelegate {
+    private let weather = WeatherStore()
+    private let calendar = CalendarStore()
+    let launcher = AppLauncherHotkey()
+    private var strip: StripController!
+    var settings: NSWindow?
+    var helpWindow: NSWindow?
+    var isDuplicate = false
+
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        StartupWindow.captureLaunch()
+        guard !SingleInstance.acquire() else { return }
+        isDuplicate = true
+        let mine = ProcessInfo.processInfo.processIdentifier
+        NSRunningApplication.runningApplications(withBundleIdentifier: Bundle.main.bundleIdentifier ?? "").first { $0.processIdentifier != mine }?.activate()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { NSApp.terminate(nil) }
+    }
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        StartupWindow.captureLaunch()
+        guard !isDuplicate else { return }
+        // 上端の表示がいつも出ているので、メニューバーに追加するかどうかは起動時に聞かない
+        UserDefaults.standard.register(defaults: ["hoverOpens": true, "compactTitle": false, MenuBarPresence.choiceKey: true])
+        buildMenus()
+        strip = StripController { [unowned self] controller in
+            AnyView(StripView(state: controller.state, weather: weather, calendar: calendar,
+                              actions: Actions(settings: { [weak self] in self?.showSettings() }, help: { [weak self] in self?.showHelp() }, quit: { NSApp.terminate(nil) }),
+                              toggle: { [weak controller] in controller?.toggle() }, measured: { [weak controller] width in DispatchQueue.main.async { controller?.setCompactWidth(width) } }))
+        }
+        strip.onOpen = { [weak self] in self?.weather.refreshIfStale(); self?.calendar.checkAccess() }
+        strip.onClose = { [weak self] in self?.calendar.showToday() }   // 次に開いたときは今日から
+        launcher.keys.action = { [weak self] _ in self?.strip.toggle() }
+        launcher.register()
+        MenuBarPresence.shared.install(name: "DayStrip", symbol: "calendar.day.timeline.left", show: { [weak self] in self?.show() }, settings: { [weak self] in self?.showSettings() }, help: { [weak self] in self?.showHelp() })
+        WindowActivationPolicy.install()
+        SettingsSync.shared.start(.init(keys: ["hoverOpens", "compactTitle"], prefixes: [], note: L("sync.note"), perMac: L("sync.perMac")))
+        let login = LaunchPolicy.isLoginLaunch(NSAppleEventManager.shared().currentAppleEvent)
+        strip.start()
+        calendar.start(); weather.start()
+        if !login && !StartupWindow.suppressInitialWindow { strip.open() }   // 起動時はキー入力を奪わない
+    }
+
+    /// このアプリのメインウインドウは、上端のパネル
+    @objc func show() { strip?.open(takingKey: true) }
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool { show(); return false }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+    @objc func quit() { NSApp.terminate(nil) }
+
+    @objc func showSettings() {
+        AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation()
+        if !strip.state.pinned { strip.close() }
+        if settings == nil {
+            settings = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 500), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
+            let hosting = NSHostingView(rootView: SettingsView(weather: weather, calendar: calendar, launcher: launcher)); hosting.sizingOptions = [.minSize]
+            settings!.title = L("settingsWindow"); settings!.contentView = hosting; settings!.contentMinSize = NSSize(width: 620, height: 460); settings!.isReleasedWhenClosed = false; settings!.center()
+        }
+        if settings!.isMiniaturized { settings!.deminiaturize(nil) }
+        settings!.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
+    }
+    @objc func showHelp() {
+        AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation()
+        if !strip.state.pinned { strip.close() }
+        if helpWindow == nil {
+            let text = Bundle.main.url(forResource: "Help", withExtension: "txt").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? L("help")
+            helpWindow = HelpDocument.makeWindow(windowTitle: L("help"), text: text, heading: "DayStrip")
+        }
+        helpWindow!.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
+    }
+    @objc func about() {
+        let info = Bundle.main.infoDictionary ?? [:]
+        let version = "\(info["CFBundleShortVersionString"] ?? "") (\(info["CFBundleVersion"] ?? ""))"
+        NSApp.orderFrontStandardAboutPanel(options: [.applicationName: "DayStrip", .applicationVersion: version, .credits: NSAttributedString(string: L("aboutDetail"))])
+    }
+    func add(_ menu: NSMenu, _ title: String, _ action: Selector, _ key: String) { menu.addItem(withTitle: title, action: action, keyEquivalent: key).target = self }
+    func buildMenus() {
+        let bar = NSMenu(); NSApp.mainMenu = bar
+        let app = NSMenu(); let root = NSMenuItem(); root.submenu = app; bar.addItem(root)
+        add(app, L("about"), #selector(about), ""); app.addItem(.separator())
+        add(app, L("settings"), #selector(showSettings), ","); app.addItem(.separator())
+        #if DIRECT_UPDATES && !APP_STORE
+        AppUpdates.shared.addMenuItems(to: app)   // 「アップデートを確認…」「アップデートを自動確認」 + separator
+        #endif
+        let services = NSMenu(title: L("services")); app.addItem(withTitle: L("services"), action: nil, keyEquivalent: "").submenu = services; NSApp.servicesMenu = services
+        app.addItem(.separator())
+        app.addItem(withTitle: L("hide"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        app.addItem(withTitle: L("hideOthers"), action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h").keyEquivalentModifierMask = [.command, .option]
+        app.addItem(withTitle: L("showAll"), action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: "")
+        app.addItem(.separator()); add(app, L("quit"), #selector(quit), "q")
+        let file = NSMenu(title: L("fileMenu")); let fileItem = NSMenuItem(title: L("fileMenu"), action: nil, keyEquivalent: ""); fileItem.submenu = file; bar.addItem(fileItem)
+        add(file, L("openMainWindow"), #selector(show), "0"); file.addItem(.separator())
+        file.addItem(withTitle: L("close"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        let edit = NSMenu(title: L("editMenu")); let editItem = NSMenuItem(title: L("editMenu"), action: nil, keyEquivalent: ""); editItem.submenu = edit; bar.addItem(editItem)
+        for (key, action, shortcut) in [("undo", "undo:", "z"), ("redo", "redo:", "z"), ("cut", "cut:", "x"), ("copy", "copy:", "c"), ("paste", "paste:", "v"), ("selectAll", "selectAll:", "a")] {
+            edit.addItem(withTitle: L(key), action: Selector(action), keyEquivalent: shortcut)
+        }
+        edit.item(at: 1)?.keyEquivalentModifierMask = [.command, .shift]   // やり直す ⇧⌘Z
+        let windowMenu = NSMenu(title: L("windowMenu")); let windowItem = NSMenuItem(title: L("windowMenu"), action: nil, keyEquivalent: ""); windowItem.submenu = windowMenu; bar.addItem(windowItem)
+        windowMenu.addItem(withTitle: L("minimize"), action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "")
+        windowMenu.addItem(withTitle: L("zoom"), action: #selector(NSWindow.performZoom(_:)), keyEquivalent: "")
+        windowMenu.addItem(.separator())
+        windowMenu.addItem(withTitle: L("bringAllToFront"), action: #selector(NSApplication.arrangeInFront(_:)), keyEquivalent: "")
+        NSApp.windowsMenu = windowMenu
+        let help = NSMenu(title: L("helpMenu")); let helpItem = NSMenuItem(title: L("helpMenu"), action: nil, keyEquivalent: ""); helpItem.submenu = help; bar.addItem(helpItem)
+        add(help, L("help"), #selector(showHelp), "?"); HelpLinks.addNoteItem(to: help); NSApp.helpMenu = help
+    }
+}
+
+let app = NSApplication.shared
+app.setActivationPolicy(.accessory)
+MainActor.assumeIsolated {
+    let delegate = Delegate(); app.delegate = delegate
+    withExtendedLifetime(delegate) { app.run() }
+}
