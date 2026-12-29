@@ -38,6 +38,49 @@ enum Agenda {
     }
 }
 
+// MARK: - 週の表
+
+enum WeekLayout {
+    struct Block: Identifiable, Equatable {
+        let event: DayEvent
+        let start: Double, end: Double     // その日の 0:00 からの時間
+        var column = 0, columns = 1
+        var id: String { event.id }
+    }
+    static func days(containing day: Date, _ calendar: Calendar) -> [Date] {
+        let start = calendar.startOfDay(for: day), lead = (calendar.component(.weekday, from: start) - calendar.firstWeekday + 7) % 7
+        return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0 - lead, to: start) }
+    }
+    /// 表示する時間帯
+    static let hours = 8..<23
+    private static func isOutside(_ event: DayEvent, _ from: Date) -> Bool {
+        let start = event.start.timeIntervalSince(from) / 3600, end = event.end.timeIntervalSince(from) / 3600
+        return start >= Double(hours.upperBound) || (start < Double(hours.lowerBound) && end <= Double(hours.lowerBound))
+    }
+    /// 表に入らない予定：終日と、時間帯の外で始まって終わるもの。前の日からの続きは、前の日の列に出ているので除く
+    static func chips(on day: Date, from all: [DayEvent], _ calendar: Calendar) -> [DayEvent] {
+        let from = calendar.startOfDay(for: day)
+        return Agenda.events(on: day, from: all, calendar).filter { $0.isAllDay || ($0.start >= from && isOutside($0, from)) }
+    }
+    /// 終日を除く、その日の分。日をまたぐ予定は日ごとに分け、時間が重なる予定は横に並べる
+    static func blocks(on day: Date, from all: [DayEvent], _ calendar: Calendar) -> [Block] {
+        let from = calendar.startOfDay(for: day)
+        var result: [Block] = Agenda.events(on: day, from: all, calendar).filter { !$0.isAllDay && !isOutside($0, from) }.map { event in
+            let start = min(Double(hours.upperBound) - 0.5, max(Double(hours.lowerBound), event.start.timeIntervalSince(from) / 3600)), end = min(Double(hours.upperBound), event.end.timeIntervalSince(from) / 3600)
+            return Block(event: event, start: start, end: max(start + 0.5, end))   // 短い予定も読める高さにする
+        }
+        var first = 0, ends: [Double] = []      // ひと続きに重なる組の先頭と、列ごとの終わり
+        func close(_ upTo: Int) { for index in first..<upTo { result[index].columns = max(1, ends.count) } }
+        for index in result.indices {
+            if let latest = ends.max(), result[index].start >= latest { close(index); first = index; ends = [] }
+            if let free = ends.firstIndex(where: { $0 <= result[index].start }) { result[index].column = free; ends[free] = result[index].end }
+            else { result[index].column = ends.count; ends.append(result[index].end) }
+        }
+        close(result.count)
+        return result
+    }
+}
+
 // MARK: - Things
 
 struct ThingsTask: Identifiable, Equatable {

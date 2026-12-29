@@ -8,10 +8,12 @@ import SwiftUI
     @Published var barHeight: CGFloat = 24
     @Published var notchWidth: CGFloat = 0
     @Published var compactWidth: CGFloat = 200
+    @Published var showsWeek = false
+    @Published var weekHeight: CGFloat = 505
     @Published var showsTasks = false
     @Published var tasksHeight: CGFloat = 96
     static let cards = CGSize(width: 988, height: 196)
-    var openSize: CGSize { CGSize(width: Self.cards.width + 24, height: barHeight + Self.cards.height + 12 + (showsTasks ? tasksHeight + 8 : 0)) }
+    var openSize: CGSize { CGSize(width: Self.cards.width + 24, height: barHeight + Self.cards.height + 12 + (showsWeek ? weekHeight + 8 : 0) + (showsTasks ? tasksHeight + 8 : 0)) }
 }
 
 private final class StripHost: NSHostingView<AnyView> {
@@ -74,12 +76,19 @@ private final class StripWindow: NSPanel {
         // メニューバーを自動で隠す設定では、visibleFrame との差が0になる
         state.barHeight = max(24, notch, screen.frame.maxY - screen.visibleFrame.maxY - 1)
         state.notchWidth = notch > 0 ? max(0, screen.frame.width - (screen.auxiliaryTopLeftArea?.width ?? 0) - (screen.auxiliaryTopRightArea?.width ?? 0)) : 0
+        // 小さい画面では、タスクの段まで入るように週の表を縮める
+        state.weekHeight = min(505, max(300, screen.frame.height - state.barHeight - StripState.cards.height - 12 - 8 - 150 - 24))
         place()
     }
     func setCompactWidth(_ width: CGFloat) {
         guard abs(width - state.compactWidth) > 0.5 else { return }
         state.compactWidth = width
         if !state.isOpen, shrink == nil { place() }
+    }
+    func setWeek(shown: Bool) {
+        guard shown != state.showsWeek else { return }
+        state.showsWeek = shown
+        if state.isOpen { place() }
     }
     func setTasks(shown: Bool, height: CGFloat) {
         guard shown != state.showsTasks || height != state.tasksHeight else { return }

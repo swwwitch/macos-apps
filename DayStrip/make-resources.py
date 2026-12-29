@@ -56,6 +56,11 @@ tasks.link|Thingsと連携…|Connect to Things…|连接 Things…|Things 연�
 tasks.denied|Thingsの読み取りが許可されていません。システム設定の「オートメーション」でDayStripのThingsをオンにしてください。|Access to Things is off. Turn on Things under DayStrip in Automation in System Settings.|未允许访问 Things。请在系统设置的“自动化”中打开 DayStrip 下的 Things。|Things 접근이 허용되지 않았습니다. 시스템 설정의 '자동화'에서 DayStrip의 Things를 켜세요.
 tasks.failed|Thingsのタスクを読み込めませんでした。|Could not load to-dos from Things.|无法读取 Things 中的待办事项。|Things의 할 일을 불러올 수 없습니다.
 tasks.due|期限 %@|Deadline: %@|截止日期 %@|마감일 %@
+display.week|今週の予定を表示|Show this week’s events|显示本周日程|이번 주 일정 표시
+week.this|今週の予定|This Week|本周日程|이번 주 일정
+week.other|%@〜%@の予定|%@ – %@|%@ – %@的日程|%@ ~ %@ 일정
+week.other.hours|終日など|All day +|全天等|종일 등
+week.more|ほか%d件|%d more|还有 %d 项|외 %d개
 display.things|Thingsの「今日」のタスクを表示|Show the Today list from Things|显示 Things 的“今天”列表|Things의 '오늘' 할 일 표시
 display.thingsHint|タスクを読むだけで、完了や変更はしません。|To-dos are only read, never completed or changed.|仅读取待办事项，不会完成或更改。|할 일을 읽기만 하며 완료하거나 변경하지 않습니다.
 display.thingsMissing|Thingsがインストールされていません。|Things is not installed.|未安装 Things。|Things가 설치되어 있지 않습니다.

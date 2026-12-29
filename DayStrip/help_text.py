@@ -12,11 +12,13 @@ HELP = {
 ## カレンダーと予定
 macOSの「カレンダー」に登録されている予定を表示します。GoogleカレンダーやExchangeは、システム設定＞インターネットアカウントに追加すると表示できます。
 - 日付をクリックすると、その日の予定に切り替わります。［今日］で戻ります。
+- 「今週の予定」には、1週間の予定を8:00〜23:00の表で表示します。それより早い・遅い予定は、終日の予定と一緒に日付の下に出ます。別の週の日付をクリックすると、その週に切り替わります。設定の「表示」でオフにできます。
 - 点のある日には予定があります。祝日のカレンダーを登録していると、祝日を赤で表示します。
 - 予定をクリックすると、カレンダーAppで開きます。
 - 表示するカレンダーは、設定の「カレンダー」で選べます。辞退した予定は表示しません。
 ## Thingsのタスク
 Thingsが入っているMacでは、「今日」のタスクをパネルの下に表示します。初回に［Thingsと連携…］を押して許可してください。
+- 上から10件までを表示します。残りは、右上のボタンを押してThingsで確認してください。
 - タスクをクリックすると、Thingsで開きます。DayStripからは完了・変更できません。
 - Thingsが起動しているときだけ読み込み、パネルが開いている間は1分ごとに更新します。
 - 表示しないときは、設定の「表示」でオフにします。
@@ -45,11 +47,13 @@ Shows the current temperature and conditions, today's high, low and chance of ra
 ## Calendar and events
 Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
 - Click a date to see its events. Click Today to return.
+- This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. Click a date in another week to switch to it. You can turn it off in Settings > Display.
 - Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
 - Click an event to open it in Calendar.
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
 ## To-dos from Things
 If Things is installed, its Today list appears at the bottom of the panel. The first time, click Connect to Things… and allow access.
+- The first 10 are shown. Click the button at the top right to see the rest in Things.
 - Click a to-do to open it in Things. DayStrip cannot complete or change it.
 - To-dos are read only while Things is running, and every minute while the panel is open.
 - To hide them, turn them off in Settings > Display.
@@ -78,11 +82,13 @@ Open Settings with the gear in the panel, or by right-clicking the display. The 
 ## 日历与日程
 显示 macOS“日历”中的日程。要显示 Google 日历或 Exchange，请在“系统设置”>“互联网账户”中添加账户。
 - 点按日期可查看当天日程。点按“今天”返回。
+- “本周日程”显示一周内 8:00 至 23:00 的日程。更早或更晚的日程与全天日程一起显示在日期下方。点按其他周的日期可切换。可在设置的“显示”中关闭。
 - 带圆点的日期有日程。如已订阅节假日日历，节假日以红色显示。
 - 点按日程可在“日历”中打开。
 - 可在设置的“日历”中选择要显示的日历。已拒绝的日程不显示。
 ## Things 待办事项
 如果 Mac 上装有 Things，面板底部会显示“今天”列表。首次使用时请点按“连接 Things…”并允许访问。
+- 最多显示前 10 项。其余项目请点按右上角的按钮，在 Things 中查看。
 - 点按待办事项可在 Things 中打开。DayStrip 不能完成或更改。
 - 仅在 Things 运行时读取，面板打开期间每分钟更新一次。
 - 如不需要，可在设置的“显示”中关闭。
@@ -111,11 +117,13 @@ Open Settings with the gear in the panel, or by right-clicking the display. The 
 ## 캘린더와 일정
 macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Exchange는 시스템 설정 > 인터넷 계정에 추가하면 표시됩니다.
 - 날짜를 클릭하면 그날의 일정을 표시합니다. '오늘'로 돌아옵니다.
+- '이번 주 일정'은 한 주의 8:00~23:00 일정을 표시합니다. 더 이르거나 늦은 일정은 종일 일정과 함께 날짜 아래에 표시합니다. 다른 주의 날짜를 클릭하면 그 주로 바뀝니다. 설정의 '표시'에서 끌 수 있습니다.
 - 점이 있는 날에는 일정이 있습니다. 공휴일 캘린더를 구독하면 공휴일을 빨간색으로 표시합니다.
 - 일정을 클릭하면 캘린더 앱에서 엽니다.
 - 표시할 캘린더는 설정의 '캘린더'에서 선택합니다. 거절한 일정은 표시하지 않습니다.
 ## Things 할 일
 Things가 설치된 Mac에서는 패널 아래쪽에 '오늘' 할 일을 표시합니다. 처음에는 'Things 연결…'을 눌러 허용하세요.
+- 처음 10개까지 표시합니다. 나머지는 오른쪽 위 버튼을 눌러 Things에서 확인하세요.
 - 할 일을 클릭하면 Things에서 엽니다. DayStrip에서는 완료하거나 변경할 수 없습니다.
 - Things가 실행 중일 때만 읽으며, 패널이 열려 있는 동안 1분마다 업데이트합니다.
 - 표시하지 않으려면 설정의 '표시'에서 끄세요.

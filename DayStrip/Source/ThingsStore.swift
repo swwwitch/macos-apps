@@ -7,8 +7,10 @@ import Carbon
     nonisolated static let bundleID = "com.culturedcode.ThingsMac"
     @Published private(set) var state = State.loading
     @Published private(set) var tasks: [ThingsTask] = [] { didSet { if tasks.count != oldValue.count { onLayout?() } } }
-    /// 3列で2〜6段。それより多いときはスクロール
-    var height: CGFloat { 50 + 23 * CGFloat(min(6, max(2, (tasks.count + 2) / 3))) }
+    static let limit = 10
+    var shown: [ThingsTask] { Array(tasks.prefix(Self.limit)) }
+    /// 3列で2〜4段
+    var height: CGFloat { 50 + 23 * CGFloat(max(2, (shown.count + 2) / 3)) }
     @Published private(set) var isInstalled = false
     @Published var enabled = UserDefaults.standard.object(forKey: "showsThings") as? Bool ?? true {
         didSet { UserDefaults.standard.set(enabled, forKey: "showsThings"); refresh(); onLayout?() }
@@ -105,7 +107,7 @@ import Carbon
         link.queryItems = [URLQueryItem(name: "id", value: task?.id ?? "today")]
         if let url = link.url { NSWorkspace.shared.open(url) }
     }
-    private static let samples = ["請求書を送る", "スライドの修正", "会場の予約を確認", "領収書の整理", "とても長い名前のタスクが入ったときに末尾が省略されるかの確認用", "メールの返信", "バックアップ", "年賀状", "本を返す", "写真の整理"].enumerated().map {
+    private static let samples = ["請求書を送る", "スライドの修正", "会場の予約を確認", "領収書の整理", "とても長い名前のタスクが入ったときに末尾が省略されるかの確認用", "メールの返信", "バックアップ", "年賀状", "本を返す", "写真の整理", "11件目", "12件目"].enumerated().map {
         ThingsTask(id: "\($0.offset)", name: $0.element, due: $0.offset == 0 ? Date() : $0.offset == 2 ? Date().addingTimeInterval(5 * 86400) : nil)
     }
 }

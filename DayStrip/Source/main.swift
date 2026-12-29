@@ -71,6 +71,7 @@ enum SingleInstance {
         WindowActivationPolicy.install()
         SettingsSync.shared.start(.init(keys: ["hoverOpens", "compactTitle"], prefixes: [], note: L("sync.note"), perMac: L("sync.perMac")))
         let login = LaunchPolicy.isLoginLaunch(NSAppleEventManager.shared().currentAppleEvent)
+        calendar.onLayout = { [weak self] in guard let self else { return }; self.strip.setWeek(shown: self.calendar.isWeekShown) }
         things.onLayout = { [weak self] in guard let self else { return }; self.strip.setTasks(shown: self.things.isShown, height: self.things.height) }
         things.start()
         strip.start()

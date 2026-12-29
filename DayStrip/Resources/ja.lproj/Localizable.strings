@@ -49,6 +49,11 @@
 "tasks.denied" = "Thingsの読み取りが許可されていません。システム設定の「オートメーション」でDayStripのThingsをオンにしてください。";
 "tasks.failed" = "Thingsのタスクを読み込めませんでした。";
 "tasks.due" = "期限 %@";
+"display.week" = "今週の予定を表示";
+"week.this" = "今週の予定";
+"week.other" = "%@〜%@の予定";
+"week.other.hours" = "終日など";
+"week.more" = "ほか%d件";
 "display.things" = "Thingsの「今日」のタスクを表示";
 "display.thingsHint" = "タスクを読むだけで、完了や変更はしません。";
 "display.thingsMissing" = "Thingsがインストールされていません。";

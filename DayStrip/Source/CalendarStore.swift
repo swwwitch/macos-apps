@@ -9,6 +9,10 @@ import EventKit
     @Published private(set) var access = Access.unknown
     @Published private(set) var events: [DayEvent] = []
     @Published private(set) var today: [DayEvent] = []
+    @Published private(set) var weekEvents: [DayEvent] = []
+    @Published var showsWeek = UserDefaults.standard.object(forKey: "showsWeek") as? Bool ?? true { didSet { UserDefaults.standard.set(showsWeek, forKey: "showsWeek"); onLayout?() } }
+    var onLayout: (() -> Void)?
+    var isWeekShown: Bool { showsWeek && access == .granted }
     @Published private(set) var sources: [Source] = []
     @Published private(set) var hidden = Set(UserDefaults.standard.stringArray(forKey: "hiddenCalendars") ?? [])
     @Published private(set) var month = Date()
@@ -21,6 +25,8 @@ import EventKit
     private var loading: Task<Void, Never>?
 
     var isTodaySelected: Bool { calendar.isDate(selected, inSameDayAs: now) }
+    /// 選んでいる日を含む週
+    var week: [Date] { WeekLayout.days(containing: selected, calendar) }
     var days: [Date] { MonthGrid.days(of: month, calendar) }
     var selectedEvents: [DayEvent] { Agenda.events(on: selected, from: isTodaySelected ? today : events, calendar) }
     var next: DayEvent? { Agenda.next(after: now, in: today, calendar) }
@@ -46,7 +52,7 @@ import EventKit
 
     /// 状態を見るだけで、許可は求めない
     func checkAccess() {
-        guard !Self.demo else { access = .granted; reload(); return }
+        guard !Self.demo else { access = .granted; reload(); onLayout?(); return }
         let state: Access
         switch EKEventStore.authorizationStatus(for: .event) {
         case .fullAccess: state = .granted
@@ -56,6 +62,7 @@ import EventKit
         guard state != access else { return }
         access = state
         reload()
+        onLayout?()
     }
     func requestAccess() {
         guard access == .unknown else { openPrivacySettings(); return }
@@ -65,22 +72,24 @@ import EventKit
 
     func reload() {
         loading?.cancel()
-        guard access == .granted else { events = []; today = []; sources = []; return }
-        guard !Self.demo else { events = demoEvents(); today = events; return }
+        guard access == .granted else { events = []; today = []; weekEvents = []; sources = []; return }
+        guard !Self.demo else { events = demoEvents(); today = events; weekEvents = events; return }
         let grid = days, calendar = calendar, store = store, hidden = hidden, start = calendar.startOfDay(for: Date())
+        let week = self.week
+        guard let monday = week.first, let sunday = week.last, let weekEnd = calendar.date(byAdding: .day, value: 1, to: sunday) else { return }
         guard let from = grid.first, let last = grid.last, let to = calendar.date(byAdding: .day, value: 1, to: last), let tomorrow = calendar.date(byAdding: .day, value: 1, to: start) else { return }
         loading = Task {
-            let result = await Task.detached(priority: .userInitiated) { () -> ([Source], [DayEvent], [DayEvent]) in
+            let result = await Task.detached(priority: .userInitiated) { () -> ([Source], [DayEvent], [DayEvent], [DayEvent]) in
                 let all = store.calendars(for: .event)
                 let sources = all.map { Source(id: $0.calendarIdentifier, title: $0.title, account: $0.source?.title ?? "", color: Self.rgb($0.cgColor)) }
                     .sorted { ($0.account, $0.title) < ($1.account, $1.title) }
                 let shown = all.filter { !hidden.contains($0.calendarIdentifier) }
-                guard !shown.isEmpty else { return (sources, [], []) }   // 空の配列を渡すと、すべてのカレンダーが対象になる
+                guard !shown.isEmpty else { return (sources, [], [], []) }   // 空の配列を渡すと、すべてのカレンダーが対象になる
                 func read(_ a: Date, _ b: Date) -> [DayEvent] { store.events(matching: store.predicateForEvents(withStart: a, end: b, calendars: shown)).compactMap(Self.convert) }
-                return (sources, read(from, to), read(start, tomorrow))
+                return (sources, read(from, to), read(start, tomorrow), read(monday, weekEnd))
             }.value
             guard !Task.isCancelled else { return }
-            (sources, events, today) = result
+            (sources, events, today, weekEvents) = result
         }
     }
 
@@ -94,7 +103,9 @@ import EventKit
         }
         let now = (Date().timeIntervalSince(base) / 1800).rounded(.down) / 2
         return [make(0, 0, 24, "大掃除", 0x63B35C), make(0, now - 2, 1, "原稿の確認", 0x4A90D9), make(0, now, 1, "定例ミーティング", 0xE0A81C, "オンライン"),
-                make(0, now + 2, 1.5, "デザインの打ち合わせ", 0x4A90D9, "会議室A"), make(0, now + 5, 1, "とても長い件名の予定が入ったときに末尾が省略されるかの確認用", 0xC65BC0), make(-3, 10, 1, "打ち合わせ", 0x4A90D9), make(6, 13, 2, "取材", 0xC65BC0)]
+                make(0, now + 2, 1.5, "デザインの打ち合わせ", 0x4A90D9, "会議室A"), make(0, now + 5, 1, "とても長い件名の予定が入ったときに末尾が省略されるかの確認用", 0xC65BC0), make(-3, 10, 1, "打ち合わせ", 0x4A90D9), make(6, 13, 2, "取材", 0xC65BC0),
+                make(-2, 11, 1, "歯科", 0x4A90D9), make(-2, 13.33, 2, "パーソナル", 0x4A90D9, "東銀座ルーム"), make(-1, 16, 1, "撮影", 0x4A90D9), make(-1, 16, 1.5, "電話会議", 0x63B35C), make(-1, 16.5, 0.25, "短い予定", 0xE0A81C),
+                make(4, 7, 1, "早朝の予定", 0x4A90D9), make(1, 21, 8, "朝までイベント", 0x9A7FC0), make(3, 0, 24, "休み", 0x63B35C), make(3, 0, 24, "旅行", 0x4A90D9), make(3, 0, 24, "記念日", 0xC65BC0)]
     }
 
     nonisolated private static func convert(_ event: EKEvent) -> DayEvent? {
@@ -117,8 +128,9 @@ import EventKit
     // MARK: 操作
 
     func select(_ day: Date) {
+        let before = week.first
         selected = day
-        if !calendar.isDate(day, equalTo: month, toGranularity: .month) { month = day; reload() }
+        if !calendar.isDate(day, equalTo: month, toGranularity: .month) { month = day; reload() } else if week.first != before { reload() }
     }
     func moveMonth(_ delta: Int) {
         guard let first = calendar.dateInterval(of: .month, for: month)?.start, let moved = calendar.date(byAdding: .month, value: delta, to: first) else { return }

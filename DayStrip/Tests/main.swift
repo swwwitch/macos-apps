@@ -28,6 +28,19 @@ check(!holiday.covers(at(2026, 12, 31), calendar), "終日は翌日に出ない"
 check(Agenda.next(after: at(2026, 12, 30, 9, 30), in: all, calendar)?.id == "evening", "次の予定")
 check(Agenda.next(after: at(2026, 12, 30, 21), in: all, calendar) == nil, "明日の予定は「次」に出さない")
 
+// 週の表
+check(WeekLayout.days(containing: at(2026, 12, 30, 15), calendar).first == at(2026, 12, 27), "週の始まり")
+let a = event("a", at(2026, 12, 30, 9), at(2026, 12, 30, 11)), b = event("b", at(2026, 12, 30, 10), at(2026, 12, 30, 12)), c = event("c", at(2026, 12, 30, 11), at(2026, 12, 30, 13)), d = event("d", at(2026, 12, 30, 13), at(2026, 12, 30, 13, 10))
+let blocks = WeekLayout.blocks(on: day, from: [d, c, b, a, holiday], calendar)
+check(blocks.map(\.id) == ["a", "b", "c", "d"] && blocks.map(\.column) == [0, 1, 0, 0] && blocks.map(\.columns) == [2, 2, 2, 1], "重なりの並べ方")
+check(blocks[3].end == 13.5, "短い予定の高さ")
+let party = event("party", at(2026, 12, 30, 21), at(2026, 12, 31, 5)), dawn = event("dawn", at(2026, 12, 30, 7), at(2026, 12, 30, 8)), edge = event("edge", at(2026, 12, 30, 7, 30), at(2026, 12, 30, 9)), midnightCall = event("call", at(2026, 12, 30, 23), at(2026, 12, 31))
+let mixed = [party, dawn, edge, midnightCall, holiday], next = at(2026, 12, 31)
+let shownBlocks = WeekLayout.blocks(on: day, from: mixed, calendar)
+check(shownBlocks.map(\.id) == ["edge", "party"] && shownBlocks[0].start == 8 && shownBlocks[0].end == 9 && shownBlocks[1].end == 23, "8〜23時に収める")
+check(WeekLayout.chips(on: day, from: mixed, calendar).map(\.id) == ["holiday", "dawn", "call"], "時間帯の外の予定も消さない")
+check(WeekLayout.blocks(on: next, from: mixed, calendar).isEmpty && WeekLayout.chips(on: next, from: mixed, calendar).isEmpty, "翌日の早朝への続きは出さない")
+
 // 天気
 let json = """
 {"current":{"time":"2026-12-30T06:00","temperature_2m":-0.4,"weather_code":65,"is_day":0},

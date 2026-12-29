@@ -49,6 +49,11 @@
 "tasks.denied" = "Access to Things is off. Turn on Things under DayStrip in Automation in System Settings.";
 "tasks.failed" = "Could not load to-dos from Things.";
 "tasks.due" = "Deadline: %@";
+"display.week" = "Show this week’s events";
+"week.this" = "This Week";
+"week.other" = "%@ – %@";
+"week.other.hours" = "All day +";
+"week.more" = "%d more";
 "display.things" = "Show the Today list from Things";
 "display.thingsHint" = "To-dos are only read, never completed or changed.";
 "display.thingsMissing" = "Things is not installed.";

@@ -4,6 +4,9 @@ import SwiftUI
 let mustard = Color(.sRGB, red: 1, green: 0.79, blue: 0.2)
 private let softRed = Color(.sRGB, red: 1, green: 0.47, blue: 0.43), softBlue = Color(.sRGB, red: 0.5, green: 0.72, blue: 1)
 
+/// 日曜・祝日は赤、土曜は青
+func dayTint(_ weekday: Int, _ holiday: Bool) -> Color { holiday || weekday == 1 ? softRed : weekday == 7 ? softBlue : .white }
+
 struct Actions {
     let settings: () -> Void
     let help: () -> Void
@@ -57,6 +60,7 @@ struct StripView: View {
                 EventsCard(store: calendar, isOpen: state.isOpen)
             }
             .frame(width: StripState.cards.width, height: StripState.cards.height)
+            if state.showsWeek { WeekCard(store: calendar).frame(width: StripState.cards.width, height: state.weekHeight).padding(.top, 8) }
             if state.showsTasks { TasksCard(store: things).frame(width: StripState.cards.width, height: state.tasksHeight).padding(.top, 8) }
             Spacer(minLength: 0)
         }
@@ -245,7 +249,7 @@ private struct MonthCard: View {
         Button { store.moveMonth(delta) } label: { Image(systemName: symbol).font(.system(size: 10, weight: .bold)).frame(width: 20, height: 18).contentShape(Rectangle()) }
             .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(label).accessibilityLabel(label)
     }
-    private func tint(_ weekday: Int, _ holiday: Bool) -> Color { holiday || weekday == 1 ? softRed : weekday == 7 ? softBlue : .white }
+    private func tint(_ weekday: Int, _ holiday: Bool) -> Color { dayTint(weekday, holiday) }
 
     private func cell(_ day: Date, _ calendar: Calendar) -> some View {
         let events = Agenda.events(on: day, from: store.events, calendar)
@@ -344,7 +348,7 @@ private struct TasksCard: View {
         Card {
             HStack(spacing: 6) {
                 Text(L("tasks.title"))
-                if store.state == .ready, !store.tasks.isEmpty { Text("\(store.tasks.count)").foregroundStyle(.white.opacity(0.6)).monospacedDigit().accessibilityLabel(LF("tasks.count", store.tasks.count)) }
+                if store.state == .ready, !store.tasks.isEmpty { Text(store.tasks.count > store.shown.count ? "\(store.shown.count)/\(store.tasks.count)" : "\(store.tasks.count)").foregroundStyle(.white.opacity(0.6)).monospacedDigit().accessibilityLabel(LF("tasks.count", store.tasks.count)) }
                 Spacer()
                 Button { store.open() } label: { Image(systemName: "arrow.up.forward.app").font(.system(size: 11)).frame(width: 20, height: 18).contentShape(Rectangle()) }
                     .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("tasks.show")).accessibilityLabel(L("tasks.show"))
@@ -353,10 +357,8 @@ private struct TasksCard: View {
             case .ready:
                 if store.tasks.isEmpty { message(L("tasks.none")) }
                 else {
-                    ScrollView {
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), alignment: .leading, spacing: 2) {
-                            ForEach(store.tasks) { task in TaskRow(task: task) { store.open(task) } }
-                        }
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), alignment: .leading, spacing: 2) {
+                        ForEach(store.shown) { task in TaskRow(task: task) { store.open(task) } }
                     }.padding(.top, 6)
                 }
             case .loading: ProgressView().controlSize(.small).frame(maxWidth: .infinity, maxHeight: .infinity)

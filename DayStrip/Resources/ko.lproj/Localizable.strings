@@ -49,6 +49,11 @@
 "tasks.denied" = "Things 접근이 허용되지 않았습니다. 시스템 설정의 '자동화'에서 DayStrip의 Things를 켜세요.";
 "tasks.failed" = "Things의 할 일을 불러올 수 없습니다.";
 "tasks.due" = "마감일 %@";
+"display.week" = "이번 주 일정 표시";
+"week.this" = "이번 주 일정";
+"week.other" = "%@ ~ %@ 일정";
+"week.other.hours" = "종일 등";
+"week.more" = "외 %d개";
 "display.things" = "Things의 '오늘' 할 일 표시";
 "display.thingsHint" = "할 일을 읽기만 하며 완료하거나 변경하지 않습니다.";
 "display.thingsMissing" = "Things가 설치되어 있지 않습니다.";

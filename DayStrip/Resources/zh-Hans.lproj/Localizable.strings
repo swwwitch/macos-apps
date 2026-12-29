@@ -49,6 +49,11 @@
 "tasks.denied" = "未允许访问 Things。请在系统设置的“自动化”中打开 DayStrip 下的 Things。";
 "tasks.failed" = "无法读取 Things 中的待办事项。";
 "tasks.due" = "截止日期 %@";
+"display.week" = "显示本周日程";
+"week.this" = "本周日程";
+"week.other" = "%@ – %@的日程";
+"week.other.hours" = "全天等";
+"week.more" = "还有 %d 项";
 "display.things" = "显示 Things 的“今天”列表";
 "display.thingsHint" = "仅读取待办事项，不会完成或更改。";
 "display.thingsMissing" = "未安装 Things。";
