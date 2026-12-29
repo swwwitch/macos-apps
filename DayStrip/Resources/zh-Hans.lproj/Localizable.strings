@@ -20,6 +20,8 @@
 "weather.retry" = "重试";
 "weather.range" = "最高 %@，最低 %@";
 "weather.rain" = "今日降水概率 %@";
+"weather.week" = "7 天天气预报";
+"weather.chance" = "降水概率 %@";
 "weather.hour" = "%@时";
 "calendar.today" = "今天";
 "calendar.previous" = "上个月";

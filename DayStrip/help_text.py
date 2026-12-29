@@ -8,7 +8,7 @@ HELP = {
 - 今日の残りの予定がないときは、時刻の代わりに日付を表示します。
 - フルスクリーンのアプリの上には表示しません。複数のディスプレイでは、メニューバーのある主ディスプレイに表示します。
 ## 天気
-現在の気温と天気、今日の最高・最低気温と降水確率、3時間おきの予報を表示します。初期値は東京です。場所の名前をクリックすると設定が開き、地名の入力か現在地で変更できます。
+現在の気温と天気、今日の最高・最低気温と降水確率、3時間おきの予報、今日から7日間の天気（降水確率・最高・最低気温）を表示します。初期値は東京です。場所の名前をクリックすると設定が開き、地名の入力か現在地で変更できます。
 ## カレンダーと予定
 macOSの「カレンダー」に登録されている予定を表示します。GoogleカレンダーやExchangeは、システム設定＞インターネットアカウントに追加すると表示できます。
 - 日付をクリックすると、その日の予定に切り替わります。［今日］で戻ります。
@@ -36,7 +36,7 @@ A small display at the top center of the screen shows the weather and the time o
 - When nothing is left today, the date is shown instead of a time.
 - It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
 ## Weather
-Shows the current temperature and conditions, today's high, low and chance of rain, and a forecast every 3 hours. The default location is Tokyo. Click the location name to open Settings and enter a place or use your current location.
+Shows the current temperature and conditions, today's high, low and chance of rain, a forecast every 3 hours, and a 7-day forecast starting today. The default location is Tokyo. Click the location name to open Settings and enter a place or use your current location.
 ## Calendar and events
 Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
 - Click a date to see its events. Click Today to return.
@@ -64,7 +64,7 @@ Open Settings with the gear in the panel, or by right-clicking the display. The 
 - 今天没有剩余日程时，显示日期而不是时间。
 - 不会显示在全屏应用上方。使用多台显示器时，显示在带菜单栏的主显示器上。
 ## 天气
-显示当前气温和天气、今日最高和最低气温、降水概率，以及每 3 小时的预报。默认地点为东京。点按地点名称可打开设置，输入地名或使用当前位置。
+显示当前气温和天气、今日最高和最低气温、降水概率，每 3 小时的预报，以及从今天起 7 天的天气。默认地点为东京。点按地点名称可打开设置，输入地名或使用当前位置。
 ## 日历与日程
 显示 macOS“日历”中的日程。要显示 Google 日历或 Exchange，请在“系统设置”>“互联网账户”中添加账户。
 - 点按日期可查看当天日程。点按“今天”返回。
@@ -92,7 +92,7 @@ Open Settings with the gear in the panel, or by right-clicking the display. The 
 - 오늘 남은 일정이 없으면 시간 대신 날짜를 표시합니다.
 - 전체 화면 앱 위에는 표시하지 않습니다. 디스플레이가 여러 개이면 메뉴 막대가 있는 주 디스플레이에 표시합니다.
 ## 날씨
-현재 기온과 날씨, 오늘의 최고·최저 기온과 강수 확률, 3시간 간격 예보를 표시합니다. 기본 위치는 도쿄입니다. 위치 이름을 클릭하면 설정이 열리며, 지명을 입력하거나 현재 위치를 사용할 수 있습니다.
+현재 기온과 날씨, 오늘의 최고·최저 기온과 강수 확률, 3시간 간격 예보, 오늘부터 7일간의 날씨를 표시합니다. 기본 위치는 도쿄입니다. 위치 이름을 클릭하면 설정이 열리며, 지명을 입력하거나 현재 위치를 사용할 수 있습니다.
 ## 캘린더와 일정
 macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Exchange는 시스템 설정 > 인터넷 계정에 추가하면 표시됩니다.
 - 날짜를 클릭하면 그날의 일정을 표시합니다. '오늘'로 돌아옵니다.

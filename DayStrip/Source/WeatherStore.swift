@@ -33,6 +33,8 @@ import CoreLocation
             // 復帰の直後はネットワークがまだつながっていないことがある
             DispatchQueue.main.asyncAfter(deadline: .now() + 5) { MainActor.assumeIsolated { self?.refresh() } }
         }
+        // 日付が変わったら「今日」からの7日間に取り直す
+        NotificationCenter.default.addObserver(forName: .NSCalendarDayChanged, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.refresh() } }
         refresh()
     }
 

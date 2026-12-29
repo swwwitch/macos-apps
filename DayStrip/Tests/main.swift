@@ -32,12 +32,14 @@ check(Agenda.next(after: at(2026, 12, 30, 21), in: all, calendar) == nil, "明�
 let json = """
 {"current":{"time":"2026-12-30T06:00","temperature_2m":-0.4,"weather_code":65,"is_day":0},
 "hourly":{"time":["2026-12-30T06:00","2026-12-30T07:00","2026-12-30T08:00","2026-12-30T09:00","2026-12-30T10:00","2026-12-30T11:00","2026-12-30T12:00"],"temperature_2m":[1,2,3,4,5,6,null],"weather_code":[0,0,0,2,0,0,0],"is_day":[0,0,1,1,1,1,1]},
-"daily":{"temperature_2m_max":[9.1],"temperature_2m_min":[-2.6],"precipitation_probability_max":[null]}}
+"daily":{"time":["2026-12-30","2026-12-31","2027-01-01"],"weather_code":[2,63,null],"temperature_2m_max":[9.1,10,15],"temperature_2m_min":[-2.6,2.3,1.1],"precipitation_probability_max":[null,94,98]}}
 """
 let weather = try Weather.parse(Data(json.utf8))
 check(weather.sky == .heavyRain && !weather.isDay && weather.rainChance == nil, "現在の天気")
 check(weather.hours.map(\.label) == ["9"] && weather.hours[0].sky == .partly, "3時間おき・欠けた値は飛ばす")
 check(Weather.degrees(weather.temperature) == "0°" && Weather.degrees(weather.low) == "-3°", "気温の丸め")
+check(weather.days.count == 2 && weather.days[1].sky == .rain && weather.days[1].rainChance == 94 && Weather.dayCalendar.component(.weekday, from: weather.days[1].date) == 5, "日ごとの天気・欠けた日は飛ばす")
+check(Weather.url(latitude: 0, longitude: 0).query!.contains("forecast_days=7"), "7日分を取る")
 check((try? Weather.parse(Data("{\"error\":true}".utf8))) == nil, "エラーの返事")
 check(Weather.url(latitude: 35.6895, longitude: 139.6917).query!.hasPrefix("latitude=35.69&longitude=139.69&"), "位置は丸めて送る")
 print("PASS: \(count) checks")

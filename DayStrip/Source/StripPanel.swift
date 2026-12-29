@@ -8,7 +8,7 @@ import SwiftUI
     @Published var barHeight: CGFloat = 24
     @Published var notchWidth: CGFloat = 0
     @Published var compactWidth: CGFloat = 200
-    static let cards = CGSize(width: 780, height: 196)
+    static let cards = CGSize(width: 988, height: 196)
     var openSize: CGSize { CGSize(width: Self.cards.width + 24, height: barHeight + Self.cards.height + 12) }
 }
 

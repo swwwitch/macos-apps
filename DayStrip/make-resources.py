@@ -27,6 +27,8 @@ weather.failed|天気を取得できませんでした。|Could not load the wea
 weather.retry|再試行|Try Again|重试|다시 시도
 weather.range|最高%@、最低%@|High %@, low %@|最高 %@，最低 %@|최고 %@, 최저 %@
 weather.rain|今日の降水確率 %@|Chance of rain today: %@|今日降水概率 %@|오늘 강수 확률 %@
+weather.week|今日から7日間の天気|7-day forecast|7 天天气预报|7일간의 날씨
+weather.chance|降水確率 %@|Chance of rain: %@|降水概率 %@|강수 확률 %@
 weather.hour|%@時|%@:00|%@时|%@시
 calendar.today|今日|Today|今天|오늘
 calendar.previous|前の月|Previous Month|上个月|이전 달

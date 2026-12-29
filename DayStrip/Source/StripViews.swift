@@ -51,7 +51,7 @@ struct StripView: View {
             }
             .padding(.horizontal, 14).frame(height: state.barHeight)
             HStack(spacing: 8) {
-                WeatherCard(store: weather, settings: actions.settings).frame(width: 212)
+                WeatherCard(store: weather, settings: actions.settings).frame(width: 420)
                 MonthCard(store: calendar).frame(width: 226)
                 EventsCard(store: calendar, isOpen: state.isOpen)
             }
@@ -137,27 +137,33 @@ private struct WeatherCard: View {
                 }.contentShape(Rectangle())
             }.buttonStyle(.plain).help(L("weather.change"))
             if let now = store.weather {
-                HStack(alignment: .center) {
-                    Text(Weather.degrees(now.temperature)).font(.system(size: 42, weight: .light)).monospacedDigit()
-                    Spacer()
-                    Image(systemName: now.sky.symbol(day: now.isDay)).symbolRenderingMode(.multicolor).font(.system(size: 30)).accessibilityHidden(true)
+                HStack(spacing: 16) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        HStack(alignment: .center) {
+                            Text(Weather.degrees(now.temperature)).font(.system(size: 42, weight: .light)).monospacedDigit()
+                            Spacer()
+                            Image(systemName: now.sky.symbol(day: now.isDay)).symbolRenderingMode(.multicolor).font(.system(size: 30)).accessibilityHidden(true)
+                        }
+                        HStack(spacing: 6) {
+                            Text(now.sky.name).fontWeight(.medium)
+                            Spacer(minLength: 0)
+                            Text("↑\(Weather.degrees(now.high)) ↓\(Weather.degrees(now.low))").accessibilityLabel(LF("weather.range", Weather.degrees(now.high), Weather.degrees(now.low)))
+                            if let rain = now.rainChance { HStack(spacing: 1) { Image(systemName: "drop.fill").font(.system(size: 8)); Text("\(rain)%") }.accessibilityElement(children: .ignore).accessibilityLabel(LF("weather.rain", "\(rain)%")).help(LF("weather.rain", "\(rain)%")) }
+                        }.font(.system(size: 11)).monospacedDigit().lineLimit(1)
+                        Spacer(minLength: 0)
+                        HStack(spacing: 0) {
+                            ForEach(now.hours) { hour in
+                                VStack(spacing: 4) {
+                                    Text(LF("weather.hour", hour.label)).foregroundStyle(.white.opacity(0.75))
+                                    Image(systemName: hour.sky.symbol(day: hour.isDay)).symbolRenderingMode(.multicolor).font(.system(size: 13)).frame(height: 15).accessibilityLabel(hour.sky.name)
+                                    Text(Weather.degrees(hour.temperature)).fontWeight(.medium)
+                                }.frame(maxWidth: .infinity).accessibilityElement(children: .combine)
+                            }
+                        }.font(.system(size: 10.5)).monospacedDigit()
+                    }.frame(width: 188)
+                    Rectangle().fill(.white.opacity(0.2)).frame(width: 1)
+                    week(now.days)
                 }
-                HStack(spacing: 6) {
-                    Text(now.sky.name).fontWeight(.medium)
-                    Spacer(minLength: 0)
-                    Text("↑\(Weather.degrees(now.high)) ↓\(Weather.degrees(now.low))").accessibilityLabel(LF("weather.range", Weather.degrees(now.high), Weather.degrees(now.low)))
-                    if let rain = now.rainChance { HStack(spacing: 1) { Image(systemName: "drop.fill").font(.system(size: 8)); Text("\(rain)%") }.accessibilityElement(children: .ignore).accessibilityLabel(LF("weather.rain", "\(rain)%")).help(LF("weather.rain", "\(rain)%")) }
-                }.font(.system(size: 11)).monospacedDigit().lineLimit(1)
-                Spacer(minLength: 0)
-                HStack(spacing: 0) {
-                    ForEach(now.hours) { hour in
-                        VStack(spacing: 4) {
-                            Text(LF("weather.hour", hour.label)).foregroundStyle(.white.opacity(0.75))
-                            Image(systemName: hour.sky.symbol(day: hour.isDay)).symbolRenderingMode(.multicolor).font(.system(size: 13)).frame(height: 15).accessibilityLabel(hour.sky.name)
-                            Text(Weather.degrees(hour.temperature)).fontWeight(.medium)
-                        }.frame(maxWidth: .infinity).accessibilityElement(children: .combine)
-                    }
-                }.font(.system(size: 10.5)).monospacedDigit()
             } else {
                 Spacer()
                 VStack(spacing: 8) {
@@ -170,6 +176,26 @@ private struct WeatherCard: View {
             }
         }
     }
+    /// 今日から7日間。曜日・天気・降水確率・最高・最低
+    private func week(_ days: [Weather.Day]) -> some View {
+        VStack(spacing: 0) {
+            ForEach(days) { day in
+                let weekday = Weather.dayCalendar.component(.weekday, from: day.date)
+                HStack(spacing: 0) {
+                    Text(day.id == 0 ? L("calendar.today") : Self.label.string(from: day.date)).fontWeight(day.id == 0 ? .bold : .medium)
+                        .foregroundStyle(weekday == 1 ? softRed : weekday == 7 ? softBlue : .white).frame(width: 50, alignment: .leading)
+                    Image(systemName: day.sky.symbol(day: true)).symbolRenderingMode(.multicolor).font(.system(size: 12)).frame(width: 24).help(day.sky.name).accessibilityLabel(day.sky.name)
+                    Text(day.rainChance.map { "\($0)%" } ?? "–").foregroundStyle(.white.opacity(0.75)).frame(maxWidth: .infinity, alignment: .trailing)
+                        .accessibilityLabel(day.rainChance.map { LF("weather.chance", "\($0)%") } ?? "")
+                    Text(Weather.degrees(day.high)).fontWeight(.medium).frame(width: 32, alignment: .trailing)
+                    Text(Weather.degrees(day.low)).foregroundStyle(.white.opacity(0.7)).frame(width: 30, alignment: .trailing)
+                }.lineLimit(1).frame(maxHeight: .infinity).accessibilityElement(children: .combine)
+            }
+        }.font(.system(size: 11)).monospacedDigit().accessibilityElement(children: .contain).accessibilityLabel(L("weather.week"))
+    }
+    private static let label: DateFormatter = {
+        let f = DateFormatter(); f.timeZone = TimeZone(identifier: "UTC"); f.setLocalizedDateFormatFromTemplate("dEEE"); return f
+    }()
     private var colors: [Color] {
         guard let now = store.weather else { return [.white.opacity(0.1), .white.opacity(0.1)] }
         func pair(_ a: UInt32, _ b: UInt32) -> [Color] { [Color(rgb: a), Color(rgb: b)] }

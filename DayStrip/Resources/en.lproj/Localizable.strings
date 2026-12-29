@@ -20,6 +20,8 @@
 "weather.retry" = "Try Again";
 "weather.range" = "High %@, low %@";
 "weather.rain" = "Chance of rain today: %@";
+"weather.week" = "7-day forecast";
+"weather.chance" = "Chance of rain: %@";
 "weather.hour" = "%@:00";
 "calendar.today" = "Today";
 "calendar.previous" = "Previous Month";

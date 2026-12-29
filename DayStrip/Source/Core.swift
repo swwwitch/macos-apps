@@ -91,6 +91,9 @@ enum Sky: String {
 
 struct Weather: Equatable {
     struct Hour: Equatable, Identifiable { let id: Int; let label: String; let temperature: Double; let sky: Sky; let isDay: Bool }
+    struct Day: Equatable, Identifiable { let id: Int; let date: Date; let sky: Sky; let high: Double; let low: Double; let rainChance: Int? }
+    /// 予報の日付は場所の現地の日付。Mac の時間帯に左右されないよう、UTC の暦で扱う
+    static let dayCalendar: Calendar = { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "UTC")!; return c }()
     let temperature: Double
     let sky: Sky
     let isDay: Bool
@@ -98,19 +101,20 @@ struct Weather: Equatable {
     let low: Double
     let rainChance: Int?
     let hours: [Hour]
+    let days: [Day]
     var fetched = Date()
 
     static func url(latitude: Double, longitude: Double) -> URL {
         // 約1km単位に丸めて送る
         let position = String(format: "latitude=%.2f&longitude=%.2f", locale: Locale(identifier: "en_US_POSIX"), latitude, longitude)
-        return URL(string: "https://api.open-meteo.com/v1/forecast?\(position)&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1&forecast_hours=13")!
+        return URL(string: "https://api.open-meteo.com/v1/forecast?\(position)&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7&forecast_hours=13")!
     }
 
     static func parse(_ data: Data) throws -> Weather {
         struct Reply: Decodable {
             struct Current: Decodable { let temperature_2m: Double; let weather_code: Int; let is_day: Int }
             struct Hourly: Decodable { let time: [String]; let temperature_2m: [Double?]; let weather_code: [Int?]; let is_day: [Int?] }
-            struct Daily: Decodable { let temperature_2m_max: [Double?]; let temperature_2m_min: [Double?]; let precipitation_probability_max: [Int?]? }
+            struct Daily: Decodable { let time: [String]; let weather_code: [Int?]; let temperature_2m_max: [Double?]; let temperature_2m_min: [Double?]; let precipitation_probability_max: [Int?]? }
             let current: Current; let hourly: Hourly; let daily: Daily
         }
         let reply = try JSONDecoder().decode(Reply.self, from: data)
@@ -121,10 +125,18 @@ struct Weather: Equatable {
                   let hour = Int(reply.hourly.time[index].suffix(5).prefix(2)) else { return nil }
             return Hour(id: index, label: "\(hour)", temperature: temperature, sky: Sky(code: code), isDay: reply.hourly.is_day[index] != 0)
         }
+        let daily = reply.daily
+        let days: [Day] = daily.time.indices.prefix(7).compactMap { index in
+            let parts = daily.time[index].split(separator: "-").compactMap { Int($0) }
+            func value<T>(_ list: [T?]?) -> T? { list.flatMap { $0.indices.contains(index) ? $0[index] : nil } }
+            guard parts.count == 3, let date = dayCalendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])),
+                  let code = value(daily.weather_code), let high = value(daily.temperature_2m_max), let low = value(daily.temperature_2m_min) else { return nil }
+            return Day(id: index, date: date, sky: Sky(code: code), high: high, low: low, rainChance: value(daily.precipitation_probability_max))
+        }
         return Weather(temperature: now.temperature_2m, sky: Sky(code: now.weather_code), isDay: now.is_day != 0,
                        high: (reply.daily.temperature_2m_max.first ?? nil) ?? now.temperature_2m,
                        low: (reply.daily.temperature_2m_min.first ?? nil) ?? now.temperature_2m,
-                       rainChance: reply.daily.precipitation_probability_max?.first ?? nil, hours: hours)
+                       rainChance: reply.daily.precipitation_probability_max?.first ?? nil, hours: hours, days: days)
     }
     /// −0° と表示しない
     static func degrees(_ value: Double) -> String { "\(Int(value.rounded()))°" }

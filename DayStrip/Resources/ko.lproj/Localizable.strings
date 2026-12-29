@@ -20,6 +20,8 @@
 "weather.retry" = "다시 시도";
 "weather.range" = "최고 %@, 최저 %@";
 "weather.rain" = "오늘 강수 확률 %@";
+"weather.week" = "7일간의 날씨";
+"weather.chance" = "강수 확률 %@";
 "weather.hour" = "%@시";
 "calendar.today" = "오늘";
 "calendar.previous" = "이전 달";

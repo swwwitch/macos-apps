@@ -5,7 +5,7 @@ A small display at the top center of the screen shows the weather and the time o
 - When nothing is left today, the date is shown instead of a time.
 - It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
 ## Weather
-Shows the current temperature and conditions, today's high, low and chance of rain, and a forecast every 3 hours. The default location is Tokyo. Click the location name to open Settings and enter a place or use your current location.
+Shows the current temperature and conditions, today's high, low and chance of rain, a forecast every 3 hours, and a 7-day forecast starting today. The default location is Tokyo. Click the location name to open Settings and enter a place or use your current location.
 ## Calendar and events
 Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
 - Click a date to see its events. Click Today to return.
