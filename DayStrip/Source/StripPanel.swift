@@ -204,7 +204,7 @@ private final class StripWindow: NSPanel {
             }
         }
         panel.orderFrontRegardless()
-        if takingKey { panel.makeKey() }
+        if takingKey || mouseInside { panel.makeKey() }   // カーソルの真下に開くと mouseEntered が来ない
     }
     func close() {
         pending?.cancel(); pending = nil

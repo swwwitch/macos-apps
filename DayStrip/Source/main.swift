@@ -81,7 +81,7 @@ enum SingleInstance {
         things.start()
         strip.start()
         calendar.start(); weather.start()
-        if !login && !StartupWindow.suppressInitialWindow { strip.open() }   // 起動時はキー入力を奪わない
+        if !login && !StartupWindow.suppressInitialWindow { strip.open(takingKey: true) }   // 自分で開いたときは、すぐ N・P・Esc が効くように
     }
 
     /// このアプリのメインウインドウは、上端のパネル
