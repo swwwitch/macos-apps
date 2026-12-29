@@ -19,6 +19,7 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 ## To-dos from Things
 If Things is installed, its Today list appears at the bottom of the panel. The first time, click Connect to Things… and allow access.
 - The first 10 are shown. Click the button at the top right to see the rest in Things.
+- Click +, type a title and press Return to add it to Today in Things. Keep typing to add more, or press Esc to close.
 - Click a to-do to open it in Things. DayStrip cannot complete or change it.
 - To-dos are read only while Things is running, and every minute while the panel is open.
 - To hide them, turn them off in Settings > Display.

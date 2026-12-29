@@ -47,7 +47,7 @@ struct NewEventForm: View {
             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.white.opacity(0.25), lineWidth: 1))
             .shadow(color: .black.opacity(0.5), radius: 14)
             .contentShape(Rectangle())
-            .onAppear { DispatchQueue.main.async { titleFocused = true } }
+            .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { titleFocused = true } }
             .accessibilityElement(children: .contain).accessibilityLabel(L("new.title"))
         }
     }

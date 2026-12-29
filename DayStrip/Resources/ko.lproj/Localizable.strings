@@ -39,6 +39,9 @@
 "events.denied" = "캘린더 전체 접근이 허용되지 않았습니다. 시스템 설정에서 DayStrip에 전체 접근을 허용하세요.";
 "events.openSettings" = "시스템 설정 열기";
 "tasks.title" = "오늘 할 일";
+"tasks.add" = "오늘 할 일 추가";
+"tasks.addFailed" = "추가되었는지 확인할 수 없습니다. Things를 확인하세요.";
+"tasks.close" = "입력 닫기";
 "tasks.count" = "%d개";
 "tasks.show" = "Things에서 '오늘' 열기";
 "tasks.none" = "할 일 없음";
@@ -81,7 +84,7 @@
 "milestones.delete" = "삭제";
 "milestones.hint" = "가까운 순서로 5개까지 패널에 표시합니다. 지난 항목은 표시하지 않습니다.";
 "display.things" = "Things의 '오늘' 할 일 표시";
-"display.thingsHint" = "할 일을 읽기만 하며 완료하거나 변경하지 않습니다.";
+"display.thingsHint" = "패널에서 '오늘'에 추가할 수 있습니다. 기존 할 일은 완료하거나 변경하지 않습니다.";
 "display.thingsMissing" = "Things가 설치되어 있지 않습니다.";
 "display.hover" = "포인터를 올리면 열기";
 "display.hoverHint" = "끄면 클릭하거나 단축키로 엽니다.";

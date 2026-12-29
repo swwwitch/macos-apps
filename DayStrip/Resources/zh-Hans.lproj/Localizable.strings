@@ -39,6 +39,9 @@
 "events.denied" = "未允许完全访问日历。请在系统设置中允许 DayStrip 完全访问。";
 "events.openSettings" = "打开系统设置";
 "tasks.title" = "今日待办";
+"tasks.add" = "添加今日待办";
+"tasks.addFailed" = "无法确认是否已添加，请查看 Things。";
+"tasks.close" = "关闭输入";
 "tasks.count" = "%d 项";
 "tasks.show" = "在 Things 中打开“今天”";
 "tasks.none" = "没有待办事项";
@@ -81,7 +84,7 @@
 "milestones.delete" = "删除";
 "milestones.hint" = "面板中按日期由近及远最多显示 5 项。已过日期的不显示。";
 "display.things" = "显示 Things 的“今天”列表";
-"display.thingsHint" = "仅读取待办事项，不会完成或更改。";
+"display.thingsHint" = "可从面板添加到“今天”。不会完成或更改已有待办事项。";
 "display.thingsMissing" = "未安装 Things。";
 "display.hover" = "指针悬停时打开";
 "display.hoverHint" = "关闭后，点按或使用快捷键打开。";

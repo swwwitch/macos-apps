@@ -22,6 +22,7 @@ macOSの「カレンダー」に登録されている予定を表示します。
 ## Thingsのタスク
 Thingsが入っているMacでは、「今日」のタスクをパネルの下に表示します。初回に［Thingsと連携…］を押して許可してください。
 - 上から10件までを表示します。残りは、右上のボタンを押してThingsで確認してください。
+- ［＋］を押して件名を入力し、Returnを押すと、Thingsの「今日」に追加します。続けて入力でき、Escで閉じます。
 - タスクをクリックすると、Thingsで開きます。DayStripからは完了・変更できません。
 - Thingsが起動しているときだけ読み込み、パネルが開いている間は1分ごとに更新します。
 - 表示しないときは、設定の「表示」でオフにします。
@@ -63,6 +64,7 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 ## To-dos from Things
 If Things is installed, its Today list appears at the bottom of the panel. The first time, click Connect to Things… and allow access.
 - The first 10 are shown. Click the button at the top right to see the rest in Things.
+- Click +, type a title and press Return to add it to Today in Things. Keep typing to add more, or press Esc to close.
 - Click a to-do to open it in Things. DayStrip cannot complete or change it.
 - To-dos are read only while Things is running, and every minute while the panel is open.
 - To hide them, turn them off in Settings > Display.
@@ -104,6 +106,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 ## Things 待办事项
 如果 Mac 上装有 Things，面板底部会显示“今天”列表。首次使用时请点按“连接 Things…”并允许访问。
 - 最多显示前 10 项。其余项目请点按右上角的按钮，在 Things 中查看。
+- 点按“+”，输入标题并按回车键，即可添加到 Things 的“今天”。可连续输入，按 Esc 关闭。
 - 点按待办事项可在 Things 中打开。DayStrip 不能完成或更改。
 - 仅在 Things 运行时读取，面板打开期间每分钟更新一次。
 - 如不需要，可在设置的“显示”中关闭。
@@ -145,6 +148,7 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 ## Things 할 일
 Things가 설치된 Mac에서는 패널 아래쪽에 '오늘' 할 일을 표시합니다. 처음에는 'Things 연결…'을 눌러 허용하세요.
 - 처음 10개까지 표시합니다. 나머지는 오른쪽 위 버튼을 눌러 Things에서 확인하세요.
+- +를 누르고 제목을 입력한 뒤 Return을 누르면 Things의 '오늘'에 추가됩니다. 계속 입력할 수 있고 Esc로 닫습니다.
 - 할 일을 클릭하면 Things에서 엽니다. DayStrip에서는 완료하거나 변경할 수 없습니다.
 - Things가 실행 중일 때만 읽으며, 패널이 열려 있는 동안 1분마다 업데이트합니다.
 - 표시하지 않으려면 설정의 '표시'에서 끄세요.

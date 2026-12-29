@@ -39,6 +39,9 @@
 "events.denied" = "Full access to calendars is off. Give DayStrip full access in System Settings.";
 "events.openSettings" = "Open System Settings";
 "tasks.title" = "Today’s To-Dos";
+"tasks.add" = "Add a to-do for today";
+"tasks.addFailed" = "Could not confirm it was added. Check Things.";
+"tasks.close" = "Close";
 "tasks.count" = "%d to-dos";
 "tasks.show" = "Open Today in Things";
 "tasks.none" = "No To-Dos";
@@ -81,7 +84,7 @@
 "milestones.delete" = "Delete";
 "milestones.hint" = "The next 5 appear in the panel, nearest first. Past ones are hidden.";
 "display.things" = "Show the Today list from Things";
-"display.thingsHint" = "To-dos are only read, never completed or changed.";
+"display.thingsHint" = "You can add to Today from the panel. Existing to-dos are never completed or changed.";
 "display.thingsMissing" = "Things is not installed.";
 "display.hover" = "Open when the pointer is over it";
 "display.hoverHint" = "When off, click it or use the shortcut to open.";

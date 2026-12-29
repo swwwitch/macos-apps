@@ -352,15 +352,41 @@ private struct EventRow: View {
 private struct TasksCard: View {
     @ObservedObject var store: ThingsStore
     let columns: Int
+    @FocusState private var focused: Bool
     var body: some View {
         Card {
+            if store.draft != nil { input } else { header }
+            content
+        }
+    }
+    /// 見出しの場所に出す入力欄。Return で追加して、続けて入力できる
+    private var input: some View {
+        HStack(spacing: 8) {
+            TextField(L("tasks.add"), text: Binding(get: { store.draft ?? "" }, set: { if store.draft != nil { store.draft = $0 } })).textFieldStyle(.plain).font(.system(size: 12.5)).focused($focused)
+                .onSubmit { store.add(); focused = true }.accessibilityLabel(L("tasks.add"))
+                .padding(.horizontal, 7).frame(height: 22).background(.white.opacity(0.14), in: RoundedRectangle(cornerRadius: 6))
+            if store.addFailed { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange).help(L("tasks.addFailed")).accessibilityLabel(L("tasks.addFailed")) }
+            if store.isAdding { ProgressView().controlSize(.small) }
+            Button(L("new.add")) { store.add() }.controlSize(.small).disabled(store.isAdding)
+            Button { store.cancelAdd() } label: { Image(systemName: "xmark").font(.system(size: 10, weight: .semibold)).frame(width: 20, height: 18).contentShape(Rectangle()) }
+                .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("tasks.close")).accessibilityLabel(L("tasks.close"))
+        }.frame(height: 18).onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { focused = true } }   // もう一方の入力欄が消えてから
+    }
+    private var header: some View {
             HStack(spacing: 6) {
                 Text(L("tasks.title"))
                 if store.state == .ready, !store.tasks.isEmpty { Text(store.tasks.count > store.shown.count ? "\(store.shown.count)/\(store.tasks.count)" : "\(store.tasks.count)").foregroundStyle(.white.opacity(0.6)).monospacedDigit().accessibilityLabel(LF("tasks.count", store.tasks.count)) }
                 Spacer()
+                if store.state == .ready {
+                    Button { store.beginAdd() } label: { Image(systemName: "plus").font(.system(size: 12, weight: .medium)).frame(width: 24, height: 18).contentShape(Rectangle()) }
+                        .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("tasks.add")).accessibilityLabel(L("tasks.add"))
+                }
                 Button { store.open() } label: { Image(systemName: "arrow.up.forward.app").font(.system(size: 11)).frame(width: 20, height: 18).contentShape(Rectangle()) }
                     .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("tasks.show")).accessibilityLabel(L("tasks.show"))
             }.font(.system(size: 13, weight: .semibold)).frame(height: 18)
+    }
+    @ViewBuilder private var content: some View {
+            if store.addFailed, store.draft != nil { Text(L("tasks.addFailed")).font(.system(size: 11)).foregroundStyle(.orange).lineLimit(1).padding(.top, 6) }
             switch store.state {
             case .ready:
                 if store.tasks.isEmpty { message(L("tasks.none")) }
@@ -375,7 +401,6 @@ private struct TasksCard: View {
             case .denied: message(L("tasks.denied"), L("events.openSettings")) { store.openPrivacySettings() }
             case .failed: message(L("tasks.failed"), L("weather.retry")) { store.refresh() }
             }
-        }
     }
     private func message(_ text: String, _ button: String? = nil, action: @escaping () -> Void = {}) -> some View {
         HStack(spacing: 16) {

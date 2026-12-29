@@ -46,6 +46,9 @@ events.allow|アクセスを許可…|Allow Access…|允许访问…|접근 허
 events.denied|カレンダーへのフルアクセスが許可されていません。システム設定でDayStripをフルアクセスにしてください。|Full access to calendars is off. Give DayStrip full access in System Settings.|未允许完全访问日历。请在系统设置中允许 DayStrip 完全访问。|캘린더 전체 접근이 허용되지 않았습니다. 시스템 설정에서 DayStrip에 전체 접근을 허용하세요.
 events.openSettings|システム設定を開く|Open System Settings|打开系统设置|시스템 설정 열기
 tasks.title|今日のタスク|Today’s To-Dos|今日待办|오늘 할 일
+tasks.add|今日のタスクを追加|Add a to-do for today|添加今日待办|오늘 할 일 추가
+tasks.addFailed|追加を確認できませんでした。Thingsをご確認ください。|Could not confirm it was added. Check Things.|无法确认是否已添加，请查看 Things。|추가되었는지 확인할 수 없습니다. Things를 확인하세요.
+tasks.close|入力を閉じる|Close|关闭输入|입력 닫기
 tasks.count|%d件|%d to-dos|%d 项|%d개
 tasks.show|Thingsで「今日」を開く|Open Today in Things|在 Things 中打开“今天”|Things에서 '오늘' 열기
 tasks.none|今日のタスクはありません|No To-Dos|没有待办事项|할 일 없음
@@ -88,7 +91,7 @@ milestones.name|タイトル|Title|标题|제목
 milestones.delete|削除|Delete|删除|삭제
 milestones.hint|近い順に5件までパネルに表示します。日付を過ぎたものは表示しません。|The next 5 appear in the panel, nearest first. Past ones are hidden.|面板中按日期由近及远最多显示 5 项。已过日期的不显示。|가까운 순서로 5개까지 패널에 표시합니다. 지난 항목은 표시하지 않습니다.
 display.things|Thingsの「今日」のタスクを表示|Show the Today list from Things|显示 Things 的“今天”列表|Things의 '오늘' 할 일 표시
-display.thingsHint|タスクを読むだけで、完了や変更はしません。|To-dos are only read, never completed or changed.|仅读取待办事项，不会完成或更改。|할 일을 읽기만 하며 완료하거나 변경하지 않습니다.
+display.thingsHint|パネルから「今日」に追加できます。すでにあるタスクの完了や変更はしません。|You can add to Today from the panel. Existing to-dos are never completed or changed.|可从面板添加到“今天”。不会完成或更改已有待办事项。|패널에서 '오늘'에 추가할 수 있습니다. 기존 할 일은 완료하거나 변경하지 않습니다.
 display.thingsMissing|Thingsがインストールされていません。|Things is not installed.|未安装 Things。|Things가 설치되어 있지 않습니다.
 display.hover|カーソルを合わせると開く|Open when the pointer is over it|指针悬停时打开|포인터를 올리면 열기
 display.hoverHint|オフにすると、クリックかホットキーで開きます。|When off, click it or use the shortcut to open.|关闭后，点按或使用快捷键打开。|끄면 클릭하거나 단축키로 엽니다.
@@ -155,7 +158,7 @@ USAGE = {
     'CalendarsFullAccess': ['予定の表示と追加に使います。すでにある予定の変更・削除はしません。', 'DayStrip shows your events and adds new ones. It never changes or deletes existing events.', 'DayStrip 用于显示和添加日程，不会更改或删除已有日程。', '일정을 표시하고 추가하는 데 사용합니다. 기존 일정은 변경하거나 삭제하지 않습니다.'],
     'Location': ['現在地の天気を表示するために使います。', 'DayStrip shows the weather where you are.', 'DayStrip 用于显示当前位置的天气。', '현재 위치의 날씨를 표시하는 데 사용합니다.'],
 }
-USAGE['AppleEvents'] = ['Thingsの「今日」のタスクを表示するために使います。タスクの変更はしません。', 'DayStrip shows your Today list from Things. It never changes it.', 'DayStrip 用于显示 Things 的“今天”列表，不会更改待办事项。', "Things의 '오늘' 할 일을 표시하는 데 사용합니다. 할 일은 변경하지 않습니다."]
+USAGE['AppleEvents'] = ['Thingsの「今日」のタスクの表示と追加に使います。すでにあるタスクの変更はしません。', 'DayStrip shows your Today list from Things and adds to-dos to it. It never changes existing to-dos.', 'DayStrip 用于显示 Things 的“今天”列表并添加待办事项，不会更改已有事项。', "Things의 '오늘' 할 일을 표시하고 추가하는 데 사용합니다. 기존 할 일은 변경하지 않습니다."]
 USAGE['LocationWhenInUse'] = USAGE['Location']
 # Only touch files that change, so a build and a test can run at the same time.
 def write(path, text):

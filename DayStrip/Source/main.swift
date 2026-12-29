@@ -64,13 +64,15 @@ enum SingleInstance {
                               actions: Actions(settings: { [weak self] in self?.showSettings() }, milestones: { [weak self] in self?.showMilestoneSettings() }, help: { [weak self] in self?.showHelp() }, quit: { NSApp.terminate(nil) }),
                               toggle: { [weak controller] in controller?.toggle() }, measured: { [weak controller] width in DispatchQueue.main.async { controller?.setCompactWidth(width) } }))
         }
-        strip.isEditing = { [weak self] in self?.calendar.draft != nil }
-        strip.cancelEditing = { [weak self] in self?.calendar.cancelDraft() }
-        calendar.onEdit = { [weak self] in self?.strip.takeKey() }
+        strip.isEditing = { [weak self] in self?.calendar.draft != nil || self?.things.draft != nil }
+        strip.cancelEditing = { [weak self] in self?.calendar.cancelDraft(); self?.things.cancelAdd() }
+        calendar.onEdit = { [weak self] in self?.things.cancelAdd(); self?.strip.takeKey() }
+        things.onEdit = { [weak self] in self?.calendar.cancelDraft(); self?.strip.takeKey() }
         calendar.commitText = { [weak self] in self?.strip.commitText() }
+        things.commitText = { [weak self] in self?.strip.commitText() }
         strip.onMoveWeek = { [weak self] in self?.calendar.moveWeek($0) }
         strip.onOpen = { [weak self] in self?.weather.refreshIfStale(); self?.calendar.checkAccess(); self?.things.opened(); self?.layoutBottom() }
-        strip.onClose = { [weak self] in self?.calendar.cancelDraft(); self?.calendar.showToday(); self?.things.closed() }   // 次に開いたときは今日から
+        strip.onClose = { [weak self] in self?.calendar.cancelDraft(); self?.calendar.showToday(); self?.things.cancelAdd(); self?.things.closed() }   // 次に開いたときは今日から
         launcher.keys.action = { [weak self] _ in self?.strip.toggle() }
         launcher.register()
         MenuBarPresence.shared.install(name: "DayStrip", symbol: "calendar.day.timeline.left", show: { [weak self] in self?.show() }, settings: { [weak self] in self?.showSettings() }, help: { [weak self] in self?.showHelp() })
