@@ -26,9 +26,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.1.0</string>
+	<string>1.2.0</string>
 	<key>CFBundleVersion</key>
-	<string>2</string>
+	<string>3</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
 	<key>LSMinimumSystemVersion</key>
@@ -41,6 +41,8 @@
 	<true/>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>DayStrip shows your events. It never changes them.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>DayStrip shows your Today list from Things. It never changes it.</string>
 	<key>NSLocationUsageDescription</key>
 	<string>DayStrip shows the weather where you are.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

@@ -38,6 +38,22 @@ enum Agenda {
     }
 }
 
+// MARK: - Things
+
+struct ThingsTask: Identifiable, Equatable {
+    let id: String
+    let name: String
+    let due: Date?
+
+    /// 項目ごとに読むので、途中で一覧が変わると数が合わない。ずれた組み合わせを見せずに失敗とする
+    static func parse(_ data: Data) throws -> [ThingsTask] {
+        struct Reply: Decodable { let ids: [String]; let names: [String]; let statuses: [String]; let due: [Double?] }
+        let reply = try JSONDecoder().decode(Reply.self, from: data), count = reply.ids.count
+        guard reply.names.count == count, reply.statuses.count == count, reply.due.count == count else { throw CocoaError(.coderReadCorrupt) }
+        return (0..<count).filter { reply.statuses[$0] == "open" }.map { ThingsTask(id: reply.ids[$0], name: reply.names[$0], due: reply.due[$0].map(Date.init(timeIntervalSince1970:))) }
+    }
+}
+
 // MARK: - 月の表
 
 enum MonthGrid {

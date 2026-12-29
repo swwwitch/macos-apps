@@ -45,6 +45,20 @@ events.ask|予定を表示するには、\\nカレンダーへのアクセスを
 events.allow|アクセスを許可…|Allow Access…|允许访问…|접근 허용…
 events.denied|カレンダーへのフルアクセスが許可されていません。システム設定でDayStripをフルアクセスにしてください。|Full access to calendars is off. Give DayStrip full access in System Settings.|未允许完全访问日历。请在系统设置中允许 DayStrip 完全访问。|캘린더 전체 접근이 허용되지 않았습니다. 시스템 설정에서 DayStrip에 전체 접근을 허용하세요.
 events.openSettings|システム設定を開く|Open System Settings|打开系统设置|시스템 설정 열기
+tasks.title|今日のタスク|Today’s To-Dos|今日待办|오늘 할 일
+tasks.count|%d件|%d to-dos|%d 项|%d개
+tasks.show|Thingsで「今日」を開く|Open Today in Things|在 Things 中打开“今天”|Things에서 '오늘' 열기
+tasks.none|今日のタスクはありません|No To-Dos|没有待办事项|할 일 없음
+tasks.notRunning|Thingsが起動していません。|Things is not running.|Things 未运行。|Things가 실행 중이 아닙니다.
+tasks.launch|Thingsを起動|Start Things|启动 Things|Things 실행
+tasks.ask|Thingsの「今日」のタスクを表示できます。次の確認で許可してください。|Show your Today list from Things. Allow access when asked.|可显示 Things“今天”列表中的待办事项。请在随后的提示中允许。|Things의 '오늘' 할 일을 표시할 수 있습니다. 다음 확인 창에서 허용하세요.
+tasks.link|Thingsと連携…|Connect to Things…|连接 Things…|Things 연결…
+tasks.denied|Thingsの読み取りが許可されていません。システム設定の「オートメーション」でDayStripのThingsをオンにしてください。|Access to Things is off. Turn on Things under DayStrip in Automation in System Settings.|未允许访问 Things。请在系统设置的“自动化”中打开 DayStrip 下的 Things。|Things 접근이 허용되지 않았습니다. 시스템 설정의 '자동화'에서 DayStrip의 Things를 켜세요.
+tasks.failed|Thingsのタスクを読み込めませんでした。|Could not load to-dos from Things.|无法读取 Things 中的待办事项。|Things의 할 일을 불러올 수 없습니다.
+tasks.due|期限 %@|Deadline: %@|截止日期 %@|마감일 %@
+display.things|Thingsの「今日」のタスクを表示|Show the Today list from Things|显示 Things 的“今天”列表|Things의 '오늘' 할 일 표시
+display.thingsHint|タスクを読むだけで、完了や変更はしません。|To-dos are only read, never completed or changed.|仅读取待办事项，不会完成或更改。|할 일을 읽기만 하며 완료하거나 변경하지 않습니다.
+display.thingsMissing|Thingsがインストールされていません。|Things is not installed.|未安装 Things。|Things가 설치되어 있지 않습니다.
 display.hover|カーソルを合わせると開く|Open when the pointer is over it|指针悬停时打开|포인터를 올리면 열기
 display.hoverHint|オフにすると、クリックかホットキーで開きます。|When off, click it or use the shortcut to open.|关闭后，点按或使用快捷键打开。|끄면 클릭하거나 단축키로 엽니다.
 display.title|閉じているときに、次の予定の件名も表示|Show the next event’s title when closed|收起时也显示下一日程的标题|닫혀 있을 때 다음 일정의 제목도 표시
@@ -110,6 +124,7 @@ USAGE = {
     'CalendarsFullAccess': ['予定を表示するために使います。予定の変更はしません。', 'DayStrip shows your events. It never changes them.', 'DayStrip 用于显示您的日程，不会更改日程。', '일정을 표시하는 데 사용합니다. 일정은 변경하지 않습니다.'],
     'Location': ['現在地の天気を表示するために使います。', 'DayStrip shows the weather where you are.', 'DayStrip 用于显示当前位置的天气。', '현재 위치의 날씨를 표시하는 데 사용합니다.'],
 }
+USAGE['AppleEvents'] = ['Thingsの「今日」のタスクを表示するために使います。タスクの変更はしません。', 'DayStrip shows your Today list from Things. It never changes it.', 'DayStrip 用于显示 Things 的“今天”列表，不会更改待办事项。', "Things의 '오늘' 할 일을 표시하는 데 사용합니다. 할 일은 변경하지 않습니다."]
 USAGE['LocationWhenInUse'] = USAGE['Location']
 # Only touch files that change, so a build and a test can run at the same time.
 def write(path, text):

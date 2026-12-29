@@ -7,6 +7,8 @@
 - 天気は Open-Meteo（APIキー不要）。初期値は東京、地名か現在地に変更できる。30分ごとに更新。現在・3時間おき・今日から7日間。
 - 画面はメニューバーのある主ディスプレイだけ。フルスクリーンのアプリには重ねない。
 
+- Things の「今日」のタスクを下の段に表示（JXA、読み取りだけ。オートメーションの許可が必要）。Things が起動していないときは読まない。
+
 ## 外部との通信
 
 - api.open-meteo.com：約1km単位に丸めた緯度・経度だけ。
@@ -22,5 +24,5 @@
 
 - Bundle ID：jp.dtp-transit.daystrip
 - 対応：macOS 14 以降（Apple Silicon）
-- Hardened Runtime で署名するときも DayStrip.entitlements（カレンダー・位置情報）が必要
+- Hardened Runtime で署名するときも DayStrip.entitlements（カレンダー・位置情報・オートメーション）が必要
 - サポート：© 2026 swwwitch

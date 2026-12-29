@@ -8,8 +8,10 @@ import SwiftUI
     @Published var barHeight: CGFloat = 24
     @Published var notchWidth: CGFloat = 0
     @Published var compactWidth: CGFloat = 200
+    @Published var showsTasks = false
+    @Published var tasksHeight: CGFloat = 96
     static let cards = CGSize(width: 988, height: 196)
-    var openSize: CGSize { CGSize(width: Self.cards.width + 24, height: barHeight + Self.cards.height + 12) }
+    var openSize: CGSize { CGSize(width: Self.cards.width + 24, height: barHeight + Self.cards.height + 12 + (showsTasks ? tasksHeight + 8 : 0)) }
 }
 
 private final class StripHost: NSHostingView<AnyView> {
@@ -78,6 +80,11 @@ private final class StripWindow: NSPanel {
         guard abs(width - state.compactWidth) > 0.5 else { return }
         state.compactWidth = width
         if !state.isOpen, shrink == nil { place() }
+    }
+    func setTasks(shown: Bool, height: CGFloat) {
+        guard shown != state.showsTasks || height != state.tasksHeight else { return }
+        state.showsTasks = shown; state.tasksHeight = height
+        if state.isOpen { place() }
     }
     private func place() {
         guard let screen else { return }

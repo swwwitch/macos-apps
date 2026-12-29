@@ -12,6 +12,11 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
 - Click an event to open it in Calendar.
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
+## To-dos from Things
+If Things is installed, its Today list appears at the bottom of the panel. The first time, click Connect to Things… and allow access.
+- Click a to-do to open it in Things. DayStrip cannot complete or change it.
+- To-dos are read only while Things is running, and every minute while the panel is open.
+- To hide them, turn them off in Settings > Display.
 ## Settings and shortcuts
 Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
 ## Privacy

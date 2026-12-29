@@ -10,6 +10,7 @@ struct Explanation: View {
 struct SettingsView: View {
     let weather: WeatherStore
     let calendar: CalendarStore
+    let things: ThingsStore
     @ObservedObject var launcher: AppLauncherHotkey
 
     var body: some View {
@@ -22,7 +23,7 @@ struct SettingsView: View {
                 HotkeyField(id: AppLauncherHotkey.fieldID, combo: $launcher.combo, allowsClear: true, registered: launcher.registered, isEnabled: launcher.enabled)
                 Explanation(L("appHotkeyHint"))
             })),
-            (SettingsUI.displayTitle, AnyView(DisplaySettings())),
+            (SettingsUI.displayTitle, AnyView(DisplaySettings(things: things))),
             (L("tab.weather"), AnyView(WeatherSettings(store: weather))),
             (L("tab.calendar"), AnyView(CalendarSettings(store: calendar))),
             (SettingsSync.shared.tabTitle, AnyView(SettingsSharingView())),
@@ -33,6 +34,7 @@ struct SettingsView: View {
 }
 
 private struct DisplaySettings: View {
+    @ObservedObject var things: ThingsStore
     @AppStorage("hoverOpens") private var hoverOpens = true
     @AppStorage("compactTitle") private var compactTitle = false
     var body: some View {
@@ -41,6 +43,8 @@ private struct DisplaySettings: View {
             Explanation(L("display.hoverHint"))
             Toggle(L("display.title"), isOn: $compactTitle).padding(.top, 4)
             Explanation(L("display.titleHint"))
+            Toggle(L("display.things"), isOn: $things.enabled).disabled(!things.isInstalled).padding(.top, 4)
+            Explanation(L(things.isInstalled ? "display.thingsHint" : "display.thingsMissing"))
         }
     }
 }

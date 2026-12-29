@@ -1,4 +1,5 @@
 "CFBundleDisplayName" = "DayStrip";
 "NSCalendarsFullAccessUsageDescription" = "DayStrip shows your events. It never changes them.";
 "NSLocationUsageDescription" = "DayStrip shows the weather where you are.";
+"NSAppleEventsUsageDescription" = "DayStrip shows your Today list from Things. It never changes it.";
 "NSLocationWhenInUseUsageDescription" = "DayStrip shows the weather where you are.";

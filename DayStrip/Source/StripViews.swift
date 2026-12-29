@@ -14,6 +14,7 @@ struct StripView: View {
     @ObservedObject var state: StripState
     @ObservedObject var weather: WeatherStore
     @ObservedObject var calendar: CalendarStore
+    let things: ThingsStore
     let actions: Actions
     let toggle: () -> Void
     let measured: (CGFloat) -> Void
@@ -56,7 +57,8 @@ struct StripView: View {
                 EventsCard(store: calendar, isOpen: state.isOpen)
             }
             .frame(width: StripState.cards.width, height: StripState.cards.height)
-            .padding(.bottom, 12)
+            if state.showsTasks { TasksCard(store: things).frame(width: StripState.cards.width, height: state.tasksHeight).padding(.top, 8) }
+            Spacer(minLength: 0)
         }
     }
 }
@@ -331,6 +333,68 @@ private struct EventRow: View {
             .padding(.vertical, 3).padding(.horizontal, 4).background(.white.opacity(hovering ? 0.12 : 0), in: RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
         }
         .buttonStyle(.plain).onHover { hovering = $0 }.opacity(event.end <= now ? 0.5 : 1).help(event.title).accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - Things の今日のタスク
+
+private struct TasksCard: View {
+    @ObservedObject var store: ThingsStore
+    var body: some View {
+        Card {
+            HStack(spacing: 6) {
+                Text(L("tasks.title"))
+                if store.state == .ready, !store.tasks.isEmpty { Text("\(store.tasks.count)").foregroundStyle(.white.opacity(0.6)).monospacedDigit().accessibilityLabel(LF("tasks.count", store.tasks.count)) }
+                Spacer()
+                Button { store.open() } label: { Image(systemName: "arrow.up.forward.app").font(.system(size: 11)).frame(width: 20, height: 18).contentShape(Rectangle()) }
+                    .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("tasks.show")).accessibilityLabel(L("tasks.show"))
+            }.font(.system(size: 13, weight: .semibold)).frame(height: 18)
+            switch store.state {
+            case .ready:
+                if store.tasks.isEmpty { message(L("tasks.none")) }
+                else {
+                    ScrollView {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), alignment: .leading, spacing: 2) {
+                            ForEach(store.tasks) { task in TaskRow(task: task) { store.open(task) } }
+                        }
+                    }.padding(.top, 6)
+                }
+            case .loading: ProgressView().controlSize(.small).frame(maxWidth: .infinity, maxHeight: .infinity)
+            case .notRunning: message(L("tasks.notRunning"), L("tasks.launch")) { store.launch() }
+            case .unlinked: message(L("tasks.ask"), L("tasks.link")) { store.link() }
+            case .denied: message(L("tasks.denied"), L("events.openSettings")) { store.openPrivacySettings() }
+            case .failed: message(L("tasks.failed"), L("weather.retry")) { store.refresh() }
+            }
+        }
+    }
+    private func message(_ text: String, _ button: String? = nil, action: @escaping () -> Void = {}) -> some View {
+        HStack(spacing: 16) {
+            Text(text).font(.system(size: 12)).foregroundStyle(.white.opacity(0.8)).fixedSize(horizontal: false, vertical: true)
+            if let button { Button(button, action: action).controlSize(.small) }
+        }.frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+private struct TaskRow: View {
+    let task: ThingsTask
+    let open: () -> Void
+    @State private var hovering = false
+    var body: some View {
+        Button(action: open) {
+            HStack(spacing: 7) {
+                Circle().fill(mustard).frame(width: 5, height: 5).accessibilityHidden(true)
+                Text(task.name.isEmpty ? L("event.untitled") : task.name).lineLimit(1)
+                Spacer(minLength: 0)
+                if let due = task.due {
+                    HStack(spacing: 3) { Image(systemName: "flag.fill").font(.system(size: 8)); Text(due, format: .dateTime.month(.defaultDigits).day()) }
+                        .font(.system(size: 10.5)).monospacedDigit().foregroundStyle(due <= Date() ? softRed : .white.opacity(0.7)).fixedSize()
+                        .accessibilityElement(children: .ignore).accessibilityLabel(LF("tasks.due", due.formatted(.dateTime.month().day())))
+                }
+            }
+            .font(.system(size: 12)).padding(.vertical, 3).padding(.horizontal, 4)
+            .background(.white.opacity(hovering ? 0.12 : 0), in: RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).onHover { hovering = $0 }.help(task.name).accessibilityElement(children: .combine)
     }
 }
 

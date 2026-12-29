@@ -15,6 +15,11 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 点のある日には予定があります。祝日のカレンダーを登録していると、祝日を赤で表示します。
 - 予定をクリックすると、カレンダーAppで開きます。
 - 表示するカレンダーは、設定の「カレンダー」で選べます。辞退した予定は表示しません。
+## Thingsのタスク
+Thingsが入っているMacでは、「今日」のタスクをパネルの下に表示します。初回に［Thingsと連携…］を押して許可してください。
+- タスクをクリックすると、Thingsで開きます。DayStripからは完了・変更できません。
+- Thingsが起動しているときだけ読み込み、パネルが開いている間は1分ごとに更新します。
+- 表示しないときは、設定の「表示」でオフにします。
 ## 設定とホットキー
 設定は、パネルの歯車のボタンか、上端の表示の右クリックから開きます。「起動・常駐」で、ログイン時の起動、メニューバーのアイコン、パネルを開閉するホットキーを選べます。
 ## 権限とデータ
@@ -43,6 +48,11 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
 - Click an event to open it in Calendar.
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
+## To-dos from Things
+If Things is installed, its Today list appears at the bottom of the panel. The first time, click Connect to Things… and allow access.
+- Click a to-do to open it in Things. DayStrip cannot complete or change it.
+- To-dos are read only while Things is running, and every minute while the panel is open.
+- To hide them, turn them off in Settings > Display.
 ## Settings and shortcuts
 Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
 ## Privacy
@@ -71,6 +81,11 @@ Open Settings with the gear in the panel, or by right-clicking the display. The 
 - 带圆点的日期有日程。如已订阅节假日日历，节假日以红色显示。
 - 点按日程可在“日历”中打开。
 - 可在设置的“日历”中选择要显示的日历。已拒绝的日程不显示。
+## Things 待办事项
+如果 Mac 上装有 Things，面板底部会显示“今天”列表。首次使用时请点按“连接 Things…”并允许访问。
+- 点按待办事项可在 Things 中打开。DayStrip 不能完成或更改。
+- 仅在 Things 运行时读取，面板打开期间每分钟更新一次。
+- 如不需要，可在设置的“显示”中关闭。
 ## 设置与快捷键
 点按面板中的齿轮按钮，或右键点按顶部显示区域可打开设置。在启动标签页中，可以选择登录时启动、菜单栏图标以及打开和关闭面板的快捷键。
 ## 权限与数据
@@ -99,6 +114,11 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - 점이 있는 날에는 일정이 있습니다. 공휴일 캘린더를 구독하면 공휴일을 빨간색으로 표시합니다.
 - 일정을 클릭하면 캘린더 앱에서 엽니다.
 - 표시할 캘린더는 설정의 '캘린더'에서 선택합니다. 거절한 일정은 표시하지 않습니다.
+## Things 할 일
+Things가 설치된 Mac에서는 패널 아래쪽에 '오늘' 할 일을 표시합니다. 처음에는 'Things 연결…'을 눌러 허용하세요.
+- 할 일을 클릭하면 Things에서 엽니다. DayStrip에서는 완료하거나 변경할 수 없습니다.
+- Things가 실행 중일 때만 읽으며, 패널이 열려 있는 동안 1분마다 업데이트합니다.
+- 표시하지 않으려면 설정의 '표시'에서 끄세요.
 ## 설정과 단축키
 패널의 톱니바퀴 버튼이나 위쪽 표시의 오른쪽 클릭으로 설정을 엽니다. 시작 탭에서 로그인 시 실행, 메뉴 막대 아이콘, 패널을 여닫는 단축키를 선택할 수 있습니다.
 ## 권한과 데이터

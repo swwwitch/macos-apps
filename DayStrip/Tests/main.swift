@@ -42,4 +42,7 @@ check(weather.days.count == 2 && weather.days[1].sky == .rain && weather.days[1]
 check(Weather.url(latitude: 0, longitude: 0).query!.contains("forecast_days=7"), "7日分を取る")
 check((try? Weather.parse(Data("{\"error\":true}".utf8))) == nil, "エラーの返事")
 check(Weather.url(latitude: 35.6895, longitude: 139.6917).query!.hasPrefix("latitude=35.69&longitude=139.69&"), "位置は丸めて送る")
+let things = try ThingsTask.parse(Data(#"{"ids":["a","b"],"names":["1","2"],"statuses":["open","completed"],"due":[0,null]}"#.utf8))
+check(things.map(\.id) == ["a"] && things[0].due == Date(timeIntervalSince1970: 0), "Things：未完了だけ")
+check((try? ThingsTask.parse(Data(#"{"ids":["a","b"],"names":["1"],"statuses":["open","open"],"due":[null,null]}"#.utf8))) == nil, "Things：数が合わない返事は使わない")
 print("PASS: \(count) checks")
