@@ -54,6 +54,17 @@
 "week.other" = "%@ ~ %@ 일정";
 "week.other.hours" = "종일 등";
 "week.more" = "외 %d개";
+"milestones.title" = "마일스톤";
+"milestones.days" = "%d일";
+"milestones.left" = "%d일 남음";
+"milestones.none" = "예정된 마일스톤 없음";
+"milestones.add" = "추가";
+"milestones.edit" = "마일스톤 추가 및 편집";
+"milestones.show" = "마일스톤 표시";
+"milestones.date" = "날짜";
+"milestones.name" = "제목";
+"milestones.delete" = "삭제";
+"milestones.hint" = "가까운 순서로 5개까지 패널에 표시합니다. 지난 항목은 표시하지 않습니다.";
 "display.things" = "Things의 '오늘' 할 일 표시";
 "display.thingsHint" = "할 일을 읽기만 하며 완료하거나 변경하지 않습니다.";
 "display.thingsMissing" = "Things가 설치되어 있지 않습니다.";
@@ -80,7 +91,7 @@
 "access.detail" = "일정을 읽기만 하며 추가, 변경, 삭제하거나 전송하지 않습니다.";
 "calendars.title" = "표시할 캘린더";
 "calendars.none" = "캘린더가 없습니다.";
-"sync.note" = "'표시' 설정을 내보내고 동기화합니다.";
+"sync.note" = "'표시' 설정과 마일스톤을 내보내고 동기화합니다.";
 "sync.perMac" = "시작 및 백그라운드, 단축키, 날씨 위치, 표시할 캘린더는 Mac마다 따로 저장됩니다.";
 "aboutDetail" = "화면 위쪽에 날씨, 캘린더, 오늘 일정을 표시합니다. 날씨: Open-Meteo.com(CC BY 4.0)";
 "openMainWindow" = "메인 윈도우 열기";

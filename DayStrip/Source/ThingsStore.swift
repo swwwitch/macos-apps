@@ -9,8 +9,8 @@ import Carbon
     @Published private(set) var tasks: [ThingsTask] = [] { didSet { if tasks.count != oldValue.count { onLayout?() } } }
     static let limit = 10
     var shown: [ThingsTask] { Array(tasks.prefix(Self.limit)) }
-    /// 3列で2〜4段
-    var height: CGFloat { 50 + 23 * CGFloat(max(2, (shown.count + 2) / 3)) }
+    /// 全幅では3列、半分の幅では2列
+    func rows(columns: Int) -> Int { (shown.count + columns - 1) / columns }
     @Published private(set) var isInstalled = false
     @Published var enabled = UserDefaults.standard.object(forKey: "showsThings") as? Bool ?? true {
         didSet { UserDefaults.standard.set(enabled, forKey: "showsThings"); refresh(); onLayout?() }

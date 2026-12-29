@@ -22,6 +22,8 @@ Thingsが入っているMacでは、「今日」のタスクをパネルの下�
 - タスクをクリックすると、Thingsで開きます。DayStripからは完了・変更できません。
 - Thingsが起動しているときだけ読み込み、パネルが開いている間は1分ごとに更新します。
 - 表示しないときは、設定の「表示」でオフにします。
+## マイルストーン
+大切な日までの日数を、パネルの右下に近い順で5件まで表示します。［＋］を押すと設定が開き、日付とタイトルを追加・変更・削除できます。日付を過ぎたものは表示しません。
 ## 設定とホットキー
 設定は、パネルの歯車のボタンか、上端の表示の右クリックから開きます。「起動・常駐」で、ログイン時の起動、メニューバーのアイコン、パネルを開閉するホットキーを選べます。
 ## 権限とデータ
@@ -57,6 +59,8 @@ If Things is installed, its Today list appears at the bottom of the panel. The f
 - Click a to-do to open it in Things. DayStrip cannot complete or change it.
 - To-dos are read only while Things is running, and every minute while the panel is open.
 - To hide them, turn them off in Settings > Display.
+## Milestones
+Counts the days to important dates at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
 ## Settings and shortcuts
 Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
 ## Privacy
@@ -92,6 +96,8 @@ Open Settings with the gear in the panel, or by right-clicking the display. The 
 - 点按待办事项可在 Things 中打开。DayStrip 不能完成或更改。
 - 仅在 Things 运行时读取，面板打开期间每分钟更新一次。
 - 如不需要，可在设置的“显示”中关闭。
+## 里程碑
+在面板右下方按由近及远的顺序显示距重要日期的天数，最多 5 项。点按“+”可在设置中添加、更改或删除日期和标题。已过日期的不显示。
 ## 设置与快捷键
 点按面板中的齿轮按钮，或右键点按顶部显示区域可打开设置。在启动标签页中，可以选择登录时启动、菜单栏图标以及打开和关闭面板的快捷键。
 ## 权限与数据
@@ -127,6 +133,8 @@ Things가 설치된 Mac에서는 패널 아래쪽에 '오늘' 할 일을 표시�
 - 할 일을 클릭하면 Things에서 엽니다. DayStrip에서는 완료하거나 변경할 수 없습니다.
 - Things가 실행 중일 때만 읽으며, 패널이 열려 있는 동안 1분마다 업데이트합니다.
 - 표시하지 않으려면 설정의 '표시'에서 끄세요.
+## 마일스톤
+중요한 날까지 남은 일수를 패널 오른쪽 아래에 가까운 순서로 5개까지 표시합니다. +를 누르면 설정에서 날짜와 제목을 추가, 변경, 삭제할 수 있습니다. 지난 항목은 표시하지 않습니다.
 ## 설정과 단축키
 패널의 톱니바퀴 버튼이나 위쪽 표시의 오른쪽 클릭으로 설정을 엽니다. 시작 탭에서 로그인 시 실행, 메뉴 막대 아이콘, 패널을 여닫는 단축키를 선택할 수 있습니다.
 ## 권한과 데이터

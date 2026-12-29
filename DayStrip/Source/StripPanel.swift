@@ -11,9 +11,10 @@ import SwiftUI
     @Published var showsWeek = false
     @Published var weekHeight: CGFloat = 505
     @Published var showsTasks = false
+    @Published var showsMilestones = false
     @Published var tasksHeight: CGFloat = 96
     static let cards = CGSize(width: 988, height: 196)
-    var openSize: CGSize { CGSize(width: Self.cards.width + 24, height: barHeight + Self.cards.height + 12 + (showsWeek ? weekHeight + 8 : 0) + (showsTasks ? tasksHeight + 8 : 0)) }
+    var openSize: CGSize { CGSize(width: Self.cards.width + 24, height: barHeight + Self.cards.height + 12 + (showsWeek ? weekHeight + 8 : 0) + (showsTasks || showsMilestones ? tasksHeight + 8 : 0)) }
 }
 
 private final class StripHost: NSHostingView<AnyView> {
@@ -77,7 +78,7 @@ private final class StripWindow: NSPanel {
         state.barHeight = max(24, notch, screen.frame.maxY - screen.visibleFrame.maxY - 1)
         state.notchWidth = notch > 0 ? max(0, screen.frame.width - (screen.auxiliaryTopLeftArea?.width ?? 0) - (screen.auxiliaryTopRightArea?.width ?? 0)) : 0
         // 小さい画面では、タスクの段まで入るように週の表を縮める
-        state.weekHeight = min(505, max(300, screen.frame.height - state.barHeight - StripState.cards.height - 12 - 8 - 150 - 24))
+        state.weekHeight = min(505, max(300, screen.frame.height - state.barHeight - StripState.cards.height - 12 - 8 - 173 - 24))
         place()
     }
     func setCompactWidth(_ width: CGFloat) {
@@ -90,9 +91,10 @@ private final class StripWindow: NSPanel {
         state.showsWeek = shown
         if state.isOpen { place() }
     }
-    func setTasks(shown: Bool, height: CGFloat) {
-        guard shown != state.showsTasks || height != state.tasksHeight else { return }
-        state.showsTasks = shown; state.tasksHeight = height
+    func setBottom(tasks: Bool, milestones: Bool, rows: Int) {
+        let height = 50 + 23 * CGFloat(min(5, max(2, rows)))
+        guard tasks != state.showsTasks || milestones != state.showsMilestones || height != state.tasksHeight else { return }
+        state.showsTasks = tasks; state.showsMilestones = milestones; state.tasksHeight = height
         if state.isOpen { place() }
     }
     private func place() {

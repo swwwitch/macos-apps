@@ -11,6 +11,7 @@ struct SettingsView: View {
     let weather: WeatherStore
     let calendar: CalendarStore
     let things: ThingsStore
+    let milestones: MilestoneStore
     @ObservedObject var launcher: AppLauncherHotkey
 
     var body: some View {
@@ -26,10 +27,11 @@ struct SettingsView: View {
             (SettingsUI.displayTitle, AnyView(DisplaySettings(calendar: calendar, things: things))),
             (L("tab.weather"), AnyView(WeatherSettings(store: weather))),
             (L("tab.calendar"), AnyView(CalendarSettings(store: calendar))),
+            (L("milestones.title"), AnyView(MilestoneSettings(store: milestones))),
             (SettingsSync.shared.tabTitle, AnyView(SettingsSharingView())),
             (AboutSection.title, AnyView(AboutView())),
         ])
-        .frame(minWidth: 620, maxWidth: .infinity, minHeight: 460, maxHeight: .infinity)
+        .frame(minWidth: 700, maxWidth: .infinity, minHeight: 460, maxHeight: .infinity)
     }
 }
 

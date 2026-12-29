@@ -54,6 +54,17 @@
 "week.other" = "%@ – %@的日程";
 "week.other.hours" = "全天等";
 "week.more" = "还有 %d 项";
+"milestones.title" = "里程碑";
+"milestones.days" = "%d天";
+"milestones.left" = "还有 %d 天";
+"milestones.none" = "没有即将到来的里程碑";
+"milestones.add" = "添加";
+"milestones.edit" = "添加或编辑里程碑";
+"milestones.show" = "显示里程碑";
+"milestones.date" = "日期";
+"milestones.name" = "标题";
+"milestones.delete" = "删除";
+"milestones.hint" = "面板中按日期由近及远最多显示 5 项。已过日期的不显示。";
 "display.things" = "显示 Things 的“今天”列表";
 "display.thingsHint" = "仅读取待办事项，不会完成或更改。";
 "display.thingsMissing" = "未安装 Things。";
@@ -80,7 +91,7 @@
 "access.detail" = "仅读取日程，不会添加、更改、删除或发送。";
 "calendars.title" = "要显示的日历";
 "calendars.none" = "没有日历。";
-"sync.note" = "导出并同步“显示”设置。";
+"sync.note" = "导出并同步“显示”设置和里程碑。";
 "sync.perMac" = "启动与后台、快捷键、天气地点和要显示的日历按每台 Mac 保存。";
 "aboutDetail" = "在屏幕顶部显示天气、日历和今日日程。天气：Open-Meteo.com（CC BY 4.0）";
 "openMainWindow" = "打开主窗口";

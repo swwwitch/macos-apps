@@ -9,6 +9,7 @@ func dayTint(_ weekday: Int, _ holiday: Bool) -> Color { holiday || weekday == 1
 
 struct Actions {
     let settings: () -> Void
+    let milestones: () -> Void
     let help: () -> Void
     let quit: () -> Void
 }
@@ -18,6 +19,7 @@ struct StripView: View {
     @ObservedObject var weather: WeatherStore
     @ObservedObject var calendar: CalendarStore
     let things: ThingsStore
+    let milestones: MilestoneStore
     let actions: Actions
     let toggle: () -> Void
     let measured: (CGFloat) -> Void
@@ -61,7 +63,12 @@ struct StripView: View {
             }
             .frame(width: StripState.cards.width, height: StripState.cards.height)
             if state.showsWeek { WeekCard(store: calendar).frame(width: StripState.cards.width, height: state.weekHeight).padding(.top, 8) }
-            if state.showsTasks { TasksCard(store: things).frame(width: StripState.cards.width, height: state.tasksHeight).padding(.top, 8) }
+            if state.showsTasks || state.showsMilestones {
+                HStack(spacing: 8) {
+                    if state.showsTasks { TasksCard(store: things, columns: state.showsMilestones ? 2 : 3) }
+                    if state.showsMilestones { MilestonesCard(store: milestones, calendar: calendar, edit: actions.milestones) }
+                }.frame(width: StripState.cards.width, height: state.tasksHeight).padding(.top, 8)
+            }
             Spacer(minLength: 0)
         }
     }
@@ -117,7 +124,7 @@ private struct CompactView: View {
     }
 }
 
-private struct Card<Content: View>: View {
+struct Card<Content: View>: View {
     var fill = AnyShapeStyle(Color.white.opacity(0.1))
     @ViewBuilder let content: () -> Content
     var body: some View {
@@ -344,6 +351,7 @@ private struct EventRow: View {
 
 private struct TasksCard: View {
     @ObservedObject var store: ThingsStore
+    let columns: Int
     var body: some View {
         Card {
             HStack(spacing: 6) {
@@ -357,7 +365,7 @@ private struct TasksCard: View {
             case .ready:
                 if store.tasks.isEmpty { message(L("tasks.none")) }
                 else {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), alignment: .leading, spacing: 2) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: columns), alignment: .leading, spacing: 2) {
                         ForEach(store.shown) { task in TaskRow(task: task) { store.open(task) } }
                     }.padding(.top, 6)
                 }

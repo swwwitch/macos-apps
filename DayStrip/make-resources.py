@@ -61,6 +61,17 @@ week.this|今週の予定|This Week|本周日程|이번 주 일정
 week.other|%@〜%@の予定|%@ – %@|%@ – %@的日程|%@ ~ %@ 일정
 week.other.hours|終日など|All day +|全天等|종일 등
 week.more|ほか%d件|%d more|还有 %d 项|외 %d개
+milestones.title|マイルストーン|Milestones|里程碑|마일스톤
+milestones.days|%d日|%dd|%d天|%d일
+milestones.left|あと%d日|%d days left|还有 %d 天|%d일 남음
+milestones.none|これからのマイルストーンはありません|No upcoming milestones|没有即将到来的里程碑|예정된 마일스톤 없음
+milestones.add|追加|Add|添加|추가
+milestones.edit|マイルストーンを追加・編集|Add or edit milestones|添加或编辑里程碑|마일스톤 추가 및 편집
+milestones.show|マイルストーンを表示|Show milestones|显示里程碑|마일스톤 표시
+milestones.date|日付|Date|日期|날짜
+milestones.name|タイトル|Title|标题|제목
+milestones.delete|削除|Delete|删除|삭제
+milestones.hint|近い順に5件までパネルに表示します。日付を過ぎたものは表示しません。|The next 5 appear in the panel, nearest first. Past ones are hidden.|面板中按日期由近及远最多显示 5 项。已过日期的不显示。|가까운 순서로 5개까지 패널에 표시합니다. 지난 항목은 표시하지 않습니다.
 display.things|Thingsの「今日」のタスクを表示|Show the Today list from Things|显示 Things 的“今天”列表|Things의 '오늘' 할 일 표시
 display.thingsHint|タスクを読むだけで、完了や変更はしません。|To-dos are only read, never completed or changed.|仅读取待办事项，不会完成或更改。|할 일을 읽기만 하며 완료하거나 변경하지 않습니다.
 display.thingsMissing|Thingsがインストールされていません。|Things is not installed.|未安装 Things。|Things가 설치되어 있지 않습니다.
@@ -87,7 +98,7 @@ access.open|カレンダーのアクセス設定を開く|Open Calendar Access S
 access.detail|予定を読むだけで、追加・変更・削除はしません。予定の内容をどこにも送信しません。|DayStrip only reads events. It never adds, changes, deletes or sends them.|仅读取日程，不会添加、更改、删除或发送。|일정을 읽기만 하며 추가, 변경, 삭제하거나 전송하지 않습니다.
 calendars.title|表示するカレンダー|Calendars to Show|要显示的日历|표시할 캘린더
 calendars.none|カレンダーがありません。|No calendars.|没有日历。|캘린더가 없습니다.
-sync.note|「表示」の設定を書き出し・同期します。|Exports and syncs the Display settings.|导出并同步“显示”设置。|'표시' 설정을 내보내고 동기화합니다.
+sync.note|「表示」の設定とマイルストーンを書き出し・同期します。|Exports and syncs the Display settings and milestones.|导出并同步“显示”设置和里程碑。|'표시' 설정과 마일스톤을 내보내고 동기화합니다.
 sync.perMac|起動・常駐、ホットキー、天気の場所、表示するカレンダーはMacごとです。|Startup, shortcuts, the weather location and the calendars to show stay on each Mac.|启动与后台、快捷键、天气地点和要显示的日历按每台 Mac 保存。|시작 및 백그라운드, 단축키, 날씨 위치, 표시할 캘린더는 Mac마다 따로 저장됩니다.
 aboutDetail|天気・カレンダー・今日の予定を画面の上端に表示します。天気：Open-Meteo.com（CC BY 4.0）|Shows the weather, a calendar and today’s events at the top of the screen. Weather data by Open-Meteo.com (CC BY 4.0)|在屏幕顶部显示天气、日历和今日日程。天气：Open-Meteo.com（CC BY 4.0）|화면 위쪽에 날씨, 캘린더, 오늘 일정을 표시합니다. 날씨: Open-Meteo.com(CC BY 4.0)
 openMainWindow|メインウインドウを開く|Open Main Window|打开主窗口|메인 윈도우 열기

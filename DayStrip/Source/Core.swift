@@ -81,6 +81,45 @@ enum WeekLayout {
     }
 }
 
+// MARK: - マイルストーン
+
+/// 日付は「2027-01-05」の形で持つ。時差のある場所へ移っても日がずれない
+struct Milestone: Identifiable, Equatable {
+    let id: String
+    var day: String
+    var title: String
+
+    init(id: String, day: String, title: String) { self.id = id; self.day = day; self.title = title }
+    init?(_ values: [String: String]) {
+        guard let id = values["id"], let day = values["day"], let title = values["title"] else { return nil }
+        self.init(id: id, day: day, title: title)
+    }
+    var dictionary: [String: String] { ["id": id, "day": day, "title": title] }
+
+    static func text(_ date: Date, _ zone: TimeZone = .current) -> String {
+        var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year!, parts.month!, parts.day!)
+    }
+    private static func date(_ day: String, _ zone: TimeZone) -> Date? {
+        let parts = day.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
+        return calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
+    }
+    var date: Date? { Self.date(day, .current) }
+    /// あと何日。今日は0、過ぎたら負
+    func days(from now: Date, _ zone: TimeZone = .current) -> Int? {
+        let utc = TimeZone(identifier: "UTC")!
+        guard let to = Self.date(day, utc), let from = Self.date(Self.text(now, zone), utc) else { return nil }
+        return Int((to.timeIntervalSince(from) / 86400).rounded())
+    }
+    /// 近い順。過ぎたものは除く
+    static func upcoming(_ items: [Milestone], _ now: Date, _ zone: TimeZone = .current) -> [Milestone] {
+        items.filter { ($0.days(from: now, zone) ?? -1) >= 0 }.sorted { ($0.day, $0.title) < ($1.day, $1.title) }
+    }
+}
+
 // MARK: - Things
 
 struct ThingsTask: Identifiable, Equatable {

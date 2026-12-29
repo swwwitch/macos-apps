@@ -41,6 +41,13 @@ check(shownBlocks.map(\.id) == ["edge", "party"] && shownBlocks[0].start == 8 &&
 check(WeekLayout.chips(on: day, from: mixed, calendar).map(\.id) == ["holiday", "dawn", "call"], "時間帯の外の予定も消さない")
 check(WeekLayout.blocks(on: next, from: mixed, calendar).isEmpty && WeekLayout.chips(on: next, from: mixed, calendar).isEmpty, "翌日の早朝への続きは出さない")
 
+// マイルストーン
+let tokyo = calendar.timeZone
+func stone(_ day: String) -> Milestone { Milestone(id: day, day: day, title: day) }
+check(stone("2027-01-05").days(from: at(2026, 12, 30, 23, 59), tokyo) == 6 && stone("2026-12-30").days(from: at(2026, 12, 30), tokyo) == 0, "あと何日")
+check(Milestone.upcoming([stone("2027-01-05"), stone("2026-12-29"), stone("2026-12-30"), stone("x")], at(2026, 12, 30, 12), tokyo).map(\.id) == ["2026-12-30", "2027-01-05"], "近い順・過ぎたものは除く")
+check(Milestone(stone("2027-01-05").dictionary) == stone("2027-01-05") && Milestone(["id": "a"]) == nil, "保存と読み込み")
+
 // 天気
 let json = """
 {"current":{"time":"2026-12-30T06:00","temperature_2m":-0.4,"weather_code":65,"is_day":0},

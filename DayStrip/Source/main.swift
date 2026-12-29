@@ -38,6 +38,7 @@ enum SingleInstance {
     private let weather = WeatherStore()
     private let calendar = CalendarStore()
     private let things = ThingsStore()
+    private let milestones = MilestoneStore()
     let launcher = AppLauncherHotkey()
     private var strip: StripController!
     var settings: NSWindow?
@@ -59,20 +60,23 @@ enum SingleInstance {
         UserDefaults.standard.register(defaults: ["hoverOpens": true, "compactTitle": false, MenuBarPresence.choiceKey: true])
         buildMenus()
         strip = StripController { [unowned self] controller in
-            AnyView(StripView(state: controller.state, weather: weather, calendar: calendar, things: things,
-                              actions: Actions(settings: { [weak self] in self?.showSettings() }, help: { [weak self] in self?.showHelp() }, quit: { NSApp.terminate(nil) }),
+            AnyView(StripView(state: controller.state, weather: weather, calendar: calendar, things: things, milestones: milestones,
+                              actions: Actions(settings: { [weak self] in self?.showSettings() }, milestones: { [weak self] in self?.showMilestoneSettings() }, help: { [weak self] in self?.showHelp() }, quit: { NSApp.terminate(nil) }),
                               toggle: { [weak controller] in controller?.toggle() }, measured: { [weak controller] width in DispatchQueue.main.async { controller?.setCompactWidth(width) } }))
         }
-        strip.onOpen = { [weak self] in self?.weather.refreshIfStale(); self?.calendar.checkAccess(); self?.things.opened() }
+        strip.onOpen = { [weak self] in self?.weather.refreshIfStale(); self?.calendar.checkAccess(); self?.things.opened(); self?.layoutBottom() }
         strip.onClose = { [weak self] in self?.calendar.showToday(); self?.things.closed() }   // 次に開いたときは今日から
         launcher.keys.action = { [weak self] _ in self?.strip.toggle() }
         launcher.register()
         MenuBarPresence.shared.install(name: "DayStrip", symbol: "calendar.day.timeline.left", show: { [weak self] in self?.show() }, settings: { [weak self] in self?.showSettings() }, help: { [weak self] in self?.showHelp() })
         WindowActivationPolicy.install()
-        SettingsSync.shared.start(.init(keys: ["hoverOpens", "compactTitle"], prefixes: [], note: L("sync.note"), perMac: L("sync.perMac")))
+        SettingsSync.shared.onImport = { [weak self] in self?.milestones.reload() }
+        SettingsSync.shared.start(.init(keys: ["hoverOpens", "compactTitle", "showsMilestones", MilestoneStore.key], prefixes: [], note: L("sync.note"), perMac: L("sync.perMac")))
         let login = LaunchPolicy.isLoginLaunch(NSAppleEventManager.shared().currentAppleEvent)
         calendar.onLayout = { [weak self] in guard let self else { return }; self.strip.setWeek(shown: self.calendar.isWeekShown) }
-        things.onLayout = { [weak self] in guard let self else { return }; self.strip.setTasks(shown: self.things.isShown, height: self.things.height) }
+        things.onLayout = { [weak self] in self?.layoutBottom() }
+        milestones.onLayout = { [weak self] in self?.layoutBottom() }
+        layoutBottom()
         things.start()
         strip.start()
         calendar.start(); weather.start()
@@ -89,12 +93,27 @@ enum SingleInstance {
         AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation()
         if !strip.state.pinned { strip.close() }
         if settings == nil {
-            settings = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 500), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-            let hosting = NSHostingView(rootView: SettingsView(weather: weather, calendar: calendar, things: things, launcher: launcher)); hosting.sizingOptions = [.minSize]
-            settings!.title = L("settingsWindow"); settings!.contentView = hosting; settings!.contentMinSize = NSSize(width: 620, height: 460); settings!.isReleasedWhenClosed = false; settings!.center()
+            settings = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 720, height: 520), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
+            let hosting = NSHostingView(rootView: SettingsView(weather: weather, calendar: calendar, things: things, milestones: milestones, launcher: launcher)); hosting.sizingOptions = [.minSize]
+            settings!.title = L("settingsWindow"); settings!.contentView = hosting; settings!.contentMinSize = NSSize(width: 700, height: 460); settings!.isReleasedWhenClosed = false; settings!.center()
         }
         if settings!.isMiniaturized { settings!.deminiaturize(nil) }
         settings!.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
+    }
+    /// 下の段：左に Things のタスク、右にマイルストーン
+    private func layoutBottom() {
+        let both = things.isShown && milestones.enabled
+        strip.setBottom(tasks: things.isShown, milestones: milestones.enabled,
+                        rows: max(things.isShown ? things.rows(columns: both ? 2 : 3) : 0, milestones.enabled ? milestones.upcoming(Date()).count : 0))
+    }
+    private func showMilestoneSettings() {
+        showSettings()
+        func find(_ view: NSView) -> NSTabView? { (view as? NSTabView) ?? view.subviews.lazy.compactMap(find).first }
+        // 初めて開いたときは、タブがまだ組み立てられていない
+        DispatchQueue.main.async { [weak self] in
+            guard let content = self?.settings?.contentView, let tabs = find(content), let index = tabs.tabViewItems.firstIndex(where: { $0.label == L("milestones.title") }) else { return }
+            tabs.selectTabViewItem(at: index)
+        }
     }
     @objc func showHelp() {
         AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation()

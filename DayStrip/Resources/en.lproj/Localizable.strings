@@ -54,6 +54,17 @@
 "week.other" = "%@ – %@";
 "week.other.hours" = "All day +";
 "week.more" = "%d more";
+"milestones.title" = "Milestones";
+"milestones.days" = "%dd";
+"milestones.left" = "%d days left";
+"milestones.none" = "No upcoming milestones";
+"milestones.add" = "Add";
+"milestones.edit" = "Add or edit milestones";
+"milestones.show" = "Show milestones";
+"milestones.date" = "Date";
+"milestones.name" = "Title";
+"milestones.delete" = "Delete";
+"milestones.hint" = "The next 5 appear in the panel, nearest first. Past ones are hidden.";
 "display.things" = "Show the Today list from Things";
 "display.thingsHint" = "To-dos are only read, never completed or changed.";
 "display.thingsMissing" = "Things is not installed.";
@@ -80,7 +91,7 @@
 "access.detail" = "DayStrip only reads events. It never adds, changes, deletes or sends them.";
 "calendars.title" = "Calendars to Show";
 "calendars.none" = "No calendars.";
-"sync.note" = "Exports and syncs the Display settings.";
+"sync.note" = "Exports and syncs the Display settings and milestones.";
 "sync.perMac" = "Startup, shortcuts, the weather location and the calendars to show stay on each Mac.";
 "aboutDetail" = "Shows the weather, a calendar and today’s events at the top of the screen. Weather data by Open-Meteo.com (CC BY 4.0)";
 "openMainWindow" = "Open Main Window";

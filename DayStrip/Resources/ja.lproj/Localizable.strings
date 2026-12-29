@@ -54,6 +54,17 @@
 "week.other" = "%@〜%@の予定";
 "week.other.hours" = "終日など";
 "week.more" = "ほか%d件";
+"milestones.title" = "マイルストーン";
+"milestones.days" = "%d日";
+"milestones.left" = "あと%d日";
+"milestones.none" = "これからのマイルストーンはありません";
+"milestones.add" = "追加";
+"milestones.edit" = "マイルストーンを追加・編集";
+"milestones.show" = "マイルストーンを表示";
+"milestones.date" = "日付";
+"milestones.name" = "タイトル";
+"milestones.delete" = "削除";
+"milestones.hint" = "近い順に5件までパネルに表示します。日付を過ぎたものは表示しません。";
 "display.things" = "Thingsの「今日」のタスクを表示";
 "display.thingsHint" = "タスクを読むだけで、完了や変更はしません。";
 "display.thingsMissing" = "Thingsがインストールされていません。";
@@ -80,7 +91,7 @@
 "access.detail" = "予定を読むだけで、追加・変更・削除はしません。予定の内容をどこにも送信しません。";
 "calendars.title" = "表示するカレンダー";
 "calendars.none" = "カレンダーがありません。";
-"sync.note" = "「表示」の設定を書き出し・同期します。";
+"sync.note" = "「表示」の設定とマイルストーンを書き出し・同期します。";
 "sync.perMac" = "起動・常駐、ホットキー、天気の場所、表示するカレンダーはMacごとです。";
 "aboutDetail" = "天気・カレンダー・今日の予定を画面の上端に表示します。天気：Open-Meteo.com（CC BY 4.0）";
 "openMainWindow" = "メインウインドウを開く";
