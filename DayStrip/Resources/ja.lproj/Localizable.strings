@@ -50,7 +50,7 @@
 "tasks.failed" = "Thingsのタスクを読み込めませんでした。";
 "tasks.due" = "期限 %@";
 "display.capture" = "録画・スクリーンショットに上端の表示を含めない";
-"display.captureHint" = "画面には表示されたままです。開いたパネルは写ります。";
+"display.captureHint" = "録画・画面共有の間は、画面からも消えます。開いたパネルは写ります。";
 "display.week" = "今週の予定を表示";
 "week.this" = "今週の予定";
 "week.other" = "%@〜%@の予定";

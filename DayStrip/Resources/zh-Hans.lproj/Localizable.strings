@@ -50,7 +50,7 @@
 "tasks.failed" = "无法读取 Things 中的待办事项。";
 "tasks.due" = "截止日期 %@";
 "display.capture" = "录屏和截屏时不包含顶部显示";
-"display.captureHint" = "屏幕上仍会显示。打开的面板会被拍到。";
+"display.captureHint" = "录屏或共享屏幕期间，屏幕上也不显示。打开的面板会被拍到。";
 "display.week" = "显示本周日程";
 "week.this" = "本周日程";
 "week.other" = "%@ – %@的日程";

@@ -60,6 +60,7 @@ private final class StripWindow: NSPanel {
     private var shrink: DispatchWorkItem?
     private var outside: Any?
     private var hiddenFromCapture = false
+    private var started = false
     var onMoveWeek: ((Int) -> Void)?
     var onOpen: (() -> Void)?
     var onClose: (() -> Void)?
@@ -87,21 +88,27 @@ private final class StripWindow: NSPanel {
     func start() {
         state.isOpen = state.pinned
         layout()
+        started = true
         updateCapture()
+        CaptureWatch.start { [weak self] in self?.updateCapture() }
         NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.updateCapture() } }
-        panel.orderFrontRegardless()
         if state.isOpen { onOpen?() }
     }
 
-    /// 閉じているときの上端の表示を、録画・スクリーンショットに写さない（画面には出たまま）。開いたパネルは写す。
-    /// 一度 .none から .readOnly にしたウインドウは .none に戻せない（macOS 26、実測）ので、切り替えのたびに新しいウインドウへ中身を移す
+    /// 閉じているときの上端の表示を、録画・スクリーンショットに写さない。開いたパネルは写す。
+    /// スクリーンショットは sharingType で除き（画面には出たまま）、録画中は表示そのものを消す（CaptureWatch を参照）
     private func updateCapture() {
+        guard started else { return }
         let hidden = !state.isOpen && shrink == nil && UserDefaults.standard.bool(forKey: "hidesFromCapture")
-        guard hidden != hiddenFromCapture else { return }
-        hiddenFromCapture = hidden
+        if hidden != hiddenFromCapture { hiddenFromCapture = hidden; replacePanel() }
+        let visible = !(hidden && CaptureWatch.isRecording)
+        if visible != panel.isVisible { visible ? panel.orderFrontRegardless() : panel.orderOut(nil) }
+    }
+    /// 一度 .none から .readOnly にしたウインドウは .none に戻せない（macOS 26、実測）ので、切り替えのたびに新しいウインドウへ中身を移す
+    private func replacePanel() {
         let old = panel, next = StripWindow(contentRect: old.frame, styleMask: old.styleMask, backing: .buffered, defer: false)
         configure(next)
-        next.sharingType = hidden ? .none : .readOnly
+        next.sharingType = hiddenFromCapture ? .none : .readOnly
         let host = old.contentView, wasVisible = old.isVisible, wasKey = old.isKeyWindow
         old.contentView = nil
         next.contentView = host

@@ -9,7 +9,7 @@
 
 - 今週の予定を、横に7日・縦に時刻の表で表示。日付を選ぶとその週に切り替わる。
 - Things の「今日」のタスクを下の段に表示（JXA、読み取りだけ。オートメーションの許可が必要）。Things が起動していないときは読まない。
-- 閉じているときの上端の表示は、録画・スクリーンショットに写さない（NSWindow.sharingType、設定 hidesFromCapture、既定はオン）。
+- 閉じているときの上端の表示は、録画・スクリーンショットに写さない（スクリーンショットは NSWindow.sharingType、録画中は CaptureWatch で検知して表示を消す。設定 hidesFromCapture、既定はオン）。CaptureWatch は非公開の SkyLight を使うので、App Store 版を作るときは外す。
 - セミナー出演予定（カウントダウン。あと何日・日付・タイトル）を右下に5件まで。設定で編集し、UserDefaults の milestones に保存。
 
 ## 外部との通信

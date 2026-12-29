@@ -26,7 +26,7 @@ Thingsが入っているMacでは、「今日」のタスクをパネルの下�
 セミナーに出演する日までの日数を、パネルの右下に近い順で5件まで表示します。［＋］を押すと設定が開き、日付とタイトルを追加・変更・削除できます。日付を過ぎたものは表示しません。
 ## 設定とホットキー
 設定は、パネルの歯車のボタンか、上端の表示の右クリックから開きます。「起動・常駐」で、ログイン時の起動、メニューバーのアイコン、パネルを開閉するホットキーを選べます。
-上端の表示は、録画・スクリーンショットに写りません（画面には表示されたままです）。開いたパネルは写ります。写すときは、設定の「表示」でオフにします。
+上端の表示は、録画・スクリーンショットに写りません。録画・画面共有の間は画面からも消えるので、パネルはホットキーで開いてください。開いたパネルは写ります。写すときは、設定の「表示」でオフにします。
 ## 権限とデータ
 - カレンダー：予定の表示に使います。読むだけで、変更も送信もしません。
 - 位置情報：「現在地を使う」をオンにしたときだけ使います。
@@ -64,7 +64,7 @@ If Things is installed, its Today list appears at the bottom of the panel. The f
 Counts the days to your talks at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
 ## Settings and shortcuts
 Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
-The menu bar display is left out of recordings and screenshots, though it stays visible on your screen. The open panel is captured. To include the display, change this in Settings > Display.
+The menu bar display is left out of recordings and screenshots. While you record or share the screen it also disappears from your screen, so open the panel with its shortcut. The open panel is captured. To include the display, change this in Settings > Display.
 ## Privacy
 - Calendars: used to show events. They are only read, never changed or sent.
 - Location: used only when you turn on “Use my current location”.
@@ -102,7 +102,7 @@ The menu bar display is left out of recordings and screenshots, though it stays 
 在面板右下方按由近及远的顺序显示距讲座出演日的天数，最多 5 项。点按“+”可在设置中添加、更改或删除日期和标题。已过日期的不显示。
 ## 设置与快捷键
 点按面板中的齿轮按钮，或右键点按顶部显示区域可打开设置。在启动标签页中，可以选择登录时启动、菜单栏图标以及打开和关闭面板的快捷键。
-顶部显示不会出现在录屏和截屏中（屏幕上仍会显示）。打开的面板会被拍到。如需包含，可在设置的“显示”中关闭此选项。
+顶部显示不会出现在录屏和截屏中。录屏或共享屏幕期间，屏幕上也不显示，请使用快捷键打开面板。打开的面板会被拍到。如需包含，可在设置的“显示”中关闭此选项。
 ## 权限与数据
 - 日历：用于显示日程。仅读取，不会更改或发送。
 - 位置：仅在开启“使用当前位置”时使用。
@@ -140,7 +140,7 @@ Things가 설치된 Mac에서는 패널 아래쪽에 '오늘' 할 일을 표시�
 세미나에 출연하는 날까지 남은 일수를 패널 오른쪽 아래에 가까운 순서로 5개까지 표시합니다. +를 누르면 설정에서 날짜와 제목을 추가, 변경, 삭제할 수 있습니다. 지난 항목은 표시하지 않습니다.
 ## 설정과 단축키
 패널의 톱니바퀴 버튼이나 위쪽 표시의 오른쪽 클릭으로 설정을 엽니다. 시작 탭에서 로그인 시 실행, 메뉴 막대 아이콘, 패널을 여닫는 단축키를 선택할 수 있습니다.
-위쪽 표시는 화면 기록과 스크린샷에 찍히지 않습니다(화면에는 계속 표시됩니다). 열린 패널은 찍힙니다. 포함하려면 설정의 '표시'에서 끄세요.
+위쪽 표시는 화면 기록과 스크린샷에 찍히지 않습니다. 화면을 기록하거나 공유하는 동안에는 화면에서도 사라지므로 단축키로 패널을 여세요. 열린 패널은 찍힙니다. 포함하려면 설정의 '표시'에서 끄세요.
 ## 권한과 데이터
 - 캘린더: 일정을 표시하는 데 사용합니다. 읽기만 하며 변경하거나 전송하지 않습니다.
 - 위치: '현재 위치 사용'을 켰을 때만 사용합니다.

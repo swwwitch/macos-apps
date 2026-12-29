@@ -57,7 +57,7 @@ tasks.denied|Thingsの読み取りが許可されていません。システム�
 tasks.failed|Thingsのタスクを読み込めませんでした。|Could not load to-dos from Things.|无法读取 Things 中的待办事项。|Things의 할 일을 불러올 수 없습니다.
 tasks.due|期限 %@|Deadline: %@|截止日期 %@|마감일 %@
 display.capture|録画・スクリーンショットに上端の表示を含めない|Leave the menu bar display out of recordings and screenshots|录屏和截屏时不包含顶部显示|화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음
-display.captureHint|画面には表示されたままです。開いたパネルは写ります。|It stays visible on your screen. The open panel is still captured.|屏幕上仍会显示。打开的面板会被拍到。|화면에는 계속 표시됩니다. 열린 패널은 찍힙니다.
+display.captureHint|録画・画面共有の間は、画面からも消えます。開いたパネルは写ります。|It also disappears from your screen while recording or sharing. The open panel is still captured.|录屏或共享屏幕期间，屏幕上也不显示。打开的面板会被拍到。|화면을 기록하거나 공유하는 동안에는 화면에서도 사라집니다. 열린 패널은 찍힙니다.
 display.week|今週の予定を表示|Show this week’s events|显示本周日程|이번 주 일정 표시
 week.this|今週の予定|This Week|本周日程|이번 주 일정
 week.other|%@〜%@の予定|%@ – %@|%@ – %@的日程|%@ ~ %@ 일정

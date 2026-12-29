@@ -23,7 +23,7 @@ If Things is installed, its Today list appears at the bottom of the panel. The f
 Counts the days to your talks at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
 ## Settings and shortcuts
 Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
-The menu bar display is left out of recordings and screenshots, though it stays visible on your screen. The open panel is captured. To include the display, change this in Settings > Display.
+The menu bar display is left out of recordings and screenshots. While you record or share the screen it also disappears from your screen, so open the panel with its shortcut. The open panel is captured. To include the display, change this in Settings > Display.
 ## Privacy
 - Calendars: used to show events. They are only read, never changed or sent.
 - Location: used only when you turn on “Use my current location”.

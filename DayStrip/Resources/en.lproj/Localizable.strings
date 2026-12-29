@@ -50,7 +50,7 @@
 "tasks.failed" = "Could not load to-dos from Things.";
 "tasks.due" = "Deadline: %@";
 "display.capture" = "Leave the menu bar display out of recordings and screenshots";
-"display.captureHint" = "It stays visible on your screen. The open panel is still captured.";
+"display.captureHint" = "It also disappears from your screen while recording or sharing. The open panel is still captured.";
 "display.week" = "Show this week’s events";
 "week.this" = "This Week";
 "week.other" = "%@ – %@";
