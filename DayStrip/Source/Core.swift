@@ -125,6 +125,11 @@ enum Travel {
         // 結果のほうが短いのは、住所の終わり（番地まで）か、建物名のあとに階などを書いたとき
         return names.firstIndex { $0.contains(query) || ($0.count > 3 && (query.hasPrefix($0) || (query.hasSuffix($0) && $0.contains(where: \.isNumber)))) }
     }
+    /// 所要時間。秒を切り捨てて表示する時刻どうしの差に合わせる
+    static func minutes(from departure: Date, to arrival: Date) -> Int {
+        func minute(_ date: Date) -> Int { Int((date.timeIntervalSince1970 / 60).rounded(.down)) }
+        return minute(arrival) - minute(departure)
+    }
     /// 計算の結果が、頼んだ到着時刻に合っているか。遠い日付では、関係のない時刻が返ることがある
     static func isPlausible(departure: Date, arrival: Date, target: Date) -> Bool {
         departure < arrival && arrival <= target.addingTimeInterval(60) && arrival > target.addingTimeInterval(-3600)

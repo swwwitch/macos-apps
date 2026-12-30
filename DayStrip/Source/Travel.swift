@@ -103,11 +103,16 @@ struct TravelSection: View {
             case .ready(let trip), .added(let trip): result(trip)
             }
             HStack(spacing: 10) {
+                if isAdded { Label(L("travel.added"), systemImage: "checkmark").font(.system(size: 12, weight: .semibold)) }
                 Spacer()
-                Button(L(isAdded ? "edit.close" : "new.cancel")) { store.plansTravel = false }
+                // 追加したあとは、編集欄ごと閉じる。［閉じる］は、元の予定の変更を保存しない
+                Button(L(isAdded ? "edit.close" : "new.cancel")) { if isAdded { store.cancelDraft() } else { store.plansTravel = false } }
                 switch planner.state {
                 case .ready(let trip): Button(L("travel.add")) { if store.addTravel(trip, eventStart: start) { planner.added(trip) } }.keyboardShortcut(.defaultAction)
-                case .added: Label(L("travel.added"), systemImage: "checkmark").font(.system(size: 12, weight: .semibold))
+                case .added:
+                    if store.draft?.edit?.lock == nil || store.changesOnlyReminder {
+                        Button(L("travel.saveClose")) { store.saveDraft() }.keyboardShortcut(.defaultAction).disabled(store.draft?.canSubmit != true && !store.changesOnlyReminder)
+                    }
                 default: Button(L("travel.plan")) { store.commitText?(); planner.plan(eventStart: start) }.keyboardShortcut(.defaultAction).disabled(!planner.canPlan)
                 }
             }
@@ -123,7 +128,7 @@ struct TravelSection: View {
     private var isAdded: Bool { if case .added = planner.state { return true }; return false }
     @ViewBuilder private func result(_ trip: TravelPlanner.Trip) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(LF("travel.times", time(trip.departure), time(trip.arrival), Reminder.minutesLeft(until: trip.arrival, at: trip.departure))).font(.system(size: 14, weight: .semibold)).monospacedDigit()
+            Text(LF("travel.times", time(trip.departure), time(trip.arrival), Travel.minutes(from: trip.departure, to: trip.arrival))).font(.system(size: 14, weight: .semibold)).monospacedDigit()
             small(name(trip.from, trip.fromArea) + " → " + name(trip.to, trip.toArea))
             if let title = store.travelCalendar?.title { small(LF("travel.calendar", title)) }
             small(L("travel.estimate"))

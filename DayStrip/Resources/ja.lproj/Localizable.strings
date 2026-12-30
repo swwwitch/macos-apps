@@ -153,6 +153,7 @@
 "travel.plan" = "計算";
 "travel.add" = "予定に追加";
 "travel.added" = "追加しました";
+"travel.saveClose" = "保存して閉じる";
 "travel.times" = "%1$@発 → %2$@着（%3$d分）";
 "travel.area" = "%1$@（%2$@）";
 "travel.calendar" = "追加先：%@";

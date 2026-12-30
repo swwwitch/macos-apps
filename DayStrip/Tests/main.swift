@@ -193,6 +193,7 @@ do {
     check(none == "" && last == "上野駅" && home == "東京駅" && Travel.firstOrigin(defaults) == "上野駅", "移動：出発は最寄駅、なければ前の駅")
     defaults.removePersistentDomain(forName: suite)
 }
+check(Travel.minutes(from: Date(timeIntervalSince1970: 0), to: Date(timeIntervalSince1970: 1859)) == 30 && Travel.minutes(from: Date(timeIntervalSince1970: 50), to: Date(timeIntervalSince1970: 1805)) == 30, "移動：所要時間は表示の時刻の差")
 check(Travel.destination(title: "秋葉原", location: nil, isOnline: false) == "秋葉原" && Travel.destination(title: "渋谷で打ち合わせ", location: "", isOnline: false) == "渋谷" && Travel.destination(title: "打ち合わせ＠上野", location: nil, isOnline: false) == "上野" && Travel.destination(title: "会議", location: "新宿駅", isOnline: false) == "新宿駅" && Travel.destination(title: "会議", location: "オンライン", isOnline: true) == "会議", "移動：行き先の候補")
 do {
     let target = ISO8601DateFormatter().date(from: "2026-12-31T17:25:00+09:00")!

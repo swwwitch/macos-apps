@@ -153,6 +153,7 @@
 "travel.plan" = "计算";
 "travel.add" = "添加到日历";
 "travel.added" = "已添加";
+"travel.saveClose" = "保存并关闭";
 "travel.times" = "%1$@ 出发 → %2$@ 到达（%3$d 分钟）";
 "travel.area" = "%1$@（%2$@）";
 "travel.calendar" = "添加到：%@";

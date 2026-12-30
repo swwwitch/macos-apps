@@ -160,6 +160,7 @@ travel.busy|計算しています…|Calculating…|正在计算…|계산하는
 travel.plan|計算|Calculate|计算|계산
 travel.add|予定に追加|Add to Calendar|添加到日历|일정에 추가
 travel.added|追加しました|Added|已添加|추가했습니다
+travel.saveClose|保存して閉じる|Save and Close|保存并关闭|저장하고 닫기
 travel.times|%1$@発 → %2$@着（%3$d分）|Leave %1$@, arrive %2$@ (%3$d min)|%1$@ 出发 → %2$@ 到达（%3$d 分钟）|%1$@ 출발 → %2$@ 도착(%3$d분)
 travel.area|%1$@（%2$@）|%1$@ (%2$@)|%1$@（%2$@）|%1$@(%2$@)
 travel.calendar|追加先：%@|Calendar: %@|添加到：%@|추가할 캘린더: %@

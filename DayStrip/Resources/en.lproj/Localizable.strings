@@ -153,6 +153,7 @@
 "travel.plan" = "Calculate";
 "travel.add" = "Add to Calendar";
 "travel.added" = "Added";
+"travel.saveClose" = "Save and Close";
 "travel.times" = "Leave %1$@, arrive %2$@ (%3$d min)";
 "travel.area" = "%1$@ (%2$@)";
 "travel.calendar" = "Calendar: %@";
