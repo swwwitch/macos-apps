@@ -332,9 +332,9 @@ private final class StripWindow: NSPanel {
         if !inside, !mouseInside { staysInside = false }
         guard resize == nil, widthsAtStart == nil, !isBehind else { return }   // 高さや幅を変えている間は、カーソルが外れても閉じない。設定・ヘルプを出している間は、キーを取らない
         if inside, !state.isOpen {
-            guard UserDefaults.standard.bool(forKey: "hoverOpens"), !staysInside else { return }
+            guard UserDefaults.standard.bool(forKey: "hoverOpens"), !staysInside, !Self.holdsOption else { return }   // option＋クリックの途中では開かない
             // 通り過ぎただけでは開かない
-            later(0.18) { [weak self] in if self?.mouseInside == true { self?.open(takingKey: true) } }
+            later(0.18) { [weak self] in if self?.mouseInside == true, !Self.holdsOption { self?.open(takingKey: true) } }
         } else if inside, !panel.isKeyWindow {
             // カーソルがパネルの上にある間だけ、キーを受け取る
             later(0.18) { [weak self] in if let self, self.state.isOpen, self.mouseInside { self.panel.makeKey() } }
@@ -366,6 +366,14 @@ private final class StripWindow: NSPanel {
         text.unmarkText(); text.inputContext?.discardMarkedText()
     }
     func takeKey() { if state.isOpen { panel.makeKey() } }
+    private static var holdsOption: Bool { NSEvent.modifierFlags.contains(.option) }
+    /// 閉じているときの表示のクリック。option を押していれば、開かずに表示を切り替える
+    func click() {
+        guard !state.isOpen, NSApp.currentEvent?.modifierFlags.contains(.option) == true || Self.holdsOption else { toggle(); return }
+        staysInside = true   // 幅が変わっても、カーソルが外れるまで開かない
+        let mode = UserDefaults.standard.string(forKey: CompactMode.key).flatMap(CompactMode.init) ?? .range
+        UserDefaults.standard.set(mode.next.rawValue, forKey: CompactMode.key)
+    }
     func toggle() { state.isOpen ? close() : open(takingKey: true) }
 
     /// takingKey：キー操作で開いたとき。Esc で閉じられるようにする

@@ -47,6 +47,8 @@ events.allow|アクセスを許可…|Allow Access…|允许访问…|접근 허
 events.denied|カレンダーへのフルアクセスが許可されていません。システム設定でDayStripをフルアクセスにしてください。|Full access to calendars is off. Give DayStrip full access in System Settings.|未允许完全访问日历。请在系统设置中允许 DayStrip 完全访问。|캘린더 전체 접근이 허용되지 않았습니다. 시스템 설정에서 DayStrip에 전체 접근을 허용하세요.
 events.openSettings|システム設定を開く|Open System Settings|打开系统设置|시스템 설정 열기
 strip.resize|週の表の高さ|Height of the week view|周视图高度|주간 보기 높이
+strip.clock|現在の日付と時刻|Current date and time|当前日期和时间|현재 날짜와 시각
+strip.dateTime|%1$@（%2$@）%3$@|%2$@, %1$@  %3$@|%1$@（%2$@）%3$@|%1$@(%2$@) %3$@
 strip.width|両側の欄の幅|Width of the lists on either side|两侧栏目的宽度|양쪽 목록의 너비
 strip.widthHint|ドラッグで両側の欄の幅を変更、ダブルクリックで元に戻す|Drag to change the width of the lists on either side. Double-click to reset.|拖移可更改两侧栏目的宽度，连按两次可还原。|드래그하여 양쪽 목록의 너비를 변경하고, 이중 클릭하면 원래대로 돌아갑니다.
 strip.resizeHint|ドラッグで週の表の高さを変更、ダブルクリックで元に戻す|Drag to change the height of the week view. Double-click to reset.|拖移可更改周视图高度，连按两次可还原。|드래그하여 주간 보기 높이를 변경하고, 이중 클릭하면 원래대로 돌아갑니다.
@@ -133,7 +135,7 @@ reminder.enable|予定の前に、画面全体に表示|Show a full-screen remin
 reminder.minutes|何分前に表示するか|Minutes before the event|提前几分钟|몇 분 전에 표시할지
 reminder.before|分前|minutes before|分钟前|분 전
 reminder.try|表示を試す|Try It|试用|표시해 보기
-reminder.hint|表示しているカレンダーの、終日でない予定が対象です。Escか［閉じる］で消えます。「録画・スクリーンショットに上端の表示を含めない」がオンなら、録画・画面共有の間は出さず、終わったときに予定が始まる前なら表示します。|Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. If the menu bar display is left out of recordings, reminders wait while you record or share your screen, and appear afterward if the event hasn’t started.|适用于所显示日历中的非全天日程。按 Esc 或点按“关闭”即可关闭。如果已打开“录屏和截屏时不包含顶部显示”，录屏或共享屏幕期间不会提醒，结束后若日程尚未开始则会显示。|표시 중인 캘린더에서 종일이 아닌 일정이 대상입니다. Esc 키나 ‘닫기’로 닫습니다. ‘화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음’이 켜져 있으면 화면을 기록하거나 공유하는 동안에는 표시하지 않고, 끝난 뒤 일정이 시작되기 전이면 표시합니다.
+reminder.hint|表示しているカレンダーの、終日でない予定が対象です。Escか［閉じる］で消えます。「録画・スクリーンショットに上端の表示を含めない」がオンなら、録画・画面共有の間は出さず、終わったときに予定が始まる前なら表示します。スクリーンショットにも写りません（［表示を試す］は写せます）。|Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. If the menu bar display is left out of recordings, reminders wait while you record or share your screen, and appear afterward if the event hasn’t started. They are also left out of screenshots, except when you use Try It.|适用于所显示日历中的非全天日程。按 Esc 或点按“关闭”即可关闭。如果已打开“录屏和截屏时不包含顶部显示”，录屏或共享屏幕期间不会提醒，结束后若日程尚未开始则会显示。截屏中也不会出现（“试用”除外）。|표시 중인 캘린더에서 종일이 아닌 일정이 대상입니다. Esc 키나 ‘닫기’로 닫습니다. ‘화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음’이 켜져 있으면 화면을 기록하거나 공유하는 동안에는 표시하지 않고, 끝난 뒤 일정이 시작되기 전이면 표시합니다. 스크린샷에도 찍히지 않습니다(‘표시해 보기’는 찍을 수 있습니다).
 reminder.label|リマインド|Reminder|提醒|알림
 reminder.standard|設定どおり（%d分前）|Default (%d min before)|按设置（提前 %d 分钟）|설정대로(%d분 전)
 reminder.none|なし|None|无|없음
@@ -177,8 +179,17 @@ display.thingsHint|パネルから「今日」に追加できます。○を押�
 display.thingsMissing|Thingsがインストールされていません。|Things is not installed.|未安装 Things。|Things가 설치되어 있지 않습니다.
 display.hover|カーソルを合わせると開く|Open when the pointer is over it|指针悬停时打开|포인터를 올리면 열기
 display.hoverHint|オフにすると、クリックかホットキーで開きます。|When off, click it or use the shortcut to open.|关闭后，点按或使用快捷键打开。|끄면 클릭하거나 단축키로 엽니다.
-display.title|閉じているときに、次の予定の時刻と件名を表示|Show the next event’s time and title when closed|收起时显示下一日程的时间和标题|닫혀 있을 때 다음 일정의 시간과 제목 표시
-display.titleHint|画面共有や配信で予定が見えないよう、初期値はオフです。オフのときは、今日の日付を表示します。|Off by default so your events stay private while you share your screen. When off, today’s date is shown.|默认关闭，以免在共享屏幕时泄露日程。关闭时显示今天的日期。|화면 공유 중에 일정이 보이지 않도록 기본값은 꺼짐입니다. 끄면 오늘 날짜를 표시합니다.
+display.compact|閉じているときの表示|When closed, show|收起时显示|닫혀 있을 때 표시
+compact.modeDate|気温と日付|Temperature and date|气温和日期|기온과 날짜
+compact.modeRange|気温（最高-最低）と日付|Temperature (high-low) and date|气温（最高-最低）和日期|기온(최고-최저)과 날짜
+compact.modeUntil|気温と、次の予定までの時間|Temperature and time until the next event|气温和距下一日程的时间|기온과 다음 일정까지 남은 시간
+compact.modeTitle|気温（最高-最低）と、次の予定の時刻・件名|Temperature (high-low) and the next event’s time and title|气温（最高-最低）和下一日程的时间、标题|기온(최고-최저)과 다음 일정의 시간·제목
+compact.date|%1$@（%2$@）|%2$@ %1$@|%1$@日（%2$@）|%1$@일(%2$@)
+compact.until|次の予定まで%@|Next event in %@|距下一日程%@|다음 일정까지 %@
+compact.minutes|%d分|%d min|%d 分钟|%d분
+compact.hours|%d時間|%d hr|%d 小时|%d시간
+compact.hoursMinutes|%1$d時間%2$d分|%1$d hr %2$d min|%1$d 小时 %2$d 分钟|%1$d시간 %2$d분
+display.titleHint|上端の表示をoption＋クリックすると、上の3つを順に切り替えます。今日の残りの予定がないときは、日付を表示します。件名は、画面共有や配信で見えることがあります。|Option-click the menu bar display to cycle through the first three. When nothing is left today, the date is shown. Event titles may be visible while you share your screen.|按住 Option 点按顶部显示，可依次切换前三项。今天没有剩余日程时显示日期。共享屏幕时，他人可能会看到日程标题。|위쪽 표시를 Option-클릭하면 위의 세 가지가 차례로 바뀝니다. 오늘 남은 일정이 없으면 날짜를 표시합니다. 화면을 공유할 때 일정 제목이 보일 수 있습니다.
 place.title|場所|Location|地点|위치
 place.current|現在の設定：%@|Showing: %@|当前设置：%@|현재 설정: %@
 place.prompt|市区町村名など|City or town|城市或地区|도시 또는 지역

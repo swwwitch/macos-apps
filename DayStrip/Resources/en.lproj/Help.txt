@@ -4,9 +4,10 @@ A small display at the top center of the screen shows the weather and today's da
 - Move the pointer away or click elsewhere to close it. Esc also closes it.
 - Everything else on screen is blurred while the panel is open. In Settings > Display you can switch to a black overlay (opacity 0–100%) or no change. While the panel is open, press ⌘B for blur, ⌘D for the black overlay or ⌘T for no change.
 - Choose Dark, Light or Match System for the panel in Settings > Display. The small display stays black.
+- While the panel is open, the current date and time appear at the top center (to the left of the notch, if there is one).
 - Click the pin to keep it open. The blur or overlay goes away so you can keep working. While Settings or Help is open, whichever you click comes to the front.
 - When closed, “8° (9-4)” means the current temperature and today’s high and low. On days below zero it looks like “8° (3/-2)”.
-- Turn on Show the next event’s time and title when closed in Settings > Display to see your next event instead of the date. When nothing is left today, the date is shown.
+- Option-click the closed display to cycle through the temperature and date, the temperature with the high and low, and the time until your next event. In Settings > Display you can also choose the next event’s time and title. When nothing is left today, the date is shown.
 - It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
 ## Weather
 Shows the current temperature and conditions, today's high, low and chance of rain, a forecast every 3 hours, and a 7-day forecast starting today. The default location is Tokyo. Click the location name to open Settings and enter a place or use your current location.

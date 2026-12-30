@@ -86,6 +86,7 @@ do {
     check(Reminder.minutes(nil) == 5 && Reminder.minutes(0) == 1 && Reminder.minutes(999) == 120 && Reminder.minutes(30) == 30, "リマインド：分の範囲")
     check(Reminder.minutesLeft(until: now.addingTimeInterval(298), at: now) == 5 && Reminder.minutesLeft(until: now.addingTimeInterval(-1), at: now) == 0, "リマインド：残りの分")
 }
+check(CompactMode.date.next == .range && CompactMode.range.next == .until && CompactMode.until.next == .date && CompactMode.title.next == .date, "閉じているときの表示の切り替え")
 let bottom = BottomLayout.widths(nil, count: 3, total: 988)
 check(bottom.map { ($0 * 7 / 972).rounded() } == [2, 2, 3] && abs(bottom.reduce(0, +) - 972) < 0.01 && BottomLayout.widths(nil, count: 2, total: 988) == [490, 490] && BottomLayout.widths([1], count: 1, total: 988) == [988], "下の段の幅：2:2:3、2つなら半分ずつ")
 let widened = BottomLayout.moved(bottom, edge: 1, by: 60)

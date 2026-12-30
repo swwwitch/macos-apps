@@ -73,6 +73,24 @@ struct StripView: View {
         }
     }
 
+    /// 開いているとき、上の段の中央に出す、現在の日付・曜日・時刻。ノッチのある画面では、隠れないようノッチの左に寄せる
+    private var clock: some View {
+        TimelineView(.everyMinute) { context in
+            Text(Self.clockText(context.date)).font(.system(size: 13, weight: .semibold)).monospacedDigit().fixedSize()
+                .accessibilityLabel(L("strip.clock")).accessibilityValue(Self.clockText(context.date))
+        }
+        .frame(width: state.notchWidth > 0 ? 280 : nil, alignment: .trailing)
+        .offset(x: state.notchWidth > 0 ? -(state.notchWidth / 2 + StripState.notchMargin * 2 + 140) : 0)
+        .allowsHitTesting(false)
+    }
+
+    /// 「2026年12月30日（水）13:05」。macOS の暦が和暦でも西暦で出す
+    static func clockText(_ date: Date) -> String {
+        var style = Date.FormatStyle.dateTime
+        style.calendar = Calendar(identifier: .gregorian)
+        return LF("strip.dateTime", date.formatted(style.year().month(.wide).day()), date.formatted(style.weekday(.abbreviated)), date.formatted(style.hour().minute()))
+    }
+
     private var open: some View {
         VStack(spacing: 0) {
             HStack(spacing: 4) {
@@ -81,6 +99,7 @@ struct StripView: View {
                 BarButton(symbol: "gearshape", label: L("settings"), action: actions.settings)
             }
             .padding(.horizontal, 14).frame(height: state.barHeight)
+            .overlay { clock }
             HStack(spacing: 8) {
                 WeatherCard(store: weather, settings: actions.settings)
                     .foregroundStyle(.ink).environment(\.colorScheme, weather.weather == nil ? scheme : .dark)   // 天気の色の地は濃いので、ライトでも白い文字
@@ -160,14 +179,28 @@ private struct BarButton: View {
     }
 }
 
-/// 閉じているときの表示：天気と気温、日付。設定がオンなら、日付の代わりに次の予定の時刻と件名
+/// 閉じているときの表示：天気と気温、日付など（CompactMode）
 private struct CompactView: View {
     @ObservedObject var state: StripState
     @ObservedObject var weather: WeatherStore
     @ObservedObject var calendar: CalendarStore
     let open: () -> Void
     let left: (CGFloat) -> Void
-    @AppStorage("compactTitle") private var showsTitle = false
+    @AppStorage(CompactMode.key) private var mode = CompactMode.range
+    private var date: String { LF("compact.date", "\(calendar.calendar.component(.day, from: calendar.now))", calendar.now.formatted(.dateTime.weekday(.abbreviated))) }
+    /// 「次の予定まで〓分」。今日の残りの予定がなければ nil
+    private var until: String? {
+        guard let next = calendar.next else { return nil }
+        let left = Reminder.minutesLeft(until: next.start, at: calendar.now), hours = left / 60, minutes = left % 60
+        return LF("compact.until", hours == 0 ? LF("compact.minutes", minutes) : minutes == 0 ? LF("compact.hours", hours) : LF("compact.hoursMinutes", hours, minutes))
+    }
+    private var spoken: String? {
+        switch mode {
+        case .title: return calendar.next.map { $0.start.formatted(date: .omitted, time: .shortened) + " " + $0.title }
+        case .until: return until
+        default: return nil
+        }
+    }
 
     var body: some View {
         Button(action: open) {
@@ -175,7 +208,7 @@ private struct CompactView: View {
                 HStack(spacing: 5) {
                     if let now = weather.weather {
                         Image(systemName: now.sky.symbol(day: now.isDay)).symbolRenderingMode(.multicolor)
-                        Text(LF("weather.compact", Weather.degrees(now.temperature), now.compactRange)).monospacedDigit().fixedSize()
+                        Text(mode == .range || mode == .title ? LF("weather.compact", Weather.degrees(now.temperature), now.compactRange) : Weather.degrees(now.temperature)).monospacedDigit().fixedSize()
                     } else { Image(systemName: "cloud").opacity(0.6) }
                 }
                 .background(GeometryReader { proxy in Color.clear.onAppear { left(proxy.size.width) }.onChange(of: proxy.size.width) { _, width in left(width) } })
@@ -183,18 +216,18 @@ private struct CompactView: View {
                 if state.notchWidth > 0 { Color.clear.frame(width: state.notchWidth + StripState.notchMargin * 2, height: 1) }
                 else { Rectangle().fill(.ink.opacity(0.25)).frame(width: 1, height: 11).padding(.horizontal, 9) }
                 HStack(spacing: 5) {
-                    if showsTitle, let next = calendar.next {
+                    if mode == .title, let next = calendar.next {
                         Circle().fill(Color(rgb: next.color)).frame(width: 7, height: 7)
                         Text(next.start, format: .dateTime.hour().minute()).monospacedDigit()
                         Text(next.title).lineLimit(1).truncationMode(.tail).frame(maxWidth: 140).fixedSize(horizontal: true, vertical: false)
-                    } else { Text(calendar.now, format: .dateTime.day().weekday(.abbreviated)) }
+                    } else { Text(mode == .until ? until ?? date : date).monospacedDigit().fixedSize() }
                 }
             }
             .font(.system(size: 12, weight: .medium)).padding(.horizontal, StripState.compactPadding).frame(height: state.barHeight).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(L("strip.open"))
-        .accessibilityValue([weather.weather.map { "\($0.sky.name) \(Weather.degrees($0.temperature)) " + LF("weather.range", Weather.degrees($0.high), Weather.degrees($0.low)) }, showsTitle ? calendar.next.map { $0.start.formatted(date: .omitted, time: .shortened) + " " + $0.title } : nil].compactMap { $0 }.joined(separator: ", "))
+        .accessibilityValue([weather.weather.map { "\($0.sky.name) \(Weather.degrees($0.temperature)) " + LF("weather.range", Weather.degrees($0.high), Weather.degrees($0.low)) }, spoken].compactMap { $0 }.joined(separator: ", "))
     }
 }
 

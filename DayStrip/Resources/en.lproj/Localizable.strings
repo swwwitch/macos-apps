@@ -40,6 +40,8 @@
 "events.denied" = "Full access to calendars is off. Give DayStrip full access in System Settings.";
 "events.openSettings" = "Open System Settings";
 "strip.resize" = "Height of the week view";
+"strip.clock" = "Current date and time";
+"strip.dateTime" = "%2$@, %1$@  %3$@";
 "strip.width" = "Width of the lists on either side";
 "strip.widthHint" = "Drag to change the width of the lists on either side. Double-click to reset.";
 "strip.resizeHint" = "Drag to change the height of the week view. Double-click to reset.";
@@ -126,7 +128,7 @@
 "reminder.minutes" = "Minutes before the event";
 "reminder.before" = "minutes before";
 "reminder.try" = "Try It";
-"reminder.hint" = "Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. If the menu bar display is left out of recordings, reminders wait while you record or share your screen, and appear afterward if the event hasn’t started.";
+"reminder.hint" = "Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. If the menu bar display is left out of recordings, reminders wait while you record or share your screen, and appear afterward if the event hasn’t started. They are also left out of screenshots, except when you use Try It.";
 "reminder.label" = "Reminder";
 "reminder.standard" = "Default (%d min before)";
 "reminder.none" = "None";
@@ -170,8 +172,17 @@
 "display.thingsMissing" = "Things is not installed.";
 "display.hover" = "Open when the pointer is over it";
 "display.hoverHint" = "When off, click it or use the shortcut to open.";
-"display.title" = "Show the next event’s time and title when closed";
-"display.titleHint" = "Off by default so your events stay private while you share your screen. When off, today’s date is shown.";
+"display.compact" = "When closed, show";
+"compact.modeDate" = "Temperature and date";
+"compact.modeRange" = "Temperature (high-low) and date";
+"compact.modeUntil" = "Temperature and time until the next event";
+"compact.modeTitle" = "Temperature (high-low) and the next event’s time and title";
+"compact.date" = "%2$@ %1$@";
+"compact.until" = "Next event in %@";
+"compact.minutes" = "%d min";
+"compact.hours" = "%d hr";
+"compact.hoursMinutes" = "%1$d hr %2$d min";
+"display.titleHint" = "Option-click the menu bar display to cycle through the first three. When nothing is left today, the date is shown. Event titles may be visible while you share your screen.";
 "place.title" = "Location";
 "place.current" = "Showing: %@";
 "place.prompt" = "City or town";

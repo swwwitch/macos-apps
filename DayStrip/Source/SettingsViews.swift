@@ -43,7 +43,7 @@ private struct DisplaySettings: View {
     @ObservedObject var calendar: CalendarStore
     @ObservedObject var tasks: TaskStore
     @AppStorage("hoverOpens") private var hoverOpens = true
-    @AppStorage("compactTitle") private var compactTitle = false
+    @AppStorage(CompactMode.key) private var compact = CompactMode.range
     @AppStorage("opensFullHeight") private var opensFullHeight = false
     @AppStorage(PanelTheme.key) private var theme = PanelTheme.dark
     @AppStorage(BackdropStyle.key) private var backdrop = BackdropStyle.blur
@@ -53,7 +53,12 @@ private struct DisplaySettings: View {
         SettingsSection(SettingsUI.displayTitle) {
             Toggle(L("display.hover"), isOn: $hoverOpens)
             Explanation(L("display.hoverHint"))
-            Toggle(L("display.title"), isOn: $compactTitle).padding(.top, 4)
+            Picker(L("display.compact"), selection: $compact) {
+                Text(L("compact.modeDate")).tag(CompactMode.date)
+                Text(L("compact.modeRange")).tag(CompactMode.range)
+                Text(L("compact.modeUntil")).tag(CompactMode.until)
+                Text(L("compact.modeTitle")).tag(CompactMode.title)
+            }.fixedSize().padding(.top, 4)
             Explanation(L("display.titleHint"))
             Text(L("theme.title")).padding(.top, 4)
             Picker(L("theme.title"), selection: $theme) {

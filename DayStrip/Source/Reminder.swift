@@ -13,11 +13,18 @@ import SwiftUI
     private var windows: [ReminderWindow] = []
     private weak var before: NSWindow?
     private var openedAt = 0.0
+    /// 表示中だけ Esc を受ける。ほかのアプリがキーを受け取っていても閉じられるように（許可は要らない）
+    private let escape = HotkeySet(signature: "DyEs")
     var now: () -> Date = { Date() }   // 試験で差し替える
     /// 録画・画面共有の間は、予定が写らないように出さない（上端の表示と同じ設定に従う）
     var isHeld: () -> Bool = { UserDefaults.standard.bool(forKey: "hidesFromCapture") && CaptureWatch.isRecording }
 
-    init(calendar: CalendarStore) { self.calendar = calendar }
+    init(calendar: CalendarStore) {
+        self.calendar = calendar
+        escape.action = { [weak self] _ in self?.pressEscape() }
+    }
+    /// 直前まで打っていた Esc で閉じないよう、少しの間は受け流す
+    private func pressEscape() { if !windows.isEmpty, ProcessInfo.processInfo.systemUptime - openedAt > 0.7 { close() } }
 
     func setMinutes(_ value: Int) {
         let value = Reminder.minutes(value)
@@ -40,7 +47,8 @@ import SwiftUI
         let due = Reminder.due(calendar.coming, at: now, done: done) { Reminder.effective(self.calendar.reminder(for: $0), standard: self.minutes) }
         guard !due.isEmpty else { return }
         done.formUnion(due.map(\.id))
-        show((isSample ? [] : shown) + due)
+        if isSample { close() }   // 見本のウインドウは写るので、作り直す
+        show(shown + due)
     }
     /// 予定ごとの分を変えたとき。新しい時刻がこれからなら、もう一度知らせる
     func changed(_ event: DayEvent) {
@@ -50,18 +58,19 @@ import SwiftUI
     /// 設定の［表示を試す］
     func showSample() {
         let start = now().addingTimeInterval(Double(minutes) * 60)
-        show([DayEvent(id: "sample", title: L("reminder.sample"), start: start, end: start.addingTimeInterval(3600), isAllDay: false)])
-        isSample = true
+        show([DayEvent(id: "sample", title: L("reminder.sample"), start: start, end: start.addingTimeInterval(3600), isAllDay: false)], sample: true)
     }
-    func show(_ events: [DayEvent]) {
-        isSample = false
+    func show(_ events: [DayEvent], sample: Bool = false) {
+        if sample { close() }
+        isSample = sample
         shown = events.sorted { $0.start < $1.start }
-        if windows.isEmpty { before = NSApp.keyWindow; openedAt = ProcessInfo.processInfo.systemUptime; build() }
+        if windows.isEmpty { before = NSApp.keyWindow; openedAt = ProcessInfo.processInfo.systemUptime; build(); escape.register(1, KeyCombo(code: 53, modifiers: 0)) }
         NSAccessibility.post(element: NSApp as Any, notification: .announcementRequested, userInfo: [.announcement: events.map(\.title).joined(separator: ", "), .priority: NSAccessibilityPriorityLevel.high.rawValue])
     }
     func join(_ event: DayEvent) { close(); calendar.join(event) }
     func close() {
         shown = []; isSample = false
+        escape.unregisterAll()
         guard !windows.isEmpty else { return }
         for window in windows { window.orderOut(nil) }
         windows = []
@@ -80,7 +89,7 @@ import SwiftUI
             window.hidesOnDeactivate = false; window.isReleasedWhenClosed = false; window.animationBehavior = .none
             window.appearance = NSAppearance(named: .darkAqua)
             window.title = "DayStrip"
-            if UserDefaults.standard.bool(forKey: "hidesFromCapture") { window.sharingType = .none }
+            if !isSample, UserDefaults.standard.bool(forKey: "hidesFromCapture") { window.sharingType = .none }   // ［表示を試す］は、スクリーンショットに写せるように
             let host = NSHostingView(rootView: ReminderView(center: self)); host.sizingOptions = []
             window.contentView = host
             window.setFrame(screen.frame, display: true)
@@ -88,7 +97,7 @@ import SwiftUI
             // 直前まで打っていたキーで閉じないよう、少しの間は受け流す
             window.pressed = { [weak self] event in
                 guard let self, ProcessInfo.processInfo.systemUptime - self.openedAt > 0.7 else { return false }
-                if event.keyCode == 53 { self.close(); return false }
+                if event.keyCode == 53 { self.pressEscape(); return false }
                 return event.keyCode == 48 || event.keyCode == 49   // Tab と Space：ボタンの選択
             }
             window.orderFrontRegardless()

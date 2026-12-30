@@ -88,6 +88,13 @@ enum Agenda {
     }
 }
 
+/// 閉じているときの表示。option＋クリックで上の3つを順に切り替える
+enum CompactMode: String, CaseIterable {
+    case date, range, until, title
+    static let key = "compactMode"
+    var next: Self { switch self { case .date: return .range; case .range: return .until; case .until, .title: return .date } }
+}
+
 /// 予定の〓分前のお知らせ
 enum Reminder {
     static let range = 1...120, defaultMinutes = 5

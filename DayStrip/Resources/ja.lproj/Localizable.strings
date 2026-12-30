@@ -40,6 +40,8 @@
 "events.denied" = "カレンダーへのフルアクセスが許可されていません。システム設定でDayStripをフルアクセスにしてください。";
 "events.openSettings" = "システム設定を開く";
 "strip.resize" = "週の表の高さ";
+"strip.clock" = "現在の日付と時刻";
+"strip.dateTime" = "%1$@（%2$@）%3$@";
 "strip.width" = "両側の欄の幅";
 "strip.widthHint" = "ドラッグで両側の欄の幅を変更、ダブルクリックで元に戻す";
 "strip.resizeHint" = "ドラッグで週の表の高さを変更、ダブルクリックで元に戻す";
@@ -126,7 +128,7 @@
 "reminder.minutes" = "何分前に表示するか";
 "reminder.before" = "分前";
 "reminder.try" = "表示を試す";
-"reminder.hint" = "表示しているカレンダーの、終日でない予定が対象です。Escか［閉じる］で消えます。「録画・スクリーンショットに上端の表示を含めない」がオンなら、録画・画面共有の間は出さず、終わったときに予定が始まる前なら表示します。";
+"reminder.hint" = "表示しているカレンダーの、終日でない予定が対象です。Escか［閉じる］で消えます。「録画・スクリーンショットに上端の表示を含めない」がオンなら、録画・画面共有の間は出さず、終わったときに予定が始まる前なら表示します。スクリーンショットにも写りません（［表示を試す］は写せます）。";
 "reminder.label" = "リマインド";
 "reminder.standard" = "設定どおり（%d分前）";
 "reminder.none" = "なし";
@@ -170,8 +172,17 @@
 "display.thingsMissing" = "Thingsがインストールされていません。";
 "display.hover" = "カーソルを合わせると開く";
 "display.hoverHint" = "オフにすると、クリックかホットキーで開きます。";
-"display.title" = "閉じているときに、次の予定の時刻と件名を表示";
-"display.titleHint" = "画面共有や配信で予定が見えないよう、初期値はオフです。オフのときは、今日の日付を表示します。";
+"display.compact" = "閉じているときの表示";
+"compact.modeDate" = "気温と日付";
+"compact.modeRange" = "気温（最高-最低）と日付";
+"compact.modeUntil" = "気温と、次の予定までの時間";
+"compact.modeTitle" = "気温（最高-最低）と、次の予定の時刻・件名";
+"compact.date" = "%1$@（%2$@）";
+"compact.until" = "次の予定まで%@";
+"compact.minutes" = "%d分";
+"compact.hours" = "%d時間";
+"compact.hoursMinutes" = "%1$d時間%2$d分";
+"display.titleHint" = "上端の表示をoption＋クリックすると、上の3つを順に切り替えます。今日の残りの予定がないときは、日付を表示します。件名は、画面共有や配信で見えることがあります。";
 "place.title" = "場所";
 "place.current" = "現在の設定：%@";
 "place.prompt" = "市区町村名など";

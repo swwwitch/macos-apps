@@ -40,6 +40,8 @@
 "events.denied" = "캘린더 전체 접근이 허용되지 않았습니다. 시스템 설정에서 DayStrip에 전체 접근을 허용하세요.";
 "events.openSettings" = "시스템 설정 열기";
 "strip.resize" = "주간 보기 높이";
+"strip.clock" = "현재 날짜와 시각";
+"strip.dateTime" = "%1$@(%2$@) %3$@";
 "strip.width" = "양쪽 목록의 너비";
 "strip.widthHint" = "드래그하여 양쪽 목록의 너비를 변경하고, 이중 클릭하면 원래대로 돌아갑니다.";
 "strip.resizeHint" = "드래그하여 주간 보기 높이를 변경하고, 이중 클릭하면 원래대로 돌아갑니다.";
@@ -126,7 +128,7 @@
 "reminder.minutes" = "몇 분 전에 표시할지";
 "reminder.before" = "분 전";
 "reminder.try" = "표시해 보기";
-"reminder.hint" = "표시 중인 캘린더에서 종일이 아닌 일정이 대상입니다. Esc 키나 ‘닫기’로 닫습니다. ‘화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음’이 켜져 있으면 화면을 기록하거나 공유하는 동안에는 표시하지 않고, 끝난 뒤 일정이 시작되기 전이면 표시합니다.";
+"reminder.hint" = "표시 중인 캘린더에서 종일이 아닌 일정이 대상입니다. Esc 키나 ‘닫기’로 닫습니다. ‘화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음’이 켜져 있으면 화면을 기록하거나 공유하는 동안에는 표시하지 않고, 끝난 뒤 일정이 시작되기 전이면 표시합니다. 스크린샷에도 찍히지 않습니다(‘표시해 보기’는 찍을 수 있습니다).";
 "reminder.label" = "알림";
 "reminder.standard" = "설정대로(%d분 전)";
 "reminder.none" = "없음";
@@ -170,8 +172,17 @@
 "display.thingsMissing" = "Things가 설치되어 있지 않습니다.";
 "display.hover" = "포인터를 올리면 열기";
 "display.hoverHint" = "끄면 클릭하거나 단축키로 엽니다.";
-"display.title" = "닫혀 있을 때 다음 일정의 시간과 제목 표시";
-"display.titleHint" = "화면 공유 중에 일정이 보이지 않도록 기본값은 꺼짐입니다. 끄면 오늘 날짜를 표시합니다.";
+"display.compact" = "닫혀 있을 때 표시";
+"compact.modeDate" = "기온과 날짜";
+"compact.modeRange" = "기온(최고-최저)과 날짜";
+"compact.modeUntil" = "기온과 다음 일정까지 남은 시간";
+"compact.modeTitle" = "기온(최고-최저)과 다음 일정의 시간·제목";
+"compact.date" = "%1$@일(%2$@)";
+"compact.until" = "다음 일정까지 %@";
+"compact.minutes" = "%d분";
+"compact.hours" = "%d시간";
+"compact.hoursMinutes" = "%1$d시간 %2$d분";
+"display.titleHint" = "위쪽 표시를 Option-클릭하면 위의 세 가지가 차례로 바뀝니다. 오늘 남은 일정이 없으면 날짜를 표시합니다. 화면을 공유할 때 일정 제목이 보일 수 있습니다.";
 "place.title" = "위치";
 "place.current" = "현재 설정: %@";
 "place.prompt" = "도시 또는 지역";

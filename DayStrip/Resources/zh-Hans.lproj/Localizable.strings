@@ -40,6 +40,8 @@
 "events.denied" = "未允许完全访问日历。请在系统设置中允许 DayStrip 完全访问。";
 "events.openSettings" = "打开系统设置";
 "strip.resize" = "周视图高度";
+"strip.clock" = "当前日期和时间";
+"strip.dateTime" = "%1$@（%2$@）%3$@";
 "strip.width" = "两侧栏目的宽度";
 "strip.widthHint" = "拖移可更改两侧栏目的宽度，连按两次可还原。";
 "strip.resizeHint" = "拖移可更改周视图高度，连按两次可还原。";
@@ -126,7 +128,7 @@
 "reminder.minutes" = "提前几分钟";
 "reminder.before" = "分钟前";
 "reminder.try" = "试用";
-"reminder.hint" = "适用于所显示日历中的非全天日程。按 Esc 或点按“关闭”即可关闭。如果已打开“录屏和截屏时不包含顶部显示”，录屏或共享屏幕期间不会提醒，结束后若日程尚未开始则会显示。";
+"reminder.hint" = "适用于所显示日历中的非全天日程。按 Esc 或点按“关闭”即可关闭。如果已打开“录屏和截屏时不包含顶部显示”，录屏或共享屏幕期间不会提醒，结束后若日程尚未开始则会显示。截屏中也不会出现（“试用”除外）。";
 "reminder.label" = "提醒";
 "reminder.standard" = "按设置（提前 %d 分钟）";
 "reminder.none" = "无";
@@ -170,8 +172,17 @@
 "display.thingsMissing" = "未安装 Things。";
 "display.hover" = "指针悬停时打开";
 "display.hoverHint" = "关闭后，点按或使用快捷键打开。";
-"display.title" = "收起时显示下一日程的时间和标题";
-"display.titleHint" = "默认关闭，以免在共享屏幕时泄露日程。关闭时显示今天的日期。";
+"display.compact" = "收起时显示";
+"compact.modeDate" = "气温和日期";
+"compact.modeRange" = "气温（最高-最低）和日期";
+"compact.modeUntil" = "气温和距下一日程的时间";
+"compact.modeTitle" = "气温（最高-最低）和下一日程的时间、标题";
+"compact.date" = "%1$@日（%2$@）";
+"compact.until" = "距下一日程%@";
+"compact.minutes" = "%d 分钟";
+"compact.hours" = "%d 小时";
+"compact.hoursMinutes" = "%1$d 小时 %2$d 分钟";
+"display.titleHint" = "按住 Option 点按顶部显示，可依次切换前三项。今天没有剩余日程时显示日期。共享屏幕时，他人可能会看到日程标题。";
 "place.title" = "地点";
 "place.current" = "当前设置：%@";
 "place.prompt" = "城市或地区";
