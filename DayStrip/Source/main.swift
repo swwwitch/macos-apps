@@ -91,7 +91,7 @@ enum SingleInstance {
         StartupWindow.captureLaunch()
         guard !isDuplicate else { return }
         // 上端の表示がいつも出ているので、メニューバーに追加するかどうかは起動時に聞かない
-        UserDefaults.standard.register(defaults: ["hoverOpens": true, "hidesFromCapture": true, BackdropStyle.key: BackdropStyle.blur.rawValue, BackdropStyle.opacityKey: BackdropStyle.defaultOpacity, MenuBarPresence.choiceKey: true])
+        UserDefaults.standard.register(defaults: ["hoverOpens": true, "hidesFromCapture": true, BackdropStyle.key: BackdropStyle.blur.rawValue, BackdropStyle.opacityKey: BackdropStyle.defaultOpacity, MenuBarClock.key: true, MenuBarPresence.choiceKey: true])
         // 1.20 までの「次の予定の時刻と件名を表示」を引き継ぐ
         if UserDefaults.standard.object(forKey: CompactMode.key) == nil, UserDefaults.standard.bool(forKey: "compactTitle") { UserDefaults.standard.set(CompactMode.title.rawValue, forKey: CompactMode.key) }
         buildMenus()
@@ -130,7 +130,7 @@ enum SingleInstance {
         AppSwitcherWindowReveal.install { [weak self] in if let self, self.auxiliaryWindows.isEmpty { self.show() } }
         WindowActivationPolicy.install()
         SettingsSync.shared.onImport = { [weak self] in self?.milestones.reload() }
-        SettingsSync.shared.start(.init(keys: ["hoverOpens", CompactMode.key, "hidesFromCapture", PanelTheme.key, "opensFullHeight", BackdropStyle.key, BackdropStyle.opacityKey, "showsMilestones", MilestoneStore.key], prefixes: [], note: L("sync.note"), perMac: L("sync.perMac")))
+        SettingsSync.shared.start(.init(keys: ["hoverOpens", CompactMode.key, MenuBarClock.key, "hidesFromCapture", PanelTheme.key, "opensFullHeight", BackdropStyle.key, BackdropStyle.opacityKey, "showsMilestones", MilestoneStore.key], prefixes: [], note: L("sync.note"), perMac: L("sync.perMac")))
         let login = LaunchPolicy.isLoginLaunch(NSAppleEventManager.shared().currentAppleEvent)
         calendar.onLayout = { [weak self] in guard let self else { return }; self.strip.setWeek(shown: self.calendar.isWeekShown) }
         tasks.onLayout = { [weak self] in self?.layoutBottom() }
@@ -140,10 +140,24 @@ enum SingleInstance {
         tasks.start()
         strip.start()
         calendar.onReminder = { [weak self] in self?.reminder.changed($0) }
-        calendar.onCheck = { [weak self] in self?.reminder.check() }
+        calendar.onCheck = { [weak self] in self?.reminder.check(); self?.knowsNext = true; self?.updateClock() }
+        NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.updateClock() } }
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.reminder.layout() } }
         calendar.start(); weather.start()
         if !login && !StartupWindow.suppressInitialWindow { strip.open(takingKey: true) }   // 自分で開いたときは、すぐ N・P・Esc が効くように
+    }
+
+    /// 予定を読み終えたか。読む前は「次の予定」の有無がわからない
+    private var knowsNext = false
+    /// 上端に日付が出ている間は、標準の時計の日付を消す
+    private func updateClock() {
+        guard knowsNext, !CalendarStore.demo else { return }
+        let mode = UserDefaults.standard.string(forKey: CompactMode.key).flatMap(CompactMode.init) ?? .range
+        MenuBarClock().setHidden(UserDefaults.standard.bool(forKey: MenuBarClock.key) && mode.showsDate(hasNext: calendar.next != nil))
+    }
+    func applicationWillTerminate(_ notification: Notification) {
+        knowsNext = false   // 控えを消すと設定の変更が通知され、updateClock がもう一度消してしまうため、先に止める
+        if !isDuplicate, !CalendarStore.demo { MenuBarClock().setHidden(false) }
     }
 
     /// 見えている設定・ヘルプ

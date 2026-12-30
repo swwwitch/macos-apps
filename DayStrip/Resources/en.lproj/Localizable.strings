@@ -183,6 +183,8 @@
 "compact.hours" = "%d hr";
 "compact.hoursMinutes" = "%1$d hr %2$d min";
 "display.titleHint" = "Option-click the menu bar display to cycle through the first three. When nothing is left today, the date is shown. Event titles may be visible while you share your screen.";
+"display.clock" = "Hide the date in the menu bar clock while the date is shown";
+"display.clockHint" = "Removes the date and day of the week from the clock at the right of the menu bar. Your original setting returns when you switch to another display or quit DayStrip.";
 "place.title" = "Location";
 "place.current" = "Showing: %@";
 "place.prompt" = "City or town";

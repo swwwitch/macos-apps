@@ -44,6 +44,7 @@ private struct DisplaySettings: View {
     @ObservedObject var tasks: TaskStore
     @AppStorage("hoverOpens") private var hoverOpens = true
     @AppStorage(CompactMode.key) private var compact = CompactMode.range
+    @AppStorage(MenuBarClock.key) private var hidesClockDate = true
     @AppStorage("opensFullHeight") private var opensFullHeight = false
     @AppStorage(PanelTheme.key) private var theme = PanelTheme.dark
     @AppStorage(BackdropStyle.key) private var backdrop = BackdropStyle.blur
@@ -60,6 +61,8 @@ private struct DisplaySettings: View {
                 Text(L("compact.modeTitle")).tag(CompactMode.title)
             }.fixedSize().padding(.top, 4)
             Explanation(L("display.titleHint"))
+            Toggle(L("display.clock"), isOn: $hidesClockDate).padding(.top, 4)
+            Explanation(L("display.clockHint"))
             Text(L("theme.title")).padding(.top, 4)
             Picker(L("theme.title"), selection: $theme) {
                 Text(L("theme.dark")).tag(PanelTheme.dark)

@@ -183,6 +183,8 @@
 "compact.hours" = "%d時間";
 "compact.hoursMinutes" = "%1$d時間%2$d分";
 "display.titleHint" = "上端の表示をoption＋クリックすると、上の3つを順に切り替えます。今日の残りの予定がないときは、日付を表示します。件名は、画面共有や配信で見えることがあります。";
+"display.clock" = "日付を表示している間、標準の時計の日付を隠す";
+"display.clockHint" = "メニューバー右端の時計から、日付と曜日を消します。ほかの表示に切り替えたときと、DayStripを終了したときは、元の設定に戻します。";
 "place.title" = "場所";
 "place.current" = "現在の設定：%@";
 "place.prompt" = "市区町村名など";

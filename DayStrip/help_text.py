@@ -11,6 +11,7 @@ HELP = {
 - ピンのボタンを押すと、開いたままになります。ほかの作業ができるように、ぼかしや黒は消えます。設定やヘルプを開いている間は、クリックした方が手前に出ます。
 - 閉じているときの「8°（9-4）」は、いまの気温と、今日の最高・最低気温です。氷点下になる日は「8°（3/-2）」のように表示します。
 - 閉じているときの表示をoption＋クリックすると、「気温と日付」「気温（最高-最低）と日付」「気温と、次の予定までの時間」が順に切り替わります。設定の「表示」の「閉じているときの表示」では、次の予定の時刻と件名も選べます。今日の残りの予定がないときは、日付を表示します。
+- 閉じているときの表示に日付が出ている間は、メニューバー右端の標準の時計から日付と曜日を隠します。ほかの表示に切り替えたときと、DayStripを終了したときは、元の設定に戻します。設定の「表示」でオフにできます。DayStripを強制終了して時計の日付が戻らないときは、DayStripを開き直してから終了するか、システム設定の「コントロールセンター」の「時計のオプション」で戻してください。
 - フルスクリーンのアプリの上には表示しません。複数のディスプレイでは、メニューバーのある主ディスプレイに表示します。
 ## 天気
 現在の気温と天気、今日の最高・最低気温と降水確率、3時間おきの予報、今日から7日間の天気（降水確率・最高・最低気温）を表示します。初期値は東京です。場所の名前をクリックすると設定が開き、地名の入力か現在地で変更できます。
@@ -73,6 +74,7 @@ A small display at the top center of the screen shows the weather and today's da
 - Click the pin to keep it open. The blur or overlay goes away so you can keep working. While Settings or Help is open, whichever you click comes to the front.
 - When closed, “8° (9-4)” means the current temperature and today’s high and low. On days below zero it looks like “8° (3/-2)”.
 - Option-click the closed display to cycle through the temperature and date, the temperature with the high and low, and the time until your next event. In Settings > Display you can also choose the next event’s time and title. When nothing is left today, the date is shown.
+- While the closed display shows the date, the date and day of the week are hidden from the clock at the right of the menu bar. Your original setting returns when you switch to another display or quit DayStrip. You can turn this off in Settings > Display. If the date does not return after a force quit, reopen and quit DayStrip, or change it in System Settings > Control Center > Clock Options.
 - It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
 ## Weather
 Shows the current temperature and conditions, today's high, low and chance of rain, a forecast every 3 hours, and a 7-day forecast starting today. The default location is Tokyo. Click the location name to open Settings and enter a place or use your current location.
@@ -135,6 +137,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 点按图钉按钮可保持打开。此时不再模糊或变暗，方便继续其他工作。打开设置或帮助时，点按哪一个，哪一个就显示在前面。
 - 关闭时显示的“8°（9-4）”是当前气温和今日最高、最低气温。零下的日子显示为“8°（3/-2）”。
 - 按住 Option 点按收起时的显示，可依次切换“气温和日期”“气温（最高-最低）和日期”“气温和距下一日程的时间”。在设置的“显示”中还可选择下一日程的时间和标题。今天没有剩余日程时显示日期。
+- 收起时的显示中有日期时，菜单栏右端的系统时钟会隐藏日期和星期。切换到其他显示或退出 DayStrip 时，会恢复原来的设置。可在设置的“显示”中关闭。如果强制退出后日期没有恢复，请重新打开并退出 DayStrip，或在“系统设置”>“控制中心”>“时钟选项”中更改。
 - 不会显示在全屏应用上方。使用多台显示器时，显示在带菜单栏的主显示器上。
 ## 天气
 显示当前气温和天气、今日最高和最低气温、降水概率，每 3 小时的预报，以及从今天起 7 天的天气。默认地点为东京。点按地点名称可打开设置，输入地名或使用当前位置。
@@ -197,6 +200,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 핀 버튼을 누르면 열린 상태로 유지됩니다. 다른 작업을 할 수 있도록 흐림 효과나 검은색은 사라집니다. 설정이나 도움말이 열려 있는 동안에는 클릭한 쪽이 앞에 표시됩니다.
 - 닫혀 있을 때의 ‘8° (9-4)’는 현재 기온과 오늘의 최고·최저 기온입니다. 영하인 날에는 ‘8° (3/-2)’처럼 표시합니다.
 - 닫혀 있을 때의 표시를 Option-클릭하면 ‘기온과 날짜’, ‘기온(최고-최저)과 날짜’, ‘기온과 다음 일정까지 남은 시간’이 차례로 바뀝니다. 설정의 '표시'에서는 다음 일정의 시간과 제목도 선택할 수 있습니다. 오늘 남은 일정이 없으면 날짜를 표시합니다.
+- 닫혀 있을 때의 표시에 날짜가 나오는 동안에는 메뉴 막대 오른쪽 끝의 기본 시계에서 날짜와 요일을 숨깁니다. 다른 표시로 바꾸거나 DayStrip을 종료하면 원래 설정으로 돌아갑니다. 설정의 '표시'에서 끌 수 있습니다. 강제 종료한 뒤 날짜가 돌아오지 않으면 DayStrip을 다시 열었다가 종료하거나, 시스템 설정 > 제어 센터 > 시계 옵션에서 바꾸세요.
 - 전체 화면 앱 위에는 표시하지 않습니다. 디스플레이가 여러 개이면 메뉴 막대가 있는 주 디스플레이에 표시합니다.
 ## 날씨
 현재 기온과 날씨, 오늘의 최고·최저 기온과 강수 확률, 3시간 간격 예보, 오늘부터 7일간의 날씨를 표시합니다. 기본 위치는 도쿄입니다. 위치 이름을 클릭하면 설정이 열리며, 지명을 입력하거나 현재 위치를 사용할 수 있습니다.

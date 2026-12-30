@@ -8,6 +8,7 @@ A small display at the top center of the screen shows the weather and today's da
 - Click the pin to keep it open. The blur or overlay goes away so you can keep working. While Settings or Help is open, whichever you click comes to the front.
 - When closed, “8° (9-4)” means the current temperature and today’s high and low. On days below zero it looks like “8° (3/-2)”.
 - Option-click the closed display to cycle through the temperature and date, the temperature with the high and low, and the time until your next event. In Settings > Display you can also choose the next event’s time and title. When nothing is left today, the date is shown.
+- While the closed display shows the date, the date and day of the week are hidden from the clock at the right of the menu bar. Your original setting returns when you switch to another display or quit DayStrip. You can turn this off in Settings > Display. If the date does not return after a force quit, reopen and quit DayStrip, or change it in System Settings > Control Center > Clock Options.
 - It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
 ## Weather
 Shows the current temperature and conditions, today's high, low and chance of rain, a forecast every 3 hours, and a 7-day forecast starting today. The default location is Tokyo. Click the location name to open Settings and enter a place or use your current location.

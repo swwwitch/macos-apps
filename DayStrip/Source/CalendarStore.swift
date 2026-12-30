@@ -166,7 +166,7 @@ import EventKit
     }
 
     /// 画面写真・表示の確認用（起動の引数 -demoEvents YES）。実際の予定は読まない
-    private static let demo = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)["demoEvents"] != nil
+    static let demo = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)["demoEvents"] != nil
     private static let demoSources = [Source(id: "a", title: "仕事", account: "Google（仕事用）", color: 0x4A90D9, isWritable: true), Source(id: "b", title: "セミナー・イベント", account: "Google（仕事用）", color: 0xE0A81C, isWritable: true),
         Source(id: "c", title: "とても長い名前のカレンダーが入ったときに折り返しや省略がどうなるかの確認用", account: "Google（仕事用）", color: 0xC65BC0, isWritable: true), Source(id: "d", title: "家族", account: "iCloud", color: 0x63B35C, isWritable: true),
         Source(id: "e", title: "ホーム", account: "iCloud", color: 0x9A7FC0, isWritable: true), Source(id: "f", title: "日本の祝日", account: "その他", color: 0xD0504A)]

@@ -180,4 +180,21 @@ check(!taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.2, 5), (.none, 0.3,
 check(!taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.6, 5), (.none, 0.7, 5)]).contains(true) && !taps([(.control, 0, 5), (.none, 0.6, 5), (.control, 0.7, 5), (.none, 0.8, 5)]).contains(true), "2度押し：間があく・長く押すときは数えない")
 check(!taps([(.control, 0, 5), (.other, 0.05, 5), (.control, 0.1, 5), (.none, 0.15, 5), (.control, 0.2, 5), (.none, 0.3, 5)]).contains(true), "2度押し：ほかの修飾キーが混ざったら数えない")
 check(taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.2, 5), (.none, 0.3, 5), (.control, 0.4, 5), (.none, 0.5, 5)]).filter { $0 }.count == 1, "2度押し：3回押しても1回だけ")
+// 標準の時計の日付。本物の設定ではなく、試験用の保存先で確かめる
+check(CompactMode.date.showsDate(hasNext: true) && CompactMode.range.showsDate(hasNext: true) && !CompactMode.until.showsDate(hasNext: true) && !CompactMode.title.showsDate(hasNext: true) && CompactMode.until.showsDate(hasNext: false), "時計：日付が出ている表示")
+do {
+    let domain = "test.daystrip.clock.\(getpid())", mine = "test.daystrip.mine.\(getpid())"
+    let clock = MenuBarClock(domain: domain, defaults: UserDefaults(suiteName: mine)!), prefs = UserDefaults(suiteName: domain)!
+    func now() -> [Int?] { ["ShowDate", "ShowDayOfWeek"].map { (CFPreferencesCopyAppValue($0 as CFString, domain as CFString) as? NSNumber)?.intValue } }
+    func set(_ name: String, _ value: Int) { CFPreferencesSetAppValue(name as CFString, value as CFNumber, domain as CFString); CFPreferencesAppSynchronize(domain as CFString) }
+    set("ShowDate", 1); set("ShowDayOfWeek", 1)
+    clock.setHidden(false); check(now() == [1, 1], "時計：消していなければ触らない")
+    clock.setHidden(true); clock.setHidden(true); check(now() == [2, 0], "時計：日付と曜日を消す")
+    clock.setHidden(false); check(now() == [1, 1], "時計：2回消しても、元の値に戻す")
+    clock.setHidden(true); set("ShowDate", 0); clock.setHidden(true); check(now() == [0, 0], "時計：利用者が変えた値は消し直さない")
+    clock.setHidden(false); check(now() == [0, 1], "時計：利用者が変えた値は残して、ほかを戻す")
+    for name in ["ShowDate", "ShowDayOfWeek"] { CFPreferencesSetAppValue(name as CFString, nil, domain as CFString) }
+    clock.setHidden(true); clock.setHidden(false); check(now() == [nil, nil], "時計：未設定だった値は、未設定に戻す")
+    prefs.removePersistentDomain(forName: domain); prefs.removePersistentDomain(forName: mine)
+}
 print("PASS: \(count) checks")

@@ -183,6 +183,8 @@
 "compact.hours" = "%d 小时";
 "compact.hoursMinutes" = "%1$d 小时 %2$d 分钟";
 "display.titleHint" = "按住 Option 点按顶部显示，可依次切换前三项。今天没有剩余日程时显示日期。共享屏幕时，他人可能会看到日程标题。";
+"display.clock" = "显示日期时，隐藏系统时钟的日期";
+"display.clockHint" = "从菜单栏右端的时钟中隐藏日期和星期。切换到其他显示或退出 DayStrip 时，会恢复原来的设置。";
 "place.title" = "地点";
 "place.current" = "当前设置：%@";
 "place.prompt" = "城市或地区";

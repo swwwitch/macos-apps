@@ -93,6 +93,40 @@ enum CompactMode: String, CaseIterable {
     case date, range, until, title
     static let key = "compactMode"
     var next: Self { switch self { case .date: return .range; case .range: return .until; case .until, .title: return .date } }
+    /// 日付が出ているか。次の予定がないときは、ほかの表示でも日付を出す
+    func showsDate(hasNext: Bool) -> Bool { self == .date || self == .range || !hasNext }
+}
+
+/// 上端に日付を出している間、メニューバーの標準の時計から日付と曜日を消す。
+/// macOS の設定（コントロールセンター > 時計のオプション）を書き換えるので、元の値を控えて、やめるとき・終了するときに戻す
+struct MenuBarClock {
+    static let key = "hidesClockDate"
+    private static let saved = "clockDateBefore", hidden = ["ShowDate": 2, "ShowDayOfWeek": 0]   // ShowDate：0 余裕があるとき、1 常に、2 表示しない
+    var domain = "com.apple.menuextra.clock"
+    var defaults = UserDefaults.standard
+
+    func setHidden(_ hides: Bool) { hides ? hide() : restore() }
+    /// 控えがあれば、もう消してある（強制終了のあとも）。その後に利用者が変えた値は書き換えない
+    private func hide() {
+        guard defaults.dictionary(forKey: Self.saved) == nil else { return }
+        defaults.set(Self.hidden.keys.reduce(into: [String: Int]()) { $0[$1] = value($1) }, forKey: Self.saved)
+        for (name, value) in Self.hidden { write(name, value) }
+        CFPreferencesAppSynchronize(domain as CFString)
+    }
+    private func restore() {
+        guard let before = defaults.dictionary(forKey: Self.saved) as? [String: Int] else { return }
+        defaults.removeObject(forKey: Self.saved)
+        for (name, ours) in Self.hidden where value(name) == ours { write(name, before[name]) }
+        CFPreferencesAppSynchronize(domain as CFString)
+    }
+    private func value(_ name: String) -> Int? {
+        CFPreferencesAppSynchronize(domain as CFString)
+        return (CFPreferencesCopyAppValue(name as CFString, domain as CFString) as? NSNumber)?.intValue
+    }
+    private func write(_ name: String, _ value: Int?) {
+        let new: CFPropertyList? = value.map { name == "ShowDate" ? NSNumber(value: $0) : NSNumber(value: $0 != 0) }
+        CFPreferencesSetAppValue(name as CFString, new, domain as CFString)
+    }
 }
 
 /// 予定の〓分前のお知らせ

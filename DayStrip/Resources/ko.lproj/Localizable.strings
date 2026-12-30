@@ -183,6 +183,8 @@
 "compact.hours" = "%d시간";
 "compact.hoursMinutes" = "%1$d시간 %2$d분";
 "display.titleHint" = "위쪽 표시를 Option-클릭하면 위의 세 가지가 차례로 바뀝니다. 오늘 남은 일정이 없으면 날짜를 표시합니다. 화면을 공유할 때 일정 제목이 보일 수 있습니다.";
+"display.clock" = "날짜를 표시하는 동안 기본 시계의 날짜 숨기기";
+"display.clockHint" = "메뉴 막대 오른쪽 끝의 시계에서 날짜와 요일을 숨깁니다. 다른 표시로 바꾸거나 DayStrip을 종료하면 원래 설정으로 돌아갑니다.";
 "place.title" = "위치";
 "place.current" = "현재 설정: %@";
 "place.prompt" = "도시 또는 지역";

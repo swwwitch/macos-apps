@@ -190,6 +190,8 @@ compact.minutes|%d分|%d min|%d 分钟|%d분
 compact.hours|%d時間|%d hr|%d 小时|%d시간
 compact.hoursMinutes|%1$d時間%2$d分|%1$d hr %2$d min|%1$d 小时 %2$d 分钟|%1$d시간 %2$d분
 display.titleHint|上端の表示をoption＋クリックすると、上の3つを順に切り替えます。今日の残りの予定がないときは、日付を表示します。件名は、画面共有や配信で見えることがあります。|Option-click the menu bar display to cycle through the first three. When nothing is left today, the date is shown. Event titles may be visible while you share your screen.|按住 Option 点按顶部显示，可依次切换前三项。今天没有剩余日程时显示日期。共享屏幕时，他人可能会看到日程标题。|위쪽 표시를 Option-클릭하면 위의 세 가지가 차례로 바뀝니다. 오늘 남은 일정이 없으면 날짜를 표시합니다. 화면을 공유할 때 일정 제목이 보일 수 있습니다.
+display.clock|日付を表示している間、標準の時計の日付を隠す|Hide the date in the menu bar clock while the date is shown|显示日期时，隐藏系统时钟的日期|날짜를 표시하는 동안 기본 시계의 날짜 숨기기
+display.clockHint|メニューバー右端の時計から、日付と曜日を消します。ほかの表示に切り替えたときと、DayStripを終了したときは、元の設定に戻します。|Removes the date and day of the week from the clock at the right of the menu bar. Your original setting returns when you switch to another display or quit DayStrip.|从菜单栏右端的时钟中隐藏日期和星期。切换到其他显示或退出 DayStrip 时，会恢复原来的设置。|메뉴 막대 오른쪽 끝의 시계에서 날짜와 요일을 숨깁니다. 다른 표시로 바꾸거나 DayStrip을 종료하면 원래 설정으로 돌아갑니다.
 place.title|場所|Location|地点|위치
 place.current|現在の設定：%@|Showing: %@|当前设置：%@|현재 설정: %@
 place.prompt|市区町村名など|City or town|城市或地区|도시 또는 지역
