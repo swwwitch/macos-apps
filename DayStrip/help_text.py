@@ -8,6 +8,7 @@ HELP = {
 - 開いている間は、パネル以外の画面をぼかします。設定の「表示」で、黒を重ねる表示（不透明度を0〜100%で指定）や、そのままの表示に切り替えられます。パネルを開いているときは、⌘Bでぼかす、⌘Dで黒を重ねる、⌘Tでそのままに切り替わります。
 - パネルの外観は、設定の「表示」でダーク・ライト・システムに合わせる から選べます。閉じているときの表示は、いつも黒です。
 - ピンのボタンを押すと、開いたままになります。ほかの作業ができるように、ぼかしや黒は消えます。
+- 閉じているときの「8°（9-4）」は、いまの気温と、今日の最高・最低気温です。氷点下になる日は「8°（3/-2）」のように表示します。
 - 設定の「表示」で「閉じているときに、次の予定の時刻と件名を表示」をオンにすると、日付の代わりに次の予定が出ます。今日の残りの予定がないときは、日付を表示します。
 - フルスクリーンのアプリの上には表示しません。複数のディスプレイでは、メニューバーのある主ディスプレイに表示します。
 ## 天気
@@ -66,6 +67,7 @@ A small display at the top center of the screen shows the weather and today's da
 - Everything else on screen is blurred while the panel is open. In Settings > Display you can switch to a black overlay (opacity 0–100%) or no change. While the panel is open, press ⌘B for blur, ⌘D for the black overlay or ⌘T for no change.
 - Choose Dark, Light or Match System for the panel in Settings > Display. The small display stays black.
 - Click the pin to keep it open. The blur or overlay goes away so you can keep working.
+- When closed, “8° (9-4)” means the current temperature and today’s high and low. On days below zero it looks like “8° (3/-2)”.
 - Turn on Show the next event’s time and title when closed in Settings > Display to see your next event instead of the date. When nothing is left today, the date is shown.
 - It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
 ## Weather
@@ -124,6 +126,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 打开期间，面板以外的画面会变模糊。可在设置的“显示”中改为叠加黑色（不透明度 0–100%）或保持不变。面板打开时，按 ⌘B 模糊，按 ⌘D 叠加黑色，按 ⌘T 保持不变。
 - 可在设置的“显示”中为面板选择深色、浅色或跟随系统。关闭时的顶部显示始终为黑色。
 - 点按图钉按钮可保持打开。此时不再模糊或变暗，方便继续其他工作。
+- 关闭时显示的“8°（9-4）”是当前气温和今日最高、最低气温。零下的日子显示为“8°（3/-2）”。
 - 在设置的“显示”中打开“收起时显示下一日程的时间和标题”，即可显示下一日程而不是日期。今天没有剩余日程时显示日期。
 - 不会显示在全屏应用上方。使用多台显示器时，显示在带菜单栏的主显示器上。
 ## 天气
@@ -182,6 +185,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 열려 있는 동안 패널 이외의 화면을 흐리게 표시합니다. 설정의 '표시'에서 검은색 겹치기(불투명도 0~100%)나 그대로 표시로 바꿀 수 있습니다. 패널이 열려 있을 때 ⌘B는 흐리게, ⌘D는 검은색 겹치기, ⌘T는 그대로로 바꿉니다.
 - 설정의 '표시'에서 패널을 다크, 라이트, 시스템에 맞춤 중에서 선택할 수 있습니다. 닫혀 있을 때의 표시는 항상 검은색입니다.
 - 핀 버튼을 누르면 열린 상태로 유지됩니다. 다른 작업을 할 수 있도록 흐림 효과나 검은색은 사라집니다.
+- 닫혀 있을 때의 ‘8° (9-4)’는 현재 기온과 오늘의 최고·최저 기온입니다. 영하인 날에는 ‘8° (3/-2)’처럼 표시합니다.
 - 설정의 '표시'에서 '닫혀 있을 때 다음 일정의 시간과 제목 표시'를 켜면 날짜 대신 다음 일정을 표시합니다. 오늘 남은 일정이 없으면 날짜를 표시합니다.
 - 전체 화면 앱 위에는 표시하지 않습니다. 디스플레이가 여러 개이면 메뉴 막대가 있는 주 디스플레이에 표시합니다.
 ## 날씨

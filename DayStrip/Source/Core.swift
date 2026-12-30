@@ -433,6 +433,11 @@ struct Weather: Equatable {
     }
     /// −0° と表示しない
     static func degrees(_ value: Double) -> String { "\(Int(value.rounded()))°" }
+    /// 閉じているときの「9-4」（今日の最高-最低）。氷点下があるときは、マイナスと紛れないよう「3/-2」
+    var compactRange: String {
+        let top = Int(high.rounded()), bottom = Int(low.rounded())
+        return "\(top)\(top < 0 || bottom < 0 ? "/" : "-")\(bottom)"
+    }
 }
 
 // MARK: - 天気の記録

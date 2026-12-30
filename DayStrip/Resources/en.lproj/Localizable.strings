@@ -19,6 +19,7 @@
 "weather.failed" = "Could not load the weather.";
 "weather.retry" = "Try Again";
 "weather.range" = "High %@, low %@";
+"weather.compact" = "%@ (%@)";
 "weather.rain" = "Chance of rain today: %@";
 "weather.week" = "7-day forecast";
 "weather.chance" = "Chance of rain: %@";

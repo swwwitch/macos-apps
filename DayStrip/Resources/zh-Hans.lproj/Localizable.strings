@@ -19,6 +19,7 @@
 "weather.failed" = "无法获取天气。";
 "weather.retry" = "重试";
 "weather.range" = "最高 %@，最低 %@";
+"weather.compact" = "%@（%@）";
 "weather.rain" = "今日降水概率 %@";
 "weather.week" = "7 天天气预报";
 "weather.chance" = "降水概率 %@";

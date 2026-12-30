@@ -58,6 +58,8 @@ let weather = try Weather.parse(Data(json.utf8))
 check(weather.sky == .heavyRain && !weather.isDay && weather.rainChance == nil, "現在の天気")
 check(weather.hours.map(\.label) == ["9"] && weather.hours[0].sky == .partly, "3時間おき・欠けた値は飛ばす")
 check(Weather.degrees(weather.temperature) == "0°" && Weather.degrees(weather.low) == "-3°", "気温の丸め")
+func range(_ high: Double, _ low: Double) -> String { Weather(temperature: 8, sky: .clear, isDay: true, high: high, low: low, rainChance: nil, hours: [], days: []).compactRange }
+check(range(9.1, 3.6) == "9-4" && range(5, -0.4) == "5-0" && weather.compactRange == "9/-3" && range(-1, -4) == "-1/-4", "閉じているときの最高-最低")
 check(weather.days.count == 2 && weather.days[1].sky == .rain && weather.days[1].rainChance == 94 && Weather.dayCalendar.component(.weekday, from: weather.days[1].date) == 5, "日ごとの天気・欠けた日は飛ばす")
 check(Weather.url(latitude: 0, longitude: 0).query!.contains("forecast_days=7"), "7日分を取る")
 check((try? Weather.parse(Data("{\"error\":true}".utf8))) == nil, "エラーの返事")

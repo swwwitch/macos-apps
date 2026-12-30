@@ -19,6 +19,7 @@
 "weather.failed" = "날씨를 가져올 수 없습니다.";
 "weather.retry" = "다시 시도";
 "weather.range" = "최고 %@, 최저 %@";
+"weather.compact" = "%@ (%@)";
 "weather.rain" = "오늘 강수 확률 %@";
 "weather.week" = "7일간의 날씨";
 "weather.chance" = "강수 확률 %@";
