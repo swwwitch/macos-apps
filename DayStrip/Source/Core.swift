@@ -134,8 +134,12 @@ enum Reminder {
     static let range = 1...120, defaultMinutes = 5
     /// 始まってから、表示を残す時間
     static let stays = 300.0
-    /// 予定ごとに選べる分
-    static let choices = [1, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120]
+    /// 予定ごとの分の欄に入力した数字。0 は知らせない、空欄や数字でないものは nil（設定どおり）。全角でもよい
+    static func typed(_ text: String) -> Int? {
+        let plain = (text.applyingTransform(.fullwidthToHalfwidth, reverse: false) ?? text).trimmingCharacters(in: .whitespaces)
+        guard !plain.isEmpty, plain.allSatisfy({ $0.isASCII && $0.isNumber }) else { return nil }
+        return min(range.upperBound, Int(plain) ?? range.upperBound)
+    }
     /// 予定ごとの設定（なければ nil、0 は知らせない）と、設定画面の分から。知らせないなら nil
     static func effective(_ own: Int?, standard: Int) -> Int? { own == 0 ? nil : own.map { minutes($0) } ?? standard }
     /// リマインドを出す時刻。知らせないなら nil

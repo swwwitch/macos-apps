@@ -131,12 +131,13 @@
 "reminder.hint" = "适用于所显示日历中的非全天日程。按 Esc 或点按“关闭”即可关闭。录屏或共享屏幕期间也会显示，并会出现在录屏和截屏中。";
 "reminder.label" = "提醒";
 "reminder.standard" = "按设置（提前 %d 分钟）";
+"reminder.usual" = "按设置";
 "reminder.none" = "无";
-"reminder.ahead" = "提前 %d 分钟";
+"reminder.fieldHint" = "输入 1–120。留空则按设置，输入 0 则不提醒。";
 "reminder.off" = "已在设置的“日历”中关闭";
 "reminder.time" = "提醒时间";
 "reminder.series" = "提醒适用于此重复日程的每一次。";
-"reminder.eachHint" = "要为单个日程更改，请在“本周日程”中连按该日程，然后在“提醒”中选择。";
+"reminder.eachHint" = "要为单个日程更改，请在“本周日程”中连按该日程，然后在“提醒”中输入分钟数。";
 "reminder.in" = "%d 分钟后开始";
 "reminder.started" = "已开始";
 "reminder.sample" = "日程标题";

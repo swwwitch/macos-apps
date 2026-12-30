@@ -131,8 +131,9 @@
 "reminder.hint" = "표시 중인 캘린더에서 종일이 아닌 일정이 대상입니다. Esc 키나 ‘닫기’로 닫습니다. 화면을 기록하거나 공유하는 동안에도 표시되며, 화면 기록과 스크린샷에도 찍힙니다.";
 "reminder.label" = "알림";
 "reminder.standard" = "설정대로(%d분 전)";
+"reminder.usual" = "설정대로";
 "reminder.none" = "없음";
-"reminder.ahead" = "%d분 전";
+"reminder.fieldHint" = "1~120을 입력하세요. 비워 두면 설정대로, 0은 ‘없음’입니다.";
 "reminder.off" = "설정의 ‘캘린더’에서 꺼져 있습니다";
 "reminder.time" = "알림 시간";
 "reminder.series" = "알림은 반복되는 모든 일정에 적용됩니다.";

@@ -131,12 +131,13 @@
 "reminder.hint" = "Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. Reminders also appear while you record or share your screen, and are captured in recordings and screenshots.";
 "reminder.label" = "Reminder";
 "reminder.standard" = "Default (%d min before)";
+"reminder.usual" = "Default";
 "reminder.none" = "None";
-"reminder.ahead" = "%d min before";
+"reminder.fieldHint" = "Enter 1–120. Leave blank for the default, or enter 0 for none.";
 "reminder.off" = "Off in Settings > Calendar";
 "reminder.time" = "Reminder time";
 "reminder.series" = "The reminder applies to every occurrence.";
-"reminder.eachHint" = "To change it for one event, double-click the event in This Week and choose a time under Reminder.";
+"reminder.eachHint" = "To change it for one event, double-click the event in This Week and enter the minutes under Reminder.";
 "reminder.in" = "Starts in %d min";
 "reminder.started" = "Started";
 "reminder.sample" = "Event title";

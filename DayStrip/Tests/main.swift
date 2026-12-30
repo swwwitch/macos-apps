@@ -84,6 +84,7 @@ do {
     let own = [at(30, "30分前"), at(30, "設定どおり"), at(4, "なし"), at(4, "3分前")], table = ["30分前": 30, "なし": 0, "3分前": 3]
     check(Reminder.due(own, at: now, done: []) { Reminder.effective(table[$0.title], standard: 5) }.map(\.title) == ["30分前"], "リマインド：予定ごとの分")
     check(Reminder.time(start: now, own: 60, standard: 5) == now.addingTimeInterval(-3600) && Reminder.time(start: now, own: nil, standard: 5) == now.addingTimeInterval(-300) && Reminder.time(start: now, own: 0, standard: 5) == nil, "リマインド：出る時刻")
+    check(["60", "６０", " 7 ", "0", "999", "99999999999999999999"].map(Reminder.typed) == [60, 60, 7, 0, 120, 120] && ["", "abc", "-5", "1.5"].map(Reminder.typed) == [nil, nil, nil, nil], "リマインド：数字の入力")
     check(Reminder.minutes(nil) == 5 && Reminder.minutes(0) == 1 && Reminder.minutes(999) == 120 && Reminder.minutes(30) == 30, "リマインド：分の範囲")
     check(Reminder.minutesLeft(until: now.addingTimeInterval(298), at: now) == 5 && Reminder.minutesLeft(until: now.addingTimeInterval(-1), at: now) == 0, "リマインド：残りの分")
 }

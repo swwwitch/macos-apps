@@ -89,25 +89,32 @@ struct NewEventForm: View {
     }
     /// リマインドの分。編集できない予定でも選べる
     @ViewBuilder private func reminder(_ draft: EventDraft) -> some View {
-        HStack(spacing: 8) {
-            Text(L("reminder.label")).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7))
-            Picker(L("reminder.label"), selection: bind(\.reminder)) {
-                Text(LF("reminder.standard", Reminder.minutes(standardMinutes))).tag(Int?.none)
-                Text(L("reminder.none")).tag(Int?.some(0))
-                Divider()
-                ForEach(Set(Reminder.choices + [draft.reminder ?? 0]).subtracting([0]).sorted(), id: \.self) { Text(LF("reminder.ahead", $0)).tag(Int?.some($0)) }
-            }.labelsHidden().fixedSize().controlSize(.small).disabled(!reminds)
-            if !reminds { Text(L("reminder.off")).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)) }
-            else if let start = draft.interval(store.calendar)?.start, let time = Reminder.time(start: start, own: draft.reminder, standard: Reminder.minutes(standardMinutes)) {
-                // 前の日になるときだけ、日付も付ける
-                let sameDay = store.calendar.isDate(time, inSameDayAs: start)
-                let text = (sameDay ? "" : time.formatted(.dateTime.month().day()) + " ") + time.formatted(date: .omitted, time: .shortened)
-                HStack(spacing: 4) { Image(systemName: "bell").font(.system(size: 10)); Text(text).font(.system(size: 12)).monospacedDigit() }
-                    .foregroundStyle(.ink.opacity(0.8)).fixedSize().help(L("reminder.time"))
-                    .accessibilityElement(children: .ignore).accessibilityLabel(L("reminder.time")).accessibilityValue(text)
+        let standard = Reminder.minutes(standardMinutes)
+        TagFlow {
+            Text(L("reminder.label")).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)).frame(height: 24)
+            ReminderField(minutes: bind(\.reminder), standard: standard).disabled(!reminds)
+            Text(L("reminder.before")).font(.system(size: 12)).frame(height: 24).padding(.trailing, 6).accessibilityHidden(true)
+            if !reminds { Text(L("reminder.off")).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)).frame(height: 24) }
+            else {
+                if let start = draft.interval(store.calendar)?.start, let time = Reminder.time(start: start, own: draft.reminder, standard: standard) {
+                    // 前の日になるときだけ、日付も付ける
+                    let sameDay = store.calendar.isDate(time, inSameDayAs: start)
+                    let text = (sameDay ? "" : time.formatted(.dateTime.month(.defaultDigits).day()) + " ") + time.formatted(date: .omitted, time: .shortened)
+                    HStack(spacing: 4) { Image(systemName: "bell").font(.system(size: 10)); Text(text).font(.system(size: 12)).monospacedDigit() }
+                        .foregroundStyle(.ink.opacity(0.8)).fixedSize().frame(height: 24).padding(.trailing, 6).help(L("reminder.time"))
+                        .accessibilityElement(children: .ignore).accessibilityLabel(L("reminder.time")).accessibilityValue(text)
+                }
+                HStack(spacing: 6) {
+                    reminderTag(L("reminder.usual"), nil, draft).help(LF("reminder.standard", standard))
+                    reminderTag(L("reminder.none"), 0, draft)
+                }.fixedSize().frame(height: 24)
             }
         }
         if reminds, draft.edit?.isRecurring == true { note(L("reminder.series")) }
+    }
+    private func reminderTag(_ title: String, _ value: Int?, _ draft: EventDraft) -> some View {
+        Button { store.draft?.reminder = value } label: { pill(title, nil, draft.reminder == value) }
+            .buttonStyle(.plain).accessibilityLabel(L("reminder.label") + ", " + title).accessibilityAddTraits(draft.reminder == value ? .isSelected : [])
     }
     private var isLocked: Bool { store.draft?.edit?.lock != nil }
     private func note(_ text: String) -> some View {
@@ -153,6 +160,27 @@ struct NewEventForm: View {
             get: { calendar.date(bySettingHour: minutes.wrappedValue / 60 % 24, minute: minutes.wrappedValue % 60, second: 0, of: base) ?? base },
             set: { minutes.wrappedValue = calendar.component(.hour, from: $0) * 60 + calendar.component(.minute, from: $0) }
         ), displayedComponents: .hourAndMinute).labelsHidden().datePickerStyle(.field).fixedSize().accessibilityLabel(label)
+    }
+}
+
+/// リマインドの分を数字で入力する欄。空欄は設定どおりで、その分を薄く出す
+private struct ReminderField: View {
+    @Binding var minutes: Int?
+    let standard: Int
+    @State private var text = ""
+    @FocusState private var focused: Bool
+    private static func shown(_ minutes: Int?) -> String { minutes.flatMap { $0 > 0 ? "\($0)" : nil } ?? "" }
+
+    var body: some View {
+        // 入力の途中では書き直さない（日本語入力の変換を壊さない）。保存の直前の確定にも間に合うよう、onChange でなくここで反映する
+        TextField(L("reminder.label"), text: Binding(get: { text }, set: { if $0 != text { text = $0; minutes = Reminder.typed($0) } }),
+                  prompt: Text(minutes == 0 ? "–" : "\(standard)").foregroundStyle(.ink.opacity(0.45)))
+            .textFieldStyle(.plain).font(.system(size: 13)).monospacedDigit().multilineTextAlignment(.trailing).focused($focused)
+            .padding(.horizontal, 7).frame(width: 46, height: 24).background(.ink.opacity(0.12), in: RoundedRectangle(cornerRadius: 6))
+            .accessibilityLabel(L("reminder.label")).accessibilityHint(L("reminder.before")).help(L("reminder.fieldHint"))
+            .onAppear { text = Self.shown(minutes) }
+            .onChange(of: minutes) { _, new in if !focused || Reminder.typed(text) != new { text = Self.shown(new) } }   // ［設定どおり］［なし］を押したとき
+            .onChange(of: focused) { _, isFocused in if !isFocused { text = Self.shown(minutes) } }
     }
 }
 

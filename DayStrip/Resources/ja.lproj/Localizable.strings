@@ -131,12 +131,13 @@
 "reminder.hint" = "表示しているカレンダーの、終日でない予定が対象です。Escか［閉じる］で消えます。録画・画面共有の間も表示し、録画やスクリーンショットにも写ります。";
 "reminder.label" = "リマインド";
 "reminder.standard" = "設定どおり（%d分前）";
+"reminder.usual" = "設定どおり";
 "reminder.none" = "なし";
-"reminder.ahead" = "%d分前";
+"reminder.fieldHint" = "1〜120の数字を入力します。空欄は設定どおり、0は「なし」です。";
 "reminder.off" = "設定の「カレンダー」でオフになっています";
 "reminder.time" = "リマインドが出る時刻";
 "reminder.series" = "リマインドは、繰り返しのすべての回に使います。";
-"reminder.eachHint" = "予定ごとに変えるには、「今週の予定」で予定をダブルクリックし、「リマインド」で選びます。";
+"reminder.eachHint" = "予定ごとに変えるには、「今週の予定」で予定をダブルクリックし、「リマインド」に分を入力します。";
 "reminder.in" = "%d分後に始まります";
 "reminder.started" = "始まりました";
 "reminder.sample" = "予定の件名";
