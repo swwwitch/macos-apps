@@ -38,6 +38,8 @@
 "events.allow" = "アクセスを許可…";
 "events.denied" = "カレンダーへのフルアクセスが許可されていません。システム設定でDayStripをフルアクセスにしてください。";
 "events.openSettings" = "システム設定を開く";
+"strip.resize" = "週の表の高さ";
+"strip.resizeHint" = "ドラッグで週の表の高さを変更、ダブルクリックで元に戻す";
 "tasks.title" = "今日のタスク";
 "tasks.add" = "今日のタスクを追加";
 "tasks.addFailed" = "追加を確認できませんでした。Thingsをご確認ください。";

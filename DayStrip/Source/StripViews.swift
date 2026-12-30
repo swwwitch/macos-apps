@@ -23,6 +23,7 @@ struct StripView: View {
     let actions: Actions
     let toggle: () -> Void
     let measured: (CGFloat) -> Void
+    let resize: ResizeActions
 
     private var size: CGSize { state.isOpen ? state.openSize : CGSize(width: state.compactWidth, height: state.barHeight) }
 
@@ -71,6 +72,29 @@ struct StripView: View {
             }
             Spacer(minLength: 0)
         }
+        .overlay(alignment: .bottom) { if state.showsWeek { ResizeHandle(actions: resize) } }
+    }
+}
+
+struct ResizeActions { let drag: () -> Void, end: () -> Void, reset: () -> Void, step: (CGFloat) -> Void }
+
+/// パネルの下端。ドラッグで週の表の高さを変え、ダブルクリックで元に戻す
+private struct ResizeHandle: View {
+    let actions: ResizeActions
+    @State private var hovering = false
+    @State private var dragging = false
+    var body: some View {
+        Capsule().fill(.white.opacity(hovering || dragging ? 0.9 : 0.35)).frame(width: 44, height: 4)
+            .frame(maxWidth: .infinity).frame(height: 12).contentShape(Rectangle())
+            .onContinuousHover { phase in
+                if case .active = phase { hovering = true; NSCursor.resizeUpDown.set() } else { hovering = false; if !dragging { NSCursor.arrow.set() } }
+            }
+            .gesture(TapGesture(count: 2).onEnded { actions.reset() })
+            .simultaneousGesture(DragGesture(minimumDistance: 0)   // 押した位置を起点にする
+                .onChanged { _ in dragging = true; NSCursor.resizeUpDown.set(); actions.drag() }
+                .onEnded { _ in dragging = false; NSCursor.arrow.set(); actions.end() })
+            .help(L("strip.resizeHint")).accessibilityElement().accessibilityLabel(L("strip.resize"))
+            .accessibilityAdjustableAction { actions.step($0 == .increment ? 30 : -30) }
     }
 }
 

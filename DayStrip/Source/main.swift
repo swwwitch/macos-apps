@@ -62,7 +62,8 @@ enum SingleInstance {
         strip = StripController { [unowned self] controller in
             AnyView(StripView(state: controller.state, weather: weather, calendar: calendar, tasks: tasks, milestones: milestones,
                               actions: Actions(settings: { [weak self] in self?.showSettings() }, milestones: { [weak self] in self?.showMilestoneSettings() }, help: { [weak self] in self?.showHelp() }, quit: { NSApp.terminate(nil) }),
-                              toggle: { [weak controller] in controller?.toggle() }, measured: { [weak controller] width in DispatchQueue.main.async { controller?.setCompactWidth(width) } }))
+                              toggle: { [weak controller] in controller?.toggle() }, measured: { [weak controller] width in DispatchQueue.main.async { controller?.setCompactWidth(width) } },
+                              resize: ResizeActions(drag: { [weak controller] in controller?.dragHeight() }, end: { [weak controller] in controller?.endDragHeight() }, reset: { [weak controller] in controller?.resetHeight() }, step: { [weak controller] in controller?.stepHeight($0) })))
         }
         strip.isEditing = { [weak self] in self?.calendar.draft != nil || self?.tasks.draft != nil }
         strip.cancelEditing = { [weak self] in self?.calendar.cancelDraft(); self?.tasks.cancelAdd() }

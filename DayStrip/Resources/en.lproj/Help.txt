@@ -11,6 +11,7 @@ Shows the current temperature and conditions, today's high, low and chance of ra
 Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
 - Click a date to see its events. Click Today to return.
 - This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
+- Drag the bottom edge of the panel up or down to change the height of each hour in This Week. The height is remembered. Double-click the edge to reset it.
 - Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
 - Click an event to open it in Calendar.
 - To add an event, click an empty time in This Week, or drag to set its length. You can also click +. Enter a title, choose the account and calendar, then click Add. Your last choice is selected next time.

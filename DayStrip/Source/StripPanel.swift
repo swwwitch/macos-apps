@@ -9,7 +9,7 @@ import SwiftUI
     @Published var notchWidth: CGFloat = 0
     @Published var compactWidth: CGFloat = 200
     @Published var showsWeek = false
-    @Published var weekHeight: CGFloat = 505
+    @Published var weekHeight = CGFloat(WeekLayout.defaultHeight)
     @Published var showsTasks = false
     @Published var showsMilestones = false
     @Published var tasksHeight: CGFloat = 96
@@ -68,6 +68,9 @@ private final class StripWindow: NSPanel {
     /// 開いている間にほかのアプリへ移ったら、次に開くまで背景を覆わない
     private var leftForOtherApp = false
     var onMoveWeek: ((Int) -> Void)?
+    /// 高さを変えるドラッグの始まり
+    private var resize: (mouse: CGFloat, height: CGFloat)?
+    var mouseY: () -> CGFloat = { NSEvent.mouseLocation.y }   // 試験で差し替える
     /// 予定を入力中か。入力中は、カーソルが外れても閉じず、キーも返さない
     var isEditing: () -> Bool = { false }
     var cancelEditing: (() -> Void)?
@@ -150,11 +153,36 @@ private final class StripWindow: NSPanel {
         // メニューバーを自動で隠す設定では、visibleFrame との差が0になる
         state.barHeight = max(24, notch, screen.frame.maxY - screen.visibleFrame.maxY - 1)
         state.notchWidth = notch > 0 ? max(0, screen.frame.width - (screen.auxiliaryTopLeftArea?.width ?? 0) - (screen.auxiliaryTopRightArea?.width ?? 0)) : 0
-        // 小さい画面では、タスクの段まで入るように週の表を縮める
-        state.weekHeight = min(505, max(300, screen.frame.height - state.barHeight - StripState.cards.height - 12 - 8 - 173 - 24))
+        fitWeek()
         place()
         backdrop.rebuild(below: panel)
     }
+    /// 利用者が決めた高さ（なければ初期値）を、タスクの段まで画面に入る範囲に収める。決めた高さは、小さい画面で縮めても残す
+    private func fitWeek(_ choice: CGFloat? = nil) {
+        guard let screen else { return }
+        let others = state.barHeight + StripState.cards.height + 12 + 8 + (state.showsTasks || state.showsMilestones ? state.tasksHeight + 8 : 0)
+        let saved = UserDefaults.standard.double(forKey: "weekHeight")
+        let height = CGFloat(WeekLayout.height(choice: choice.map(Double.init) ?? (saved > 0 ? saved : nil), available: screen.frame.height - others - 12)).rounded()
+        if height != state.weekHeight { state.weekHeight = height }
+    }
+    /// 下端のドラッグで、週の表の高さを変える。上端は動かない
+    func dragHeight() {
+        let mouse = mouseY()
+        if resize == nil { resize = (mouse, state.weekHeight) }
+        fitWeek(resize!.height + resize!.mouse - mouse); place()
+    }
+    func endDragHeight() {
+        guard let start = resize else { return }
+        resize = nil
+        guard state.weekHeight != start.height else { return }   // 押しただけ
+        UserDefaults.standard.set(Double(state.weekHeight), forKey: "weekHeight")
+    }
+    func stepHeight(_ delta: CGFloat) {
+        fitWeek(state.weekHeight + delta); place()
+        UserDefaults.standard.set(Double(state.weekHeight), forKey: "weekHeight")
+    }
+    func resetHeight() { resize = nil; UserDefaults.standard.removeObject(forKey: "weekHeight"); fitWeek(); place() }
+
     func setCompactWidth(_ width: CGFloat) {
         guard abs(width - state.compactWidth) > 0.5 else { return }
         state.compactWidth = width
@@ -169,6 +197,7 @@ private final class StripWindow: NSPanel {
         let height = 50 + 23 * CGFloat(min(5, max(2, rows)))
         guard tasks != state.showsTasks || milestones != state.showsMilestones || height != state.tasksHeight else { return }
         state.showsTasks = tasks; state.showsMilestones = milestones; state.tasksHeight = height
+        fitWeek()
         if state.isOpen { place() }
     }
     private func place() {
@@ -182,6 +211,7 @@ private final class StripWindow: NSPanel {
 
     private func hover(_ inside: Bool) {
         pending?.cancel(); pending = nil
+        guard resize == nil else { return }   // 高さを変えている間は、カーソルが外れても閉じない
         if inside, !state.isOpen {
             guard UserDefaults.standard.bool(forKey: "hoverOpens") else { return }
             // 通り過ぎただけでは開かない
@@ -196,7 +226,7 @@ private final class StripWindow: NSPanel {
     private func closeSoon() {
         guard !state.pinned else { return }
         later(0.35) { [weak self] in
-            guard let self, self.state.isOpen, !self.state.pinned, !self.mouseInside, !self.isEditing() else { return }
+            guard let self, self.state.isOpen, !self.state.pinned, !self.mouseInside, !self.isEditing(), self.resize == nil else { return }
             self.close()
         }
     }
@@ -240,6 +270,7 @@ private final class StripWindow: NSPanel {
     func close() {
         pending?.cancel(); pending = nil
         guard state.isOpen else { return }
+        endDragHeight()
         if let outside { NSEvent.removeMonitor(outside) }; outside = nil
         withAnimation(Self.animation) { state.isOpen = false }
         state.pinned = false   // 閉じてから外す（先に外すと、一瞬背景が覆われる）

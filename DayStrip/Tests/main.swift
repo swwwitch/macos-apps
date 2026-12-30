@@ -72,6 +72,8 @@ let reminders = TodayTask.reminders([
     TodayTask(id: "tomorrow", name: "e", due: at(2026, 12, 31), hasTime: false), TodayTask(id: "allday2", name: "a", due: at(2026, 12, 30), hasTime: false)], now: reminderNow, calendar)
 check(reminders.map(\.id) == ["old", "morning", "evening", "allday2", "allday"], "リマインダー：過ぎたもの・時刻順・時刻なし、明日は除く")
 check(reminders.map(\.due) == [at(2026, 12, 28), nil, nil, nil, nil] && reminders.map(\.time) == [nil, at(2026, 12, 30, 9), at(2026, 12, 30, 18), nil, nil], "リマインダー：日付は過ぎたものだけ、時刻は今日のものだけ")
+check(WeekLayout.height(choice: nil, available: 700) == 505 && WeekLayout.height(choice: nil, available: 420) == 420 && WeekLayout.height(choice: 640, available: 700) == 640, "週の表の高さ：初期値・小さい画面・選んだ高さ")
+check(WeekLayout.height(choice: 900, available: 700) == 700 && WeekLayout.height(choice: 10, available: 700) == 300 && WeekLayout.height(choice: 900, available: 200) == 300, "週の表の高さ：画面と最小の範囲に収める")
 var jst = Calendar(identifier: .gregorian); jst.timeZone = TimeZone(identifier: "Asia/Tokyo")!
 let draftDay = jst.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 15))!
 var draft = EventDraft(title: " ", day: draftDay, startMinute: 21 * 60, endMinute: 5 * 60, calendarID: "a")

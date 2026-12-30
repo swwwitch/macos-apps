@@ -38,6 +38,8 @@
 "events.allow" = "允许访问…";
 "events.denied" = "未允许完全访问日历。请在系统设置中允许 DayStrip 完全访问。";
 "events.openSettings" = "打开系统设置";
+"strip.resize" = "周视图高度";
+"strip.resizeHint" = "拖移可更改周视图高度，连按两次可还原。";
 "tasks.title" = "今日待办";
 "tasks.add" = "添加今日待办";
 "tasks.addFailed" = "无法确认是否已添加，请查看 Things。";

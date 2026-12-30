@@ -14,6 +14,7 @@ HELP = {
 macOSの「カレンダー」に登録されている予定を表示します。GoogleカレンダーやExchangeは、システム設定＞インターネットアカウントに追加すると表示できます。
 - 日付をクリックすると、その日の予定に切り替わります。［今日］で戻ります。
 - 「今週の予定」には、1週間の予定を8:00〜23:00の表で表示します。それより早い・遅い予定は、終日の予定と一緒に日付の下に出ます。パネルの上にカーソルがあるときに、Nキーで翌週、Pキーで前の週に切り替わります。別の週の日付をクリックしても切り替わります。［今日］で戻ります。設定の「表示」でオフにできます。
+- パネルの下端を上下にドラッグすると、「今週の予定」の1時間の幅が変わります。高さは次に開いたときも残り、ダブルクリックで元に戻ります。
 - 点のある日には予定があります。祝日のカレンダーを登録していると、祝日を赤で表示します。
 - 予定をクリックすると、カレンダーAppで開きます。
 - 予定を追加するには、「今週の予定」の空いている時間をクリックします。ドラッグすると、時間の長さを決められます。右上の［＋］からも追加できます。件名を入力し、保存先のアカウントとカレンダーを選んで［追加］を押します。次からは、前回の保存先が選ばれています。
@@ -60,6 +61,7 @@ Shows the current temperature and conditions, today's high, low and chance of ra
 Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
 - Click a date to see its events. Click Today to return.
 - This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
+- Drag the bottom edge of the panel up or down to change the height of each hour in This Week. The height is remembered. Double-click the edge to reset it.
 - Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
 - Click an event to open it in Calendar.
 - To add an event, click an empty time in This Week, or drag to set its length. You can also click +. Enter a title, choose the account and calendar, then click Add. Your last choice is selected next time.
@@ -106,6 +108,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 显示 macOS“日历”中的日程。要显示 Google 日历或 Exchange，请在“系统设置”>“互联网账户”中添加账户。
 - 点按日期可查看当天日程。点按“今天”返回。
 - “本周日程”显示一周内 8:00 至 23:00 的日程。更早或更晚的日程与全天日程一起显示在日期下方。指针位于面板上时，按 N 键切换到下一周，按 P 键切换到上一周，也可点按其他周的日期。点按“今天”返回。可在设置的“显示”中关闭。
+- 上下拖移面板底边，可更改“本周日程”中每小时的高度。高度会保留，连按两次底边可还原。
 - 带圆点的日期有日程。如已订阅节假日日历，节假日以红色显示。
 - 点按日程可在“日历”中打开。
 - 要添加日程，请在“本周日程”中点按空闲时间，拖移可设定时长，也可点按“+”。输入标题，选择要保存到的账户和日历，然后点按“添加”。下次会自动选中上次使用的日历。
@@ -152,6 +155,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Exchange는 시스템 설정 > 인터넷 계정에 추가하면 표시됩니다.
 - 날짜를 클릭하면 그날의 일정을 표시합니다. '오늘'로 돌아옵니다.
 - '이번 주 일정'은 한 주의 8:00~23:00 일정을 표시합니다. 더 이르거나 늦은 일정은 종일 일정과 함께 날짜 아래에 표시합니다. 포인터가 패널 위에 있을 때 N 키를 누르면 다음 주, P 키를 누르면 이전 주로 바뀝니다. 다른 주의 날짜를 클릭해도 됩니다. '오늘'로 돌아옵니다. 설정의 '표시'에서 끌 수 있습니다.
+- 패널 아래쪽 가장자리를 위아래로 드래그하면 '이번 주 일정'의 한 시간 높이가 바뀝니다. 높이는 유지되며 이중 클릭하면 원래대로 돌아갑니다.
 - 점이 있는 날에는 일정이 있습니다. 공휴일 캘린더를 구독하면 공휴일을 빨간색으로 표시합니다.
 - 일정을 클릭하면 캘린더 앱에서 엽니다.
 - 일정을 추가하려면 이번 주 일정에서 빈 시간을 클릭합니다. 드래그하면 길이를 정할 수 있으며 +를 눌러도 됩니다. 제목을 입력하고 저장할 계정과 캘린더를 선택한 뒤 '추가'를 누릅니다. 다음에는 마지막으로 사용한 캘린더가 선택됩니다.

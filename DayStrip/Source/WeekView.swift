@@ -60,11 +60,11 @@ struct WeekCard: View {
         let holiday = store.weekEvents.contains { $0.isHoliday && $0.covers(day, calendar) }
         return Button { store.select(day) } label: {
             HStack(spacing: 5) {
-                Text(day, format: .dateTime.weekday(.abbreviated)).font(.system(size: 10.5)).foregroundStyle(dayTint(calendar.component(.weekday, from: day), holiday).opacity(0.85))
                 Text("\(calendar.component(.day, from: day))").font(.system(size: 15, weight: isToday ? .bold : .regular)).monospacedDigit()
                     .foregroundStyle(isToday ? .black : dayTint(calendar.component(.weekday, from: day), holiday))
                     .frame(width: 28, height: 21)
                     .background { if isToday { Capsule().fill(mustard) } else if isSelected { Capsule().strokeBorder(.white.opacity(0.7), lineWidth: 1) } }
+                Text(day, format: .dateTime.weekday(.abbreviated)).font(.system(size: 10.5)).foregroundStyle(dayTint(calendar.component(.weekday, from: day), holiday).opacity(0.85))
             }.frame(maxWidth: .infinity).contentShape(Rectangle())
         }.buttonStyle(.plain).accessibilityLabel(day.formatted(.dateTime.month(.wide).day().weekday(.wide)))
     }

@@ -51,6 +51,9 @@ enum WeekLayout {
         let start = calendar.startOfDay(for: day), lead = (calendar.component(.weekday, from: start) - calendar.firstWeekday + 7) % 7
         return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0 - lead, to: start) }
     }
+    /// 週の表の高さ。choice は利用者が決めた高さ、available は画面に収まる高さ
+    static let defaultHeight = 505.0, minHeight = 300.0
+    static func height(choice: Double?, available: Double) -> Double { min(max(minHeight, choice ?? defaultHeight), max(minHeight, available)) }
     /// 表示する時間帯
     static let hours = 8..<23
     private static func isOutside(_ event: DayEvent, _ from: Date) -> Bool {

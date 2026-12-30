@@ -45,6 +45,8 @@ events.ask|予定を表示するには、\\nカレンダーへのアクセスを
 events.allow|アクセスを許可…|Allow Access…|允许访问…|접근 허용…
 events.denied|カレンダーへのフルアクセスが許可されていません。システム設定でDayStripをフルアクセスにしてください。|Full access to calendars is off. Give DayStrip full access in System Settings.|未允许完全访问日历。请在系统设置中允许 DayStrip 完全访问。|캘린더 전체 접근이 허용되지 않았습니다. 시스템 설정에서 DayStrip에 전체 접근을 허용하세요.
 events.openSettings|システム設定を開く|Open System Settings|打开系统设置|시스템 설정 열기
+strip.resize|週の表の高さ|Height of the week view|周视图高度|주간 보기 높이
+strip.resizeHint|ドラッグで週の表の高さを変更、ダブルクリックで元に戻す|Drag to change the height of the week view. Double-click to reset.|拖移可更改周视图高度，连按两次可还原。|드래그하여 주간 보기 높이를 변경하고, 이중 클릭하면 원래대로 돌아갑니다.
 tasks.title|今日のタスク|Today’s To-Dos|今日待办|오늘 할 일
 tasks.add|今日のタスクを追加|Add a to-do for today|添加今日待办|오늘 할 일 추가
 tasks.addFailed|追加を確認できませんでした。Thingsをご確認ください。|Could not confirm it was added. Check Things.|无法确认是否已添加，请查看 Things。|추가되었는지 확인할 수 없습니다. Things를 확인하세요.
