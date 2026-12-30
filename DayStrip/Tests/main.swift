@@ -62,9 +62,16 @@ check(weather.days.count == 2 && weather.days[1].sky == .rain && weather.days[1]
 check(Weather.url(latitude: 0, longitude: 0).query!.contains("forecast_days=7"), "7日分を取る")
 check((try? Weather.parse(Data("{\"error\":true}".utf8))) == nil, "エラーの返事")
 check(Weather.url(latitude: 35.6895, longitude: 139.6917).query!.hasPrefix("latitude=35.69&longitude=139.69&"), "位置は丸めて送る")
-let things = try ThingsTask.parse(Data(#"{"ids":["a","b"],"names":["1","2"],"statuses":["open","completed"],"due":[0,null]}"#.utf8))
+let things = try TodayTask.parse(Data(#"{"ids":["a","b"],"names":["1","2"],"statuses":["open","completed"],"due":[0,null]}"#.utf8))
 check(things.map(\.id) == ["a"] && things[0].due == Date(timeIntervalSince1970: 0), "Things：未完了だけ")
-check((try? ThingsTask.parse(Data(#"{"ids":["a","b"],"names":["1"],"statuses":["open","open"],"due":[null,null]}"#.utf8))) == nil, "Things：数が合わない返事は使わない")
+check((try? TodayTask.parse(Data(#"{"ids":["a","b"],"names":["1"],"statuses":["open","open"],"due":[null,null]}"#.utf8))) == nil, "Things：数が合わない返事は使わない")
+let reminderNow = at(2026, 12, 30, 10)
+let reminders = TodayTask.reminders([
+    TodayTask(id: "allday", name: "b", due: at(2026, 12, 30), hasTime: false), TodayTask(id: "evening", name: "a", due: at(2026, 12, 30, 18), hasTime: true),
+    TodayTask(id: "morning", name: "c", due: at(2026, 12, 30, 9), hasTime: true), TodayTask(id: "old", name: "d", due: at(2026, 12, 28), hasTime: false),
+    TodayTask(id: "tomorrow", name: "e", due: at(2026, 12, 31), hasTime: false), TodayTask(id: "allday2", name: "a", due: at(2026, 12, 30), hasTime: false)], now: reminderNow, calendar)
+check(reminders.map(\.id) == ["old", "morning", "evening", "allday2", "allday"], "リマインダー：過ぎたもの・時刻順・時刻なし、明日は除く")
+check(reminders.map(\.due) == [at(2026, 12, 28), nil, nil, nil, nil] && reminders.map(\.time) == [nil, at(2026, 12, 30, 9), at(2026, 12, 30, 18), nil, nil], "リマインダー：日付は過ぎたものだけ、時刻は今日のものだけ")
 var jst = Calendar(identifier: .gregorian); jst.timeZone = TimeZone(identifier: "Asia/Tokyo")!
 let draftDay = jst.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 15))!
 var draft = EventDraft(title: " ", day: draftDay, startMinute: 21 * 60, endMinute: 5 * 60, calendarID: "a")

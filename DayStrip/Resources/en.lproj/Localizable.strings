@@ -89,7 +89,16 @@
 "milestones.name" = "Title";
 "milestones.delete" = "Delete";
 "milestones.hint" = "The next 5 appear in the panel, nearest first. Past ones are hidden.";
-"display.things" = "Show the Today list from Things";
+"source.reminders" = "Reminders";
+"source.none" = "Hide";
+"reminders.list" = "Add to List";
+"display.remindersHint" = "Shows reminders due today and overdue ones. Those you add from the panel are due today. Existing reminders are never completed or changed.";
+"reminders.addFailed" = "Could not add it to Reminders. Check the list in Settings.";
+"reminders.show" = "Open Reminders";
+"reminders.ask" = "Show today’s reminders. Allow access when asked.";
+"reminders.link" = "Allow Access…";
+"reminders.denied" = "Access to Reminders is off. Turn on DayStrip under Reminders in System Settings.";
+"reminders.failed" = "Could not load reminders.";
 "display.thingsHint" = "You can add to Today from the panel. Existing to-dos are never completed or changed.";
 "display.thingsMissing" = "Things is not installed.";
 "display.hover" = "Open when the pointer is over it";

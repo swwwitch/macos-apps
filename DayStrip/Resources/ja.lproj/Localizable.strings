@@ -89,7 +89,16 @@
 "milestones.name" = "タイトル";
 "milestones.delete" = "削除";
 "milestones.hint" = "近い順に5件までパネルに表示します。日付を過ぎたものは表示しません。";
-"display.things" = "Thingsの「今日」のタスクを表示";
+"source.reminders" = "リマインダー";
+"source.none" = "表示しない";
+"reminders.list" = "追加先のリスト";
+"display.remindersHint" = "今日が期限のものと、期限を過ぎたものを表示します。パネルから追加したものは、今日が期限になります。すでにある項目の完了や変更はしません。";
+"reminders.addFailed" = "リマインダーに追加できませんでした。追加先のリストをご確認ください。";
+"reminders.show" = "リマインダーを開く";
+"reminders.ask" = "リマインダーの今日のタスクを表示できます。次の確認で許可してください。";
+"reminders.link" = "アクセスを許可…";
+"reminders.denied" = "リマインダーへのアクセスが許可されていません。システム設定の「リマインダー」でDayStripをオンにしてください。";
+"reminders.failed" = "リマインダーを読み込めませんでした。";
 "display.thingsHint" = "パネルから「今日」に追加できます。すでにあるタスクの完了や変更はしません。";
 "display.thingsMissing" = "Thingsがインストールされていません。";
 "display.hover" = "カーソルを合わせると開く";

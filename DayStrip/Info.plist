@@ -26,9 +26,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.8.0</string>
+	<string>1.9.0</string>
 	<key>CFBundleVersion</key>
-	<string>11</string>
+	<string>12</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
 	<key>LSMinimumSystemVersion</key>
@@ -40,9 +40,11 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>DayStrip shows your events. It never changes them.</string>
+	<string>DayStrip shows your events and adds new ones. It never changes or deletes existing events.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>DayStrip shows your reminders for today and adds new ones. It never changes existing reminders.</string>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>DayStrip shows your Today list from Things. It never changes it.</string>
+	<string>DayStrip shows your Today list from Things and adds to-dos to it. It never changes existing to-dos.</string>
 	<key>NSLocationUsageDescription</key>
 	<string>DayStrip shows the weather where you are.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

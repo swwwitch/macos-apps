@@ -2,4 +2,5 @@
 "NSCalendarsFullAccessUsageDescription" = "DayStrip shows your events and adds new ones. It never changes or deletes existing events.";
 "NSLocationUsageDescription" = "DayStrip shows the weather where you are.";
 "NSAppleEventsUsageDescription" = "DayStrip shows your Today list from Things and adds to-dos to it. It never changes existing to-dos.";
+"NSRemindersFullAccessUsageDescription" = "DayStrip shows your reminders for today and adds new ones. It never changes existing reminders.";
 "NSLocationWhenInUseUsageDescription" = "DayStrip shows the weather where you are.";

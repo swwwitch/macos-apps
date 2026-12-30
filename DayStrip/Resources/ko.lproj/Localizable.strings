@@ -89,7 +89,16 @@
 "milestones.name" = "제목";
 "milestones.delete" = "삭제";
 "milestones.hint" = "가까운 순서로 5개까지 패널에 표시합니다. 지난 항목은 표시하지 않습니다.";
-"display.things" = "Things의 '오늘' 할 일 표시";
+"source.reminders" = "미리 알림";
+"source.none" = "표시 안 함";
+"reminders.list" = "추가할 목록";
+"display.remindersHint" = "오늘 마감인 항목과 기한이 지난 항목을 표시합니다. 패널에서 추가한 항목은 오늘이 마감일입니다. 기존 항목은 완료하거나 변경하지 않습니다.";
+"reminders.addFailed" = "미리 알림에 추가할 수 없습니다. 추가할 목록을 확인하세요.";
+"reminders.show" = "미리 알림 열기";
+"reminders.ask" = "오늘의 미리 알림을 표시할 수 있습니다. 다음 확인 창에서 허용하세요.";
+"reminders.link" = "접근 허용…";
+"reminders.denied" = "미리 알림 접근이 허용되지 않았습니다. 시스템 설정의 '미리 알림'에서 DayStrip을 켜세요.";
+"reminders.failed" = "미리 알림을 불러올 수 없습니다.";
 "display.thingsHint" = "패널에서 '오늘'에 추가할 수 있습니다. 기존 할 일은 완료하거나 변경하지 않습니다.";
 "display.thingsMissing" = "Things가 설치되어 있지 않습니다.";
 "display.hover" = "포인터를 올리면 열기";

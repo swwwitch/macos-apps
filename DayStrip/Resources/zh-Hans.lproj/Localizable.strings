@@ -89,7 +89,16 @@
 "milestones.name" = "标题";
 "milestones.delete" = "删除";
 "milestones.hint" = "面板中按日期由近及远最多显示 5 项。已过日期的不显示。";
-"display.things" = "显示 Things 的“今天”列表";
+"source.reminders" = "提醒事项";
+"source.none" = "不显示";
+"reminders.list" = "添加到列表";
+"display.remindersHint" = "显示今天到期和已过期的提醒事项。从面板添加的提醒事项以今天为到期日。不会完成或更改已有提醒事项。";
+"reminders.addFailed" = "无法添加到“提醒事项”，请检查目标列表。";
+"reminders.show" = "打开“提醒事项”";
+"reminders.ask" = "可显示今天的提醒事项。请在随后的提示中允许。";
+"reminders.link" = "允许访问…";
+"reminders.denied" = "未允许访问提醒事项。请在系统设置的“提醒事项”中打开 DayStrip。";
+"reminders.failed" = "无法读取提醒事项。";
 "display.thingsHint" = "可从面板添加到“今天”。不会完成或更改已有待办事项。";
 "display.thingsMissing" = "未安装 Things。";
 "display.hover" = "指针悬停时打开";

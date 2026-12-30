@@ -154,19 +154,41 @@ struct Milestone: Identifiable, Equatable {
     }
 }
 
-// MARK: - Things
+// MARK: - 今日のタスク（Things・リマインダー）
 
-struct ThingsTask: Identifiable, Equatable {
+struct TodayTask: Identifiable, Equatable {
     let id: String
     let name: String
-    let due: Date?
+    var due: Date?
+    /// 期限に時刻があるか（リマインダー）
+    var hasTime = false
+    /// 今日の何時か。表示用
+    var time: Date?
+
+    /// 過ぎたもの→今日の時刻順→時刻のないもの。日付は過ぎたものだけに出す（今日のものは「今日のタスク」なので要らない）
+    static func reminders(_ items: [TodayTask], now: Date, _ calendar: Calendar) -> [TodayTask] {
+        let today = calendar.startOfDay(for: now)
+        func group(_ due: Date, _ hasTime: Bool) -> Int { due < today ? 0 : hasTime ? 1 : 2 }
+        return items.compactMap { item -> (TodayTask, Date)? in item.due.map { (item, $0) } }
+            .filter { calendar.startOfDay(for: $0.1) <= today }
+            .sorted { a, b in
+                let first = group(a.1, a.0.hasTime), second = group(b.1, b.0.hasTime)
+                return first != second ? first < second : a.1 != b.1 ? a.1 < b.1 : a.0.name.localizedStandardCompare(b.0.name) == .orderedAscending
+            }
+            .map { item, due in
+                var item = item
+                item.due = due < today ? due : nil
+                item.time = due >= today && item.hasTime ? due : nil
+                return item
+            }
+    }
 
     /// 項目ごとに読むので、途中で一覧が変わると数が合わない。ずれた組み合わせを見せずに失敗とする
-    static func parse(_ data: Data) throws -> [ThingsTask] {
+    static func parse(_ data: Data) throws -> [TodayTask] {
         struct Reply: Decodable { let ids: [String]; let names: [String]; let statuses: [String]; let due: [Double?] }
         let reply = try JSONDecoder().decode(Reply.self, from: data), count = reply.ids.count
         guard reply.names.count == count, reply.statuses.count == count, reply.due.count == count else { throw CocoaError(.coderReadCorrupt) }
-        return (0..<count).filter { reply.statuses[$0] == "open" }.map { ThingsTask(id: reply.ids[$0], name: reply.names[$0], due: reply.due[$0].map(Date.init(timeIntervalSince1970:))) }
+        return (0..<count).filter { reply.statuses[$0] == "open" }.map { TodayTask(id: reply.ids[$0], name: reply.names[$0], due: reply.due[$0].map(Date.init(timeIntervalSince1970:))) }
     }
 }
 

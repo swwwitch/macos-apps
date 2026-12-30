@@ -8,7 +8,9 @@
 - 画面はメニューバーのある主ディスプレイだけ。フルスクリーンのアプリには重ねない。
 
 - 今週の予定を、横に7日・縦に時刻の表で表示。日付を選ぶとその週に切り替わる。
-- Things の「今日」のタスクを下の段に表示（JXA で読む。追加は AppleScript。完了・変更はしない。オートメーションの許可が必要）。Things が起動していないときは読まない。
+- 今日のタスクを下の段に表示。読み込み元は、設定で Things・リマインダー・表示しない から選ぶ（taskSource。初期値は Things があれば Things、なければリマインダー）。
+- リマインダー：EventKit で、今日が期限のものと過ぎたものを読む。追加は今日が期限・時刻なしで、追加先のリストは設定で選ぶ（reminderList）。完了・変更はしない。項目を開く x-apple-reminderkit は非公開の URL。
+- Things：「今日」のタスクを表示（JXA で読む。追加は AppleScript。完了・変更はしない。オートメーションの許可が必要）。Things が起動していないときは読まない。
 - 閉じているときの上端の表示は、録画・スクリーンショットに写さない（スクリーンショットは NSWindow.sharingType、録画中は CaptureWatch で検知して表示を消す。設定 hidesFromCapture、既定はオン）。CaptureWatch は非公開の SkyLight を使うので、App Store 版を作るときは外す。
 - 開いている間は、パネル以外の画面（全ディスプレイ）をぼかすか、黒を重ねる（Backdrop。設定 backdropStyle：blur・black・none、既定は blur。黒の不透明度は backdropOpacity、既定は30）。ピンで開いたままのときと、ほかのアプリへ移ったあとは、そのまま表示する。覆った部分のクリックは、下の画面に渡さず閉じるだけ。ぼかしは「透明度を下げる」がオンでも効くように、非公開の CGSSetWindowBackgroundBlurRadius を使うので、App Store 版を作るときは NSVisualEffectView だけにする。
 - セミナー出演予定（カウントダウン。あと何日・日付・タイトル）を右下に5件まで。設定で編集し、UserDefaults の milestones に保存。
@@ -28,5 +30,5 @@
 
 - Bundle ID：jp.dtp-transit.daystrip
 - 対応：macOS 14 以降（Apple Silicon）
-- Hardened Runtime で署名するときも DayStrip.entitlements（カレンダー・位置情報・オートメーション）が必要
+- Hardened Runtime で署名するときも DayStrip.entitlements（カレンダーとリマインダー・位置情報・オートメーション）が必要
 - サポート：© 2026 swwwitch

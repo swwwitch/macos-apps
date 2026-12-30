@@ -1,21 +1,43 @@
 import AppKit
 import Carbon
 
-/// Things の「今日」のタスクを AppleScript（JXA）で読み、新しいタスクを追加する。すでにあるタスクの完了・変更はしない
-@MainActor final class ThingsStore: ObservableObject {
+/// 今日のタスクの読み込み元
+enum TaskSource: String { case things, reminders, none }
+
+/// 今日のタスクを、Things（AppleScript・JXA）か標準のリマインダー（RemindersSource）から読み、新しいタスクを追加する。すでにあるタスクの完了・変更はしない
+@MainActor final class TaskStore: ObservableObject {
     enum State: Equatable { case notRunning, unlinked, loading, ready, denied, failed }
     nonisolated static let bundleID = "com.culturedcode.ThingsMac"
     @Published private(set) var state = State.loading
-    @Published private(set) var tasks: [ThingsTask] = [] { didSet { if tasks.count != oldValue.count { onLayout?() } } }
+    @Published private(set) var tasks: [TodayTask] = [] { didSet { if tasks.count != oldValue.count { onLayout?() } } }
     static let limit = 10
-    var shown: [ThingsTask] { Array(tasks.prefix(Self.limit)) }
+    var shown: [TodayTask] { Array(tasks.prefix(Self.limit)) }
     /// 全幅では3列、半分の幅では2列
     func rows(columns: Int) -> Int { (shown.count + columns - 1) / columns }
     @Published private(set) var isInstalled = false
-    @Published var enabled = UserDefaults.standard.object(forKey: "showsThings") as? Bool ?? true {
-        didSet { UserDefaults.standard.set(enabled, forKey: "showsThings"); refresh(); onLayout?() }
+    /// 選んでいないときは、Things があれば Things、なければリマインダー。1.8.0 までの「Things を表示」がオフなら表示しない
+    @Published var source: TaskSource = {
+        let defaults = UserDefaults.standard
+        if let saved = defaults.string(forKey: "taskSource").flatMap(TaskSource.init) { return saved }
+        if defaults.object(forKey: "showsThings") as? Bool == false { return .none }
+        return NSWorkspace.shared.urlForApplication(withBundleIdentifier: TaskStore.bundleID) != nil ? .things : .reminders
+    }() {
+        didSet {
+            guard source != oldValue else { return }
+            UserDefaults.standard.set(source.rawValue, forKey: "taskSource")
+            // 前の読み込み元の一覧や、途中の読み込みの結果を残さない
+            generation += 1; busy = false
+            cancelAdd(); added = []; tasks = []; state = .loading
+            refresh(); onLayout?()
+        }
     }
-    var isShown: Bool { isInstalled && enabled }
+    private var generation = 0
+    private let reminders = RemindersSource()
+    @Published private(set) var lists: [RemindersSource.List] = []
+    /// リマインダーの追加先。選んだリストがなくなったら、リマインダーAppのデフォルトのリスト
+    @Published var listID = UserDefaults.standard.string(forKey: "reminderList") { didSet { UserDefaults.standard.set(listID, forKey: "reminderList") } }
+    var targetList: String { lists.contains { $0.id == listID } ? listID! : reminders.defaultList ?? lists.first?.id ?? "" }
+    var isShown: Bool { source == .reminders || source == .things && isInstalled }
     var onLayout: (() -> Void)?
     private var timer: Timer?
     private var busy = false
@@ -52,6 +74,9 @@ import Carbon
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2) { MainActor.assumeIsolated { self?.refresh() } }
             }
         }
+        reminders.watch { [weak self] in if self?.source == .reminders { self?.refresh() } }
+        // 設定で許可して戻ってきたとき
+        NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { if self?.source == .reminders { self?.refresh() } } }
         refresh()
     }
     private func checkInstalled() {
@@ -68,13 +93,20 @@ import Carbon
 
     /// asking：許可の確認を出してよいのは、ボタンを押したときだけ
     func refresh(asking: Bool = false) {
-        if demo { tasks = added + Self.samples; state = .ready; return }
+        if demo {
+            tasks = added + (source == .reminders ? Self.reminderSamples : Self.samples); state = .ready
+            lists = [.init(id: "a", title: "リマインダー", account: "iCloud"), .init(id: "b", title: "仕事", account: "iCloud")]
+            return
+        }
         guard isShown, !busy else { return }
+        if source == .reminders { refreshReminders(asking: asking); return }
         // Things を勝手に起動しない
         guard !NSRunningApplication.runningApplications(withBundleIdentifier: Self.bundleID).isEmpty else { tasks = []; state = .notRunning; return }
         busy = true
+        let current = generation
         Task {
             let result = await Task.detached(priority: .userInitiated) { Self.read(asking: asking) }.value
+            guard current == generation else { return }
             busy = false
             switch result {
             case .success(let list): tasks = list; state = .ready
@@ -86,10 +118,31 @@ import Carbon
         }
     }
 
+    private func refreshReminders(asking: Bool) {
+        switch reminders.access {
+        case .fullAccess: break
+        case .notDetermined:
+            tasks = []; state = .unlinked
+            if asking { reminders.requestAccess { [weak self] in if self?.source == .reminders { self?.refresh() } } }
+            return
+        default: tasks = []; state = .denied; return
+        }
+        let found = reminders.lists
+        if found != lists { lists = found }
+        busy = true
+        let current = generation
+        Task {
+            let list = await reminders.today()
+            guard current == generation else { return }
+            busy = false
+            if let list { tasks = list; state = .ready } else if tasks.isEmpty { state = .failed }
+        }
+    }
+
     private struct Reason: Error { let state: State }
-    nonisolated private static func read(asking: Bool) -> Result<[ThingsTask], Reason> {
+    nonisolated private static func read(asking: Bool) -> Result<[TodayTask], Reason> {
         if let reason = blocked(asking: asking) { return .failure(reason) }
-        guard let data = run(["-l", "JavaScript", "-e", script]), let list = try? ThingsTask.parse(data) else { return .failure(Reason(state: .failed)) }
+        guard let data = run(["-l", "JavaScript", "-e", script]), let list = try? TodayTask.parse(data) else { return .failure(Reason(state: .failed)) }
         return .success(list)
     }
     /// Things に話しかけられない理由。問題がなければ nil
@@ -128,18 +181,24 @@ import Carbon
     private func save() {
         guard !isAdding, let name = draft?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty else { return }
         addFailed = false
-        if demo { added.insert(ThingsTask(id: UUID().uuidString, name: name, due: nil), at: 0); draft = ""; refresh(); return }
+        if demo { added.insert(TodayTask(id: UUID().uuidString, name: name, due: nil), at: 0); draft = ""; refresh(); return }
+        if source == .reminders {
+            guard reminders.access == .fullAccess, reminders.add(name, to: targetList) else { addFailed = true; return }
+            draft = ""; refresh(); return
+        }
         isAdding = true
+        let current = generation
         Task {
             // "--" は、"-" で始まる件名をオプションと間違えさせないため
             let done = await Task.detached(priority: .userInitiated) { Self.blocked(asking: false) == nil && Self.run(["-e", Self.addScript, "--", name]) != nil }.value
             isAdding = false
+            guard current == generation else { return }
             guard done else { addFailed = true; return }   // 入力は残す
             if draft != nil { draft = "" }   // 続けて入力できるように、欄は開いたまま
             refresh()
         }
     }
-    private var added: [ThingsTask] = []   // 見本モードで追加したもの
+    private var added: [TodayTask] = []   // 見本モードで追加したもの
 
     func link() { refresh(asking: true) }
     func launch() {
@@ -148,13 +207,19 @@ import Carbon
         state = .loading
         NSWorkspace.shared.openApplication(at: url, configuration: configuration)
     }
-    func openPrivacySettings() { NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")!) }
-    func open(_ task: ThingsTask? = nil) {
+    func openPrivacySettings() { NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?\(source == .reminders ? "Privacy_Reminders" : "Privacy_Automation")")!) }
+    func open(_ task: TodayTask? = nil) {
+        if source == .reminders { RemindersSource.open(task); return }
         var link = URLComponents(string: "things:///show")!
         link.queryItems = [URLQueryItem(name: "id", value: task?.id ?? "today")]
         if let url = link.url { NSWorkspace.shared.open(url) }
     }
     private static let samples = ["請求書を送る", "スライドの修正", "会場の予約を確認", "領収書の整理", "とても長い名前のタスクが入ったときに末尾が省略されるかの確認用", "メールの返信", "バックアップ", "年賀状", "本を返す", "写真の整理", "11件目", "12件目"].enumerated().map {
-        ThingsTask(id: "\($0.offset)", name: $0.element, due: $0.offset == 0 ? Date() : $0.offset == 2 ? Date().addingTimeInterval(5 * 86400) : nil)
+        TodayTask(id: "\($0.offset)", name: $0.element, due: $0.offset == 0 ? Date() : $0.offset == 2 ? Date().addingTimeInterval(5 * 86400) : nil)
     }
+    private static let reminderSamples = [
+        TodayTask(id: "r0", name: "期限を過ぎたもの", due: Date().addingTimeInterval(-2 * 86400)),
+        TodayTask(id: "r1", name: "時刻のあるもの", due: nil, time: Calendar.current.date(bySettingHour: 23, minute: 30, second: 0, of: Date())),
+        TodayTask(id: "r2", name: "時刻のないもの", due: nil),
+    ]
 }

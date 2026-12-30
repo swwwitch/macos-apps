@@ -18,7 +18,7 @@ struct StripView: View {
     @ObservedObject var state: StripState
     @ObservedObject var weather: WeatherStore
     @ObservedObject var calendar: CalendarStore
-    let things: ThingsStore
+    let tasks: TaskStore
     let milestones: MilestoneStore
     let actions: Actions
     let toggle: () -> Void
@@ -65,7 +65,7 @@ struct StripView: View {
             if state.showsWeek { WeekCard(store: calendar).frame(width: StripState.cards.width, height: state.weekHeight).padding(.top, 8) }
             if state.showsTasks || state.showsMilestones {
                 HStack(spacing: 8) {
-                    if state.showsTasks { TasksCard(store: things, columns: state.showsMilestones ? 2 : 3) }
+                    if state.showsTasks { TasksCard(store: tasks, columns: state.showsMilestones ? 2 : 3) }
                     if state.showsMilestones { MilestonesCard(store: milestones, calendar: calendar, edit: actions.milestones) }
                 }.frame(width: StripState.cards.width, height: state.tasksHeight).padding(.top, 8)
             }
@@ -347,12 +347,13 @@ private struct EventRow: View {
     }
 }
 
-// MARK: - Things の今日のタスク
+// MARK: - 今日のタスク（Things・リマインダー）
 
 private struct TasksCard: View {
-    @ObservedObject var store: ThingsStore
+    @ObservedObject var store: TaskStore
     let columns: Int
     @FocusState private var focused: Bool
+    private var isReminders: Bool { store.source == .reminders }
     var body: some View {
         Card {
             if store.draft != nil { input } else { header }
@@ -365,7 +366,7 @@ private struct TasksCard: View {
             TextField(L("tasks.add"), text: Binding(get: { store.draft ?? "" }, set: { if store.draft != nil { store.draft = $0 } })).textFieldStyle(.plain).font(.system(size: 12.5)).focused($focused)
                 .onSubmit { store.add(); focused = true }.accessibilityLabel(L("tasks.add"))
                 .padding(.horizontal, 7).frame(height: 22).background(.white.opacity(0.14), in: RoundedRectangle(cornerRadius: 6))
-            if store.addFailed { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange).help(L("tasks.addFailed")).accessibilityLabel(L("tasks.addFailed")) }
+            if store.addFailed { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange).help(L(isReminders ? "reminders.addFailed" : "tasks.addFailed")).accessibilityLabel(L(isReminders ? "reminders.addFailed" : "tasks.addFailed")) }
             if store.isAdding { ProgressView().controlSize(.small) }
             Button(L("new.add")) { store.add() }.controlSize(.small).disabled(store.isAdding)
             Button { store.cancelAdd() } label: { Image(systemName: "xmark").font(.system(size: 10, weight: .semibold)).frame(width: 20, height: 18).contentShape(Rectangle()) }
@@ -382,11 +383,11 @@ private struct TasksCard: View {
                         .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("tasks.add")).accessibilityLabel(L("tasks.add"))
                 }
                 Button { store.open() } label: { Image(systemName: "arrow.up.forward.app").font(.system(size: 11)).frame(width: 20, height: 18).contentShape(Rectangle()) }
-                    .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("tasks.show")).accessibilityLabel(L("tasks.show"))
+                    .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L(isReminders ? "reminders.show" : "tasks.show")).accessibilityLabel(L(isReminders ? "reminders.show" : "tasks.show"))
             }.font(.system(size: 13, weight: .semibold)).frame(height: 18)
     }
     @ViewBuilder private var content: some View {
-            if store.addFailed, store.draft != nil { Text(L("tasks.addFailed")).font(.system(size: 11)).foregroundStyle(.orange).lineLimit(1).padding(.top, 6) }
+            if store.addFailed, store.draft != nil { Text(L(isReminders ? "reminders.addFailed" : "tasks.addFailed")).font(.system(size: 11)).foregroundStyle(.orange).lineLimit(1).padding(.top, 6) }
             switch store.state {
             case .ready:
                 if store.tasks.isEmpty { message(L("tasks.none")) }
@@ -397,9 +398,9 @@ private struct TasksCard: View {
                 }
             case .loading: ProgressView().controlSize(.small).frame(maxWidth: .infinity, maxHeight: .infinity)
             case .notRunning: message(L("tasks.notRunning"), L("tasks.launch")) { store.launch() }
-            case .unlinked: message(L("tasks.ask"), L("tasks.link")) { store.link() }
-            case .denied: message(L("tasks.denied"), L("events.openSettings")) { store.openPrivacySettings() }
-            case .failed: message(L("tasks.failed"), L("weather.retry")) { store.refresh() }
+            case .unlinked: message(L(isReminders ? "reminders.ask" : "tasks.ask"), L(isReminders ? "reminders.link" : "tasks.link")) { store.link() }
+            case .denied: message(L(isReminders ? "reminders.denied" : "tasks.denied"), L("events.openSettings")) { store.openPrivacySettings() }
+            case .failed: message(L(isReminders ? "reminders.failed" : "tasks.failed"), L("weather.retry")) { store.refresh() }
             }
     }
     private func message(_ text: String, _ button: String? = nil, action: @escaping () -> Void = {}) -> some View {
@@ -411,7 +412,7 @@ private struct TasksCard: View {
 }
 
 private struct TaskRow: View {
-    let task: ThingsTask
+    let task: TodayTask
     let open: () -> Void
     @State private var hovering = false
     var body: some View {
@@ -420,6 +421,7 @@ private struct TaskRow: View {
                 Circle().fill(mustard).frame(width: 5, height: 5).accessibilityHidden(true)
                 Text(task.name.isEmpty ? L("event.untitled") : task.name).lineLimit(1)
                 Spacer(minLength: 0)
+                if let time = task.time { Text(time, style: .time).font(.system(size: 10.5)).monospacedDigit().foregroundStyle(time <= Date() ? softRed : .white.opacity(0.7)).fixedSize() }
                 if let due = task.due {
                     HStack(spacing: 3) { Image(systemName: "flag.fill").font(.system(size: 8)); Text(due, format: .dateTime.month(.defaultDigits).day()) }
                         .font(.system(size: 10.5)).monospacedDigit().foregroundStyle(due <= Date() ? softRed : .white.opacity(0.7)).fixedSize()

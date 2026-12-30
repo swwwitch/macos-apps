@@ -2,4 +2,5 @@
 "NSCalendarsFullAccessUsageDescription" = "DayStrip 用于显示和添加日程，不会更改或删除已有日程。";
 "NSLocationUsageDescription" = "DayStrip 用于显示当前位置的天气。";
 "NSAppleEventsUsageDescription" = "DayStrip 用于显示 Things 的“今天”列表并添加待办事项，不会更改已有事项。";
+"NSRemindersFullAccessUsageDescription" = "DayStrip 用于显示今天的提醒事项并添加新事项，不会更改已有事项。";
 "NSLocationWhenInUseUsageDescription" = "DayStrip 用于显示当前位置的天气。";

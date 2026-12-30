@@ -10,7 +10,7 @@ struct Explanation: View {
 struct SettingsView: View {
     let weather: WeatherStore
     let calendar: CalendarStore
-    let things: ThingsStore
+    let tasks: TaskStore
     let milestones: MilestoneStore
     @ObservedObject var launcher: AppLauncherHotkey
 
@@ -24,7 +24,7 @@ struct SettingsView: View {
                 HotkeyField(id: AppLauncherHotkey.fieldID, combo: $launcher.combo, allowsClear: true, registered: launcher.registered, isEnabled: launcher.enabled)
                 Explanation(L("appHotkeyHint"))
             })),
-            (SettingsUI.displayTitle, AnyView(DisplaySettings(calendar: calendar, things: things))),
+            (SettingsUI.displayTitle, AnyView(DisplaySettings(calendar: calendar, tasks: tasks))),
             (L("tab.weather"), AnyView(WeatherSettings(store: weather))),
             (L("tab.calendar"), AnyView(CalendarSettings(store: calendar))),
             (L("milestones.tab"), AnyView(MilestoneSettings(store: milestones))),
@@ -37,7 +37,7 @@ struct SettingsView: View {
 
 private struct DisplaySettings: View {
     @ObservedObject var calendar: CalendarStore
-    @ObservedObject var things: ThingsStore
+    @ObservedObject var tasks: TaskStore
     @AppStorage("hoverOpens") private var hoverOpens = true
     @AppStorage("compactTitle") private var compactTitle = false
     @AppStorage(BackdropStyle.key) private var backdrop = BackdropStyle.blur
@@ -67,8 +67,19 @@ private struct DisplaySettings: View {
             Toggle(L("display.capture"), isOn: $hidesFromCapture).padding(.top, 4)
             Explanation(L("display.captureHint"))
             Toggle(L("display.week"), isOn: $calendar.showsWeek).padding(.top, 4)
-            Toggle(L("display.things"), isOn: $things.enabled).disabled(!things.isInstalled).padding(.top, 4)
-            Explanation(L(things.isInstalled ? "display.thingsHint" : "display.thingsMissing"))
+            Text(L("tasks.title")).padding(.top, 4)
+            Picker(L("tasks.title"), selection: $tasks.source) {
+                Text("Things").tag(TaskSource.things)
+                Text(L("source.reminders")).tag(TaskSource.reminders)
+                Text(L("source.none")).tag(TaskSource.none)
+            }.pickerStyle(.segmented).labelsHidden().fixedSize()
+            if tasks.source == .reminders, !tasks.lists.isEmpty {
+                Picker(L("reminders.list"), selection: Binding(get: { tasks.targetList }, set: { tasks.listID = $0 })) {
+                    ForEach(tasks.lists) { list in Text("\(list.title)（\(list.account)）").tag(list.id) }
+                }.fixedSize()
+            }
+            if tasks.source == .things, !tasks.isInstalled { warning(L("display.thingsMissing")) }
+            if tasks.source != .none { Explanation(L(tasks.source == .reminders ? "display.remindersHint" : "display.thingsHint")) }
         }
     }
 }
