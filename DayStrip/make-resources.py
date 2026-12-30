@@ -156,9 +156,13 @@ travel.color|色|Color|颜色|색상
 travel.colorDetail|移動の予定は、カレンダーの色によらず、この色で表示します。カレンダーAppやほかのデバイスでは、カレンダーの色のままです。|Trips use this color instead of the calendar’s color. In the Calendar app and on your other devices, they keep the calendar’s color.|行程以此颜色显示，不使用日历的颜色。在“日历”App 和其他设备上仍为日历的颜色。|이동 일정은 캘린더 색상 대신 이 색상으로 표시합니다. 캘린더 앱과 다른 기기에서는 캘린더 색상 그대로입니다.
 travel.home|最寄駅|Home Station|最近的车站|가까운 역
 travel.homePrompt|駅名（空欄可）|Station name (can be blank)|车站名（可留空）|역 이름(비워도 됨)
-travel.homeDetail|予定の編集欄の［移動を追加…］で、出発する駅に最初から入ります。空欄のときは、前に計算した駅が入ります。このMacだけに保存します。|Filled in as the starting station when you use Add Travel… in an event. If blank, the last station you used is filled in. Saved only on this Mac.|在日程中使用“添加行程…”时，会自动填入出发车站。留空时填入上次使用的车站。仅保存在这台 Mac 上。|일정에서 ‘이동 추가…’를 사용할 때 출발 역에 미리 입력됩니다. 비워 두면 지난번에 계산한 역이 입력됩니다. 이 Mac에만 저장됩니다.
+travel.homeDetail|予定の編集欄の［移動を追加…］で、出発する駅（予定のあとは、行き先の駅）に最初から入ります。空欄のときは、前に計算した駅が入ります。このMacだけに保存します。|Filled in as the starting station (or the destination for trips after an event) when you use Add Travel… in an event. If blank, the last station you used is filled in. Saved only on this Mac.|在日程中使用“添加行程…”时，会自动填入出发车站（日程之后的行程则为目的车站）。留空时填入上次使用的车站。仅保存在这台 Mac 上。|일정에서 ‘이동 추가…’를 사용할 때 출발 역(일정 후 이동은 도착 역)에 미리 입력됩니다. 비워 두면 지난번에 계산한 역이 입력됩니다. 이 Mac에만 저장됩니다.
 travel.homeHint|最寄駅は、設定の「カレンダー」で登録できます。|You can set your home station in Settings > Calendar.|可在设置的“日历”中登记最近的车站。|가까운 역은 설정의 ‘캘린더’에서 등록할 수 있습니다.
 travel.useHome|最寄駅（%@）から|From Home Station (%@)|从最近的车站（%@）出发|가까운 역(%@)에서 출발
+travel.before|予定の前|Before Event|日程之前|일정 전
+travel.after|予定のあと|After Event|日程之后|일정 후
+travel.delay|分後に出発|minutes after it ends|分钟后出发|분 후에 출발
+travel.toHome|最寄駅（%@）まで|To Home Station (%@)|到最近的车站（%@）|가까운 역(%@)까지
 travel.lead|分前に到着|minutes early|分钟前到达|분 전에 도착
 travel.privacy|［計算］を押すと、入力した場所と時刻をAppleの「マップ」に送ります。|Calculate sends the places and time to Apple Maps.|点按“计算”会将地点和时间发送给 Apple 地图。|‘계산’을 누르면 장소와 시간을 Apple 지도에 보냅니다.
 travel.busy|計算しています…|Calculating…|正在计算…|계산하는 중…
@@ -172,7 +176,7 @@ travel.calendar|追加先：%@|Calendar: %@|添加到：%@|추가할 캘린더: 
 travel.estimate|時刻は目安です。電車と乗り換えは、乗換案内でご確認ください。|Times are estimates. Check trains and transfers in a route planner.|时间仅供参考。请在换乘查询中确认车次和换乘。|시간은 예상치입니다. 열차와 환승은 환승 안내에서 확인하세요.
 travel.route|Yahoo!乗換案内で経路を見る|See Route in Yahoo! Transit|在 Yahoo! 换乘中查看路线|Yahoo! 환승 안내에서 경로 보기
 travel.event|移動：%1$@→%2$@|Travel: %1$@ → %2$@|行程：%1$@→%2$@|이동: %1$@→%2$@
-travel.past|到着の時刻を過ぎているため、計算できません。|The arrival time has already passed.|到达时间已过，无法计算。|도착 시간이 지나 계산할 수 없습니다.
+travel.past|移動の時刻を過ぎているため、計算できません。|The time for this trip has already passed.|行程时间已过，无法计算。|이동 시간이 지나 계산할 수 없습니다.
 travel.notFound|「%@」が見つかりません。駅名か住所を入力してください。|“%@” was not found. Enter a station or address.|找不到“%@”。请输入车站名或地址。|‘%@’을(를) 찾을 수 없습니다. 역 이름이나 주소를 입력하세요.
 travel.noRoute|この日時の経路を計算できませんでした。駅名と時刻をご確認ください。|No route could be calculated for this time. Check the stations and time.|无法计算该时间的路线。请确认车站和时间。|이 시간의 경로를 계산할 수 없습니다. 역 이름과 시간을 확인하세요.
 travel.offline|「マップ」に接続できませんでした。通信を確認して、もう一度お試しください。|Could not reach Apple Maps. Check your connection and try again.|无法连接 Apple 地图。请检查网络后重试。|Apple 지도에 연결할 수 없습니다. 네트워크를 확인하고 다시 시도하세요.

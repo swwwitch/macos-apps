@@ -149,9 +149,13 @@
 "travel.colorDetail" = "行程以此颜色显示，不使用日历的颜色。在“日历”App 和其他设备上仍为日历的颜色。";
 "travel.home" = "最近的车站";
 "travel.homePrompt" = "车站名（可留空）";
-"travel.homeDetail" = "在日程中使用“添加行程…”时，会自动填入出发车站。留空时填入上次使用的车站。仅保存在这台 Mac 上。";
+"travel.homeDetail" = "在日程中使用“添加行程…”时，会自动填入出发车站（日程之后的行程则为目的车站）。留空时填入上次使用的车站。仅保存在这台 Mac 上。";
 "travel.homeHint" = "可在设置的“日历”中登记最近的车站。";
 "travel.useHome" = "从最近的车站（%@）出发";
+"travel.before" = "日程之前";
+"travel.after" = "日程之后";
+"travel.delay" = "分钟后出发";
+"travel.toHome" = "到最近的车站（%@）";
 "travel.lead" = "分钟前到达";
 "travel.privacy" = "点按“计算”会将地点和时间发送给 Apple 地图。";
 "travel.busy" = "正在计算…";
@@ -165,7 +169,7 @@
 "travel.estimate" = "时间仅供参考。请在换乘查询中确认车次和换乘。";
 "travel.route" = "在 Yahoo! 换乘中查看路线";
 "travel.event" = "行程：%1$@→%2$@";
-"travel.past" = "到达时间已过，无法计算。";
+"travel.past" = "行程时间已过，无法计算。";
 "travel.notFound" = "找不到“%@”。请输入车站名或地址。";
 "travel.noRoute" = "无法计算该时间的路线。请确认车站和时间。";
 "travel.offline" = "无法连接 Apple 地图。请检查网络后重试。";

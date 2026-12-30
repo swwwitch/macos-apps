@@ -144,6 +144,22 @@ enum Travel {
     }
     /// 約1か月より先は計算できないので、4週間以内の同じ曜日・時刻で計算する。何週間さかのぼるか
     static func weeksBack(_ arrive: Date, now: Date) -> Int { max(0, Int((arrive.timeIntervalSince(now) / (7 * 86400)).rounded(.up)) - 4) }
+    /// 予定のあとの移動。頼んだ時刻より前に出ず、終電のあとなら始発まで待つことがある
+    static func isPlausible(departure: Date, arrival: Date, leaving target: Date) -> Bool {
+        departure < arrival && departure >= target.addingTimeInterval(-60) && departure < target.addingTimeInterval(8 * 3600) && arrival < departure.addingTimeInterval(24 * 3600)
+    }
+    /// 予定のあとの移動の出発地。列車の予約（Train to 〓〓）は、場所が乗る駅なので、件名の着く駅を使う
+    static func departurePlace(title: String, location: String?, isOnline: Bool) -> String {
+        if let train = title.range(of: "Train to ", options: [.caseInsensitive, .anchored]) {
+            let place = title[train.upperBound...].trimmingCharacters(in: .whitespaces)
+            if !place.isEmpty { return place }
+        }
+        return destination(title: title, location: location, isOnline: isOnline)
+    }
+    /// 前後を切り替えたときの、出発と行き先。手で直した場所は入れ替え、候補のままなら、その向きの候補にする
+    static func swapped(from: String, to: String, afterEvent: Bool, before: String, after: String) -> (from: String, to: String) {
+        afterEvent ? (to == before ? after : to, from) : (to, from == after ? before : from)
+    }
     /// 計算の結果が、頼んだ到着時刻に合っているか。遠い日付では、関係のない時刻が返ることがある
     static func isPlausible(departure: Date, arrival: Date, target: Date) -> Bool {
         departure < arrival && arrival <= target.addingTimeInterval(60) && arrival > target.addingTimeInterval(-3600)
@@ -155,14 +171,14 @@ enum Travel {
         if let de = title.range(of: "で"), title.distance(from: title.startIndex, to: de.lowerBound) > 1 { return String(title[..<de.lowerBound]) }
         return title
     }
-    /// Yahoo!乗換案内。到着時刻を指定して開く。日本時間で渡す
-    static func transitLink(from: String, to: String, arrive: Date) -> URL? {
+    /// Yahoo!乗換案内。到着（予定のあとは出発）の時刻を指定して開く。日本時間で渡す
+    static func transitLink(from: String, to: String, arrive: Date, isDeparture: Bool = false) -> URL? {
         var calendar = Calendar(identifier: .gregorian); calendar.timeZone = TimeZone(identifier: "Asia/Tokyo")!
         let part = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: arrive)
         var link = URLComponents(string: "https://transit.yahoo.co.jp/search/result")!
         func station(_ name: String) -> String { name.count > 1 && name.hasSuffix("駅") ? String(name.dropLast()) : name }
         link.queryItems = [("from", station(from)), ("to", station(to)), ("y", "\(part.year!)"), ("m", String(format: "%02d", part.month!)), ("d", String(format: "%02d", part.day!)),
-                           ("hh", String(format: "%02d", part.hour!)), ("m1", "\(part.minute! / 10)"), ("m2", "\(part.minute! % 10)"), ("type", "4")].map { URLQueryItem(name: $0.0, value: $0.1) }
+                           ("hh", String(format: "%02d", part.hour!)), ("m1", "\(part.minute! / 10)"), ("m2", "\(part.minute! % 10)"), ("type", isDeparture ? "1" : "4")].map { URLQueryItem(name: $0.0, value: $0.1) }
         return link.url
     }
 }

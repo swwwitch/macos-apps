@@ -200,6 +200,15 @@ do {
     let now = Date(timeIntervalSince1970: 1_800_000_000)
     check([1.0, 26, 28, 29, 35, 36, 365].map { Travel.weeksBack(now + $0 * 86400, now: now) } == [0, 0, 0, 1, 1, 2, 49], "移動：先の日付は4週間以内の同じ曜日で計算")
 }
+check(Travel.departurePlace(title: "Train to 東京", location: "新大阪", isOnline: false) == "東京" && Travel.departurePlace(title: "打ち合わせ", location: "渋谷", isOnline: false) == "渋谷" && Travel.departurePlace(title: "Train to ", location: "京都", isOnline: false) == "京都", "移動：予定のあとの出発地")
+do {
+    let a = Travel.swapped(from: "上野駅", to: "新大阪", afterEvent: true, before: "新大阪", after: "東京"), b = Travel.swapped(from: a.from, to: a.to, afterEvent: false, before: "新大阪", after: "東京")
+    let c = Travel.swapped(from: "上野駅", to: "品川", afterEvent: true, before: "新大阪", after: "東京")
+    check(a == ("東京", "上野駅") && b == ("上野駅", "新大阪") && c == ("品川", "上野駅"), "移動：前とあとの切り替え")
+    let time = Date(timeIntervalSince1970: 1_800_000_000)
+    check(Travel.isPlausible(departure: time, arrival: time + 1800, leaving: time) && Travel.isPlausible(departure: time + 14400, arrival: time + 16000, leaving: time) && !Travel.isPlausible(departure: time - 600, arrival: time + 600, leaving: time) && !Travel.isPlausible(departure: time - 300000, arrival: time - 299000, leaving: time), "移動：出る時刻に合う結果だけ")
+    check(Travel.transitLink(from: "東京駅", to: "上野駅", arrive: time, isDeparture: true)?.query()?.hasSuffix("type=1") == true, "移動：乗換案内は出発時刻で")
+}
 check(Travel.destination(title: "Train to 新大阪", location: "東京", isOnline: false) == "東京", "移動：列車の予約は、乗る駅へ")
 check(Travel.destination(title: "秋葉原", location: nil, isOnline: false) == "秋葉原" && Travel.destination(title: "渋谷で打ち合わせ", location: "", isOnline: false) == "渋谷" && Travel.destination(title: "打ち合わせ＠上野", location: nil, isOnline: false) == "上野" && Travel.destination(title: "会議", location: "新宿駅", isOnline: false) == "新宿駅" && Travel.destination(title: "会議", location: "オンライン", isOnline: true) == "会議", "移動：行き先の候補")
 do {
