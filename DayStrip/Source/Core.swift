@@ -15,6 +15,9 @@ struct DayEvent: Identifiable, Equatable {
     var color: UInt32 = 0xE0A81C        // RGB
     var isHoliday = false
     var link: URL? = nil
+    var calendarID: String? = nil
+    /// 編集のための情報。読み込んだ予定だけが持つ
+    var edit: EditTarget? = nil
 
     /// その日に少しでもかかるか。0:00 ちょうどに終わる予定は、その日に含めない
     func covers(_ day: Date, _ calendar: Calendar) -> Bool {
@@ -22,6 +25,19 @@ struct DayEvent: Identifiable, Equatable {
         guard let to = calendar.date(byAdding: .day, value: 1, to: from) else { return false }
         return start < to && (end > from || start >= from)
     }
+}
+
+/// 編集する予定の手がかりと、変えられる範囲
+struct EditTarget: Hashable {
+    enum Lock: Hashable { case readOnly, invited }   // 書き込めないカレンダー、ほかの方が主催の予定
+    var eventID: String
+    var start: Date          // 繰り返しのうち、どの回か
+    var calendarName = ""
+    var lock: Lock? = nil
+    var isRecurring = false
+    var hasGuests = false
+    /// 別のカレンダーへ移せるか。繰り返しの1回だけ・参加者のいる予定は移さない
+    var canMove: Bool { lock == nil && !isRecurring && !hasGuests }
 }
 
 enum Agenda {
@@ -94,18 +110,42 @@ struct EventDraft: Equatable {
     var endMinute: Int
     var isAllDay = false
     var calendarID: String?
+    /// 何日か続く予定で、開始の日のあとに続く日数
+    var extraDays = 0
+    /// もとから長さ0の予定（時刻だけの印）
+    private(set) var isMoment = false
+    /// すでにある予定の編集なら、その予定
+    var edit: EditTarget?
 
     /// 件名のほかはそろっているか。変換中の件名は、［追加］を押した時点で確定してから確かめる
-    var canSubmit: Bool { calendarID != nil && (isAllDay || startMinute != endMinute) }
-    var isValid: Bool { canSubmit && !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    var canSubmit: Bool { calendarID != nil && edit?.lock == nil && (isAllDay || startMinute != endMinute || extraDays > 0 || isMoment) }
+    var isValid: Bool { canSubmit && (edit != nil || !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) }
 
     func interval(_ calendar: Calendar) -> (start: Date, end: Date)? {
         let base = calendar.startOfDay(for: day)
-        if isAllDay { return (base, base) }   // EventKit の終日は、終わりの日を含む
-        guard startMinute != endMinute, let next = calendar.date(byAdding: .day, value: 1, to: base),
+        guard let last = calendar.date(byAdding: .day, value: extraDays, to: base) else { return nil }
+        if isAllDay { return (base, last) }   // EventKit の終日は、終わりの日を含む
+        guard startMinute != endMinute || extraDays > 0 || isMoment, let next = calendar.date(byAdding: .day, value: 1, to: last),
               let start = calendar.date(bySettingHour: startMinute / 60, minute: startMinute % 60, second: 0, of: base),
-              let end = calendar.date(bySettingHour: endMinute / 60, minute: endMinute % 60, second: 0, of: endMinute < startMinute ? next : base) else { return nil }
+              let end = calendar.date(bySettingHour: endMinute / 60, minute: endMinute % 60, second: 0, of: endMinute < startMinute ? next : last) else { return nil }
         return (start, end)
+    }
+
+    /// すでにある予定から。untitled は件名のない予定に付けた仮の名前
+    init?(editing event: DayEvent, untitled: String, _ calendar: Calendar) {
+        guard let edit = event.edit else { return nil }
+        let first = calendar.startOfDay(for: event.start)
+        // 終日の終わりは、その日の 23:59:59 か、翌日の 0:00
+        let last = calendar.startOfDay(for: event.isAllDay ? max(event.start, event.end.addingTimeInterval(-1)) : event.end)
+        let days = calendar.dateComponents([.day], from: first, to: last).day ?? 0
+        func minute(_ date: Date) -> Int { calendar.component(.hour, from: date) * 60 + calendar.component(.minute, from: date) }
+        self.init(title: event.title == untitled ? "" : event.title, day: first, startMinute: event.isAllDay ? 540 : minute(event.start), endMinute: event.isAllDay ? 600 : minute(event.end), isAllDay: event.isAllDay, calendarID: event.calendarID)
+        extraDays = event.isAllDay ? days : max(0, days - (endMinute < startMinute ? 1 : 0))
+        isMoment = !event.isAllDay && event.start == event.end
+        self.edit = edit
+    }
+    init(title: String = "", day: Date, startMinute: Int, endMinute: Int, isAllDay: Bool = false, calendarID: String? = nil) {
+        self.title = title; self.day = day; self.startMinute = startMinute; self.endMinute = endMinute; self.isAllDay = isAllDay; self.calendarID = calendarID
     }
 
     /// 表の上の位置（始点・終点）から時間帯を決める。30分刻み、クリックだけなら1時間

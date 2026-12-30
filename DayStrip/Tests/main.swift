@@ -86,6 +86,20 @@ draft.isAllDay = true
 check(draft.isValid && draft.interval(jst)!.start == jst.startOfDay(for: draftDay) && draft.interval(jst)!.end == jst.startOfDay(for: draftDay), "終日")
 draft.calendarID = nil
 check(!draft.isValid, "保存先がなければ追加できない")
+func editing(_ a: Date, _ b: Date, all: Bool = false, _ edit: EditTarget = EditTarget(eventID: "x", start: Date())) -> EventDraft {
+    var e = event("無題", a, b, all: all); e.calendarID = "a"; e.edit = edit; return EventDraft(editing: e, untitled: "無題", calendar)! }
+func same(_ d: EventDraft, _ a: Date, _ b: Date) -> Bool { d.interval(calendar).map { $0.start == a && $0.end == b } ?? false }
+check(same(editing(at(2026, 12, 30, 9), at(2026, 12, 30, 10, 30)), at(2026, 12, 30, 9), at(2026, 12, 30, 10, 30)), "編集：同じ日")
+let overnight = editing(at(2026, 12, 31, 21), at(2027, 1, 1, 5))
+check(overnight.extraDays == 0 && same(overnight, at(2026, 12, 31, 21), at(2027, 1, 1, 5)), "編集：朝まで")
+let long = editing(at(2026, 12, 30, 9), at(2027, 1, 2, 18)), overDays = editing(at(2026, 12, 30, 21), at(2027, 1, 2, 5)), whole = editing(at(2026, 12, 30, 9), at(2026, 12, 31, 9)), toMidnight = editing(at(2026, 12, 30, 22), at(2026, 12, 31))
+check(long.extraDays == 3 && same(long, at(2026, 12, 30, 9), at(2027, 1, 2, 18)) && overDays.extraDays == 2 && same(overDays, at(2026, 12, 30, 21), at(2027, 1, 2, 5)), "編集：何日か続く予定の長さを保つ")
+check(whole.isValid && same(whole, at(2026, 12, 30, 9), at(2026, 12, 31, 9)) && same(toMidnight, at(2026, 12, 30, 22), at(2026, 12, 31)), "編集：ちょうど24時間・0:00まで")
+for end in [at(2027, 1, 1, 23, 59, 59), at(2027, 1, 2)] { let d = editing(at(2026, 12, 30), end, all: true); check(d.extraDays == 2 && same(d, at(2026, 12, 30), at(2027, 1, 1)), "編集：3日間の終日") }
+check(editing(at(2026, 12, 30), at(2026, 12, 30, 23, 59, 59), all: true).extraDays == 0 && overnight.title.isEmpty && overnight.isValid, "編集：1日の終日・件名のない予定")
+check(!editing(at(2026, 12, 30, 9), at(2026, 12, 30, 10), EditTarget(eventID: "x", start: Date(), lock: .invited)).canSubmit && EventDraft(editing: event("x", Date(), Date()), untitled: "", calendar) == nil, "編集：できない予定")
+let moment = editing(at(2026, 12, 30, 9), at(2026, 12, 30, 9)); check(moment.canSubmit && same(moment, at(2026, 12, 30, 9), at(2026, 12, 30, 9)), "編集：長さ0の予定")
+check(!EditTarget(eventID: "x", start: Date(), isRecurring: true).canMove && EditTarget(eventID: "x", start: Date()).canMove, "編集：繰り返しはカレンダーを移さない")
 func drag(_ a: CGFloat, _ b: CGFloat) -> [Int] { let r = EventDraft.minutes(from: a, to: b, hourHeight: 24, hours: 8..<23); return [r.start, r.end] }
 check(drag(0, 0) == [480, 540] && drag(37, 38) == [570, 630], "クリックは30分刻みで1時間")
 check(drag(24, 70) == [540, 660] && drag(70, 24) == [540, 660], "ドラッグは上下どちらからでも")

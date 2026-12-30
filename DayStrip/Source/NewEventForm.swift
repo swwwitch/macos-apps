@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 週の表に重ねて出す、予定の追加欄。保存先はアカウントごとのタグから選ぶ
+/// 週の表に重ねて出す、予定の追加・編集の欄。保存先はアカウントごとのタグから選ぶ
 struct NewEventForm: View {
     @ObservedObject var store: CalendarStore
     @FocusState private var titleFocused: Bool
@@ -10,13 +10,14 @@ struct NewEventForm: View {
         if let draft = store.draft {
             VStack(alignment: .leading, spacing: 11) {
                 HStack {
-                    Text(L("new.title")).font(.system(size: 13, weight: .semibold))
+                    Text(isLocked ? L("edit.view") : L(draft.edit == nil ? "new.title" : "edit.title")).font(.system(size: 13, weight: .semibold))
                     Spacer()
-                    Text(draft.day, format: .dateTime.month().day().weekday(.abbreviated)).font(.system(size: 12)).foregroundStyle(.ink.opacity(0.8))
+                    Text(draft.day, format: .dateTime.weekday(.abbreviated)).font(.system(size: 12)).foregroundStyle(.ink.opacity(0.8))
+                    DatePicker(L("new.date"), selection: bind(\.day), displayedComponents: .date).labelsHidden().datePickerStyle(.field).fixedSize().accessibilityLabel(L("new.date")).disabled(isLocked)
                 }
                 TextField(L("new.name"), text: bind(\.title)).textFieldStyle(.plain).font(.system(size: 14)).focused($titleFocused)
                     .padding(.horizontal, 9).padding(.vertical, 7).background(.ink.opacity(0.12), in: RoundedRectangle(cornerRadius: 7))
-                    .accessibilityLabel(L("new.name"))
+                    .accessibilityLabel(L("new.name")).disabled(isLocked)
                 HStack(spacing: 8) {
                     if !draft.isAllDay {
                         time(L("new.start"), \.startMinute)
@@ -24,22 +25,37 @@ struct NewEventForm: View {
                         time(L("new.end"), \.endMinute)
                         if draft.endMinute < draft.startMinute { Text(L("new.nextDay")).font(.system(size: 11)).foregroundStyle(mustardText) }
                     }
+                    if draft.extraDays > 0, let last = store.calendar.date(byAdding: .day, value: draft.extraDays, to: draft.day) {
+                        Text(LF("edit.until", last.formatted(.dateTime.month().day()))).font(.system(size: 11)).foregroundStyle(mustardText)
+                    }
                     Spacer(minLength: 0)
-                    Button { store.draft?.isAllDay.toggle() } label: { pill(L("new.allDay"), nil, draft.isAllDay) }
+                    Button { store.draft?.isAllDay.toggle(); store.draft?.extraDays = 0 } label: { pill(L("new.allDay"), nil, draft.isAllDay) }
                         .buttonStyle(.plain).accessibilityAddTraits(draft.isAllDay ? .isSelected : [])
-                }.frame(height: 24)
+                }.frame(height: 24).disabled(isLocked)
+                if let edit = draft.edit {
+                    if !edit.canMove { Text(LF("edit.calendar", edit.calendarName)).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)).lineLimit(1) }
+                    if let place = store.editing?.location, !place.isEmpty { Text(LF("edit.place", place)).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)).lineLimit(2) }
+                    if edit.lock == .readOnly { note(L("edit.readOnly")) } else if edit.lock == .invited { note(L("edit.invited")) }
+                    else {
+                        if edit.isRecurring { note(L("edit.recurring")) }
+                        if edit.hasGuests { note(L("edit.guests")) }
+                    }
+                }
+                if draft.edit?.canMove != false {
                 Text(L("new.calendar")).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7))
                 // 中身の高さに合わせ、多いときだけスクロール
                 ScrollView {
                     accounts.background(GeometryReader { proxy in Color.clear.onAppear { accountsHeight = proxy.size.height }.onChange(of: proxy.size.height) { _, height in accountsHeight = height } })
                 }.frame(height: min(210, max(1, accountsHeight)))
+                }
                 if let error = store.saveError {
                     Label(error, systemImage: "exclamationmark.triangle.fill").font(.system(size: 11)).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
                 }
                 HStack(spacing: 10) {
+                    if draft.edit != nil { Button(L("edit.openApp")) { store.openEditing() } }
                     Spacer()
-                    Button(L("new.cancel")) { store.cancelDraft() }
-                    Button(L("new.add")) { store.saveDraft() }.keyboardShortcut(.defaultAction).disabled(!draft.canSubmit)
+                    Button(L(isLocked ? "edit.close" : "new.cancel")) { store.cancelDraft() }
+                    if !isLocked { Button(L(draft.edit == nil ? "new.add" : "edit.save")) { store.saveDraft() }.keyboardShortcut(.defaultAction).disabled(!draft.canSubmit) }
                 }.controlSize(.regular).padding(.top, 2)
             }
             .padding(16).frame(width: 390)
@@ -47,8 +63,13 @@ struct NewEventForm: View {
             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.ink.opacity(0.25), lineWidth: 1))
             .contentShape(Rectangle())
             .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { titleFocused = true } }
-            .accessibilityElement(children: .contain).accessibilityLabel(L("new.title"))
+            .accessibilityElement(children: .contain).accessibilityLabel(L(draft.edit == nil ? "new.title" : "edit.title"))
+            .id(draft.edit)   // 別の予定に移ったら、入力欄を作り直す
         }
+    }
+    private var isLocked: Bool { store.draft?.edit?.lock != nil }
+    private func note(_ text: String) -> some View {
+        Label(text, systemImage: "info.circle").font(.system(size: 11)).foregroundStyle(.ink.opacity(0.8)).fixedSize(horizontal: false, vertical: true)
     }
 
     private var accounts: some View {

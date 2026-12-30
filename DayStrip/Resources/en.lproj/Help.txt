@@ -14,10 +14,11 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
 - Drag the short line below This Week, or at the bottom edge of the panel, up or down to change the height of each hour. The height is remembered. Double-click the line to reset it. To always use the whole height of the screen, turn on Open at full screen height in Settings > Display.
 - Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
-- Click an event to open it in Calendar.
+- Click an event in the list for the day to open it in Calendar.
+- Double-click an event in This Week to edit its title, date, time and calendar right there. For a repeating event, only that occurrence changes. Events in read-only calendars, and those organized by someone else, are shown but cannot be edited.
 - To add an event, click an empty time in This Week, or drag to set its length. You can also click +. Enter a title, choose the account and calendar, then click Add. Your last choice is selected next time.
 - An end time earlier than the start time means the next day.
-- You can choose any calendar that is shown and can be written to. Change or delete events in Calendar.
+- You can choose any calendar that is shown and can be written to. Delete events in Calendar.
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
 ## To-dos for today
 In Settings > Display, choose Things, Reminders or Hide.
@@ -34,7 +35,7 @@ Counts the days to your talks at the bottom right of the panel, up to 5, nearest
 Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
 The menu bar display is left out of recordings and screenshots. While you record or share the screen it also disappears from your screen, so open the panel with its shortcut. The open panel is captured. To include the display, change this in Settings > Display.
 ## Privacy
-- Calendars: used to show and add events. Existing events are never changed or deleted. Events you add are saved to, and synced with, the account you choose.
+- Calendars: used to show, add and edit events. Events are never deleted. Events you add or edit are saved to, and synced with, the account you choose.
 - Reminders: used only if you choose Reminders, to show and add tasks for today. Existing reminders are never changed.
 - Location: used only when you turn on “Use my current location”.
 - The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service.

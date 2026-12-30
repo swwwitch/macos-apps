@@ -1,5 +1,5 @@
 "CFBundleDisplayName" = "DayStrip";
-"NSCalendarsFullAccessUsageDescription" = "일정을 표시하고 추가하는 데 사용합니다. 기존 일정은 변경하거나 삭제하지 않습니다.";
+"NSCalendarsFullAccessUsageDescription" = "일정을 표시하고 추가하고 편집하는 데 사용합니다. 일정은 삭제하지 않습니다.";
 "NSLocationUsageDescription" = "현재 위치의 날씨를 표시하는 데 사용합니다.";
 "NSAppleEventsUsageDescription" = "Things의 '오늘' 할 일을 표시하고 추가하는 데 사용합니다. 기존 할 일은 변경하지 않습니다.";
 "NSRemindersFullAccessUsageDescription" = "오늘의 미리 알림을 표시하고 추가하는 데 사용합니다. 기존 항목은 변경하지 않습니다.";

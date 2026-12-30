@@ -74,13 +74,14 @@ struct WeekCard: View {
         VStack(spacing: 2) {
             // 2件までは件名、それより多いときは残りの数
             ForEach(events.prefix(events.count > 2 ? 1 : 2)) { event in
-                Button { store.open(event) } label: {
+                Group {
                     HStack(spacing: 4) {
                         if !event.isAllDay { Text(event.start.formatted(date: .omitted, time: .shortened)).monospacedDigit().opacity(0.85).fixedSize() }
                         Text(event.title)
                     }.font(.system(size: 10)).lineLimit(1).padding(.horizontal, 5).frame(maxWidth: .infinity, minHeight: 15, alignment: .leading)
                         .background(Color(rgb: event.color).opacity(0.5), in: RoundedRectangle(cornerRadius: 4)).contentShape(Rectangle())
-                }.buttonStyle(.plain).help(event.title)
+                }.onTapGesture(count: 2) { store.beginEdit(event) }.help(event.title)
+                    .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton).accessibilityAction { store.beginEdit(event) }
             }
             if events.count > 2 { Text(LF("week.more", events.count - 1)).font(.system(size: 9.5)).foregroundStyle(.ink.opacity(0.7)).help(events.dropFirst().map(\.title).joined(separator: "\n")) }
         }.padding(.horizontal, 2).frame(maxWidth: .infinity)
@@ -92,7 +93,7 @@ struct WeekCard: View {
         if let drag { guard drag.day == day else { return nil }; time = EventDraft.minutes(from: drag.from, to: drag.to, hourHeight: hourHeight, hours: hours) }
         else if let draft = store.draft, !draft.isAllDay, calendar.isDate(draft.day, inSameDayAs: day) { time = (draft.startMinute, draft.endMinute) }
         else { return nil }
-        let start = max(CGFloat(time.start) / 60, CGFloat(hours.lowerBound)), end = time.end < time.start ? CGFloat(hours.upperBound) : min(CGFloat(time.end) / 60, CGFloat(hours.upperBound))
+        let start = max(CGFloat(time.start) / 60, CGFloat(hours.lowerBound)), end = time.end < time.start || (drag == nil && (store.draft?.extraDays ?? 0) > 0) ? CGFloat(hours.upperBound) : min(CGFloat(time.end) / 60, CGFloat(hours.upperBound))
         return end > start ? (start, end) : nil
     }
 
@@ -122,7 +123,7 @@ struct WeekCard: View {
                 ForEach(blocks) { block in
                     let slot = width / CGFloat(block.columns)
                     let height = max(13, CGFloat(block.end - block.start) * hourHeight - 1.5)
-                    WeekBlock(block: block, height: height, isPast: block.event.end <= store.now) { store.open(block.event) }
+                    WeekBlock(block: block, height: height, isPast: block.event.end <= store.now) { store.beginEdit(block.event) }
                         .frame(width: slot - 1, height: height)
                         .offset(x: 2 + slot * CGFloat(block.column), y: (CGFloat(block.start) - CGFloat(hours.lowerBound)) * hourHeight + 1)
                 }
@@ -146,7 +147,8 @@ private struct WeekBlock: View {
     var body: some View {
         let event = block.event
         let time = event.start.formatted(date: .omitted, time: .shortened) + "–" + event.end.formatted(date: .omitted, time: .shortened)
-        Button(action: open) {
+        // クリックだけでは何もしない。ダブルクリックで編集
+        Group {
             VStack(alignment: .leading, spacing: 0) {
                 Text(event.title).font(.system(size: 10, weight: .medium)).lineLimit(height >= 48 ? 2 : 1)
                 if height >= 23.5 { Text(time).font(.system(size: 9)).monospacedDigit().lineLimit(1).opacity(0.85) }
@@ -156,8 +158,8 @@ private struct WeekBlock: View {
             .background { RoundedRectangle(cornerRadius: 5).fill(blockBase).overlay(RoundedRectangle(cornerRadius: 5).fill(Color(rgb: event.color).opacity((hovering ? 0.75 : 0.55) - (scheme == .light ? 0.12 : 0)))) }
             .clipShape(RoundedRectangle(cornerRadius: 5)).contentShape(Rectangle())
         }
-        .buttonStyle(.plain).onHover { hovering = $0 }.opacity(isPast && !hovering ? 0.6 : 1).background(blockUnder, in: RoundedRectangle(cornerRadius: 5))
+        .onTapGesture(count: 2, perform: open).onHover { hovering = $0 }.opacity(isPast && !hovering ? 0.6 : 1).background(blockUnder, in: RoundedRectangle(cornerRadius: 5))
         .help([event.title, time, event.location ?? ""].filter { !$0.isEmpty }.joined(separator: "\n"))
-        .accessibilityElement(children: .ignore).accessibilityLabel("\(event.title), \(time)").accessibilityAddTraits(.isButton)
+        .accessibilityElement(children: .ignore).accessibilityLabel("\(event.title), \(time)").accessibilityAddTraits(.isButton).accessibilityAction(.default, open)
     }
 }

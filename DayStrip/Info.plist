@@ -26,9 +26,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.11.0</string>
+	<string>1.12.0</string>
 	<key>CFBundleVersion</key>
-	<string>14</string>
+	<string>15</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
 	<key>LSMinimumSystemVersion</key>
@@ -40,7 +40,7 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>DayStrip shows your events and adds new ones. It never changes or deletes existing events.</string>
+	<string>DayStrip shows, adds and edits your events. It never deletes them.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
 	<string>DayStrip shows your reminders for today and adds new ones. It never changes existing reminders.</string>
 	<key>NSAppleEventsUsageDescription</key>

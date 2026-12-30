@@ -93,6 +93,22 @@ new.add|追加|Add|添加|추가
 new.failed|予定を追加できませんでした。|The event could not be added.|无法添加日程。|일정을 추가할 수 없습니다.
 new.needsTitle|件名を入力してください。|Enter a title.|请输入标题。|제목을 입력하세요.
 new.noCalendar|書き込めるカレンダーがありません。|No calendar can be written to.|没有可写入的日历。|쓸 수 있는 캘린더가 없습니다.
+new.date|日付|Date|日期|날짜
+edit.title|予定を編集|Edit Event|编辑日程|일정 편집
+edit.view|予定の内容|Event Details|日程详情|일정 내용
+edit.save|保存|Save|保存|저장
+edit.close|閉じる|Close|关闭|닫기
+edit.openApp|カレンダーAppで開く|Open in Calendar|在“日历”中打开|캘린더 앱에서 열기
+edit.until|%@まで|Until %@|至%@|%@까지
+edit.calendar|カレンダー：%@|Calendar: %@|日历：%@|캘린더: %@
+edit.place|場所：%@|Location: %@|地点：%@|위치: %@
+edit.readOnly|このカレンダーには書き込めないので、編集できません。|This calendar is read-only, so the event cannot be edited.|此日历为只读，无法编辑。|읽기 전용 캘린더이므로 편집할 수 없습니다.
+edit.invited|ほかの方が主催している予定なので、編集できません。|Someone else organized this event, so it cannot be edited.|此日程由他人组织，无法编辑。|다른 사람이 주최한 일정이므로 편집할 수 없습니다.
+edit.recurring|繰り返しの予定です。この回だけを変えます。|This event repeats. Only this occurrence will change.|此日程为重复日程，仅更改本次。|반복 일정입니다. 이번 일정만 변경합니다.
+edit.guests|参加者がいる予定です。変更が参加者に通知されることがあります。|This event has guests. They may be notified of changes.|此日程有参与者，更改可能会通知参与者。|참석자가 있는 일정입니다. 변경 내용이 참석자에게 알려질 수 있습니다.
+edit.unsaved|入力中の内容があります。保存するか、キャンセルしてください。|You have unsaved changes. Save or cancel them first.|有未保存的内容，请先保存或取消。|저장하지 않은 내용이 있습니다. 저장하거나 취소하세요.
+edit.failed|予定を保存できませんでした。|The event could not be saved.|无法保存日程。|일정을 저장할 수 없습니다.
+edit.missing|予定が見つかりません。ほかの場所で変更・削除された可能性があります。|The event was not found. It may have been changed or deleted elsewhere.|找不到此日程，可能已在其他位置更改或删除。|일정을 찾을 수 없습니다. 다른 곳에서 변경되거나 삭제되었을 수 있습니다.
 milestones.title|セミナー出演予定（カウントダウン）|Upcoming Talks (Countdown)|讲座出演安排（倒计时）|세미나 출연 예정(카운트다운)
 milestones.tab|セミナー出演予定|Talks|讲座出演|세미나 출연
 milestones.days|%d日|%dd|%d天|%d일
@@ -137,7 +153,7 @@ access.title|カレンダーへのアクセス|Calendar Access|日历访问权�
 access.granted|許可済み|Allowed|已允许|허용됨
 access.unknown|未確認|Not asked yet|尚未确认|아직 확인하지 않음
 access.open|カレンダーのアクセス設定を開く|Open Calendar Access Settings|打开日历访问设置|캘린더 접근 설정 열기
-access.detail|予定の表示と、週の予定からの追加に使います。すでにある予定の変更・削除はしません。|Used to show events and to add events from the week view. Existing events are never changed or deleted.|用于显示日程，以及从周视图添加日程。不会更改或删除已有日程。|일정을 표시하고 주간 보기에서 일정을 추가하는 데 사용합니다. 기존 일정은 변경하거나 삭제하지 않습니다.
+access.detail|予定の表示と、週の予定からの追加・編集に使います。予定の削除はしません。|Used to show events, and to add and edit them in the week view. Events are never deleted.|用于显示日程，以及在周视图中添加和编辑日程。不会删除日程。|일정을 표시하고 주간 보기에서 추가하거나 편집하는 데 사용합니다. 일정은 삭제하지 않습니다.
 calendars.title|表示するカレンダー|Calendars to Show|要显示的日历|표시할 캘린더
 calendars.none|カレンダーがありません。|No calendars.|没有日历。|캘린더가 없습니다.
 sync.note|「表示」の設定とセミナー出演予定を書き出し・同期します。|Exports and syncs the Display settings and upcoming talks.|导出并同步“显示”设置和讲座出演安排。|'표시' 설정과 세미나 출연 예정을 내보내고 동기화합니다.
@@ -179,7 +195,7 @@ assert len({r[0] for r in table}) == len(table), 'duplicate key'
 from help_text import HELP
 # Shown by macOS when it asks for access to calendars and location.
 USAGE = {
-    'CalendarsFullAccess': ['予定の表示と追加に使います。すでにある予定の変更・削除はしません。', 'DayStrip shows your events and adds new ones. It never changes or deletes existing events.', 'DayStrip 用于显示和添加日程，不会更改或删除已有日程。', '일정을 표시하고 추가하는 데 사용합니다. 기존 일정은 변경하거나 삭제하지 않습니다.'],
+    'CalendarsFullAccess': ['予定の表示・追加・編集に使います。予定の削除はしません。', 'DayStrip shows, adds and edits your events. It never deletes them.', 'DayStrip 用于显示、添加和编辑日程，不会删除日程。', '일정을 표시하고 추가하고 편집하는 데 사용합니다. 일정은 삭제하지 않습니다.'],
     'Location': ['現在地の天気を表示するために使います。', 'DayStrip shows the weather where you are.', 'DayStrip 用于显示当前位置的天气。', '현재 위치의 날씨를 표시하는 데 사용합니다.'],
 }
 USAGE['AppleEvents'] = ['Thingsの「今日」のタスクの表示と追加に使います。すでにあるタスクの変更はしません。', 'DayStrip shows your Today list from Things and adds to-dos to it. It never changes existing to-dos.', 'DayStrip 用于显示 Things 的“今天”列表并添加待办事项，不会更改已有事项。', "Things의 '오늘' 할 일을 표시하고 추가하는 데 사용합니다. 기존 할 일은 변경하지 않습니다."]
