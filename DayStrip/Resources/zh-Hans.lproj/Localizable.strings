@@ -167,7 +167,7 @@
 "travel.event" = "行程：%1$@→%2$@";
 "travel.past" = "到达时间已过，无法计算。";
 "travel.notFound" = "找不到“%@”。请输入车站名或地址。";
-"travel.noRoute" = "无法计算该时间的路线。较远的日期可能无法计算。";
+"travel.noRoute" = "无法计算该时间的路线。请确认车站和时间。";
 "travel.offline" = "无法连接 Apple 地图。请检查网络后重试。";
 "reminder.in" = "%d 分钟后开始";
 "reminder.started" = "已开始";

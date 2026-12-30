@@ -167,7 +167,7 @@
 "travel.event" = "Travel: %1$@ → %2$@";
 "travel.past" = "The arrival time has already passed.";
 "travel.notFound" = "“%@” was not found. Enter a station or address.";
-"travel.noRoute" = "No route could be calculated for this time. Dates further ahead may be unavailable.";
+"travel.noRoute" = "No route could be calculated for this time. Check the stations and time.";
 "travel.offline" = "Could not reach Apple Maps. Check your connection and try again.";
 "reminder.in" = "Starts in %d min";
 "reminder.started" = "Started";

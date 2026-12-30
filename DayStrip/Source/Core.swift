@@ -137,6 +137,13 @@ enum Travel {
         func minute(_ date: Date) -> Int { Int((date.timeIntervalSince1970 / 60).rounded(.down)) }
         return minute(arrival) - minute(departure)
     }
+    /// 地図での探し方。駅、「駅」を付けた名前（「東京」は東京駅でなく東京都が返るため）、場所・住所の順
+    static func searches(for name: String) -> [(text: String, filtersStations: Bool, isStation: Bool)] {
+        let name = name.trimmingCharacters(in: .whitespaces), isJapanese = name.unicodeScalars.contains { $0.value >= 0x3040 }
+        return [(name, true, true)] + (isJapanese && !name.hasSuffix("駅") ? [(name + "駅", false, true)] : []) + [(name, false, false)]
+    }
+    /// 約1か月より先は計算できないので、4週間以内の同じ曜日・時刻で計算する。何週間さかのぼるか
+    static func weeksBack(_ arrive: Date, now: Date) -> Int { max(0, Int((arrive.timeIntervalSince(now) / (7 * 86400)).rounded(.up)) - 4) }
     /// 計算の結果が、頼んだ到着時刻に合っているか。遠い日付では、関係のない時刻が返ることがある
     static func isPlausible(departure: Date, arrival: Date, target: Date) -> Bool {
         departure < arrival && arrival <= target.addingTimeInterval(60) && arrival > target.addingTimeInterval(-3600)

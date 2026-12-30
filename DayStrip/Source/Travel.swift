@@ -41,22 +41,25 @@ import MapKit
         do {
             guard let start = try await place(from, near: nil) else { return .failed(LF("travel.notFound", from)) }
             guard let goal = try await place(to, near: start.placemark.coordinate) else { return .failed(LF("travel.notFound", to)) }
+            let calendar = Calendar.current, weeks = Travel.weeksBack(arrive, now: Date())
+            func shift(_ date: Date, _ weeks: Int) -> Date { calendar.date(byAdding: .day, value: weeks * 7, to: date) ?? date }
+            let target = shift(arrive, -weeks)
             let request = MKDirections.Request()
-            request.source = start; request.destination = goal; request.transportType = .transit; request.arrivalDate = arrive
-            guard let eta = try? await MKDirections(request: request).calculateETA(), Travel.isPlausible(departure: eta.expectedDepartureDate, arrival: eta.expectedArrivalDate, target: arrive) else { return .failed(L("travel.noRoute")) }
+            request.source = start; request.destination = goal; request.transportType = .transit; request.arrivalDate = target
+            guard let eta = try? await MKDirections(request: request).calculateETA(), Travel.isPlausible(departure: eta.expectedDepartureDate, arrival: eta.expectedArrivalDate, target: target) else { return .failed(L("travel.noRoute")) }
             // 英語名で返ったときは、入力した名前を使う（乗換案内は日本語の駅名で開く）
             func shown(_ item: MKMapItem, _ typed: String) -> String { item.name.map { Travel.isSameReading($0, typed) ? typed : $0 } ?? typed }
             let names = (shown(start, from), shown(goal, to)), isJapan = start.placemark.isoCountryCode == "JP" && goal.placemark.isoCountryCode == "JP"
             return .ready(Trip(from: names.0, to: names.1, fromArea: start.placemark.locality ?? "", toArea: goal.placemark.locality ?? "",
-                               departure: eta.expectedDepartureDate, arrival: eta.expectedArrivalDate, link: isJapan ? Travel.transitLink(from: names.0, to: names.1, arrive: arrive) : nil))
+                               departure: shift(eta.expectedDepartureDate, weeks), arrival: shift(eta.expectedArrivalDate, weeks), link: isJapan ? Travel.transitLink(from: names.0, to: names.1, arrive: arrive) : nil))
         } catch { return .failed(L("travel.offline")) }
     }
     /// 駅を先に探し、なければ場所や住所。名前が合わないものは使わない（地図の検索は、関係のない場所も返す）
     private static func place(_ name: String, near: CLLocationCoordinate2D?) async throws -> MKMapItem? {
-        for stations in [true, false] {
+        for (text, filters, stations) in Travel.searches(for: name) {
             let request = MKLocalSearch.Request()
-            request.naturalLanguageQuery = name
-            if stations { request.resultTypes = .pointOfInterest; request.pointOfInterestFilter = MKPointOfInterestFilter(including: [.publicTransport]) }
+            request.naturalLanguageQuery = text
+            if filters { request.resultTypes = .pointOfInterest; request.pointOfInterestFilter = MKPointOfInterestFilter(including: [.publicTransport]) }
             if let near { request.region = MKCoordinateRegion(center: near, latitudinalMeters: 100_000, longitudinalMeters: 100_000) }
             do {
                 let items = try await MKLocalSearch(request: request).start().mapItems

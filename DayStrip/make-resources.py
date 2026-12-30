@@ -174,7 +174,7 @@ travel.route|Yahoo!乗換案内で経路を見る|See Route in Yahoo! Transit|�
 travel.event|移動：%1$@→%2$@|Travel: %1$@ → %2$@|行程：%1$@→%2$@|이동: %1$@→%2$@
 travel.past|到着の時刻を過ぎているため、計算できません。|The arrival time has already passed.|到达时间已过，无法计算。|도착 시간이 지나 계산할 수 없습니다.
 travel.notFound|「%@」が見つかりません。駅名か住所を入力してください。|“%@” was not found. Enter a station or address.|找不到“%@”。请输入车站名或地址。|‘%@’을(를) 찾을 수 없습니다. 역 이름이나 주소를 입력하세요.
-travel.noRoute|この日時の経路を計算できませんでした。先の日付では計算できないことがあります。|No route could be calculated for this time. Dates further ahead may be unavailable.|无法计算该时间的路线。较远的日期可能无法计算。|이 시간의 경로를 계산할 수 없습니다. 먼 날짜는 계산하지 못할 수 있습니다.
+travel.noRoute|この日時の経路を計算できませんでした。駅名と時刻をご確認ください。|No route could be calculated for this time. Check the stations and time.|无法计算该时间的路线。请确认车站和时间。|이 시간의 경로를 계산할 수 없습니다. 역 이름과 시간을 확인하세요.
 travel.offline|「マップ」に接続できませんでした。通信を確認して、もう一度お試しください。|Could not reach Apple Maps. Check your connection and try again.|无法连接 Apple 地图。请检查网络后重试。|Apple 지도에 연결할 수 없습니다. 네트워크를 확인하고 다시 시도하세요.
 reminder.in|%d分後に始まります|Starts in %d min|%d 分钟后开始|%d분 후에 시작합니다
 reminder.started|始まりました|Started|已开始|시작했습니다

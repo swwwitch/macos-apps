@@ -195,6 +195,12 @@ do {
 }
 check(Travel.minutes(from: Date(timeIntervalSince1970: 0), to: Date(timeIntervalSince1970: 1859)) == 30 && Travel.minutes(from: Date(timeIntervalSince1970: 50), to: Date(timeIntervalSince1970: 1805)) == 30, "移動：所要時間は表示の時刻の差")
 check(Travel.isTravel(notes: "時刻は目安です。\nhttps://example.com", marks: ["時刻は目安です。", "Times"]) && !Travel.isTravel(notes: "打ち合わせのメモ", marks: ["時刻は目安です。"]) && !Travel.isTravel(notes: nil, marks: ["時刻は目安です。"]), "移動：メモで見分ける")
+check(Travel.searches(for: "東京").map(\.text) == ["東京", "東京駅", "東京"] && Travel.searches(for: "東京駅").map(\.text) == ["東京駅", "東京駅"] && Travel.searches(for: "Tokyo").count == 2 && Travel.best(["東京駅"], for: "東京", stations: true) == 0 && Travel.best(["東京都"], for: "東京", stations: true) == nil, "移動：駅のない名前を、駅として先に探す")
+do {
+    let now = Date(timeIntervalSince1970: 1_800_000_000)
+    check([1.0, 26, 28, 29, 35, 36, 365].map { Travel.weeksBack(now + $0 * 86400, now: now) } == [0, 0, 0, 1, 1, 2, 49], "移動：先の日付は4週間以内の同じ曜日で計算")
+}
+check(Travel.destination(title: "Train to 新大阪", location: "東京", isOnline: false) == "東京", "移動：列車の予約は、乗る駅へ")
 check(Travel.destination(title: "秋葉原", location: nil, isOnline: false) == "秋葉原" && Travel.destination(title: "渋谷で打ち合わせ", location: "", isOnline: false) == "渋谷" && Travel.destination(title: "打ち合わせ＠上野", location: nil, isOnline: false) == "上野" && Travel.destination(title: "会議", location: "新宿駅", isOnline: false) == "新宿駅" && Travel.destination(title: "会議", location: "オンライン", isOnline: true) == "会議", "移動：行き先の候補")
 do {
     let target = ISO8601DateFormatter().date(from: "2026-12-31T17:25:00+09:00")!
