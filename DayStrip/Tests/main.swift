@@ -185,6 +185,14 @@ check(taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.2, 5), (.none, 0.3, 
 // 移動
 check(Travel.best(["押上(スカイツリー前)駅", "上野駅"], for: "東京駅", stations: true) == nil && Travel.best(["高座渋谷駅", "渋谷駅"], for: "渋谷", stations: true) == 1 && Travel.best(["押上(スカイツリー前)駅"], for: "押上", stations: true) == 0 && Travel.best(["渋谷区役所 - 1番のりば"], for: "渋谷区役所", stations: true) == nil, "移動：駅は名前の一致")
 check(Travel.best(["NTT幕張ビル2階"], for: "渋谷で打ち合わせ", stations: false) == nil && Travel.best(["宇田川町1-1"], for: "東京都渋谷区宇田川町１-１", stations: false) == 0 && Travel.best(["XYZ"], for: "存在しない場所の名前xyz", stations: false) == nil && Travel.best(["渋谷ヒカリエ"], for: "渋谷ヒカリエ 8階", stations: false) == 0 && Travel.best(["駅"], for: "東京駅", stations: false) == nil, "移動：場所は関係のないものを使わない")
+check(Travel.best(["Oshiage 'SKYTREE' Station", "Tokyo Station"], for: "東京駅", stations: true) == 1 && Travel.best(["Akihabara Station"], for: "秋葉原", stations: true) == 0 && Travel.best(["Shimbashi Station"], for: "新橋駅", stations: true) == 0 && Travel.best(["Shibuya Station"], for: "渋谷", stations: true) == 0 && Travel.best(["Ueno Station"], for: "渋谷", stations: true) == nil && Travel.best(["XYZ"], for: "存在しない場所の名前xyz", stations: false) == nil, "移動：英語で返った駅名を読みで照合")
+do {
+    let suite = "test.daystrip.home", defaults = UserDefaults(suiteName: suite)!; defaults.removePersistentDomain(forName: suite)
+    let none = Travel.firstOrigin(defaults); defaults.set("上野駅", forKey: "travelOrigin"); let last = Travel.firstOrigin(defaults)
+    defaults.set(" 東京駅 ", forKey: Travel.homeKey); let home = Travel.firstOrigin(defaults); defaults.set(" ", forKey: Travel.homeKey)
+    check(none == "" && last == "上野駅" && home == "東京駅" && Travel.firstOrigin(defaults) == "上野駅", "移動：出発は最寄駅、なければ前の駅")
+    defaults.removePersistentDomain(forName: suite)
+}
 check(Travel.destination(title: "秋葉原", location: nil, isOnline: false) == "秋葉原" && Travel.destination(title: "渋谷で打ち合わせ", location: "", isOnline: false) == "渋谷" && Travel.destination(title: "打ち合わせ＠上野", location: nil, isOnline: false) == "上野" && Travel.destination(title: "会議", location: "新宿駅", isOnline: false) == "新宿駅" && Travel.destination(title: "会議", location: "オンライン", isOnline: true) == "会議", "移動：行き先の候補")
 do {
     let target = ISO8601DateFormatter().date(from: "2026-12-31T17:25:00+09:00")!

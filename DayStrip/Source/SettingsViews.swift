@@ -141,6 +141,7 @@ private struct WeatherSettings: View {
 private struct CalendarSettings: View {
     @ObservedObject var store: CalendarStore
     let reminder: ReminderCenter
+    @AppStorage(Travel.homeKey) private var home = ""
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             SettingsSection(L("access.title")) {
@@ -155,6 +156,13 @@ private struct CalendarSettings: View {
                 Explanation(L("access.detail"))
             }
             ReminderSettings(center: reminder)
+            SettingsSection(L("travel.title")) {
+                HStack(spacing: 8) {
+                    Text(L("travel.home"))
+                    TextField(L("travel.home"), text: $home, prompt: Text(L("travel.homePrompt"))).textFieldStyle(.roundedBorder).labelsHidden().frame(width: 220).accessibilityLabel(L("travel.home"))
+                }
+                Explanation(L("travel.homeDetail"))
+            }
             SettingsSection(L("week.settings")) {
                 Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 10, verticalSpacing: 8) {
                     row("week.startDay", selection: Binding(get: { store.weekStart }, set: { store.setWeekStart($0) })) {

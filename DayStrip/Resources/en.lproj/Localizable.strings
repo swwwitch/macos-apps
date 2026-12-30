@@ -142,6 +142,11 @@
 "travel.title" = "Add Travel Time";
 "travel.from" = "From";
 "travel.to" = "To";
+"travel.home" = "Home Station";
+"travel.homePrompt" = "Station name (can be blank)";
+"travel.homeDetail" = "Filled in as the starting station when you use Add Travel… in an event. If blank, the last station you used is filled in. Saved only on this Mac.";
+"travel.homeHint" = "You can set your home station in Settings > Calendar.";
+"travel.useHome" = "From Home Station (%@)";
 "travel.lead" = "minutes early";
 "travel.privacy" = "Calculate sends the places and time to Apple Maps.";
 "travel.busy" = "Calculating…";

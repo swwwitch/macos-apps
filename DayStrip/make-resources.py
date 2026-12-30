@@ -149,6 +149,11 @@ travel.open|移動を追加…|Add Travel…|添加行程…|이동 추가…
 travel.title|移動の予定を追加|Add Travel Time|添加行程|이동 일정 추가
 travel.from|出発する駅・場所|From|出发车站或地点|출발 역·장소
 travel.to|行き先の駅・場所|To|目的车站或地点|도착 역·장소
+travel.home|最寄駅|Home Station|最近的车站|가까운 역
+travel.homePrompt|駅名（空欄可）|Station name (can be blank)|车站名（可留空）|역 이름(비워도 됨)
+travel.homeDetail|予定の編集欄の［移動を追加…］で、出発する駅に最初から入ります。空欄のときは、前に計算した駅が入ります。このMacだけに保存します。|Filled in as the starting station when you use Add Travel… in an event. If blank, the last station you used is filled in. Saved only on this Mac.|在日程中使用“添加行程…”时，会自动填入出发车站。留空时填入上次使用的车站。仅保存在这台 Mac 上。|일정에서 ‘이동 추가…’를 사용할 때 출발 역에 미리 입력됩니다. 비워 두면 지난번에 계산한 역이 입력됩니다. 이 Mac에만 저장됩니다.
+travel.homeHint|最寄駅は、設定の「カレンダー」で登録できます。|You can set your home station in Settings > Calendar.|可在设置的“日历”中登记最近的车站。|가까운 역은 설정의 ‘캘린더’에서 등록할 수 있습니다.
+travel.useHome|最寄駅（%@）から|From Home Station (%@)|从最近的车站（%@）出发|가까운 역(%@)에서 출발
 travel.lead|分前に到着|minutes early|分钟前到达|분 전에 도착
 travel.privacy|［計算］を押すと、入力した場所と時刻をAppleの「マップ」に送ります。|Calculate sends the places and time to Apple Maps.|点按“计算”会将地点和时间发送给 Apple 地图。|‘계산’을 누르면 장소와 시간을 Apple 지도에 보냅니다.
 travel.busy|計算しています…|Calculating…|正在计算…|계산하는 중…

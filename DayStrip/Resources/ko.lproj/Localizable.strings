@@ -142,6 +142,11 @@
 "travel.title" = "이동 일정 추가";
 "travel.from" = "출발 역·장소";
 "travel.to" = "도착 역·장소";
+"travel.home" = "가까운 역";
+"travel.homePrompt" = "역 이름(비워도 됨)";
+"travel.homeDetail" = "일정에서 ‘이동 추가…’를 사용할 때 출발 역에 미리 입력됩니다. 비워 두면 지난번에 계산한 역이 입력됩니다. 이 Mac에만 저장됩니다.";
+"travel.homeHint" = "가까운 역은 설정의 ‘캘린더’에서 등록할 수 있습니다.";
+"travel.useHome" = "가까운 역(%@)에서 출발";
 "travel.lead" = "분 전에 도착";
 "travel.privacy" = "‘계산’을 누르면 장소와 시간을 Apple 지도에 보냅니다.";
 "travel.busy" = "계산하는 중…";

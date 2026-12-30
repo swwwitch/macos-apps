@@ -142,6 +142,11 @@
 "travel.title" = "移動の予定を追加";
 "travel.from" = "出発する駅・場所";
 "travel.to" = "行き先の駅・場所";
+"travel.home" = "最寄駅";
+"travel.homePrompt" = "駅名（空欄可）";
+"travel.homeDetail" = "予定の編集欄の［移動を追加…］で、出発する駅に最初から入ります。空欄のときは、前に計算した駅が入ります。このMacだけに保存します。";
+"travel.homeHint" = "最寄駅は、設定の「カレンダー」で登録できます。";
+"travel.useHome" = "最寄駅（%@）から";
 "travel.lead" = "分前に到着";
 "travel.privacy" = "［計算］を押すと、入力した場所と時刻をAppleの「マップ」に送ります。";
 "travel.busy" = "計算しています…";

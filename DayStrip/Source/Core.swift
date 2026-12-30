@@ -91,6 +91,26 @@ enum Agenda {
 /// 移動の予定。通信しない部分だけ
 enum Travel {
     static let defaultLead = 10
+    static let homeKey = "homeStation"
+    static func home(_ defaults: UserDefaults = .standard) -> String { (defaults.string(forKey: homeKey) ?? "").trimmingCharacters(in: .whitespaces) }
+    /// 出発する駅の初めの値。最寄駅、なければ前に計算した駅
+    static func firstOrigin(_ defaults: UserDefaults = .standard) -> String { let home = home(defaults); return home.isEmpty ? defaults.string(forKey: "travelOrigin") ?? "" : home }
+    /// 英語表示のMacでは、地図の駅名が「Shibuya Station」のように返る。漢字の読みをローマ字にして比べる
+    static func isSameReading(_ name: String, _ query: String) -> Bool {
+        guard name.allSatisfy({ !$0.isLetter || $0.unicodeScalars.allSatisfy { $0.value < 0x250 } }), query.unicodeScalars.contains(where: { $0.value >= 0x3040 }) else { return false }
+        let query = bare(query) as CFString, whole = CFRange(location: 0, length: CFStringGetLength(query))
+        guard let tokens = CFStringTokenizerCreate(nil, query, whole, kCFStringTokenizerUnitWord, Locale(identifier: "ja") as CFLocale) else { return false }
+        var latin = ""
+        while !CFStringTokenizerAdvanceToNextToken(tokens).isEmpty { latin += CFStringTokenizerCopyCurrentTokenAttribute(tokens, kCFStringTokenizerAttributeLatinTranscription) as? String ?? "?" }
+        func plain(_ text: String) -> String {
+            var text = text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil).filter { $0.isLetter || $0.isNumber || $0 == "?" }
+            if text.hasSuffix("station") { text.removeLast(7) }
+            for (from, to) in [("ou", "o"), ("oo", "o"), ("uu", "u"), ("mb", "nb"), ("mp", "np"), ("mm", "nm")] { text = text.replacingOccurrences(of: from, with: to) }
+            return text
+        }
+        let reading = plain(latin)
+        return reading.count > 1 && !reading.contains("?") && reading == plain(name)
+    }
     private static func bare(_ name: String) -> String {
         let plain = (name.applyingTransform(.fullwidthToHalfwidth, reverse: false) ?? name).lowercased().filter { !$0.isWhitespace }
         return plain.count > 1 && plain.hasSuffix("駅") ? String(plain.dropLast()) : plain
@@ -99,7 +119,7 @@ enum Travel {
     static func best(_ names: [String], for query: String, stations: Bool) -> Int? {
         let query = bare(query), names = names.map(bare)
         guard !query.isEmpty else { return nil }
-        if let exact = names.firstIndex(of: query) { return exact }
+        if let exact = names.firstIndex(of: query) ?? names.firstIndex(where: { isSameReading($0, query) }) { return exact }
         // 「押上(スカイツリー前)駅」のように、かっこ書きの付く駅
         if stations { return names.firstIndex { $0.hasPrefix(query + "(") || $0.hasPrefix(query + "（") } }
         // 結果のほうが短いのは、住所の終わり（番地まで）か、建物名のあとに階などを書いたとき

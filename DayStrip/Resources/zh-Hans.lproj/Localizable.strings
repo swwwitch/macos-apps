@@ -142,6 +142,11 @@
 "travel.title" = "添加行程";
 "travel.from" = "出发车站或地点";
 "travel.to" = "目的车站或地点";
+"travel.home" = "最近的车站";
+"travel.homePrompt" = "车站名（可留空）";
+"travel.homeDetail" = "在日程中使用“添加行程…”时，会自动填入出发车站。留空时填入上次使用的车站。仅保存在这台 Mac 上。";
+"travel.homeHint" = "可在设置的“日历”中登记最近的车站。";
+"travel.useHome" = "从最近的车站（%@）出发";
 "travel.lead" = "分钟前到达";
 "travel.privacy" = "点按“计算”会将地点和时间发送给 Apple 地图。";
 "travel.busy" = "正在计算…";

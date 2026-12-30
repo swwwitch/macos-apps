@@ -29,7 +29,7 @@
 
 - api.open-meteo.com：約1km単位に丸めた緯度・経度だけ。
 - 地名の検索：Apple（CLGeocoder）。
-- 移動の時刻（Travel.swift）：［計算］を押したときだけ、入力した2つの場所と到着の時刻を Apple（MKLocalSearch・MKDirections の交通機関の所要時間）へ。電車・乗り換えの内訳は返らないので、Yahoo!乗換案内を到着時刻つきで開く（押したときだけ、駅名と日時が URL に入る。追加した予定のメモにも同じ URL を残す）。
+- 移動の時刻（Travel.swift）：［計算］を押したときだけ、入力した2つの場所と到着の時刻を Apple（MKLocalSearch・MKDirections の交通機関の所要時間）へ。電車・乗り換えの内訳は返らないので、Yahoo!乗換案内を到着時刻つきで開く（押したときだけ、駅名と日時が URL に入る。追加した予定のメモにも同じ URL を残す）。最寄駅（UserDefaults `homeStation`）は設定の「カレンダー」で変え、設定の共有には含めない。英語表示では駅名が英語で返るので、漢字の読みと比べる。
 - Weather data by Open-Meteo.com（CC BY 4.0）。無料の API は非営利の利用が条件なので、有料で配布するときは契約か別の情報元が必要。
 
 ## ビルド

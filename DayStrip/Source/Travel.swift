@@ -11,7 +11,7 @@ import MapKit
         let link: URL?
     }
     enum State: Equatable { case idle, busy, failed(String), ready(Trip), added(Trip) }
-    @Published var origin = UserDefaults.standard.string(forKey: "travelOrigin") ?? "" { didSet { reset(origin != oldValue) } }
+    @Published var origin = Travel.firstOrigin() { didSet { reset(origin != oldValue) } }
     @Published var destination = "" { didSet { reset(destination != oldValue) } }
     @Published var lead = "\(UserDefaults.standard.object(forKey: "travelLead") as? Int ?? Travel.defaultLead)" { didSet { reset(lead != oldValue) } }
     @Published private(set) var state = State.idle
@@ -44,7 +44,9 @@ import MapKit
             let request = MKDirections.Request()
             request.source = start; request.destination = goal; request.transportType = .transit; request.arrivalDate = arrive
             guard let eta = try? await MKDirections(request: request).calculateETA(), Travel.isPlausible(departure: eta.expectedDepartureDate, arrival: eta.expectedArrivalDate, target: arrive) else { return .failed(L("travel.noRoute")) }
-            let names = (start.name ?? from, goal.name ?? to), isJapan = start.placemark.isoCountryCode == "JP" && goal.placemark.isoCountryCode == "JP"
+            // 英語名で返ったときは、入力した名前を使う（乗換案内は日本語の駅名で開く）
+            func shown(_ item: MKMapItem, _ typed: String) -> String { item.name.map { Travel.isSameReading($0, typed) ? typed : $0 } ?? typed }
+            let names = (shown(start, from), shown(goal, to)), isJapan = start.placemark.isoCountryCode == "JP" && goal.placemark.isoCountryCode == "JP"
             return .ready(Trip(from: names.0, to: names.1, fromArea: start.placemark.locality ?? "", toArea: goal.placemark.locality ?? "",
                                departure: eta.expectedDepartureDate, arrival: eta.expectedArrivalDate, link: isJapan ? Travel.transitLink(from: names.0, to: names.1, arrive: arrive) : nil))
         } catch { return .failed(L("travel.offline")) }
@@ -71,6 +73,8 @@ struct TravelSection: View {
     let start: Date
     let guess: String
     @StateObject private var planner = TravelPlanner()
+    @AppStorage(Travel.homeKey) private var savedHome = ""
+    private var home: String { savedHome.trimmingCharacters(in: .whitespaces) }
     @FocusState private var focus: Field?
     private enum Field { case origin, destination }
 
@@ -81,6 +85,11 @@ struct TravelSection: View {
                 field(L("travel.from"), $planner.origin).focused($focus, equals: .origin)
                 Image(systemName: "arrow.right").font(.system(size: 10)).accessibilityHidden(true)
                 field(L("travel.to"), $planner.destination).focused($focus, equals: .destination)
+            }
+            if home.isEmpty {
+                if planner.state == .idle { small(L("travel.homeHint")) }
+            } else if !isAdded, planner.origin.trimmingCharacters(in: .whitespaces) != home {
+                Button { planner.origin = home } label: { Label(LF("travel.useHome", home), systemImage: "house.fill") }.controlSize(.small)
             }
             HStack(spacing: 6) {
                 TextField(L("travel.lead"), text: $planner.lead, prompt: Text("\(Travel.defaultLead)")).textFieldStyle(.plain).font(.system(size: 13)).monospacedDigit().multilineTextAlignment(.trailing)
@@ -95,7 +104,7 @@ struct TravelSection: View {
             }
             HStack(spacing: 10) {
                 Spacer()
-                Button(L(isAdded ? "edit.close" : "delete.back")) { store.plansTravel = false }
+                Button(L(isAdded ? "edit.close" : "new.cancel")) { store.plansTravel = false }
                 switch planner.state {
                 case .ready(let trip): Button(L("travel.add")) { if store.addTravel(trip, eventStart: start) { planner.added(trip) } }.keyboardShortcut(.defaultAction)
                 case .added: Label(L("travel.added"), systemImage: "checkmark").font(.system(size: 12, weight: .semibold))
