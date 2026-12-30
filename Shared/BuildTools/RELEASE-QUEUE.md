@@ -1870,3 +1870,307 @@ SHA-256: 7a3b23dbf14d5ab933736f602285f58831605d5b482430f4d2991fe9227086fa
 - 2026-12-30 追記：要望「移動の計算で、予定のあとを選べるように」を DayStrip 1.31.0（37）で対応。対象SHAはこの追記を含むコミット。配置は未実施。
 - 2026-12-30 追記：DayStrip 1.31.0（37）、ソース 7bb269b3 を、鷹野さんの明示の指示で開発Macの /Applications と Latest Builds に配置（公証なし、決まりの例外）。署名・内容の一致・起動は確認済み。公証・別Macでの起動・公開は未確認または未実施。
 - 2026-12-30 追記：DayStrip 1.24.0（30）〜1.31.0（37）を、鷹野さんの指示で main に合流。配置済みは 1.31.0（37）、ソース 7bb269b3。公証・公開は未実施。
+
+## 2026-12-30 保存：開発Macの手元にだけあった記録
+
+開発Macの ~/Git/macos-apps（codex/filesorter-screenshot-rename-20261101）の未コミットのキューから、どのブランチにもない238行を、見出しごとに原文のまま写したもの。状態は書かれた時点のもので、現在の状態ではない。
+
+### 2026-12-30 PodiumAssist：プライバシーにブラウザー関連の2項目を追加
+- 受付 2026-12-30 13:42 JST、開発Mac MacBook-Pro-14-2024-sw-5.local、codex/filesorter-screenshot-rename-20261101、基点 d1ae39c7、対象SHA未確定。状態：実装待ち。元チャット「PodiumAssist.app プライバシーに『ブラウザーのブックマークバーを非表示』『ブラウザーの検索履歴を消去』機能を追加」。
+- 「ブラウザーのブックマークバーを非表示」は解除時に元の表示状態を復元する案。
+- 「ブラウザーの検索履歴を消去」は既存の閲覧履歴全削除と区別し、対象と範囲を明示して確認後に実行する案。検索履歴だけを消去できない場合に全削除で代替しない。
+
+### 2026-12-24 InputMaestro：Illustratorで編集キーの⌃Kを通す
+- 開発開始 2026-12-24 22:27 JST、開発Mac MacBook-Pro-14-2024-sw-4.local、codex/inputmaestro-20261224、基点14b97fca、対象SHAは下記。
+- 受付・調査開始 2026-12-24 22:26 JST、開発Mac MacBook-Pro-14-2024-sw-4.local、codex/filesorter-screenshot-rename-20261101、対象SHA未確定。元チャット「編集キーでIllustratorを対象外にしたい」。状態：実装済み・実機検証待ち。
+- 編集キーの対象外にIllustratorを指定した場合、⌃Kを含む編集キーを消費せず通す。ほかの機能・アプリの設定は維持。アプリ切替・再起動後も検証する。
+- 調査結果：Illustrator登録は passthrough.assist のみ。⌃Kは basic 所属で ignoresPassthrough=true。編集キー全体の除外をグループの例外より優先し、テンキー・OCRは維持する。
+- 22:31 JST 0.1.5（6）［すべて］追加。3群共通と通常版Illustratorを初回移動。GitHub連携で codex/inputmaestro-20261224 確認、対象SHA 85fedcd4838bc19db245e53c668231e5a6efe41b。DNS失敗のため .local/inputmaestro-20261224 のローカル ae6e5be9 と別コミット、同一tree 7cb2635661966274b84810308f8438ac9cacd13c。
+- InputMaestro/build/manifest.txt SHA256 b1cfb506f82a661b2e91efe422f406a438d429d2e9875ef92516220228b69941、実行ファイル 039d568034d1a8fe1f6dcc27dd5aa87f86c10a47c54a208dba2c4e29f2437262。検証のみSwiftマクロの二重sandbox回避、actool失敗のためicns一致の配置版Assets.car使用。ad hoc deep strict合格。4言語・移行・単独の模擬⌃K/Y/F・テンキー合格。通常routing停止、Vision OCR失敗。実機起動・再表示・終了・Illustrator操作・正式ビルド・公証・配置未確認。
+
+### 2026-12-22 ControlMate：更新終了（明示的な再開指示まで全件保留）
+- 受付・記録：2026-12-22 07:19 JST、開発Mac MacBook-Pro-14-2024-sw-4.local、codex/filesorter-screenshot-rename-20261101、対象SHAなし（運用変更のみ）。本チャット「ControlMateは、もう更新しない」。
+- 04:00の自動処理・一括更新から除外。過去の未完了分を含め、開発・ビルド・公証・配布・差し替えを停止。既存アプリと設定は保持。InputMaestroは対象外。
+
+### 2026-12-21 ControlMate・InputMaestro：⌃Pを残して⌃⇧Pだけ置き換えない
+- 受付：2026-12-21 JST。本チャット（「⌃⇧PをDefault Folder Xに設定できません」→「⌃Pは残して、⌃⇧Pだけ置き換えないようにして」）。状態：ControlMate 1.4.0（7）は更新終了につき公証・配布中止。InputMaestroのみ公証待ち（工程1・2完了、工程3以降は未着手）。
+- 公証後の作業：この開発Macの InputMaestro のみ公証済みの版に置き換える。署名が Developer ID に変わるため、アクセシビリティの許可し直しが必要になる見込み。
+
+### 2026-12-15 TextLens：「画面内の文字を検索」の背景の暗さ調整、ショートカット時のメイン表示抑制、検索オプション
+- 開発開始：2026-12-15 01:55 JST。開発Mac MacBook-Pro-14-2024-sw（MacBook-Pro-14-2024-sw-2.local）、codex/textlens-search-20261215、基点 d1ae39c79086f341e1e3412e8fe986bf1bb1c3f8。通常版1.3.0（5）。上記3点の開発検証済み。GitHub push・照合済み。公証対象SHA 595148bf99fbf8be2c04de7344013695f8e7235a。公証待ち。
+
+### 2026-12-14 MarkdownKitchen：⌘KでクリップボードのURLをリンク先に設定
+- 開発開始：2026-12-14 14:52 JST、開発Mac MacBook-Pro-14-2024-sw（MacBook-Pro-14-2024-sw-2.local）、codex/markdownkitchen-link-20261214、基点 d1ae39c79086f341e1e3412e8fe986bf1bb1c3f8。⌘K対応、ビルド更新・commit・push指示あり。push・リモート照合済み。公証待ち、対象SHA 76491751c57f5d0454c2de245854b33fa788915f。
+
+### 2026-12-14 CommandDee：機能のホットキーで⌘・⌃を必須にしない
+- 受付：2026-12-14 JST。本チャット「commanddee　⌘⌃以外も許容」（設定画面の画像あり）。
+- 要望：設定「ホットキー」内の「機能のホットキー」全項目で、⌥D・⇧⌥Dなど、⌘も⌃も含まない修飾キーとキーの組み合わせを許可する。必須条件のエラー表示を見直し、既存の割り当てと初期値を保持する。保存・再起動後の復元・Finderでの発動と文字入力への影響を確認する。
+- 状態：開発Macで通常版1.9.1（61）検証中。codex/commanddee-hotkeys-20261215、確定SHA未定。再採番せず末尾の記録から再開。
+
+### 2026-12-07 VectorMate：SkillShelfを「同期」タブへ統合
+- 開発開始：2026-12-07 JST、開発Mac MacBook-Pro-14-2024-sw、専用ブランチ codex/vectormate-skills-20261207、基点 2ac12674（2.24.0 build 89）。ユーザーが工程1・2の実行を指示。対象SHA・新番号は検証後確定。状態：開発中。
+- 受付：2026-12-07 JST。本チャット（ユーザー「VectorMateに統合して『同期』タブに」）。受付時ブランチ `codex/filesorter-screenshot-rename-20261101`、参照HEAD `38aeed9f`。
+- 要望：SkillShelfのIllustrator AIアシスタント用スキル管理を、VectorMateの既存「同期」タブへ統合する。スキル一覧（名前・version・description）、SKILL.mdを開く、Finderで表示、保存場所の状態表示、フォルダー移動・リンク先変更・リンク作成・マージ、自動再読み込みを含む。
+- 実装方針：SkillShelfの既存処理を再利用し、移動時のバックアップ・失敗時の復元を保持する。VectorMateの既存同期機能と保存設定を保持し、ショートカットの重複を確認する。SkillShelf単体の廃止・削除は指示されていない。
+- 状態：受付済み、実装・ビルド開始待ち。ユーザーの「ビルドを更新」または定時開始条件で着手。実装担当Mac・開始日時・対象SHA・版/buildは着手時に確定。
+
+### 2026-12-05 MightyEdit：リスト記号の削除
+- 受付：2026-12-05 JST。本チャット。要望：MightyEditの「リスト記号の削除」に Control＋Delete（⌃⌫）を割り当てる。ユーザー訂正により対象をKeynoteからMightyEditへ変更。
+- 状態：受付・開始条件待ち。担当Mac・ブランチ・対象SHA・着手日時・版・buildは未確定。
+- 次回着手時に既存の割り当てとの競合、テキスト編集中の動作、本文を削除せずリスト記号だけを除去できることを確認する。現時点で設定変更・実装・ビルドは未実施。
+
+### 2026-12-04 DocklessLauncher：ウインドウ操作キーと設定タブ名の変更
+- 受付：2026-12-04 JST。本チャット。開発担当：MacBook-Pro-14-2024-sw。状態：受付・次回ビルド待ち。作業ブランチ・対象SHA・着手日時は未確定。
+- 「ほかのアプリを隠す」（Hide Others）を ⌃⌥⌘H から ⌥⌘H に変更する。「デスクトップを表示」を ⌃⌥⇧⌘H から ⌃⌥⌘H に変更する。
+- 「ホットキー」タブを「設定」タブに改名し、他言語とヘルプ内の参照も合わせる。
+- 既存の設定値を保持する。特に macOS 標準の ⌥⌘H と、DocklessLauncherに登録済みの同じキーとの優先順位、対象外アプリでの標準操作を検証する。
+
+### 2026-12-04 DocklessLauncher：公証Macへの引き継ぎ待ち
+- GitHub反映確認：v1.14.0（build 34）、ブランチ `codex/docklesslauncher-build34-20261128`、リモートSHA `3c82207a260318c042fef3aed770c47cebc90629`。ソースはローカル確定コミットと同じ内容。更新履歴はDocklessLauncher専用のCHANGELOG.mdに収録。実機起動確認と公証は未完了。
+- 宛先：公証Mac MacBookPro13-M5-2025.local。状態：変更内容を記録済み、直接送達・公証着手は未実施。開発Mac MacBook-Pro-14-2024-sw.local。ブランチ `codex/docklesslauncher-build34-20261128`、ローカルSHA `278448aab8f57f34d26cffd9a5a8a84da15b1fb0`、リモート対象SHA未確定。v1.14.0（build 34）。
+- 変更：登録セットの切り替え・一括起動、一覧のショートカット欄の幅調整、実行回数表示（初期値オフ）、Adobeアプリの⌘, → ⌘K（初期値オフ）、コンパニオン表示とウインドウ操作キーの変更。
+- 自動テスト・4言語検査・検証ビルド・署名検証に成功。開発Macでの起動はLaunch Servicesエラー -10827。GitHubへpushできておらず、実機動作も未確認。開発側で実機を検証し、GitHubで対象SHAを確定した後、公証Macで同じ版・buildを取り込み、署名・公証・配置する。
+
+### 2026-11-23 DocklessLauncher：Adobeアプリで⌘,から環境設定
+- 受付・開発開始：2026-11-23 JST。本チャット（「そうです」で動作確認）。開発Mac MacBook-Pro-14-2024-sw (7)、ブランチ `codex/filesorter-screenshot-rename-20261101`、基点 `8bafa97615cf183f5d2dc14da9664a55bef02ee8`、対象SHA未確定。検証ビルドに含める。
+- Adobeアプリが前面のとき、⌘,を⌘Kとして渡す。設定トグル初期値オフ。対象外、アクセシビリティ未許可、停止中では登録を解除する。既存のランチャーキーと競合する場合の優先順位を検証する。
+
+### 2026-11-23 DocklessLauncher：アプリとショートカットのセット切り替え
+- 検証結果：2026-11-28 JST、v1.14.0（build 34）。隔離ブランチのローカルコミット `278448aab8f57f34d26cffd9a5a8a84da15b1fb0`。81ルール、起動判定・キー記録テスト、4言語190キー、検証用ビルド、ad-hoc署名の検証に成功。バンドルIDは検証用。マニフェストSHA-256 `26b68393c73bdc2b960dbee2b79f76bb6f21f146b80d75640f7bd0efb87808ac`。検証用.app起動はLaunch Servicesエラー -10827。実機動作・設定保持・再表示・終了は未確認。Gitのpushは名前解決失敗、GitHub連携では共通更新履歴の送信が自動承認レビューで拒否されたため、リモートブランチ・対象SHAは未確定。公証・配布は未実施。
+- 再開：2026-11-28 07:50 JST。開発Mac MacBook-Pro-14-2024-sw.local、隔離ブランチ `codex/docklesslauncher-build34-20261128`、GitHub main 基点 `fa898887f05f08d3b647f3fa24f4ac9d70850bea`。対象SHAは確定待ち。元の作業ツリーを保全し、v1.14.0（build 34）の実装・更新履歴を再検証する。両配布先とGitHub mainの版はv1.11.0（build 30）。
+- 開発開始：2026-11-23 05:22 JST。開発Mac MacBook-Pro-14-2024-sw (7)、ブランチ `codex/filesorter-screenshot-rename-20261101`、基点 `8bafa97615cf183f5d2dc14da9664a55bef02ee8`。build 33の未コミット差分を引き継ぐ。対象SHA未確定。検証用ビルドを作成して起動する。
+- 受付：2026-11-23 JST。元チャット：本チャット（「セット機能を作成」→ 登録アプリとショートカットの組み合わせを切り替える案を選択）。状態：受付・実装待ち。開発担当：MacBook-Pro-14-2024-sw。作業ブランチ・対象SHA・開発開始日時は未確定。
+- 「DTP用」「配信用」など、登録アプリと割り当てをセット単位で保存する。セットを作成・複製・改名・削除でき、メインウインドウから選択する。選択中のセットを一覧とキーボード表示に反映し、そのセットで有効なショートカットを登録する。セット間で同じキーを再利用できる。
+- 既存の登録を最初のセットに移す。アプリごとの有効状態、起動先、コンパニオン設定を引き継ぎ、最後に選んだセットを再起動後に復元する。切り替え時のキー解除・再登録と競合時の復旧、対象外アプリでのキー通過、既存設定の読み込みと設定共有の互換性を検証する。
+- 追記：同じセットに任意で一括起動用のショートカットを割り当て、登録した有効なアプリをまとめて起動できるようにする。メインウインドウにも一括起動の操作を置く。セットの選択と一括起動は個別の操作とする。起動済みアプリやコンパニオンとの重複起動を抑え、各アプリの起動先を尊重し、部分失敗時は対象と結果を表示する。既存キーとの競合、対象外アプリでのキー通過、起動済み・未起動の混在を検証する。
+
+### 2026-11-23 DocklessLauncher：ショートカット欄の幅と実行回数の表示
+- 開発開始：2026-11-23 05:22 JST。開発Mac MacBook-Pro-14-2024-sw (7)、ブランチ `codex/filesorter-screenshot-rename-20261101`、基点 `8bafa97615cf183f5d2dc14da9664a55bef02ee8`。build 33の未コミット差分を引き継ぐ。対象SHA未確定。検証用ビルドを作成して起動する。
+- 受付：2026-11-23 JST。元チャット：本チャット（v1.13.0 build 32の一覧画面）。状態：受付・実装待ち。開発担当：MacBook-Pro-14-2024-sw。作業ブランチ・対象SHA・開発開始日時は未確定。
+- 一覧のキーボードショートカット入力欄を少し狭くし、長いキー表記と記録中の案内が収まることを確認する。
+- 設定に「実行回数を表示」を追加する。初期値はオフで、オンのときは一覧にアプリごとの回数を表示する。アプリの起動・前面化の成功を1回と数え、非表示中も記録する方針。既存データから更新した直後の非表示、切り替え・再起動後の保持、失敗時に加算されないことを次回ビルドで確認する。
+
+### 2026-11-22 DocklessLauncher：親アプリに連動してコンパニオンを終了
+- 受付：2026-11-22 JST。元チャット：本チャット。状態：受付・実装待ち。開発担当Mac：MacBook-Pro-14-2024-sw。作業ブランチ・対象SHA・開発開始日時は未確定。
+- 親アプリごとに「親アプリの終了時に一緒に終了」を設定できるようにする。初期値OFF。既存設定からの移行でもOFF。
+- 親とコンパニオンをプロセス単位で追跡し、親の終了通知を受ける。DocklessLauncherが同時起動したコンパニオンだけに通常の終了を要求する。先に起動済みだったもの、別の親が使用中のもの、手動で再起動された別プロセスはその時点で終了させない。共有時は最後の親の終了まで待つ。終了要求直前に設定と対象外アプリを再確認し、保存確認や終了キャンセルはコンパニオン側の標準動作に従う。
+- 検証：InDesignとLayoutMateの連動終了、先に起動済み、親が複数、OFF、対象外、コンパニオンの手動終了・再起動、起動処理中の親終了、保存確認でのキャンセル。進行中のbuild 33の表示検証と重複して作業を開始しない。
+
+### 2026-11-22 DocklessLauncher：メインウインドウにコンパニオンアプリを表示
+- 受付：2026-11-22 07:57 JST。元チャット：本チャット。状態：受付・実装待ち。開発担当Mac：MacBook-Pro-14-2024-sw。作業ブランチ・対象SHA・開発開始日時は未確定。
+- 開発開始：2026-11-22 07:58 JST。開発Mac MacBook-Pro-14-2024-sw.local、ブランチ `codex/filesorter-screenshot-rename-20261101`、基点 `8bafa97615cf183f5d2dc14da9664a55bef02ee8` と既存の未コミット差分。ユーザー指示により一覧の表示を実装し、検証用ビルドを作成・起動する。状態：開発検証中。対象SHA未確定。
+- 要望：登録済みのコンパニオンアプリを、メインウインドウの起動アプリ一覧で確認できるようにする。
+- 現状（v1.13.0 build 32の添付画像）：Bundle ID・バージョン・コンパニオン名が同じ補足行に入り、中央省略でラベルや名前が途中で切れる。Illustrator 2027の複数登録行とInDesignのLayoutMate登録行で確認。
+- 表示案：親アプリ名のすぐ下（Bundle ID・バージョン情報より上）にコンパニオン専用の行を設け、「同時起動：LayoutMate」のように表示する。複数登録時や最小幅では折り返して名前を読めるようにする。未登録の項目は行を追加せず、追加・削除を一覧へ即時反映する。添付画像の2例に加え、再起動後の表示を確認する。
+- 開発検証結果（2026-11-22 JST、v1.13.1 build 33）：一覧の独立行を実装。81ルール、起動・キー記録テスト、4言語174キー検証、SDK 26.5で本体コンパイルに成功。隔離コピーでNO_DEPLOYビルドを実施したが、アイコン生成時にactoolがシステムサービスへ接続できず中断。このセッションの署名IDは0件。状態：検証用.app生成・起動・実機表示確認待ち。再開時はbuild 33を維持。公証・配布は未実施。
+
+### 2026-11-20 LayoutMate：InDesign 2027のバックグラウンド書き出し設定が変更できない
+- 受付：2026-11-20 16:23 JST。元チャット：本チャット（InDesign 2027の「オフにする」でエラー）。状態：受付・調査済み、修正待ち。開発担当Mac：MacBook-Pro-14-2024-sw（実機表示名 MacBook-Pro-14-2024-sw (7)）。開発開始・対象SHAは未確定。既存の作業ブランチは `codex/layoutmate-20261112`、確認時のHEADは `9164f87e`。専用worktreeに別件の未コミット変更あり。
+- 報告環境：LayoutMate v0.1.0（build 1）、InDesign 2027 v22.0.0.104。管理者権限を使う既存の処理で `DisableAsyncExports.txt` の作成が `Operation not permitted`。対象ディレクトリは root:admin、モード755。macOSの「アプリ管理」の許可と実機ログを確認し、拒否時に対処を案内する。2027でオフ・元に戻す、一括変更の結果表示、InDesign再起動後の書き出し挙動を検証する。
+- 追記（2026-11-20 JST）：利用者がアプリ管理で LayoutMate を許可し、開き直しても、v0.1.0（build 1）で同じエラーを再現。Adobe公式のPDF書き出しトラブルシューティングでは、InDesignを終了し、同じ Contents/MacOS に空のマーカーファイルを置く手順を案内。Finder経由での配置可否は未確認。次回は設定変更時の書き込み拒否と、配置成功後のInDesignの挙動を切り分ける。
+
+### 2026-11-19 CarmaChameleon：PDFのラスター書き出しでページ指定を見つけやすくする
+- 受付日：2026-11-19（JST）。元チャット：本チャット（CarmaChameleon 0.15.2 build 53の画像添付）。状態：受付・実装待ち。受付担当：開発Mac MacBook-Pro-14-2024-sw（実機表示名：MacBook-Pro-14-2024-sw (7)）。参照ブランチ `codex/filesorter-screenshot-rename-20261101`、参照HEAD `8bafa97615cf183f5d2dc14da9664a55bef02ee8`。作業ブランチ・対象SHA・開発開始日時は未確定。
+- 要望：複数ページのPDFをラスター画像に変換するときにページを指定したい。現行ソースには共通の「範囲」欄とPDFページの抽出処理がある。PDF入力時は欄名を「ページ範囲」にして上部へ移し、入力例と空欄で全ページになることを欄のそばに表示する案。混在入力時はアートボード指定にも使うことが伝わる表記にする。
+- 次回ビルドで、単一ページ `2`、連続 `2-4`、複数指定 `1,3-5`、空欄、範囲外を実機で確認する。今回の実装・ビルド・実機確認・配布は未実施。
+
+### 2026-11-15 DocklessLauncher：コンパニオンアプリの同時起動
+- 受付日：2026-11-15（JST）。元チャット：本チャット（InDesignを起動するときにLayoutMateも一緒に起動したい）。状態：受付・実装待ち。開発担当Mac：MacBook-Pro-14-2024-sw。作業ブランチ・対象SHA・開発開始日時は未確定。
+- 要望：DocklessLauncherの登録アプリごとに「コンパニオンアプリ」を設定し、追加・削除できるようにする。例：InDesign → LayoutMate。
+- 初期案：DocklessLauncherの一覧やホットキーから対象アプリを新規起動したときに、未起動のコンパニオンを起動する。起動対象はBundle IDで識別し、コンパニオンからの連鎖起動は行わない。主アプリを前面に保ち、コンパニオンだけ起動に失敗した場合は結果を個別に表示する。
+- 開発開始：2026-11-15 16:07 JST。開発Mac MacBook-Pro-14-2024-sw、ブランチ `codex/filesorter-screenshot-rename-20261101`、基点 `8bafa97615cf183f5d2dc14da9664a55bef02ee8`。ユーザー指示「検証用ビルドを作成して起動」。状態：開発検証中。対象SHA未確定。
+- 検証再開：2026-11-18 13:14 JST。開発Mac MacBook-Pro-14-2024-sw、ブランチ `codex/filesorter-screenshot-rename-20261101`、基点 `8bafa97615cf183f5d2dc14da9664a55bef02ee8`。対象SHA未確定。状態：検証用ビルドと起動確認を再実施中。
+- 開発検証（2026-11-18 JST、v1.12.0 build 31）：行メニューを分割。ルールテスト74件（旧設定の読み込みと複数コンパニオンの保存を含む）、起動判定・ホットキー・4言語164キーの検査が成功。SDK 27.2ではSwiftUIマクロ用サブプロセスが実行環境の制限で失敗し、SDK 26.5でアプリ本体のコンパイルは成功。アイコンのAssets.car生成でactoolが失敗し、このセッションから有効な署名IDも確認できないため、検証用.appの作成・起動・同時起動確認は未完了。配置・公証は未実施。
+- 再確認（2026-11-18 20:20 JST、開発Mac）：実行環境のコード署名IDは0件。キーチェーンアクセスのログイン内「自分の証明書」には同チームのApple DistributionとMac Developer Installerが表示されたが、既存ビルド指定の署名IDの利用可否はログインセッションのターミナルで要確認。署名・検証用.appの起動は保留。
+- 次回ビルドで、同時起動、起動済みコンパニオンの重複防止、主アプリへの切り替え、設定の保存・削除を確認する。
+
+### DocklessLauncher build 31 ビルド復旧・実機QA再開
+- 開始：2026-11-18T20:37:04.677295+09:00。担当：本チャット、開発Mac MacBook-Pro-14-2024-sw。ブランチcodex/filesorter-screenshot-rename-20261101、基点8bafa97615cf183f5d2dc14da9664a55bef02ee8＋既存DocklessLauncher/Shared差分（未コミット）。1.12.0（31）を維持。隔離コピー.local/docklesslauncher-validation-20261118でNO_DEPLOYビルド・実機QAを実施。通常環境で既存署名ID301A41Cを確認済み。状態：進行中。
+- 復旧・検証結果（2026-11-18 JST）：通常環境でbuild 31のアイコン生成・署名・NO_DEPLOYビルド成功。74件／4言語検査PASS。実機でInDesign→LayoutMate新規同時起動、再呼び出し時の同PID維持とInDesign前面化、再起動後の登録保持を確認。一時登録をバックアップから復元し35件の一致確認。検証版起動中。物理ホットキー・GUI削除等は未確認。詳細DocklessLauncher/Tests/BUILD-NOTES-20261118.md。配布・公証・commit/pushなし。
+
+### 2026-11-19 DocklessLauncher：Hide Others・デスクトップ表示の独立操作
+- 受付日：2026-11-19 JST。元チャット：01a16c19-2ca7-75b3-8a01-7f7a7fda9d35。状態：受付済み・未実装。
+- 要望1：現在のアプリ以外を非表示（Hide Others）。指定ホットキー：⌃⌥⌘H。実行時の最前面アプリを保持する独立操作として追加する。既存の登録アプリ起動時のhideOthersオプションは保持。
+- 要望2：デスクトップを表示。指定ホットキー：⌃⌥⇧⌘H。2026-11-19、ユーザー「はい」により原文の↑はShift（⇧）と確認済み。ホットキーの確認待ちを解除。実装は既定の開始条件まで待機。
+- 開始：次の「ビルドを更新」または定時開始条件。既存build 31検証作業との重複を避け、既存ホットキー・設定を保持して競合を確認する。担当・開始日時・対象SHA・版/buildは着手時に確定。今回の実装・ビルド・配置はなし。
+- 追加要望（2026-11-19 JST、同チャット）：Hide Front（現在の最前面アプリを非表示）、指定ホットキー⌘H。上記2操作に追加して受付。標準の⌘Hとの整合と対象アプリを確認し、既存設定を保持する。未実装・未ビルド。
+
+### DocklessLauncher：3操作の実装・検証（2026-11-19）
+- 開始：2026-11-19T08:08:23.377158+09:00。担当：本チャット、開発Mac MacBook-Pro-14-2024-sw。ブランチcodex/filesorter-screenshot-rename-20261101、基点8bafa97615cf183f5d2dc14da9664a55bef02ee8＋既存差分。ユーザー「ビルドを更新」で開始。build31の作業を継続してHide Others／デスクトップ表示／Hide Frontを追加。状態：進行中。版/buildは照合後確定。既存差分を.local/docklesslauncher-validation-20261119/beforeとbefore.patchに保全。配布先への書き込みなし。
+- 2026-11-19結果：1.13.0（32）の3操作・翻訳・ヘルプを実装。NO_DEPLOYビルド／署名検証／81ルール／4言語173キーPASS。実機で起動・設定3項目・37キー登録・35件設定内容一致を確認。実キーによる3操作の効果・OFF/対象外・設定最小化復元は未確認。状態：検証版作成済み、実キーQA待ち。詳細DocklessLauncher/Tests/BUILD-NOTES-20261119.md。commit/push、公証・配布・公開・共有バージョン一覧の更新は未実施。再開で再採番しない。
+
+### CarmaChameleon ページ範囲の表示改善（2026-11-21定時着手）
+- 開始：2026-11-21T04:05:30.417036+09:00。担当：本チャット、開発Mac MacBook-Pro-14-2024-sw.local。ブランチcodex/carmachameleon-page-range-20261121、基点0083177e（0.15.2 build53の確定ソース）。専用worktree .local/carmachameleon-page-range-20261121。PDFページ範囲を上部へ移し、入力例と混在入力の表記を明確化。状態：実装中。対象SHA未確定。既存の他アプリ・旧作業ブランチの差分は保持。
+- 2026-11-21検証結果：CarmaChameleon 0.15.3（54）のページ範囲UI・4言語を実装、専用worktreeの検証.app生成・署名deep/strict・test.sh終了0を確認。実機接続は中断後利用不能のため画面・実書き出し未確認。状態：検証版作成済み、実機QA待ち。詳細.local/carmachameleon-page-range-20261121/CarmaChameleon/Tests/BUILD-NOTES-20261121.md。commit/push・公証・配布・一覧更新は未実施。DocklessLauncher32は既報の実キーQA待ちを維持。公証チャットは11/12の既報状態のみ取得でき、現在の実機接続は未確認。
+
+### 2026-11-30 定時照合：ExtensionLinker専用ブランチ
+- 開発Mac MacBook-Pro-14-2024-sw.local。既存担当の専用worktreeと検証記録を照合。GitHubのcodex/extensionlinker-avif-20261128先端 28ad6ec1d1a60f621b8e8071f3132b9d21b389c6 をls-remoteで確認。ソース8315b93dedbdbbb916789ef87df0215b06b52e75、0.3.4（57）。検証記録では自動テスト28成功・2既存スキップ、NO_DEPLOYビルド・4言語・署名成功、プロセス起動確認済み。画面・AVIF実適用・設定保持等はCUAタイムアウトで未確認。工程2および公証・配布は未完了。既存担当を維持し、再ビルド・再採番・配置・共有一覧更新は行わない。根拠：.local/extensionlinker-avif-20261128/ExtensionLinker/Development/Tests/BUILD-NOTES-57.md。
+
+### 2026-12-05 定時照合：DocklessLauncher
+- 開発Mac MacBook-Pro-14-2024-sw。GitHub専用ブランチの先端3c82207a260318c042fef3aed770c47cebc90629を照合。12/04引き継ぎ欄の「pushできていない」は過去状態で、現在はリモート反映確認済み。実機QAは未完了を維持。12/04受付のキー割り当て・設定タブ改名がbuild34に含まれるとは未確認のため、別の未処理要望として保持。既存担当と重複着手せず、公証Macの現在状態も未確認のため配布・公開を進めない。再採番・共有一覧更新なし。
+
+### 2026-12-05 NotMyType・Lite：フォント検索の先頭一致
+- 要望：検索で「^AH」のような正規表現、または「〜ではじまる」をサポートしたい。
+- 対象：通常版・Lite版。現状はLibraryStore.swiftでファイル名・ファミリー名・日本語名・PostScript名・フルネームを部分一致検索（通常版はFontDB情報も含む）。
+- 対応案：通常入力「AH」は従来の部分一致を維持し、先頭の「^」指定「^AH」は各名前がAHで始まる先頭一致として扱う。大文字・小文字の扱いは従来どおり区別しない。名前ごとに判定し、連結テキストの先頭だけを検索しない。完全な正規表現対応とは区別し、まず先頭一致を追加する案。
+- 検証予定：AH/ABC-AHの差、PostScript名・日本語名、空入力・^だけ、複数字面、通常検索・カテゴリ切替・Option継承の維持。通常版FontDB補助検索が先頭一致をすり抜けないこと。
+- 元チャット：01a17147-6826-7911-8e42-cc45a77f2daf。担当：開発Mac MacBook-Pro-14-2024-sw.local。受付時ブランチcodex/filesorter-screenshot-rename-20261101、確認HEAD d4e14ee91fd6570ac1bd6119412d93a0722fc4ab。実装対象SHA・版・buildは未確定。
+- 状態：受付・検索仕様確認済み。AGENTS.mdの開始条件に従い、実装・検証・ビルド・配置は未実施。
+
+### 2026-12-05 NotMyType・Lite：初期ショートカット変更
+- 対象：通常版・Lite版。アクティブにする（アクティベート）の初期値を⌘⇧A、非アクティブにする（ディアクティベート）の初期値を⌘⇧Dへ変更。従来指定の⌘⌥A／⌘⌥Dを更新する。
+- 保存済みのカスタム割り当て・解除設定を保持する。初期値定義、メニュー表示、設定の初期値に戻す、ヘルプ・翻訳の整合を確認する。既存設定を無条件に書き換えない。
+- 元チャット：01a17147-6826-7911-8e42-cc45a77f2daf。受付担当：開発Mac MacBook-Pro-14-2024-sw。状態：受付済み、実装・ビルド未実施。直前の検証用通常110／Lite29には未反映。次回ビルド更新で対応。実装対象SHA・次回版/build未確定。
+
+### 2026-12-05 NotMyType・Lite：大量非アクティブ化の高速化
+- 要望：2436ファイルの非アクティブ化が非常に遅い（画像では857/2436）。FontExplorer X Proでは一瞬との利用者報告。両版の共通処理を改善する。
+- 実行中の操作・フォント・設定には干渉せずソース調査のみ。検証版111/30のsetActiveはファイルごとにCoreText解除を逐次実行。非installed対象ではdata.activeを毎回変更しdata.didSet→invalidateが走る。フォント変更通知は0.5秒debounceのみでisBusyガードがなく、処理途中でも全ライブラリ状態確認・ユーザーフォント走査が始まり得る。非アクティブ化にも不要なconflict検査用detached taskが毎回作られる。これらは遅延要因候補で、実測寄与率は未確認。
+- 改善案：解除をスコープ別のまとめ処理にするAPIを評価（Adobe Fonts特殊経路は分離）、成功/失敗をファイル単位で保持。active集合をローカルで更新し結果をまとめて反映。処理中の通知起点の全件走査は保留して終了後に一度実施。進捗描画を間引き、最終値を保証。単純な大量並列化は行わない。
+- 検証：少数・2000件規模の所要時間、実際の解除結果、部分失敗、session/persistent、Adobe Fonts、設定保持、外部アプリの通知を取りこぼさないこと。FontExplorerと同速度は未保証。今の処理中に再起動・置換しない。
+- 元チャット01a17147-6826-7911-8e42-cc45a77f2daf。担当：開発Mac MacBook-Pro-14-2024-sw。状態：受付・ソース調査済み、実装・ビルド未実施。次回ビルド更新対象。対象SHA・次回番号未確定。
+
+### 2026-12-05T15:04:20+09:00 NotMyType両版main統合開始
+- 開発Mac MacBook-Pro-14-2024-sw.local。対象d99dc24ce2c2c9211079fe9c05a2e428505e9cf3、通常1.67.0（112）・Lite1.12.0（31）。ユーザー明示指示で専用worktreeから最新origin/mainへ統合。既存未コミット変更はそのまま保全。統合確認中、公証・公開は対象外。
+- 2026-12-05T15:05:32+09:00 main統合・push成功。origin/main=4e418057166a35d592dc8672ca560aaae8fec22a（git ls-remote一致）。通常112／Lite31、両版のソースは統合元d99dc24cと一致。専用worktreeで回帰テスト成功。公証・公開は未実施。https://github.com/swwwitch/macos-apps/commit/4e418057166a35d592dc8672ca560aaae8fec22a
+
+### 2026-12-10 NotMyType：FontSnap記事からの改善候補（検討・未実装）
+- 元チャット：01a17147-6826-7911-8e42-cc45a77f2daf。ユーザー要望：記事から参考になる点を取り入れたい。参照：https://note.com/up_hide/n/nda4dfa2526a2 （公開本文を取得して確認）。
+- 確認対象：origin/main d848afe925aa6c1e7e522c886c6690a7d2da531b。通常版113・Lite32のソース。担当：開発Mac、このチャット。版・buildの追加割当なし。
+- 優先候補：通常版の比較トレイ（検索・カテゴリをまたいで候補を保持、共通サンプルとサイズで比較）。既存カード表示を拡張し、別の同等画面を重複追加しない。
+- 両版のセット解除の設計検討：他の使用中セットと共通するフォントを残せるよう、単なる所属とは区別した使用中状態／有効化元を記録。通常版ではプロジェクトも対象。個別手動有効化・外部アプリ・再起動との整合を要設計。現在はセット内ファイルをまとめてsetActive(false)へ渡す実装。
+- 通常版候補：入手元・購入先・契約/ライセンス参照URL・確認日・用途別メモを記録。未確認を未確認のまま示す。フォント名一致やフォント内部フラグだけで利用可否を断定せず、別入手元の記録を勝手に統合しない。
+- 通常版候補：プロジェクト/セットのフォント名・PostScript名・版・入手元・利用条件メモ・未確認項目をCSVへ出力。PDFは後段。利用許諾を保証する書類とは表示しない。
+- 通常版候補：自由タグ、画像背景での比較。類似書体検索・未導入Google Fontsの検索は後段の調査候補。外部APIの現行機能・提供条件はこの記事だけで確認済みとしない。
+- 採用しない方向：作業終了時の元フォントファイル自動削除、同名という理由での利用条件の自動統合。既存のセット・スマートセット・書類からのフォント抽出は新規機能として重複実装しない。
+- 状態：提案を記録。採用範囲・優先順位は未確定のため、候補群の自動実装は保留。ユーザーの対象指定・ビルド指示で着手。アプリ変更・ビルド・commit/pushはこの検討では実施していない。
+
+### 2026-12-14T02:53:22.533889+09:00 NotMyType 通常版1.69.0（114）実機検証再開
+- 開発Mac MacBook-Pro-14-2024-sw-2.local、codex/notmytype-comparison-20261210、対象4b7abd7054dc56db176d1f1120b62001bdad470e。ユーザー指示で既存114の比較・利用メモ・CSV・共通フォント保護・再表示・終了を検証中。12/14の後続ソース変更・Liteは対象外。
+
+### TextLens 画面内の文字を検索 工程1・2 結果（2026-12-14 JST）
+- 2026-12-14T02:58:09.037660+09:00 NotMyType通常版1.69.0（114）4b7abd70 開発Mac実機確認。比較2件→1件→再起動0件、AXIS CSV14行、メモ取消、終了・再起動・表示設定保持、設定から主画面への復帰を確認。メモ保存・共通フォント保護・プロジェクトCSV・⌘W単独は未確認。詳細 .local/notmytype-performance-20261205/NotMyType/Tests/BUILD-NOTES-20261210-114.md。配布未実施。
+
+### 2026-12-14T03:30+09:00 NotMyType 通常版：GitHub Release のプロ版DMGを非公開（下書き）に
+- ユーザー指示（「修正」）で、開発Mac MacBook-Pro-14-2024-sw-2 から GitHub Release を操作。AGENTS.md の「GitHub Releaseへの書き込みは公証担当Macだけ」からの例外として実施。
+- 理由：プロ版は dtptransit.design/app/notmytype/ で 1,200円・Stripe 販売に切り替え（note の500円販売も終了予定）。公開 Release の DMG は誰でも無料で落とせていた。
+- 下書きにしたもの（削除はしていない、DMG は残る）：NotMyType-v1.69.0-build114（03:21 公開直後）・v1.68.0-build113・v1.63.3-build106-f2862bb・v1.60.1-build95・v1.58.0-build89・v1.49.0-build78・v1.25.0-build50。v1.61.2-build100 は元から下書き。Lite のリリースは公開のまま。公開URLが404になることを確認。
+- 販売用の DMG は 1.69.0（114）、SHA-256 f4557c7edc83d5dadae6f74028e03f82f0377ab63b9f1bdd73ca1784af1d598b（Release 本文と一致）を ~/dtptransit.design/app-shop/files/ に配置。
+- 公証Macへ：今後 NotMyType 通常版（プロ版）の Release は公開せず下書きで止めるか、DMG を添付しない。新しい版の DMG は販売サーバーの files/ に置き、config.php の file を書き換える。RELEASE-CHECKLIST.md 工程8に例外として反映し、bf94f9a0 で main に push 済み。
+
+### 2026-12-14T04:00:36.168071+09:00 MightyEdit 通常版 開発開始
+- 開発Mac MacBook-Pro-14-2024-sw-2.local、codex/mightyedit-list-20261214、基点bf94f9a0ab39df0d759de25e027466ada7044292、対象SHA未確定。定時処理で⌃⌫のリスト記号削除と設定タブのフォーカス枠を検証。両配置先0.3.4（117）。版・build未確定、App Store版対象外。
+- 2026-12-14T04:05:04.530803+09:00 MightyEdit通常版0.3.5（118）、開発Mac MacBook-Pro-14-2024-sw-2、codex/mightyedit-list-20261214、基点bf94f9a0。⌃⌫の既定割当・設定タブ枠修正。NO_DEPLOY=1、共有同期スキップ。署名deep/strict、11テスト群、4言語278キー・バンドル検査成功。実機で118起動、設定の「リスト記号を削除」⌃⌫（既存保存値あり）、マウス選択・矢印フォーカス移動、終了・既存117再起動を確認。検証版のアクセシビリティ未許可で他アプリの実選択変換は未確認。キーボードでの選択確定と118再起動後のタブ復元も未確認。権限変更なし。対象SHA未確定、commit・push・公証・配置なし。再開時は118据え置き。記録 .local/release-audits/mac-20261214-mightyedit118.json SHA-256 4f1cbbd246e14a6bf0a2c30bb2a31f0d6410e6b4f78db466f45f2421dcbb8799。
+
+### 2026-12-15T04:01:00.784193+09:00 CommandDee 通常版 開発開始
+- 開発Mac MacBook-Pro-14-2024-sw-2.local、codex/commanddee-hotkeys-20261215、基点c3f790fe57bce01378bf96cc53543d087b22e727、対象SHA未確定。機能ホットキーの修飾キー条件を変更し既存設定を検証。両配置先1.9.0（60）。App Store版は対象外。
+
+### 2026-12-15T04:03:22+0900 NotMyType 通常版114 追加実機確認開始
+- 開発Mac MacBook-Pro-14-2024-sw-2.local、codex/notmytype-comparison-20261210、対象4b7abd7054dc56db176d1f1120b62001bdad470e。/Applications の114の未確認操作を検証。115のソース・版は変更しない。
+
+### 2026-12-17T04:26:48+0900 CommandDee 通常版 開発検証再開
+- 開発Mac MacBook-Pro-14-2024-sw-3.local、codex/commanddee-hotkeys-20261215、基点c3f790fe57bce01378bf96cc53543d087b22e727、確定SHA未定。既存1.9.1（61）を再利用、機能別ホットキーの記録・復元・実機確認。
+- 2026-12-17T05:46:27.775528+09:00 CommandDee 1.9.1（61）開発Mac。機能欄のみ⌥D・⇧⌥D許可、パレット条件維持。記録判定12件、テスト227件、4言語430件、deep strict署名検証成功。マニフェスト .local/release-audits/commanddee61-20261217/manifest.json SHA-256 0680780247f4eb9cbe589f2d4e26c52a2e1f95cffe937d3a4c1df30a50a94603。
+- GUI接続は初期化後も unknown or expired node_repl continuation。稼働版60を維持。61の実機保存・再起動復元・Finder発動・文字入力・終了は未確認。commit・push・公証・配置・公開・一覧更新は未実施。公証Macの接続未確認。
+- NotMyType通常版114（4b7abd70）前回の追加実機確認は画面操作中断。今回もGUI接続不可。⌘W単独・利用メモ保存・共通フォント保護・プロジェクトCSVは未確認。115の検証とは区別。
+
+### 2026-12-18T06:18:49+0900 開発Mac MacBook-Pro-14-2024-sw-3.local 実機確認再開
+- NotMyType 通常版1.69.0（114）codex/notmytype-comparison-20261210、対象4b7abd7054dc56db176d1f1120b62001bdad470e、起動中の検証版を配置版と区別し、未確認操作を調査。CommandDee 通常版1.9.1（61）codex/commanddee-hotkeys-20261215、基点c3f790fe57bce01378bf96cc53543d087b22e727、対象SHA未確定。画面接続を再確認。
+- 2026-12-18T06:44:24.700217+09:00 開発Mac NotMyType 114。起動中PID963は.local/notmytype-performance-20261205内のApple Distribution署名版（arm64 UUID 353B67D7-11E2-34A7-905E-C023E7949917）。/ApplicationsのDeveloper ID版（B531E4D8-53C5-3EB3-AE75-DC3402FC893D）と区別。現物のソースSHA直接照合は未確認。配置版と共有版のマニフェスト一致=True、署名検証順に[True, True, True]。.local/release-audits/mac-20261218-notmytype114.json SHA-256 921097fb345d023594e38d8da5c7713e65edfa394ffea2c8582bbf1c3f870430。
+- 画面接続timeoutReached、再試行時continuation失効。NotMyTypeの⌘W、メモ保存、プロジェクトCSV、共通フォント保護、CommandDee 61の実機確認は未完了。常駐60と既存設定維持。公証Macの接続未確認。再採番・push・公証・配布・一覧変更・公開なし。
+
+### 2026-12-18T13:49:50+0900 NotMyType・Lite アクティベーション状態の復元不具合
+- 受付 2026-12-18、元チャット 01a17147-6826-7911-8e42-cc45a77f2daf。再起動後にアクティベーション状態が以前の状態へ戻る場合がある。開発Mac MacBook-Pro-14-2024-sw-3.local、記録ブランチ codex/filesorter-screenshot-rename-20261101、調査基点 origin/main c3f790fe57bce01378bf96cc53543d087b22e727、修正SHA未確定。受付・読み取り調査中、実装とビルドは開始条件待ち。
+- 読み取り調査。起動中は通常版114（検証版）。両版で共有と起動時復元ON、終了時解除OFF。共有上の通常版280・Lite29のアクティブ対象はDropboxのパス展開後すべて存在。現時点で最終解除日時が有効化日時より新しいアクティブ項目は0。現象は未再現。
+- 両版で保存競合時のLibraryData.mergeがactiveの和集合を取り、古いONを復活させ得る。起動時は再登録の失敗も復元件数に算入。システム配置分は復元対象外。次回、同期競合時のON/OFF両方向、アプリ再起動とMac再起動、配置場所別、復元失敗時を検証する。設定変更・実装・ビルドなし。
+- 2026-12-18 追記。ユーザー確認「Mac本体の再起動後、非アクティブにした書体が再び有効」。13:36起動、13:40:48 LETS、13:40:52 通常版検証114起動。通常版の最終操作が解除のDropbox 1,649ファイルは現在のCoreText登録URLに該当なし。同一PostScript名が使える1,414件のうち1,412件は ~/Library/Fonts/ の別ファイル（例 FOT-HummingPro-D.otf）、2件は別の場所。起動後にactivatedAtを更新した項目は0。再起動前の登録一覧がなく、登録元や再有効化時点は未確定。次回は同名異パス・ログイン後の遅延登録を重点検証。外部サービスの登録を一律解除しない。
+
+### 2026-12-18T13:57:17+0900 NotMyType・Lite 再起動後の解除状態保持
+- 2026-12-18T14:13:18+0900 通常版116・Lite34 main反映確認 7c3b8ab3a113dfe2cf3545a4e813d82e0c4711be（git ls-remote）。
+- 2026-12-18T15:29:50+0900 開発Mac MacBook-Pro-14-2024-sw-3.local ユーザー指定の検証版配置開始。codex/notmytype-comparison-20261210 7c3b8ab3 通常版116・Lite34、バックアップ /Users/takano/Git/macos-apps/.local/notmytype-verify-20261218-116-34/backup-1529。
+- 2026-12-18T15:32:42+0900 開発Macで/Applicationsの検証版116・34の内容・署名照合成功。旧版114の待機プロセスをTERMで終了、通常版116の実行パス（PID15665）と主画面を確認。起動後の読み取り検査で解除対象残り0件。Lite未起動、Mac再起動未検証。配布物は変更なし。
+
+### 2026-12-19T04:04:06+0900 開発Mac MacBook-Pro-14-2024-sw-3.local 定時検証再開
+- NotMyType 116・Lite34、codex/notmytype-comparison-20261210、対象7c3b8ab3a113dfe2cf3545a4e813d82e0c4711be。入力・配置・再起動有無を照合。旧114に戻さない。CommandDee 61 codex/commanddee-hotkeys-20261215 基点c3f790fe57bce01378bf96cc53543d087b22e727、確定SHA未定、実機接続再確認。
+- 12/19 開発Mac NotMyType通常版1.70.1（116）・Lite1.14.1（34）。GitHub main 7c3b8ab3と検証フォルダー内のソース等68・44件が一致。検証用appと/Applicationsのマニフェスト171・170件が一致、両版deep strict署名成功。.local/release-audits/mac-20261219.json SHA-256 03411c1a29b10ea1e9a21d9a812adc11df212ec1ffebab6520f9f7ecfeff100d。共有版114・32。
+- 通常版PID15665は12/18 15:31起動、Mac最終起動13:36。配置後のMac再起動・Lite起動は未確認。通常版のfontworks.checkedBoot.v1保存値1797568602、kern.boottime秒1797568603（3回）。両版LibraryStoreが秒の完全一致で判定するため同じ起動中のアプリ再起動で再処理の可能性あり。実発生は未確認。重複作業を避け既存担当の検証事項として記録。
+- CommandDee 61は画面接続CancellationError・再試行時continuation失効、実機確認未完了。60稼働維持。公証Mac接続未確認。採番・配置変更・配布公開・一覧変更なし。
+
+### 2026-12-20T04:05:20+0900 開発Mac MacBook-Pro-14-2024-sw-3.local NotMyType 通常版116・Lite34 起動確認再開
+- codex/notmytype-comparison-20261210、対象7c3b8ab3a113dfe2cf3545a4e813d82e0c4711be、12/19の再起動後の実行パスと登録状況を読み取り確認中。
+- 12/20 確認。12/19 09:20:42 JST Mac起動。09:22:23.519 loginwindow の LaunchItemsInSharedFileListRef performAutolaunch および OpenItemAtURL が .local/notmytype-performance-20261205/NotMyType/build/NotMyType.app を指定。PID964は旧検証版114（実行ファイルSHA-256 970877b111fe5e3217c26bda6e199c34aca6adec00421ac97b6db2ccfd5a961e）。/Applications 通常版116（0954652854462bb0cfd4919c73286586a9db56ea4ce76fa97afa50db03d95162）と各々12/18・19のマニフェスト171項目一致、deep strict成功。共有114・32。
+- 116のログイン時動作は未検証。ログイン項目を/Applicationsの116へ切替後、再ログイン時のパス・Mac再起動後の解除状態の確認が必要。Lite34の動作も未確認。sfltool管理者権限なし。画面ロック中のため設定・稼働プロセスは変更せず。CommandDee 61実機確認も保留。公証Mac接続未確認、配布・公開・一覧変更なし。
+
+### 2026-12-20 NotMyType 通常版・Lite版「スマート非アクティブ」設定
+- 受付 2026-12-20 21:11 JST、元チャット 01a17147-6826-7911-8e42-cc45a77f2daf。開発Mac MacBook-Pro-14-2024-sw-3.local、記録ブランチ codex/filesorter-screenshot-rename-20261101、調査基点 7c3b8ab3。修正SHA・版未確定。状態は開始条件待ち。
+- 指定の初期ルールは `^FOTK`、`^HG`、`^SD`、`^セイビ`、`^セプテンバー`、`^タカ`。通常版・Lite版共通を想定。既存の先頭一致検索に準じて、ファイル名、和文・欧文ファミリー名、PostScript名等のどれかが一致した書体を対象とする。FOTK と FOT- を区別する。
+- 実装案は設定でオン／オフと条件編集、対象確認を可能にし、ログイン直後と遅延登録時に非アクティブ化。明示的な再有効化を尊重し、保護書体は除外する。12/19のログイン時は旧検証版114が起動した記録があるため、実機検証は実行パスと版も照合。現在のフォント・ログイン項目の変更なし。
+
+### 2026-12-20 NotMyType・Lite 右クリックメニューで書体名をコピー
+- 受付 2026-12-20 21:12 JST、元チャット 01a17147-6826-7911-8e42-cc45a77f2daf。開発Mac MacBook-Pro-14-2024-sw-3.local、記録ブランチ codex/filesorter-screenshot-rename-20261101、調査基点 7c3b8ab3。修正SHA・版未確定。実装・ビルドは開始条件待ち。
+- 要望は右クリックメニューに「フォント名をコピー」「PostScript名をコピー」をこの順で追加。
+- 実装案は両版の一覧と通常版のカードで「Finderで表示」の上に独立したグループとして配置。書体名は日本語名があれば優先し、PostScript名は原表記を保持。複数選択時は1書体1行。右クリック対象と選択範囲、ファミリー行と個別書体行を検証する。
+
+### 2026-12-20 NotMyType・Lite「Finderで表示」の既定ショートカット変更
+- 受付 2026-12-20 21:12 JST、元チャット 01a17147-6826-7911-8e42-cc45a77f2daf。開発Mac MacBook-Pro-14-2024-sw-3.local、記録ブランチ codex/filesorter-screenshot-rename-20261101、基点 7c3b8ab3。修正SHA・版未確定。実装・ビルドは開始条件待ち。
+- 通常版・Lite版ともに「Finderで表示」の既定を ⌘R から ⌘⌥R へ変更。既存の個別設定は保持。MenuShortcuts.swift の reveal、初期値に戻す操作、メニュー表示、実キー動作とヘルプを確認する。
+
+### 2026-12-20T21:32:45+0900 NotMyType・Lite 開発Mac MacBook-Pro-14-2024-sw-3.local codex/notmytype-comparison-20261210 基点7c3b8ab3 スマート非アクティブ、名前コピー、Finderキー変更の検証ビルドとpush開始（01a17147-6826-7911-8e42-cc45a77f2daf）
+- 2026-12-20T21:36:41+0900 通常版117・Lite35 GitHub main a5daf6bd6ee634a0b23fd1318eefd18891f5e683 をls-remoteで確認。
+
+### 2026-12-21T03:59:06+0900 開発Mac MacBook-Pro-14-2024-sw-3.local 定時照合開始
+- ControlMate 7・InputMaestro 5 claude/controlmate-shift-20261221 23693df5ecf05ee1ea389fd7c9dc6dddecedb99c、稼働版とキー設定の照合。NotMyType 117・Lite35 codex/notmytype-comparison-20261210 a5daf6bd6ee634a0b23fd1318eefd18891f5e683、検証版とログイン起動確認。設定変更なし。
+- 12/21 開発Mac照合。ControlMate 7・InputMaestro 5 は指定SHA 23693df5のソース等20・36件一致、リモート9d0479c2との差分はキューのみ。NotMyType 117・Lite35 はmain a5daf6bdと70・46件一致。4検証版のdeep strict署名成功。マニフェスト .local/release-audits/mac-20261221.json SHA-256 3a7fe7ac0b3733325657b60b758dbd9b113e56695a11540316d29be1ba647e27。/Applicationsは順に7・4・116・34、共有6・4・114・32。ControlMateのみ検証版と配置版174項目一致。
+- ControlMateの設定とHotkeysでprevious有効・previous.shift無効。共有版InputMaestro 4はON維持、同時起動時の編集機能停止はソース上の確認。稼働中Setapp版Default Folder XのhotkeysInApps・hotkeysInFinder・hotkeysInFileDialogsはON。keyBindings 77件にkeyCode 35またはPは0件。割当先の指定なし、変更せず。実キー・ダイアログ動作未確認。
+- 12/20 21:02:48 loginwindow performAutolaunchは旧114の作業パスを再度指定。21:08:17以降は/Applications版116稼働。117・35の実機・ログイン未確認。公証Macの接続先応答なし。再採番・設定変更・配置・公証・配布公開・一覧変更なし。
+
+### 2026-12-22T04:05:35+0900 開発Mac MacBook-Pro-14-2024-sw-4.local 再起動後の確認開始
+- ControlMate 7・InputMaestro 5 claude/controlmate-shift-20261221 23693df5ecf05ee1ea389fd7c9dc6dddecedb99c 配置とキー設定の照合。NotMyType codex/notmytype-comparison-20261210 7c3b8ab3a113dfe2cf3545a4e813d82e0c4711be 配置版116と起動元を調査。CommandDee 61 codex/commanddee-hotkeys-20261215 基点c3f790fe、確定SHA未定、画面接続確認。
+- 12/22 開発Mac。12/21 loginwindow performAutolaunchが18:21:25.708に旧114（.local/notmytype-performance-20261205/NotMyType/build）、18:21:29.139に/Applications版116を指定。残存PID1054は114。ログイン時の旧パスのみ除外が必要。登録変更は未実施。Lite34は起動未確認。
+- ControlMate 7・InputMaestro 5 は/Applicationsからログイン起動。PID1164・1150でCGGetEventTapListが各enabled、設定とHotkeysは両方previous有効・previous.shift無効。実キーとDefault Folder X連携は未確認。リモート14b97fcaと対象23693df5の差分はキューのみ。
+- 署名deep strictは4本成功。配置版のControlMate・InputMaestroの実行ファイルSHA-256は12/21と同じ。各アプリの韓国語・簡体字中国語6項目とSparkleの言語68項目が検証版に比べ不足。NotMyType 116・Lite34は12/19比Sparkleの言語68項目不足。原因未確定、上書きなし。.local/release-audits/mac-20261222.json SHA-256 e2e5347d879cc53846a189fc30228107479b22a44ac1f71fe9d32ea9703f32b1。共有6・4・114・32。公証Mac未接続、配布公開・一覧更新なし。CommandDee 61は画面接続失効で実機未確認。
+
+### 2026-12-23T03:58:46+0900 開発Mac MacBook-Pro-14-2024-sw-4.local 定時照合開始
+- ControlMateは12/22の全件保留により除外。InputMaestro 0.1.4（5）claude/controlmate-shift-20261221 23693df5ecf05ee1ea389fd7c9dc6dddecedb99c キー設定、NotMyType 116 codex/notmytype-comparison-20261210 7c3b8ab3a113dfe2cf3545a4e813d82e0c4711be 再起動状況、CommandDee 61 codex/commanddee-hotkeys-20261215 基点c3f790fe57bce01378bf96cc53543d087b22e727 確定SHA未定、検証版維持を照合。
+- 12/23 JST InputMaestro 5 は00:05:53.410に /Applications から起動、PID1242のイベント監視有効。previous有効、previous.shift無効。12/22の配置版99項目と一致、既報の言語差分あり。CommandDee検証版61は12/17の177項目と一致、稼働は60。両署名deep strict成功。実キー・GUI確認は未完了。
+- NotMyTypeのloginwindow起動要求は00:05:41.605に作業版114、00:05:53.780に配置版116、残存PID1033は114。既報の重複継続。公証担当への接続未確認。設定・版・配置・一覧・配布公開に変更なし。
+
+### 2026-12-24 NotMyType 通常版・Lite版を合わせて一重起動
+- 受付 2026-12-24 22:55 JST、元チャット 01a17147-6826-7911-8e42-cc45a77f2daf、開発Mac MacBook-Pro-14-2024-sw-4.local、記録ブランチ codex/filesorter-screenshot-rename-20261101、調査基点 a5daf6bd。修正SHA未確定。実装・ビルド開始条件待ち。
+- 要望は同一版の多重起動防止および通常版とLite版の同時使用防止。現行のSingleInstanceLaunchはBundle IDごとにロックが別。両版でユーザー単位の共通排他ロックを起動直後のライブラリ初期化前に取得し、既存の版別ロックも旧版対策として保持する案。設定・ライブラリは別のまま。先に起動した版を維持し、後発の手動起動は既存ウインドウを再表示して終了。自動起動では意図せず前面化しない。
+- 確認項目は両方向、同時起動、同一版の別パス、ウインドウを閉じた状態、終了後の版切替。12/23のログイン時に旧114と配置116の起動要求が重複した件も別途確認。受付時点で /Applications の通常版116のみ実行中、Lite34は停止。ログイン設定は変更なし。
+
+### 2026-12-24T22:59:58+0900 NotMyType・Lite 一重起動 検証ビルド開始
+- 開発Mac MacBook-Pro-14-2024-sw-4.local codex/notmytype-comparison-20261210 基点a5daf6bd。両版を通じて1プロセスに制限、配置なし。元チャット01a17147-6826-7911-8e42-cc45a77f2daf。
+- 2026-12-24T23:02:16+0900 通常版1.71.1（118）・Lite1.15.1（36）NO_DEPLOY=1で検証ビルド成功。出力・ログ・SHA256・作業前差分は .local/notmytype-verify-20261224-118-36。両版の署名deep/strict、Universal、日英、Swift17件・13件成功。実ロックと模擬LaunchServicesで単版・混在12並列、旧版互換、異常終了後、両順序を確認。実機UI・再ログイン、配置・push・公証・公開は未実施。
+
+### 2026-12-25T04:02:22+0900 開発Mac MacBook-Pro-14-2024-sw-4.local 定時検証再開
+- InputMaestro codex/inputmaestro-20261224 記載85fedcd4838bc19db245e53c668231e5a6efe41b・先端3999fa9107fc08faec0025e66a05b5dd2df29eeaを照合、確定SHA再確認中。NotMyType 118・Lite36 codex/notmytype-comparison-20261210 基点a5daf6bd6ee634a0b23fd1318eefd18891f5e683、確定SHA未定、検証版照合。
+- 2026-12-25T04:22:56.487315+09:00 開発Mac、InputMaestro 0.1.5（6）GitHub 85fedcd4838bc19db245e53c668231e5a6efe41bとローカルae6e5be9のtree一致。先端3999fa91は引き継ぎ記録のみ。指定SHAから.local/inputmaestro-verify-20261225に展開、Tests/run.sh成功（4言語226キー、模擬⌃K/Y/F、テンキー、Vision OCR含む）。初回不足のUpdater照合用ファイルを同一SHAから補い、NO_DEPLOY=1 標準build.sh成功、Assets.car新規生成、Apple Distribution署名deep strict成功。実行ファイルSHA-256 f30f8be8540d274ed6950fdadd0b8d1ae84e7811751cf3c4d2b278acd3ab1af6。共通AccessibilityPermissionのSwift 6移行警告あり。
+- 稼働中は仮署名版6 PID8014、イベント監視有効・passthrough.allにIllustratorあり。新規署名版とは別物。画面接続失効のため新規版の実機起動・⌃K・切替・再起動と設定保持は未確認。/Applications 5・共有4維持。
+- NotMyType 118・Lite36 の既存検証版は作業中ソース等76・52件、実行ファイルSHA-256が記録と一致。両署名deep strict成功。稼働中は/Applicationsの116。旧114のログイン登録解消は未確認。118・36の実機一重起動・ログイン検証、commit・push未完了。共有114・32。
+- 3版マニフェスト .local/release-audits/mac-20261225.json SHA-256 2af2ad4515413d23f10c7db6233c5af921fb1143acb6e26d882ae44b01322b33。公証担当の接続未確認、配布・公証・公開・共有一覧更新なし。再採番せず続行。
+
+### 2026-12-26T04:26:29+0900 開発Mac MacBook-Pro-14-2024-sw-4 定時検証再開
+- InputMaestro 6 codex/inputmaestro-20261224 85fedcd4838bc19db245e53c668231e5a6efe41b 起動後の照合。NotMyType codex/notmytype-comparison-20261210 配置版116 7c3b8ab3a113dfe2cf3545a4e813d82e0c4711be 起動ログ確認。
+- 12/26 04:20:32 JST loginwindowは/Applications/InputMaestro.app（5）を自動起動。依頼による切替後04:25:41 PID2610は署名済み検証版6（.local/inputmaestro-verify-20261225、12/25マニフェスト173件一致、イベント監視有効）。passthrough.allとHotkeysのkillLine・yankでIllustrator除外、previous有効・previous.shift無効を確認。Illustrator実キー未検証。共有4。
+- NotMyTypeは04:21:37 PID1881 /Applications版116。checkedBootは今回の起動秒と一致。旧114の自動起動要求は今回の抽出範囲に見当たらず、登録解除自体は未確認。118・36実機検証とは区別。公証Mac接続未確認。設定・配置・配布・公開・一覧変更なし。
+
+### 2026-12-27T04:03:46+0900 開発Mac MacBook-Pro-14-2024-sw-4.local 定時照合開始
+- NotMyType 117・Lite35 main a5daf6bd6ee634a0b23fd1318eefd18891f5e683 配置版と共有版の内容・署名・公証記録照合。118・36の開発検証とは区別。
+- 12/27 開発Mac /Applications 通常版1.71.0（117）・Lite1.15.0（35）は共有版と全172・171項目およびCDHash一致、Developer ID deep strict・Gatekeeper・stapler成功。両DMG署名・stapler・hdiutil verify・SHA256SUMS一致。通常版e9f05548ab0ddcb2dc58d6615d75ef503ee5572f925f53cb6527c816c62517ec。記録.local/release-audits/mac-20261227.json SHA256 3a123c588807eda0c316c5374a76e53e9eb6ecd6cdd89345b2df23791571ddc4。
+- https://github.com/swwwitch/macos-apps/releases/tag/NotMyTypeLite-v1.15.0-build35 は12/26 14:59:28 JST公開、タグa5daf6bd6ee634a0b23fd1318eefd18891f5e683、公開表示・実DL SHA256 9be4759eb53cdf503ef0bc8757ef3dd9b9c2f7f53c927f2ed24296ac5d6731dc が共有35と一致。https://note.com/dtp_tranist/n/nae1b0044d8e0 は表示・実DLともLite32（Archive一致 ad5dfb1c393e93168b2667f3d8e8afe9e34bafdfbe44d1012fe56249da330886）。
+- 公証Mac接続未確認。公証担当でnote添付差替え・再照合、一覧の開発Mac現物と公開情報更新が必要。通常版販売先・下書き、Projects未確認。開発Macからの公開・配置・共有先変更なし。画面ロック中、118・36等の実機操作未実施。
+
+### 2026-12-27 NotMyType・Lite スマートセットの動作と条件候補
+- 受付 2026-12-27 09:45 JST、元チャット 01a17147-6826-7911-8e42-cc45a77f2daf、開発Mac MacBook-Pro-14-2024-sw-4.local、調査基点 a5daf6bd。両版想定。実装・ビルドは開始条件待ち。版・修正SHA未確定。
+- スマートセットごとに「何もしない」「アクティベートする」「非アクティベート」を選択。既存・新規の初期値は「何もしない」を提案。実行タイミングは要確認。既存のスマート非アクティブとの競合や状態条件による再実行を防ぐ。
+- 追加相談。フォントリストからスマートセットへのドロップで既存の条件と名前から条件候補を推定。接頭辞を編集でき、新規対象件数と合計を確認してから保存する案。重複回避、全条件一致といずれか一致の保持、ドロップだけでは状態を変更しない。
+- 2026-12-27 10:02 JST MacBook-Pro-14-2024-sw-4.local ユーザー承認、a5daf6bd＋118/36の作業差分を基点に通常版1.72.0（119）・Lite版1.16.0（37）の検証用ビルドのみ着手。
+- 2026-12-27 10:06 JST MacBook-Pro-14-2024-sw-4.local NotMyType 1.72.0（119）・Lite 1.16.0（37）検証用ビルド成功。a5daf6bd＋未コミット差分、条件候補・重複防止・追加件数と合計、動作は保存時のみ（初期値は何もしない）。NO_DEPLOY=1。Swiftテスト19件・15件成功、両版Universal・日英・ホスト側署名deep strict合格。根拠と作業前差分 .local/notmytype-verify-20261227-119-37/verification-host.log、各tests.log、before.patch。実機UI・フォント状態変更、配置、commit、push、公証・公開未実施。
+- 2026-12-27 10:32 JST MacBook-Pro-14-2024-sw-4.local 明示依頼で開発Mac /Applications のみ検証版に更新。通常版1.72.0（119）・Lite 1.16.0（37）、元ビルドとの全ファイル・リンク一致、署名deep strict確認。旧117・35は .local/notmytype-verify-20261227-119-37/backup-1032/ に保全。通常版のみ /Applications から起動しPID27434・前面ウインドウ1件確認。機能操作、配布先更新なし。
+
+### 2026-12-29T17:52:08+0900 開発Mac MacBook-Pro-14-2024-sw-5.local 定時確認開始
+- NotMyType通常版117・Lite35 main a5daf6bd6ee634a0b23fd1318eefd18891f5e683 公開状況再確認。codex/notmytype-comparison-20261210 同基点の検証版119・37は確定SHA未定、現物照合のみ。InputMaestro 6 codex/inputmaestro-20261224 85fedcd4838bc19db245e53c668231e5a6efe41b ログイン後の起動確認。
+- 12/29 JST 開発Mac通常版119・Lite37は元検証版と全171・170項目一致、署名deep strict成功。検証限定。記録 .local/release-audits/mac-20261229.json SHA256 ff09c5193957679b23675da661a5092b02c96665779d6a4c4d9b79d5c9d024cd。共有117・35。GitHub通常版117はdraft、販売サーバー更新未確認。
+- https://note.com/dtp_tranist/n/nae1b0044d8e0 の公開添付は旧Lite32（先、実DL SHA256 ad5dfb1c393e93168b2667f3d8e8afe9e34bafdfbe44d1012fe56249da330886）とLite35（後、実DL 9be4759eb53cdf503ef0bc8757ef3dd9b9c2f7f53c927f2ed24296ac5d6731dc）両方あり。35は https://github.com/swwwitch/macos-apps/releases/tag/NotMyTypeLite-v1.15.0-build35 実DL・共有DMGと一致。公証担当で旧添付参照の整理と一覧の開発版・公開版追記が必要。本文等未変更。公証Mac接続未確認。
+- 12/28 12:58:12 loginwindowがInputMaestro署名済検証版6を自動起動、同パスPID1077、イベント監視有効、Illustrator除外保持。配置5・共有4。実キー未確認。設定・配置・配布公開変更なし。
