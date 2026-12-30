@@ -140,7 +140,7 @@ private struct CompactView: View {
                 HStack(spacing: 5) {
                     if let now = weather.weather {
                         Image(systemName: now.sky.symbol(day: now.isDay)).symbolRenderingMode(.multicolor)
-                        Text(Weather.degrees(now.temperature)).monospacedDigit()
+                        Text(LF("weather.compact", Weather.degrees(now.temperature), now.compactRange)).monospacedDigit().fixedSize()
                     } else { Image(systemName: "cloud").opacity(0.6) }
                 }
                 .background(GeometryReader { proxy in Color.clear.onAppear { left(proxy.size.width) }.onChange(of: proxy.size.width) { _, width in left(width) } })
@@ -159,7 +159,7 @@ private struct CompactView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(L("strip.open"))
-        .accessibilityValue([weather.weather.map { "\($0.sky.name) \(Weather.degrees($0.temperature))" }, showsTitle ? calendar.next.map { $0.start.formatted(date: .omitted, time: .shortened) + " " + $0.title } : nil].compactMap { $0 }.joined(separator: ", "))
+        .accessibilityValue([weather.weather.map { "\($0.sky.name) \(Weather.degrees($0.temperature)) " + LF("weather.range", Weather.degrees($0.high), Weather.degrees($0.low)) }, showsTitle ? calendar.next.map { $0.start.formatted(date: .omitted, time: .shortened) + " " + $0.title } : nil].compactMap { $0 }.joined(separator: ", "))
     }
 }
 

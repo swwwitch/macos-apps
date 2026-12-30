@@ -19,6 +19,7 @@
 "weather.failed" = "天気を取得できませんでした。";
 "weather.retry" = "再試行";
 "weather.range" = "最高%@、最低%@";
+"weather.compact" = "%@（%@）";
 "weather.rain" = "今日の降水確率 %@";
 "weather.week" = "今日から7日間の天気";
 "weather.chance" = "降水確率 %@";

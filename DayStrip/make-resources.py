@@ -26,6 +26,7 @@ weather.change|場所を変更|Change location|更改地点|위치 변경
 weather.failed|天気を取得できませんでした。|Could not load the weather.|无法获取天气。|날씨를 가져올 수 없습니다.
 weather.retry|再試行|Try Again|重试|다시 시도
 weather.range|最高%@、最低%@|High %@, low %@|最高 %@，最低 %@|최고 %@, 최저 %@
+weather.compact|%@（%@）|%@ (%@)|%@（%@）|%@ (%@)
 weather.rain|今日の降水確率 %@|Chance of rain today: %@|今日降水概率 %@|오늘 강수 확률 %@
 weather.week|今日から7日間の天気|7-day forecast|7 天天气预报|7일간의 날씨
 weather.chance|降水確率 %@|Chance of rain: %@|降水概率 %@|강수 확률 %@
