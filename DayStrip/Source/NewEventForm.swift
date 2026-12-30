@@ -47,7 +47,10 @@ struct NewEventForm: View {
                     }
                 }
                 if !draft.isAllDay { reminder(draft) }
-                if draft.edit?.canMove != false {
+                if draft.edit != nil, !draft.isAllDay, !store.plansTravel, !store.confirmsDelete, store.travelCalendar != nil {
+                    Button { store.plansTravel = true } label: { Label(L("travel.open"), systemImage: "tram.fill") }.controlSize(.small)
+                }
+                if draft.edit?.canMove != false, !store.plansTravel {
                 Text(L("new.calendar")).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7))
                 // 中身の高さに合わせ、多いときだけスクロール
                 ScrollView {
@@ -67,6 +70,8 @@ struct NewEventForm: View {
                             Button(role: .destructive) { store.deleteEditing() } label: { Text(L("delete.confirm")).foregroundStyle(softRed) }
                         }
                     }.padding(12).background(softRed.opacity(0.14), in: RoundedRectangle(cornerRadius: 9)).overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(softRed.opacity(0.6), lineWidth: 1))
+                } else if store.plansTravel, let start = draft.interval(store.calendar)?.start {
+                    TravelSection(store: store, start: start, guess: Travel.destination(title: draft.title, location: store.editing?.location, isOnline: store.editing?.meeting != nil))
                 } else {
                 HStack(spacing: 10) {
                     if draft.edit != nil { Button(L("edit.openApp")) { store.openEditing() } }

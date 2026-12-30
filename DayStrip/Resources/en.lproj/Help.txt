@@ -31,6 +31,7 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
 - Click the color on the right of a calendar there to choose the color of its events. Reset Color returns to the color in the Calendar app.
 - DayStrip can show a full-screen reminder before events. In Settings > Calendar, turn on Show a full-screen reminder before events and choose how many minutes before (1–120). To change it for one event, double-click the event in This Week and enter 1–120 minutes under Reminder; you can also do this when adding an event. Leave it blank or click Default to use the setting; enter 0 or click None for no reminder. The time the reminder will appear is shown next to it. For repeating events it applies to every occurrence. This choice stays on this Mac and is not written to your calendar. Press Esc or click Close to dismiss it. For online meetings you can join from the reminder. Otherwise it disappears about 5 minutes after the event starts.
+- DayStrip can work out when to leave for an event and add the trip to your calendar. Double-click the event in This Week, click Add Travel…, enter where you start, where you are going and how early to arrive, then click Calculate. Check the times and click Add to Calendar. Times are estimates; within Japan, check trains and transfers with See Route in Yahoo! Transit. The starting place is remembered on this Mac.
 ## To-dos for today
 In Settings > Display, choose Things, Reminders or Hide.
 With Reminders, you see reminders due today and overdue ones. Those you add with + are due today and go to the list chosen in Settings.
@@ -51,7 +52,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - Calendars: used to show, add, edit and delete events. Changes are saved to, and synced with, the account of that calendar. Meeting links are found on this Mac only.
 - Reminders: used only if you choose Reminders, to show, add and complete tasks for today.
 - Location: used only when you turn on “Use my current location”.
-- The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service.
+- The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service. When you click Calculate under Add Travel, the places and arrival time are sent to Apple Maps. Opening the route planner sends the stations, date and time to Yahoo! Japan.
 - Weather log: the weather, temperatures and place for each day are kept on this Mac only.
 - Weather data by Open-Meteo.com (CC BY 4.0)
 ## Troubleshooting

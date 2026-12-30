@@ -253,11 +253,34 @@ import EventKit
         guard leaveDraft() else { return }
         next.edit?.start = event.start
         next.reminder = reminder(for: event)
-        confirmsDelete = false
+        confirmsDelete = false; plansTravel = false
         before = next; editing = event; draft = next
         onEdit?()
     }
     private(set) var editing: DayEvent?
+    /// 編集欄で、移動の予定を計算しているか
+    @Published var plansTravel = false
+    /// 移動の予定の追加先。編集中の予定と同じカレンダー、書き込めなければ前回の保存先か先頭
+    var travelCalendar: Source? {
+        let all = writableAccounts.flatMap(\.calendars)
+        return [draft?.calendarID, UserDefaults.standard.string(forKey: "newEventCalendar")].compactMap { $0 }.lazy.compactMap { id in all.first { $0.id == id } }.first ?? all.first
+    }
+    /// 移動を別の予定として追加する。編集中の予定には触れない
+    func addTravel(_ trip: TravelPlanner.Trip, eventStart: Date) -> Bool {
+        saveError = nil
+        guard let source = travelCalendar else { saveError = L("new.noCalendar"); return false }
+        let title = LF("travel.event", trip.from, trip.to)
+        if Self.demo {
+            added.append(DayEvent(id: UUID().uuidString, title: title, start: trip.departure, end: trip.arrival, isAllDay: false, color: source.color, calendarID: source.id, reminderKeys: [title]))
+        } else {
+            guard let target = store.calendar(withIdentifier: source.id), target.allowsContentModifications else { saveError = L("new.failed"); return false }
+            let event = EKEvent(eventStore: store)
+            event.calendar = target; event.title = title; event.startDate = trip.departure; event.endDate = trip.arrival
+            event.notes = [L("travel.estimate"), trip.link?.absoluteString].compactMap { $0 }.joined(separator: "\n")
+            do { try store.save(event, span: .thisEvent, commit: true) } catch { saveError = L("new.failed") + "\n" + error.localizedDescription; return false }
+        }
+        reload(); return true
+    }
     /// 入力したものを黙って捨てない。変えていなければ閉じる
     private func leaveDraft() -> Bool {
         guard let draft else { return true }
@@ -409,7 +432,7 @@ import EventKit
 
     func openEditing() { if let event = editing { cancelDraft(); open(event) } }
 
-    func cancelDraft() { if draft != nil { commitText?() }; draft = nil; saveError = nil; before = nil; editing = nil; confirmsDelete = false }
+    func cancelDraft() { if draft != nil { commitText?() }; draft = nil; saveError = nil; before = nil; editing = nil; confirmsDelete = false; plansTravel = false }
     func saveDraft() {
         commitText?()   // 変換中の文字を確定する
         DispatchQueue.main.async { [weak self] in MainActor.assumeIsolated { self?.save() } }

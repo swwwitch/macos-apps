@@ -182,6 +182,15 @@ check(!taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.2, 5), (.none, 0.3,
 check(!taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.6, 5), (.none, 0.7, 5)]).contains(true) && !taps([(.control, 0, 5), (.none, 0.6, 5), (.control, 0.7, 5), (.none, 0.8, 5)]).contains(true), "2度押し：間があく・長く押すときは数えない")
 check(!taps([(.control, 0, 5), (.other, 0.05, 5), (.control, 0.1, 5), (.none, 0.15, 5), (.control, 0.2, 5), (.none, 0.3, 5)]).contains(true), "2度押し：ほかの修飾キーが混ざったら数えない")
 check(taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.2, 5), (.none, 0.3, 5), (.control, 0.4, 5), (.none, 0.5, 5)]).filter { $0 }.count == 1, "2度押し：3回押しても1回だけ")
+// 移動
+check(Travel.best(["押上(スカイツリー前)駅", "上野駅"], for: "東京駅", stations: true) == nil && Travel.best(["高座渋谷駅", "渋谷駅"], for: "渋谷", stations: true) == 1 && Travel.best(["押上(スカイツリー前)駅"], for: "押上", stations: true) == 0 && Travel.best(["渋谷区役所 - 1番のりば"], for: "渋谷区役所", stations: true) == nil, "移動：駅は名前の一致")
+check(Travel.best(["NTT幕張ビル2階"], for: "渋谷で打ち合わせ", stations: false) == nil && Travel.best(["宇田川町1-1"], for: "東京都渋谷区宇田川町１-１", stations: false) == 0 && Travel.best(["XYZ"], for: "存在しない場所の名前xyz", stations: false) == nil && Travel.best(["渋谷ヒカリエ"], for: "渋谷ヒカリエ 8階", stations: false) == 0 && Travel.best(["駅"], for: "東京駅", stations: false) == nil, "移動：場所は関係のないものを使わない")
+check(Travel.destination(title: "秋葉原", location: nil, isOnline: false) == "秋葉原" && Travel.destination(title: "渋谷で打ち合わせ", location: "", isOnline: false) == "渋谷" && Travel.destination(title: "打ち合わせ＠上野", location: nil, isOnline: false) == "上野" && Travel.destination(title: "会議", location: "新宿駅", isOnline: false) == "新宿駅" && Travel.destination(title: "会議", location: "オンライン", isOnline: true) == "会議", "移動：行き先の候補")
+do {
+    let target = ISO8601DateFormatter().date(from: "2026-12-31T17:25:00+09:00")!
+    check(Travel.transitLink(from: "東京駅", to: "渋谷駅", arrive: target)?.query(percentEncoded: false) == "from=東京&to=渋谷&y=2026&m=12&d=31&hh=17&m1=2&m2=5&type=4", "移動：乗換案内のリンク")
+    check(Travel.isPlausible(departure: target - 1800, arrival: target - 120, target: target) && !Travel.isPlausible(departure: target - 60000, arrival: target - 50000, target: target) && !Travel.isPlausible(departure: target - 600, arrival: target + 600, target: target), "移動：頼んだ時刻に合う結果だけ")
+}
 // 標準の時計の日付。本物の設定ではなく、試験用の保存先で確かめる
 check(CompactMode.date.showsDate(hasNext: true) && CompactMode.range.showsDate(hasNext: true) && !CompactMode.until.showsDate(hasNext: true) && !CompactMode.title.showsDate(hasNext: true) && CompactMode.until.showsDate(hasNext: false), "時計：日付が出ている表示")
 do {

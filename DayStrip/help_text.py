@@ -34,6 +34,7 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 表示するカレンダーは、設定の「カレンダー」で選べます。辞退した予定は表示しません。
 - 同じ欄の右の色をクリックすると、予定の色をカレンダーごとに選べます。［元の色に戻す］で、カレンダーAppの色に戻ります。
 - 予定の前に、画面全体へお知らせを表示できます。設定の「カレンダー」の「予定のリマインド」で「予定の前に、画面全体に表示」をオンにし、何分前か（1〜120分）を決めます。予定ごとに変えるには、「今週の予定」で予定をダブルクリックし、「リマインド」に1〜120の数字を入力します（追加するときも同じです）。空欄か［設定どおり］で設定の分、0か［なし］で知らせません。右に、リマインドが出る時刻を表示します。繰り返しの予定は、すべての回に使います。この設定はこのMacだけに残り、カレンダーには書き込みません。Escか［閉じる］で消え、オンライン会議のある予定では、そのまま参加できます。閉じないときは、予定が始まって5分ほどで消えます。
+- 予定に間に合う出発時刻を計算し、移動の予定として追加できます。「今週の予定」で予定をダブルクリックし、［移動を追加…］を押して、出発する駅・行き先・何分前に着くかを入力し、［計算］を押します。時刻を確かめてから［予定に追加］を押すと、同じカレンダーに入ります。時刻は目安です。電車と乗り換えは［Yahoo!乗換案内で経路を見る］でご確認ください。出発する駅は、次も使えるようにこのMacに残します。
 ## 今日のタスク
 設定の「表示」で、Things・リマインダー・表示しない から選びます。
 リマインダーを選ぶと、今日が期限のものと、期限を過ぎたものを表示します。［＋］で追加したものは今日が期限になり、設定で選んだリストに入ります。
@@ -54,7 +55,7 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - カレンダー：予定の表示・追加・編集・削除に使います。変更は、そのアカウントのカレンダーに保存・同期されます。会議のリンクは、このMacの中だけで探します。
 - リマインダー：選んだときだけ、今日のタスクの表示・追加・完了に使います。
 - 位置情報：「現在地を使う」をオンにしたときだけ使います。
-- 天気の取得のため、約1km単位に丸めた緯度・経度をOpen-Meteoに送信します。入力した地名と現在地の地名は、Appleのサービスで調べます。
+- 天気の取得のため、約1km単位に丸めた緯度・経度をOpen-Meteoに送信します。入力した地名と現在地の地名は、Appleのサービスで調べます。移動の［計算］を押すと、入力した場所と到着の時刻をAppleの「マップ」に送ります。乗換案内を開くと、駅名と日時がYahoo!に送られます。
 - 天気の記録：日付ごとの天気・気温・場所を、このMacの中だけに保存します。
 - 天気の情報：Open-Meteo.com（CC BY 4.0）
 ## 困ったときは
@@ -97,6 +98,7 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
 - Click the color on the right of a calendar there to choose the color of its events. Reset Color returns to the color in the Calendar app.
 - DayStrip can show a full-screen reminder before events. In Settings > Calendar, turn on Show a full-screen reminder before events and choose how many minutes before (1–120). To change it for one event, double-click the event in This Week and enter 1–120 minutes under Reminder; you can also do this when adding an event. Leave it blank or click Default to use the setting; enter 0 or click None for no reminder. The time the reminder will appear is shown next to it. For repeating events it applies to every occurrence. This choice stays on this Mac and is not written to your calendar. Press Esc or click Close to dismiss it. For online meetings you can join from the reminder. Otherwise it disappears about 5 minutes after the event starts.
+- DayStrip can work out when to leave for an event and add the trip to your calendar. Double-click the event in This Week, click Add Travel…, enter where you start, where you are going and how early to arrive, then click Calculate. Check the times and click Add to Calendar. Times are estimates; within Japan, check trains and transfers with See Route in Yahoo! Transit. The starting place is remembered on this Mac.
 ## To-dos for today
 In Settings > Display, choose Things, Reminders or Hide.
 With Reminders, you see reminders due today and overdue ones. Those you add with + are due today and go to the list chosen in Settings.
@@ -117,7 +119,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - Calendars: used to show, add, edit and delete events. Changes are saved to, and synced with, the account of that calendar. Meeting links are found on this Mac only.
 - Reminders: used only if you choose Reminders, to show, add and complete tasks for today.
 - Location: used only when you turn on “Use my current location”.
-- The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service.
+- The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service. When you click Calculate under Add Travel, the places and arrival time are sent to Apple Maps. Opening the route planner sends the stations, date and time to Yahoo! Japan.
 - Weather log: the weather, temperatures and place for each day are kept on this Mac only.
 - Weather data by Open-Meteo.com (CC BY 4.0)
 ## Troubleshooting
@@ -160,6 +162,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 可在设置的“日历”中选择要显示的日历。已拒绝的日程不显示。
 - 点按日历右侧的颜色，可为每个日历选择日程的颜色。“恢复原来的颜色”会恢复为“日历”App 中的颜色。
 - 可在日程开始前全屏提醒。在设置的“日历”中打开“日程开始前全屏提醒”，并设定提前几分钟（1–120 分钟）。要为单个日程更改，请在“本周日程”中连按该日程，在“提醒”中输入 1–120（添加日程时也可输入）。留空或点按“按设置”则使用设置的时间，输入 0 或点按“无”则不提醒。右侧会显示提醒出现的时间。重复日程的每一次都会使用。此设置仅保存在这台 Mac 上，不会写入日历。按 Esc 或点按“关闭”即可关闭；有线上会议的日程可直接加入。未关闭时，会在日程开始约 5 分钟后消失。
+- 可计算赶上日程所需的出发时间，并添加为行程。在“本周日程”中连按日程，点按“添加行程…”，输入出发地、目的地和提前几分钟到达，然后点按“计算”。确认时间后点按“添加到日历”。时间仅供参考，请在 Yahoo! 换乘中确认车次。出发地会保存在这台 Mac 上。
 ## 今日待办
 可在设置的“显示”中选择 Things、提醒事项或不显示。
 选择提醒事项时，显示今天到期和已过期的事项。用“+”添加的事项以今天为到期日，并保存到设置中所选的列表。
@@ -180,7 +183,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 日历：用于显示、添加、编辑和删除日程。更改会保存并同步到相应账户的日历。会议链接仅在本机上查找。
 - 提醒事项：仅在选择提醒事项时，用于显示、添加和完成今天的事项。
 - 位置：仅在开启“使用当前位置”时使用。
-- 为获取天气，会将精确到约 1 公里的经纬度发送至 Open-Meteo。地名通过 Apple 的服务查询。
+- 为获取天气，会将精确到约 1 公里的经纬度发送至 Open-Meteo。地名通过 Apple 的服务查询。在添加行程时点按“计算”，会将地点和到达时间发送给 Apple 地图。打开换乘查询时，车站名和日期时间会发送给 Yahoo! Japan。
 - 天气记录：每天的天气、气温和地点仅保存在本机上。
 - 天气数据：Open-Meteo.com（CC BY 4.0）
 ## 疑难解答
@@ -223,6 +226,7 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - 표시할 캘린더는 설정의 '캘린더'에서 선택합니다. 거절한 일정은 표시하지 않습니다.
 - 캘린더 오른쪽의 색상을 클릭하면 캘린더마다 일정 색상을 선택할 수 있습니다. '원래 색상으로'를 누르면 캘린더 앱의 색상으로 돌아갑니다.
 - 일정 전에 전체 화면으로 알림을 표시할 수 있습니다. 설정의 '캘린더'에서 '일정 전에 전체 화면으로 표시'를 켜고 몇 분 전인지(1~120분) 정합니다. 일정마다 바꾸려면 ‘이번 주 일정’에서 일정을 이중 클릭하고 ‘알림’에 1~120을 입력합니다(추가할 때도 같습니다). 비워 두거나 ‘설정대로’를 누르면 설정의 시간을 쓰고, 0을 입력하거나 ‘없음’을 누르면 알리지 않습니다. 오른쪽에 알림이 나타날 시간이 표시됩니다. 반복 일정은 모든 회차에 적용됩니다. 이 설정은 이 Mac에만 저장되며 캘린더에는 기록하지 않습니다. Esc 키나 ‘닫기’로 닫고, 온라인 회의가 있는 일정은 바로 참가할 수 있습니다. 닫지 않으면 일정이 시작되고 약 5분 뒤에 사라집니다.
+- 일정에 맞춰 출발할 시간을 계산하고 이동 일정으로 추가할 수 있습니다. ‘이번 주 일정’에서 일정을 이중 클릭하고 ‘이동 추가…’를 누른 뒤 출발지, 도착지, 몇 분 전에 도착할지를 입력하고 ‘계산’을 누릅니다. 시간을 확인하고 ‘일정에 추가’를 누르세요. 시간은 예상치이므로 열차는 Yahoo! 환승 안내에서 확인하세요. 출발지는 이 Mac에 저장됩니다.
 ## 오늘 할 일
 설정의 '표시'에서 Things, 미리 알림, 표시 안 함 중에서 선택합니다.
 미리 알림을 선택하면 오늘 마감인 항목과 기한이 지난 항목을 표시합니다. +로 추가한 항목은 오늘이 마감일이며 설정에서 선택한 목록에 저장됩니다.
@@ -243,7 +247,7 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - 캘린더: 일정을 표시, 추가, 편집, 삭제하는 데 사용합니다. 변경 내용은 해당 계정의 캘린더에 저장되고 동기화됩니다. 회의 링크는 이 Mac에서만 찾습니다.
 - 미리 알림: 선택했을 때만 오늘 할 일을 표시, 추가, 완료하는 데 사용합니다.
 - 위치: '현재 위치 사용'을 켰을 때만 사용합니다.
-- 날씨를 가져오기 위해 약 1km 단위로 반올림한 위도와 경도를 Open-Meteo에 전송합니다. 지명은 Apple 서비스로 찾습니다.
+- 날씨를 가져오기 위해 약 1km 단위로 반올림한 위도와 경도를 Open-Meteo에 전송합니다. 지명은 Apple 서비스로 찾습니다. 이동 추가에서 ‘계산’을 누르면 장소와 도착 시간을 Apple 지도에 보냅니다. 환승 안내를 열면 역 이름과 날짜, 시간이 Yahoo! Japan에 전송됩니다.
 - 날씨 기록: 날짜별 날씨, 기온, 위치를 이 Mac에만 저장합니다.
 - 날씨 정보: Open-Meteo.com(CC BY 4.0)
 ## 문제 해결

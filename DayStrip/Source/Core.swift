@@ -88,6 +88,46 @@ enum Agenda {
     }
 }
 
+/// 移動の予定。通信しない部分だけ
+enum Travel {
+    static let defaultLead = 10
+    private static func bare(_ name: String) -> String {
+        let plain = (name.applyingTransform(.fullwidthToHalfwidth, reverse: false) ?? name).lowercased().filter { !$0.isWhitespace }
+        return plain.count > 1 && plain.hasSuffix("駅") ? String(plain.dropLast()) : plain
+    }
+    /// 検索の結果から、入力した名前に合うもの。駅は名前の一致だけ（「渋谷区役所」のバス乗り場などを選ばない）。場所は、入力した名前を含むものか、住所・建物名の一部まで
+    static func best(_ names: [String], for query: String, stations: Bool) -> Int? {
+        let query = bare(query), names = names.map(bare)
+        guard !query.isEmpty else { return nil }
+        if let exact = names.firstIndex(of: query) { return exact }
+        // 「押上(スカイツリー前)駅」のように、かっこ書きの付く駅
+        if stations { return names.firstIndex { $0.hasPrefix(query + "(") || $0.hasPrefix(query + "（") } }
+        // 結果のほうが短いのは、住所の終わり（番地まで）か、建物名のあとに階などを書いたとき
+        return names.firstIndex { $0.contains(query) || ($0.count > 3 && (query.hasPrefix($0) || (query.hasSuffix($0) && $0.contains(where: \.isNumber)))) }
+    }
+    /// 計算の結果が、頼んだ到着時刻に合っているか。遠い日付では、関係のない時刻が返ることがある
+    static func isPlausible(departure: Date, arrival: Date, target: Date) -> Bool {
+        departure < arrival && arrival <= target.addingTimeInterval(60) && arrival > target.addingTimeInterval(-3600)
+    }
+    /// 行き先の候補。場所の1行目（URL を除く）、なければ件名の「〜で」「@〜」。欄で直せる
+    static func destination(title: String, location: String?, isOnline: Bool) -> String {
+        if !isOnline, let place = location?.trimmingCharacters(in: .whitespaces), !place.isEmpty, !place.contains("://") { return place }
+        if let at = title.lastIndex(where: { "@＠".contains($0) }) { return title[title.index(after: at)...].trimmingCharacters(in: .whitespaces) }
+        if let de = title.range(of: "で"), title.distance(from: title.startIndex, to: de.lowerBound) > 1 { return String(title[..<de.lowerBound]) }
+        return title
+    }
+    /// Yahoo!乗換案内。到着時刻を指定して開く。日本時間で渡す
+    static func transitLink(from: String, to: String, arrive: Date) -> URL? {
+        var calendar = Calendar(identifier: .gregorian); calendar.timeZone = TimeZone(identifier: "Asia/Tokyo")!
+        let part = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: arrive)
+        var link = URLComponents(string: "https://transit.yahoo.co.jp/search/result")!
+        func station(_ name: String) -> String { name.count > 1 && name.hasSuffix("駅") ? String(name.dropLast()) : name }
+        link.queryItems = [("from", station(from)), ("to", station(to)), ("y", "\(part.year!)"), ("m", String(format: "%02d", part.month!)), ("d", String(format: "%02d", part.day!)),
+                           ("hh", String(format: "%02d", part.hour!)), ("m1", "\(part.minute! / 10)"), ("m2", "\(part.minute! % 10)"), ("type", "4")].map { URLQueryItem(name: $0.0, value: $0.1) }
+        return link.url
+    }
+}
+
 /// 閉じているときの表示。option＋クリックで上の3つを順に切り替える
 enum CompactMode: String, CaseIterable {
     case date, range, until, title

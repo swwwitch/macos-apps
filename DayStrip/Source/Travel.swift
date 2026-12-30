@@ -1,0 +1,133 @@
+import SwiftUI
+import MapKit
+
+/// 予定に間に合う出発時刻を、Apple の「マップ」の交通機関の計算で求める。［計算］を押したときだけ通信する
+@MainActor final class TravelPlanner: ObservableObject {
+    struct Trip: Equatable {
+        let from: String, to: String
+        /// 同じ名前の駅と取り違えていないか、目で確かめるための市区町村
+        let fromArea: String, toArea: String
+        let departure: Date, arrival: Date
+        let link: URL?
+    }
+    enum State: Equatable { case idle, busy, failed(String), ready(Trip), added(Trip) }
+    @Published var origin = UserDefaults.standard.string(forKey: "travelOrigin") ?? "" { didSet { reset(origin != oldValue) } }
+    @Published var destination = "" { didSet { reset(destination != oldValue) } }
+    @Published var lead = "\(UserDefaults.standard.object(forKey: "travelLead") as? Int ?? Travel.defaultLead)" { didSet { reset(lead != oldValue) } }
+    @Published private(set) var state = State.idle
+    private var task: Task<Void, Never>?
+    var canPlan: Bool { ![origin, destination].contains { $0.trimmingCharacters(in: .whitespaces).isEmpty } && state != .busy }
+
+    /// 入力を変えたら、前の結果は使わない
+    func reset(_ changed: Bool = true) { guard changed else { return }; task?.cancel(); task = nil; state = .idle }
+    func added(_ trip: Trip) { state = .added(trip) }
+
+    func plan(eventStart: Date) {
+        task?.cancel()
+        let from = origin.trimmingCharacters(in: .whitespaces), to = destination.trimmingCharacters(in: .whitespaces)
+        let minutes = Reminder.typed(lead) ?? Travel.defaultLead, arrive = eventStart.addingTimeInterval(-Double(minutes) * 60)
+        guard arrive > Date() else { state = .failed(L("travel.past")); return }
+        state = .busy
+        task = Task { [weak self] in
+            let result = await Self.search(from, to, arrive)
+            guard !Task.isCancelled, let self else { return }
+            state = result
+            if case .ready = result { UserDefaults.standard.set(from, forKey: "travelOrigin"); UserDefaults.standard.set(minutes, forKey: "travelLead") }
+        }
+    }
+
+    private static func search(_ from: String, _ to: String, _ arrive: Date) async -> State {
+        if CalendarStore.demo { return .ready(Trip(from: from, to: to, fromArea: "見本", toArea: "見本", departure: arrive.addingTimeInterval(-32 * 60), arrival: arrive, link: Travel.transitLink(from: from, to: to, arrive: arrive))) }
+        do {
+            guard let start = try await place(from, near: nil) else { return .failed(LF("travel.notFound", from)) }
+            guard let goal = try await place(to, near: start.placemark.coordinate) else { return .failed(LF("travel.notFound", to)) }
+            let request = MKDirections.Request()
+            request.source = start; request.destination = goal; request.transportType = .transit; request.arrivalDate = arrive
+            guard let eta = try? await MKDirections(request: request).calculateETA(), Travel.isPlausible(departure: eta.expectedDepartureDate, arrival: eta.expectedArrivalDate, target: arrive) else { return .failed(L("travel.noRoute")) }
+            let names = (start.name ?? from, goal.name ?? to), isJapan = start.placemark.isoCountryCode == "JP" && goal.placemark.isoCountryCode == "JP"
+            return .ready(Trip(from: names.0, to: names.1, fromArea: start.placemark.locality ?? "", toArea: goal.placemark.locality ?? "",
+                               departure: eta.expectedDepartureDate, arrival: eta.expectedArrivalDate, link: isJapan ? Travel.transitLink(from: names.0, to: names.1, arrive: arrive) : nil))
+        } catch { return .failed(L("travel.offline")) }
+    }
+    /// 駅を先に探し、なければ場所や住所。名前が合わないものは使わない（地図の検索は、関係のない場所も返す）
+    private static func place(_ name: String, near: CLLocationCoordinate2D?) async throws -> MKMapItem? {
+        for stations in [true, false] {
+            let request = MKLocalSearch.Request()
+            request.naturalLanguageQuery = name
+            if stations { request.resultTypes = .pointOfInterest; request.pointOfInterestFilter = MKPointOfInterestFilter(including: [.publicTransport]) }
+            if let near { request.region = MKCoordinateRegion(center: near, latitudinalMeters: 100_000, longitudinalMeters: 100_000) }
+            do {
+                let items = try await MKLocalSearch(request: request).start().mapItems
+                if let index = Travel.best(items.map { $0.name ?? "" }, for: name, stations: stations) { return items[index] }
+            } catch let error as MKError where error.code == .placemarkNotFound { continue }
+        }
+        return nil
+    }
+}
+
+/// 編集欄の中に出す、移動の予定の計算と追加
+struct TravelSection: View {
+    @ObservedObject var store: CalendarStore
+    let start: Date
+    let guess: String
+    @StateObject private var planner = TravelPlanner()
+    @FocusState private var focus: Field?
+    private enum Field { case origin, destination }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            Text(L("travel.title")).font(.system(size: 12, weight: .semibold))
+            HStack(spacing: 6) {
+                field(L("travel.from"), $planner.origin).focused($focus, equals: .origin)
+                Image(systemName: "arrow.right").font(.system(size: 10)).accessibilityHidden(true)
+                field(L("travel.to"), $planner.destination).focused($focus, equals: .destination)
+            }
+            HStack(spacing: 6) {
+                TextField(L("travel.lead"), text: $planner.lead, prompt: Text("\(Travel.defaultLead)")).textFieldStyle(.plain).font(.system(size: 13)).monospacedDigit().multilineTextAlignment(.trailing)
+                    .padding(.horizontal, 7).frame(width: 46, height: 24).background(.ink.opacity(0.12), in: RoundedRectangle(cornerRadius: 6)).accessibilityLabel(L("travel.lead"))
+                Text(L("travel.lead")).font(.system(size: 12)).accessibilityHidden(true)
+            }
+            switch planner.state {
+            case .idle: small(L("travel.privacy"))
+            case .busy: HStack(spacing: 6) { ProgressView().controlSize(.small); small(L("travel.busy")) }
+            case .failed(let text): Label(text, systemImage: "exclamationmark.triangle.fill").font(.system(size: 11)).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+            case .ready(let trip), .added(let trip): result(trip)
+            }
+            HStack(spacing: 10) {
+                Spacer()
+                Button(L(isAdded ? "edit.close" : "delete.back")) { store.plansTravel = false }
+                switch planner.state {
+                case .ready(let trip): Button(L("travel.add")) { if store.addTravel(trip, eventStart: start) { planner.added(trip) } }.keyboardShortcut(.defaultAction)
+                case .added: Label(L("travel.added"), systemImage: "checkmark").font(.system(size: 12, weight: .semibold))
+                default: Button(L("travel.plan")) { store.commitText?(); planner.plan(eventStart: start) }.keyboardShortcut(.defaultAction).disabled(!planner.canPlan)
+                }
+            }
+        }
+        .padding(12).background(.ink.opacity(0.07), in: RoundedRectangle(cornerRadius: 9)).overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(.ink.opacity(0.25), lineWidth: 1))
+        .onAppear {
+            planner.destination = guess
+            DispatchQueue.main.async { focus = planner.origin.isEmpty ? .origin : .destination }
+        }
+        .onChange(of: start) { _, _ in planner.reset() }   // 開始の時刻を変えたら、計算し直す
+        .onDisappear { planner.reset() }
+    }
+    private var isAdded: Bool { if case .added = planner.state { return true }; return false }
+    @ViewBuilder private func result(_ trip: TravelPlanner.Trip) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(LF("travel.times", time(trip.departure), time(trip.arrival), Reminder.minutesLeft(until: trip.arrival, at: trip.departure))).font(.system(size: 14, weight: .semibold)).monospacedDigit()
+            small(name(trip.from, trip.fromArea) + " → " + name(trip.to, trip.toArea))
+            if let title = store.travelCalendar?.title { small(LF("travel.calendar", title)) }
+            small(L("travel.estimate"))
+            if let link = trip.link { Button { NSWorkspace.shared.open(link) } label: { Label(L("travel.route"), systemImage: "tram.fill") }.controlSize(.small).padding(.top, 2) }
+        }
+    }
+    private func name(_ place: String, _ area: String) -> String { area.isEmpty ? place : LF("travel.area", place, area) }
+    private func time(_ date: Date) -> String {
+        (store.calendar.isDate(date, inSameDayAs: start) ? "" : date.formatted(.dateTime.month(.defaultDigits).day()) + " ") + date.formatted(date: .omitted, time: .shortened)
+    }
+    private func small(_ text: String) -> some View { Text(text).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.8)).fixedSize(horizontal: false, vertical: true) }
+    private func field(_ label: String, _ text: Binding<String>) -> some View {
+        TextField(label, text: text).textFieldStyle(.plain).font(.system(size: 13)).padding(.horizontal, 8).frame(height: 26)
+            .background(.ink.opacity(0.12), in: RoundedRectangle(cornerRadius: 6)).accessibilityLabel(label)
+    }
+}

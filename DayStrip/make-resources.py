@@ -145,6 +145,26 @@ reminder.off|設定の「カレンダー」でオフになっています|Off in
 reminder.time|リマインドが出る時刻|Reminder time|提醒时间|알림 시간
 reminder.series|リマインドは、繰り返しのすべての回に使います。|The reminder applies to every occurrence.|提醒适用于此重复日程的每一次。|알림은 반복되는 모든 일정에 적용됩니다.
 reminder.eachHint|予定ごとに変えるには、「今週の予定」で予定をダブルクリックし、「リマインド」に分を入力します。|To change it for one event, double-click the event in This Week and enter the minutes under Reminder.|要为单个日程更改，请在“本周日程”中连按该日程，然后在“提醒”中输入分钟数。|일정마다 바꾸려면 ‘이번 주 일정’에서 일정을 이중 클릭하고 ‘알림’에서 선택하세요.
+travel.open|移動を追加…|Add Travel…|添加行程…|이동 추가…
+travel.title|移動の予定を追加|Add Travel Time|添加行程|이동 일정 추가
+travel.from|出発する駅・場所|From|出发车站或地点|출발 역·장소
+travel.to|行き先の駅・場所|To|目的车站或地点|도착 역·장소
+travel.lead|分前に到着|minutes early|分钟前到达|분 전에 도착
+travel.privacy|［計算］を押すと、入力した場所と時刻をAppleの「マップ」に送ります。|Calculate sends the places and time to Apple Maps.|点按“计算”会将地点和时间发送给 Apple 地图。|‘계산’을 누르면 장소와 시간을 Apple 지도에 보냅니다.
+travel.busy|計算しています…|Calculating…|正在计算…|계산하는 중…
+travel.plan|計算|Calculate|计算|계산
+travel.add|予定に追加|Add to Calendar|添加到日历|일정에 추가
+travel.added|追加しました|Added|已添加|추가했습니다
+travel.times|%1$@発 → %2$@着（%3$d分）|Leave %1$@, arrive %2$@ (%3$d min)|%1$@ 出发 → %2$@ 到达（%3$d 分钟）|%1$@ 출발 → %2$@ 도착(%3$d분)
+travel.area|%1$@（%2$@）|%1$@ (%2$@)|%1$@（%2$@）|%1$@(%2$@)
+travel.calendar|追加先：%@|Calendar: %@|添加到：%@|추가할 캘린더: %@
+travel.estimate|時刻は目安です。電車と乗り換えは、乗換案内でご確認ください。|Times are estimates. Check trains and transfers in a route planner.|时间仅供参考。请在换乘查询中确认车次和换乘。|시간은 예상치입니다. 열차와 환승은 환승 안내에서 확인하세요.
+travel.route|Yahoo!乗換案内で経路を見る|See Route in Yahoo! Transit|在 Yahoo! 换乘中查看路线|Yahoo! 환승 안내에서 경로 보기
+travel.event|移動：%1$@→%2$@|Travel: %1$@ → %2$@|行程：%1$@→%2$@|이동: %1$@→%2$@
+travel.past|到着の時刻を過ぎているため、計算できません。|The arrival time has already passed.|到达时间已过，无法计算。|도착 시간이 지나 계산할 수 없습니다.
+travel.notFound|「%@」が見つかりません。駅名か住所を入力してください。|“%@” was not found. Enter a station or address.|找不到“%@”。请输入车站名或地址。|‘%@’을(를) 찾을 수 없습니다. 역 이름이나 주소를 입력하세요.
+travel.noRoute|この日時の経路を計算できませんでした。先の日付では計算できないことがあります。|No route could be calculated for this time. Dates further ahead may be unavailable.|无法计算该时间的路线。较远的日期可能无法计算。|이 시간의 경로를 계산할 수 없습니다. 먼 날짜는 계산하지 못할 수 있습니다.
+travel.offline|「マップ」に接続できませんでした。通信を確認して、もう一度お試しください。|Could not reach Apple Maps. Check your connection and try again.|无法连接 Apple 地图。请检查网络后重试。|Apple 지도에 연결할 수 없습니다. 네트워크를 확인하고 다시 시도하세요.
 reminder.in|%d分後に始まります|Starts in %d min|%d 分钟后开始|%d분 후에 시작합니다
 reminder.started|始まりました|Started|已开始|시작했습니다
 reminder.sample|予定の件名|Event title|日程标题|일정 제목
