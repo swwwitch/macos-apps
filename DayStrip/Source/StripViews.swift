@@ -304,7 +304,6 @@ private struct MonthCard: View {
                 .foregroundStyle(isToday ? .black : tint(calendar.component(.weekday, from: day), events.contains(where: \.isHoliday)))
                 .frame(width: 24, height: 17)
                 .background { if isToday { Capsule().fill(mustard) } else if isSelected { Capsule().strokeBorder(.ink.opacity(0.7), lineWidth: 1) } }
-                .overlay(alignment: .bottom) { if events.contains(where: { !$0.isHoliday }) { Circle().fill(isToday ? mustardMark : .ink.opacity(0.75)).frame(width: 3, height: 3).offset(y: 4) } }
                 .padding(.bottom, 5).frame(maxWidth: .infinity).contentShape(Rectangle())
         }
         .buttonStyle(.plain).opacity(inMonth ? 1 : 0.35)

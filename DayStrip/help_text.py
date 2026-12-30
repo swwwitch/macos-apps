@@ -17,7 +17,7 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 「今週の予定」には、1週間の予定を8:00〜23:00の表で表示します。それより早い・遅い予定は、終日の予定と一緒に日付の下に出ます。パネルの上にカーソルがあるときに、Nキーで翌週、Pキーで前の週に切り替わります。別の週の日付をクリックしても切り替わります。［今日］で戻ります。設定の「表示」でオフにできます。
 - 「今週の予定」の下かパネルの下端の短い線を上下にドラッグすると、「今週の予定」の1時間の幅が変わります。高さは次に開いたときも残り、ダブルクリックで元に戻ります。いつも画面の高さいっぱいで開くには、設定の「表示」で「画面の高さいっぱいで開く」をオンにします。
 - 今日を含む週には、日付と曜日の横にその日の天気を表示します。過ぎた日には付きません。
-- 点のある日には予定があります。祝日のカレンダーを登録していると、祝日を赤で表示します。
+- 祝日のカレンダーを登録していると、祝日を赤で表示します。
 - 「今日の予定」の予定をクリックすると、カレンダーAppで開きます。
 - オンライン会議のリンク（Zoom・Google Meet・Teams・Webex・FaceTime・Slack）が予定のURL・場所・メモにあると、「今日の予定」と予定の編集欄に［参加］が出ます。押すと会議を開きます。終わった予定では、編集欄だけに出ます。
 - 「今週の予定」の予定をダブルクリックすると、その場で件名・日付・時刻・カレンダーを編集できます。繰り返しの予定は、その回だけが変わります。書き込めないカレンダーの予定と、ほかの方が主催の予定は、内容の表示だけです。
@@ -71,7 +71,7 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
 - Drag the short line below This Week, or at the bottom edge of the panel, up or down to change the height of each hour. The height is remembered. Double-click the line to reset it. To always use the whole height of the screen, turn on Open at full screen height in Settings > Display.
 - In the week that includes today, each date also shows that day's weather. Past days have none.
-- Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
+- Holidays are red when you subscribe to a holiday calendar.
 - Click an event in the list for the day to open it in Calendar.
 - When the URL, location or notes of an event contain an online meeting link (Zoom, Google Meet, Teams, Webex, FaceTime or Slack), Join appears in the list for the day and in the edit form. Click it to open the meeting. For past events it appears only in the form.
 - Double-click an event in This Week to edit its title, date, time and calendar right there. For a repeating event, only that occurrence changes. Events in read-only calendars, and those organized by someone else, are shown but cannot be edited.
@@ -125,7 +125,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - “本周日程”显示一周内 8:00 至 23:00 的日程。更早或更晚的日程与全天日程一起显示在日期下方。指针位于面板上时，按 N 键切换到下一周，按 P 键切换到上一周，也可点按其他周的日期。点按“今天”返回。可在设置的“显示”中关闭。
 - 上下拖移“本周日程”下方或面板底边的短线，可更改每小时的高度。高度会保留，连按两次短线可还原。要始终以屏幕全高打开，请在设置的“显示”中打开“以屏幕全高打开”。
 - 在包含今天的一周中，日期旁会显示当天的天气。已过去的日期不显示。
-- 带圆点的日期有日程。如已订阅节假日日历，节假日以红色显示。
+- 如已订阅节假日日历，节假日以红色显示。
 - 点按当天日程列表中的日程，可在“日历”中打开。
 - 如果日程的 URL、地点或备注中有线上会议链接（Zoom、Google Meet、Teams、Webex、FaceTime、Slack），当天日程列表和编辑栏中会显示“加入”。点按即可打开会议。已结束的日程仅在编辑栏中显示。
 - 连按两次“本周日程”中的日程，可直接编辑标题、日期、时间和日历。重复日程仅更改本次。只读日历中的日程和他人组织的日程只能查看。
@@ -179,7 +179,7 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - '이번 주 일정'은 한 주의 8:00~23:00 일정을 표시합니다. 더 이르거나 늦은 일정은 종일 일정과 함께 날짜 아래에 표시합니다. 포인터가 패널 위에 있을 때 N 키를 누르면 다음 주, P 키를 누르면 이전 주로 바뀝니다. 다른 주의 날짜를 클릭해도 됩니다. '오늘'로 돌아옵니다. 설정의 '표시'에서 끌 수 있습니다.
 - '이번 주 일정' 아래나 패널 아래쪽 가장자리의 짧은 선을 위아래로 드래그하면 한 시간 높이가 바뀝니다. 높이는 유지되며 이중 클릭하면 원래대로 돌아갑니다. 항상 화면 높이에 맞춰 열려면 설정의 '표시'에서 '화면 높이에 맞춰 열기'를 켜세요.
 - 오늘이 포함된 주에는 날짜 옆에 그날의 날씨를 표시합니다. 지난 날짜에는 표시하지 않습니다.
-- 점이 있는 날에는 일정이 있습니다. 공휴일 캘린더를 구독하면 공휴일을 빨간색으로 표시합니다.
+- 공휴일 캘린더를 구독하면 공휴일을 빨간색으로 표시합니다.
 - 그날의 일정 목록에서 일정을 클릭하면 캘린더 앱에서 엽니다.
 - 일정의 URL, 위치, 메모에 온라인 회의 링크(Zoom, Google Meet, Teams, Webex, FaceTime, Slack)가 있으면 그날의 일정 목록과 편집 화면에 '참가'가 표시됩니다. 누르면 회의를 엽니다. 끝난 일정은 편집 화면에만 표시합니다.
 - '이번 주 일정'의 일정을 이중 클릭하면 제목, 날짜, 시간, 캘린더를 바로 편집할 수 있습니다. 반복 일정은 해당 일정만 바뀝니다. 읽기 전용 캘린더의 일정과 다른 사람이 주최한 일정은 내용만 표시합니다.
