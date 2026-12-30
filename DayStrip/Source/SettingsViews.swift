@@ -156,12 +156,18 @@ private struct CalendarSettings: View {
                 Explanation(L("access.detail"))
             }
             ReminderSettings(center: reminder)
-            SettingsSection(L("travel.title")) {
+            SettingsSection(L("travel.section")) {
                 HStack(spacing: 8) {
                     Text(L("travel.home"))
                     TextField(L("travel.home"), text: $home, prompt: Text(L("travel.homePrompt"))).textFieldStyle(.roundedBorder).labelsHidden().frame(width: 220).accessibilityLabel(L("travel.home"))
                 }
                 Explanation(L("travel.homeDetail"))
+                HStack(spacing: 8) {
+                    Text(L("travel.color"))
+                    ColorPicker(L("travel.color"), selection: Binding(get: { Color(rgb: store.travelColor) }, set: { if let color = $0.rgb { store.setColor(Travel.colorKey, color) } }), supportsOpacity: false).labelsHidden()
+                    if store.colors[Travel.colorKey] != nil { Button(L("calendars.resetColor")) { store.setColor(Travel.colorKey, nil) }.controlSize(.small).accessibilityLabel(LF("calendars.resetColorOf", L("travel.section"))) }
+                }.padding(.top, 4)
+                Explanation(L("travel.colorDetail"))
             }
             SettingsSection(L("week.settings")) {
                 Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 10, verticalSpacing: 8) {

@@ -135,20 +135,25 @@ reminder.enable|予定の前に、画面全体に表示|Show a full-screen remin
 reminder.minutes|何分前に表示するか|Minutes before the event|提前几分钟|몇 분 전에 표시할지
 reminder.before|分前|minutes before|分钟前|분 전
 reminder.try|表示を試す|Try It|试用|표시해 보기
+reminder.default|予定ごとに決めていないとき|For events without their own setting|未单独设置的日程|일정마다 정하지 않았을 때
+reminder.zero|（なし）|(None)|（无）|(없음)
 reminder.hint|表示しているカレンダーの、終日でない予定が対象です。Escか［閉じる］で消えます。録画・画面共有の間も表示し、録画やスクリーンショットにも写ります。|Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. Reminders also appear while you record or share your screen, and are captured in recordings and screenshots.|适用于所显示日历中的非全天日程。按 Esc 或点按“关闭”即可关闭。录屏或共享屏幕期间也会显示，并会出现在录屏和截屏中。|표시 중인 캘린더에서 종일이 아닌 일정이 대상입니다. Esc 키나 ‘닫기’로 닫습니다. 화면을 기록하거나 공유하는 동안에도 표시되며, 화면 기록과 스크린샷에도 찍힙니다.
 reminder.label|リマインド|Reminder|提醒|알림
 reminder.standard|設定どおり（%d分前）|Default (%d min before)|按设置（提前 %d 分钟）|설정대로(%d분 전)
 reminder.usual|設定どおり|Default|按设置|설정대로
 reminder.none|なし|None|无|없음
-reminder.fieldHint|1〜120の数字を入力します。空欄は設定どおり、0は「なし」です。|Enter 1–120. Leave blank for the default, or enter 0 for none.|输入 1–120。留空则按设置，输入 0 则不提醒。|1~120을 입력하세요. 비워 두면 설정대로, 0은 ‘없음’입니다.
+reminder.fieldHint|1〜120の数字を入力します。0は「なし」、空欄は設定の分（初めは「なし」）です。|Enter 1–120. Enter 0 for none, or leave blank to use the setting (none unless you change it).|输入 1–120。输入 0 则不提醒，留空则按设置（初始为“无”）。|1~120을 입력하세요. 0은 ‘없음’, 비워 두면 설정값(처음에는 ‘없음’)입니다.
 reminder.off|設定の「カレンダー」でオフになっています|Off in Settings > Calendar|已在设置的“日历”中关闭|설정의 ‘캘린더’에서 꺼져 있습니다
 reminder.time|リマインドが出る時刻|Reminder time|提醒时间|알림 시간
 reminder.series|リマインドは、繰り返しのすべての回に使います。|The reminder applies to every occurrence.|提醒适用于此重复日程的每一次。|알림은 반복되는 모든 일정에 적용됩니다.
-reminder.eachHint|予定ごとに変えるには、「今週の予定」で予定をダブルクリックし、「リマインド」に分を入力します。|To change it for one event, double-click the event in This Week and enter the minutes under Reminder.|要为单个日程更改，请在“本周日程”中连按该日程，然后在“提醒”中输入分钟数。|일정마다 바꾸려면 ‘이번 주 일정’에서 일정을 이중 클릭하고 ‘알림’에서 선택하세요.
+reminder.eachHint|0にすると、分を決めた予定だけに表示します。予定ごとに決めるには、「今週の予定」で予定をダブルクリックし、「リマインド」に分を入力します。|With 0, reminders appear only for events that have their own minutes. To set one, double-click the event in This Week and enter the minutes under Reminder.|设为 0 时，仅对已单独设置分钟数的日程提醒。要单独设置，请在“本周日程”中连按该日程，然后在“提醒”中输入分钟数。|0이면 분을 정한 일정에만 표시합니다. 일정마다 정하려면 ‘이번 주 일정’에서 일정을 이중 클릭하고 ‘알림’에 분을 입력하세요.
 travel.open|移動を追加…|Add Travel…|添加行程…|이동 추가…
 travel.title|移動の予定を追加|Add Travel Time|添加行程|이동 일정 추가
 travel.from|出発する駅・場所|From|出发车站或地点|출발 역·장소
 travel.to|行き先の駅・場所|To|目的车站或地点|도착 역·장소
+travel.section|移動の予定|Travel|行程|이동 일정
+travel.color|色|Color|颜色|색상
+travel.colorDetail|移動の予定は、カレンダーの色によらず、この色で表示します。カレンダーAppやほかのデバイスでは、カレンダーの色のままです。|Trips use this color instead of the calendar’s color. In the Calendar app and on your other devices, they keep the calendar’s color.|行程以此颜色显示，不使用日历的颜色。在“日历”App 和其他设备上仍为日历的颜色。|이동 일정은 캘린더 색상 대신 이 색상으로 표시합니다. 캘린더 앱과 다른 기기에서는 캘린더 색상 그대로입니다.
 travel.home|最寄駅|Home Station|最近的车站|가까운 역
 travel.homePrompt|駅名（空欄可）|Station name (can be blank)|车站名（可留空）|역 이름(비워도 됨)
 travel.homeDetail|予定の編集欄の［移動を追加…］で、出発する駅に最初から入ります。空欄のときは、前に計算した駅が入ります。このMacだけに保存します。|Filled in as the starting station when you use Add Travel… in an event. If blank, the last station you used is filled in. Saved only on this Mac.|在日程中使用“添加行程…”时，会自动填入出发车站。留空时填入上次使用的车站。仅保存在这台 Mac 上。|일정에서 ‘이동 추가…’를 사용할 때 출발 역에 미리 입력됩니다. 비워 두면 지난번에 계산한 역이 입력됩니다. 이 Mac에만 저장됩니다.

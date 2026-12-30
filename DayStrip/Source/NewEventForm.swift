@@ -110,17 +110,19 @@ struct NewEventForm: View {
                         .accessibilityElement(children: .ignore).accessibilityLabel(L("reminder.time")).accessibilityValue(text)
                 }
                 HStack(spacing: 6) {
-                    reminderTag(L("reminder.usual"), nil, draft).help(LF("reminder.standard", standard))
-                    reminderTag(L("reminder.none"), 0, draft)
+                    if standard > 0 { reminderTag(L("reminder.usual"), nil, draft).help(LF("reminder.standard", standard)) }
+                    reminderTag(L("reminder.none"), standard > 0 ? 0 : nil, draft)
                 }.fixedSize().frame(height: 24)
             }
         }
         if reminds, draft.edit?.isRecurring == true { note(L("reminder.series")) }
     }
     private func reminderTag(_ title: String, _ value: Int?, _ draft: EventDraft) -> some View {
-        Button { store.draft?.reminder = value } label: { pill(title, nil, draft.reminder == value) }
-            .buttonStyle(.plain).accessibilityLabel(L("reminder.label") + ", " + title).accessibilityAddTraits(draft.reminder == value ? .isSelected : [])
+        Button { store.draft?.reminder = value } label: { pill(title, nil, isChosen(value, draft)) }
+            .buttonStyle(.plain).accessibilityLabel(L("reminder.label") + ", " + title).accessibilityAddTraits(isChosen(value, draft) ? .isSelected : [])
     }
+    /// 設定が「なし」のときは、決めていない予定も 0 の予定も「なし」
+    private func isChosen(_ value: Int?, _ draft: EventDraft) -> Bool { draft.reminder == value || (Reminder.minutes(standardMinutes) == 0 && draft.reminder == 0) }
     private var isLocked: Bool { store.draft?.edit?.lock != nil }
     private func note(_ text: String) -> some View {
         Label(text, systemImage: "info.circle").font(.system(size: 11)).foregroundStyle(.ink.opacity(0.8)).fixedSize(horizontal: false, vertical: true)
@@ -179,7 +181,7 @@ private struct ReminderField: View {
     var body: some View {
         // 入力の途中では書き直さない（日本語入力の変換を壊さない）。保存の直前の確定にも間に合うよう、onChange でなくここで反映する
         TextField(L("reminder.label"), text: Binding(get: { text }, set: { if $0 != text { text = $0; minutes = Reminder.typed($0) } }),
-                  prompt: Text(minutes == 0 ? "–" : "\(standard)").foregroundStyle(.ink.opacity(0.45)))
+                  prompt: Text(minutes == 0 || standard == 0 ? "–" : "\(standard)").foregroundStyle(.ink.opacity(0.45)))
             .textFieldStyle(.plain).font(.system(size: 13)).monospacedDigit().multilineTextAlignment(.trailing).focused($focused)
             .padding(.horizontal, 7).frame(width: 46, height: 24).background(.ink.opacity(0.12), in: RoundedRectangle(cornerRadius: 6))
             .accessibilityLabel(L("reminder.label")).accessibilityHint(L("reminder.before")).help(L("reminder.fieldHint"))

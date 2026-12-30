@@ -53,7 +53,7 @@ import SwiftUI
     }
     /// 設定の［表示を試す］
     func showSample() {
-        let start = now().addingTimeInterval(Double(minutes) * 60)
+        let start = now().addingTimeInterval(Double(minutes == 0 ? Reminder.sampleMinutes : minutes) * 60)
         show([DayEvent(id: "sample", title: L("reminder.sample"), start: start, end: start.addingTimeInterval(3600), isAllDay: false)], sample: true)
     }
     func show(_ events: [DayEvent], sample: Bool = false) {
@@ -173,11 +173,13 @@ struct ReminderSettings: View {
     var body: some View {
         SettingsSection(L("reminder.title")) {
             Toggle(L("reminder.enable"), isOn: $center.enabled)
+            Text(L("reminder.default")).padding(.leading, 20)
             HStack(spacing: 6) {
                 TextField(L("reminder.minutes"), value: Binding(get: { center.minutes }, set: { center.setMinutes($0) }), format: .number)
                     .textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).frame(width: 52).accessibilityLabel(L("reminder.minutes"))
                 Stepper(L("reminder.minutes"), value: Binding(get: { center.minutes }, set: { center.setMinutes($0) }), in: Reminder.range).labelsHidden()
                 Text(L("reminder.before"))
+                if center.minutes == 0 { Text(L("reminder.zero")).foregroundStyle(.secondary) }
             }.disabled(!center.enabled).padding(.leading, 20)
             Button(L("reminder.try")) { center.showSample() }.padding(.leading, 20)
             Explanation(L("reminder.eachHint"))

@@ -14,6 +14,8 @@ struct DayEvent: Identifiable, Equatable {
     var location: String? = nil
     var color: UInt32 = 0xE0A81C        // RGB
     var isHoliday = false
+    /// ［移動を追加］で入れた予定。カレンダーの色を使わない
+    var isTravel = false
     var link: URL? = nil
     var calendarID: String? = nil
     /// 編集のための情報。読み込んだ予定だけが持つ
@@ -92,6 +94,11 @@ enum Agenda {
 enum Travel {
     static let defaultLead = 10
     static let homeKey = "homeStation"
+    /// 移動の予定の色。選んだ色は、カレンダーの色と同じ所（calendarColors）に、この名前で残す
+    static let colorKey = "travel", defaultColor: UInt32 = 0x1FA99A
+    /// 追加するときにメモへ入れる文（travel.estimate）で見分ける。Macの言語を変えても見分けられるよう、4言語とも見る。文を変えるときは、前の文も残す
+    static let marks = ["ja", "en", "zh-Hans", "ko"].compactMap { Bundle.main.path(forResource: $0, ofType: "lproj").flatMap(Bundle.init(path:))?.localizedString(forKey: "travel.estimate", value: "", table: nil) }.filter { !$0.isEmpty }
+    static func isTravel(notes: String?, marks: [String] = marks) -> Bool { notes.map { notes in marks.contains { notes.contains($0) } } ?? false }
     static func home(_ defaults: UserDefaults = .standard) -> String { (defaults.string(forKey: homeKey) ?? "").trimmingCharacters(in: .whitespaces) }
     /// 出発する駅の初めの値。最寄駅、なければ前に計算した駅
     static func firstOrigin(_ defaults: UserDefaults = .standard) -> String { let home = home(defaults); return home.isEmpty ? defaults.string(forKey: "travelOrigin") ?? "" : home }
@@ -196,7 +203,8 @@ struct MenuBarClock {
 
 /// 予定の〓分前のお知らせ
 enum Reminder {
-    static let range = 1...120, defaultMinutes = 5
+    /// 設定の分。0 は「なし」で、分を決めた予定だけに知らせる
+    static let range = 0...120, defaultMinutes = 0, sampleMinutes = 5
     /// 始まってから、表示を残す時間
     static let stays = 300.0
     /// 予定ごとの分の欄に入力した数字。0 は知らせない、空欄や数字でないものは nil（設定どおり）。全角でもよい
@@ -206,7 +214,7 @@ enum Reminder {
         return min(range.upperBound, Int(plain) ?? range.upperBound)
     }
     /// 予定ごとの設定（なければ nil、0 は知らせない）と、設定画面の分から。知らせないなら nil
-    static func effective(_ own: Int?, standard: Int) -> Int? { own == 0 ? nil : own.map { minutes($0) } ?? standard }
+    static func effective(_ own: Int?, standard: Int) -> Int? { let value = minutes(own ?? standard); return value == 0 ? nil : value }
     /// リマインドを出す時刻。知らせないなら nil
     static func time(start: Date, own: Int?, standard: Int) -> Date? { effective(own, standard: standard).map { start.addingTimeInterval(-Double($0) * 60) } }
     static func minutes(_ saved: Int?) -> Int { min(range.upperBound, max(range.lowerBound, saved ?? defaultMinutes)) }

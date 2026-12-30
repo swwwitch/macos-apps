@@ -157,11 +157,12 @@ import EventKit
         if !Self.demo { UserDefaults.standard.set(colors.mapValues { Int($0) }, forKey: "calendarColors") }
         recolor()
     }
+    var travelColor: UInt32 { colors[Travel.colorKey] ?? Travel.defaultColor }
     /// 予定を読み直さずに、選んだ色を当てる
     private func recolor() {
         sources = sources.map { var source = $0; source.color = colors[source.id] ?? source.original; return source }
         let table = Dictionary(sources.map { ($0.id, $0.color) }, uniquingKeysWith: { first, _ in first })
-        func paint(_ list: [DayEvent]) -> [DayEvent] { list.map { var event = $0; if let color = event.calendarID.flatMap({ table[$0] }) { event.color = color }; return event } }
+        func paint(_ list: [DayEvent]) -> [DayEvent] { list.map { var event = $0; if event.isTravel { event.color = travelColor } else if let color = event.calendarID.flatMap({ table[$0] }) { event.color = color }; return event } }
         events = paint(events); today = paint(today); weekEvents = paint(weekEvents); coming = paint(coming)
     }
 
@@ -194,7 +195,7 @@ import EventKit
         let title = event.calendar?.title ?? ""
         return DayEvent(id: "\(event.calendarItemIdentifier)-\(start.timeIntervalSince1970)", title: event.title?.isEmpty == false ? event.title : L("event.untitled"),
                         start: start, end: end, isAllDay: event.isAllDay, location: event.location?.components(separatedBy: .newlines).first,
-                        color: rgb(event.calendar?.cgColor), isHoliday: event.isAllDay && ["祝日", "Holidays", "节假日", "공휴일"].contains { title.localizedCaseInsensitiveContains($0) },
+                        color: rgb(event.calendar?.cgColor), isHoliday: event.isAllDay && ["祝日", "Holidays", "节假日", "공휴일"].contains { title.localizedCaseInsensitiveContains($0) }, isTravel: Travel.isTravel(notes: event.notes),
                         link: URL(string: "ical://ekevent/\(stamp.string(from: start))/\(event.calendarItemIdentifier)?method=show&options=more"), calendarID: event.calendar?.calendarIdentifier, edit: target(event, start), meeting: MeetingLink.find(in: [event.url?.absoluteString, event.location, event.notes]), reminderKeys: reminderKeys(event))
     }
     nonisolated private static func target(_ event: EKEvent, _ start: Date) -> EditTarget? {
@@ -271,7 +272,7 @@ import EventKit
         guard let source = travelCalendar else { saveError = L("new.noCalendar"); return false }
         let title = LF("travel.event", trip.from, trip.to)
         if Self.demo {
-            added.append(DayEvent(id: UUID().uuidString, title: title, start: trip.departure, end: trip.arrival, isAllDay: false, color: source.color, calendarID: source.id, reminderKeys: [title]))
+            added.append(DayEvent(id: UUID().uuidString, title: title, start: trip.departure, end: trip.arrival, isAllDay: false, color: source.color, isTravel: true, calendarID: source.id, reminderKeys: [title]))
         } else {
             guard let target = store.calendar(withIdentifier: source.id), target.allowsContentModifications else { saveError = L("new.failed"); return false }
             let event = EKEvent(eventStore: store)
@@ -293,7 +294,7 @@ import EventKit
         guard let time = draft.interval(calendar), let id = draft.calendarID else { return }
         if Self.demo, let event = editing {
             edited[event.id] = DayEvent(id: event.id, title: draft.title.isEmpty ? L("event.untitled") : draft.title, start: time.start, end: draft.isAllDay ? time.end.addingTimeInterval(86399) : time.end, isAllDay: draft.isAllDay, location: event.location,
-                                        color: sources.first { $0.id == id }?.color ?? event.color, calendarID: id, edit: event.edit, meeting: event.meeting, reminderKeys: event.reminderKeys)
+                                        color: sources.first { $0.id == id }?.color ?? event.color, isTravel: event.isTravel, calendarID: id, edit: event.edit, meeting: event.meeting, reminderKeys: event.reminderKeys)
             if draft.reminder != before?.reminder { setReminder(draft.reminder, keys: event.reminderKeys) }
         } else {
             guard let event = Self.find(target, in: store) else { saveError = L("edit.missing"); return }
