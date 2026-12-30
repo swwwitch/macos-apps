@@ -40,6 +40,8 @@ private struct DisplaySettings: View {
     @ObservedObject var tasks: TaskStore
     @AppStorage("hoverOpens") private var hoverOpens = true
     @AppStorage("compactTitle") private var compactTitle = false
+    @AppStorage("opensFullHeight") private var opensFullHeight = false
+    @AppStorage(PanelTheme.key) private var theme = PanelTheme.dark
     @AppStorage(BackdropStyle.key) private var backdrop = BackdropStyle.blur
     @AppStorage(BackdropStyle.opacityKey) private var opacity = BackdropStyle.defaultOpacity
     @AppStorage("hidesFromCapture") private var hidesFromCapture = true
@@ -49,6 +51,13 @@ private struct DisplaySettings: View {
             Explanation(L("display.hoverHint"))
             Toggle(L("display.title"), isOn: $compactTitle).padding(.top, 4)
             Explanation(L("display.titleHint"))
+            Text(L("theme.title")).padding(.top, 4)
+            Picker(L("theme.title"), selection: $theme) {
+                Text(L("theme.dark")).tag(PanelTheme.dark)
+                Text(L("theme.light")).tag(PanelTheme.light)
+                Text(L("theme.system")).tag(PanelTheme.system)
+            }.pickerStyle(.segmented).labelsHidden().fixedSize()
+            Explanation(L("theme.hint"))
             Text(L("backdrop.title")).padding(.top, 4)
             Picker(L("backdrop.title"), selection: $backdrop) {
                 Text(L("backdrop.blur")).tag(BackdropStyle.blur)
@@ -67,6 +76,8 @@ private struct DisplaySettings: View {
             Toggle(L("display.capture"), isOn: $hidesFromCapture).padding(.top, 4)
             Explanation(L("display.captureHint"))
             Toggle(L("display.week"), isOn: $calendar.showsWeek).padding(.top, 4)
+            Toggle(L("display.fullHeight"), isOn: $opensFullHeight).disabled(!calendar.showsWeek).padding(.leading, 20)
+            Explanation(L("display.fullHeightHint")).padding(.leading, 20)
             Text(L("tasks.title")).padding(.top, 4)
             Picker(L("tasks.title"), selection: $tasks.source) {
                 Text("Things").tag(TaskSource.things)

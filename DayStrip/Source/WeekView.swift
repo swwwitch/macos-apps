@@ -17,7 +17,7 @@ struct WeekCard: View {
                 Spacer()
                 if !store.writableAccounts.isEmpty {
                     Button { store.beginDraft() } label: { Image(systemName: "plus").font(.system(size: 12, weight: .medium)).frame(width: 24, height: 18).contentShape(Rectangle()) }
-                        .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("new.title")).accessibilityLabel(L("new.title"))
+                        .buttonStyle(.plain).foregroundStyle(.ink.opacity(0.8)).help(L("new.title")).accessibilityLabel(L("new.title"))
                 }
             }.frame(height: 18)
             HStack(spacing: 0) {
@@ -26,7 +26,7 @@ struct WeekCard: View {
             }.padding(.top, 2)
             if chips.contains(where: { !$0.isEmpty }) {
                 HStack(alignment: .top, spacing: 0) {
-                    Text(L("week.other.hours")).font(.system(size: 9)).foregroundStyle(.white.opacity(0.6)).lineLimit(1).minimumScaleFactor(0.7).padding(.trailing, 4).frame(width: gutter, alignment: .trailing)
+                    Text(L("week.other.hours")).font(.system(size: 9)).foregroundStyle(.ink.opacity(0.6)).lineLimit(1).minimumScaleFactor(0.7).padding(.trailing, 4).frame(width: gutter, alignment: .trailing)
                     ForEach(days.indices, id: \.self) { index in chipCell(chips[index]) }
                 }.padding(.top, 3)
             }
@@ -36,7 +36,7 @@ struct WeekCard: View {
                 HStack(alignment: .top, spacing: 0) {
                     ZStack(alignment: .topTrailing) {
                         ForEach(hours.lowerBound...hours.upperBound, id: \.self) { hour in
-                            Text("\(hour):00").font(.system(size: 9.5)).monospacedDigit().foregroundStyle(.white.opacity(0.6))
+                            Text("\(hour):00").font(.system(size: 9.5)).monospacedDigit().foregroundStyle(.ink.opacity(0.6))
                                 .frame(height: 12).offset(y: CGFloat(hour - hours.lowerBound) * hourHeight - 6)
                         }
                     }.padding(.trailing, 6).frame(width: gutter, alignment: .topTrailing).accessibilityHidden(true)
@@ -45,7 +45,8 @@ struct WeekCard: View {
             }.padding(.top, 10).padding(.bottom, 4)
         }
         .padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(cardFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(cardEdge, lineWidth: 1).allowsHitTesting(false))
         // 選んだ日の列を隠さない側に出す
         .overlay(alignment: (days.firstIndex { calendar.isDate($0, inSameDayAs: store.draft?.day ?? $0) } ?? 0) < 4 ? .trailing : .leading) { NewEventForm(store: store).padding(.horizontal, 16) }
     }
@@ -63,7 +64,7 @@ struct WeekCard: View {
                 Text("\(calendar.component(.day, from: day))").font(.system(size: 15, weight: isToday ? .bold : .regular)).monospacedDigit()
                     .foregroundStyle(isToday ? .black : dayTint(calendar.component(.weekday, from: day), holiday))
                     .frame(width: 28, height: 21)
-                    .background { if isToday { Capsule().fill(mustard) } else if isSelected { Capsule().strokeBorder(.white.opacity(0.7), lineWidth: 1) } }
+                    .background { if isToday { Capsule().fill(mustard) } else if isSelected { Capsule().strokeBorder(.ink.opacity(0.7), lineWidth: 1) } }
                 Text(day, format: .dateTime.weekday(.abbreviated)).font(.system(size: 10.5)).foregroundStyle(dayTint(calendar.component(.weekday, from: day), holiday).opacity(0.85))
             }.frame(maxWidth: .infinity).contentShape(Rectangle())
         }.buttonStyle(.plain).accessibilityLabel(day.formatted(.dateTime.month(.wide).day().weekday(.wide)))
@@ -81,7 +82,7 @@ struct WeekCard: View {
                         .background(Color(rgb: event.color).opacity(0.5), in: RoundedRectangle(cornerRadius: 4)).contentShape(Rectangle())
                 }.buttonStyle(.plain).help(event.title)
             }
-            if events.count > 2 { Text(LF("week.more", events.count - 1)).font(.system(size: 9.5)).foregroundStyle(.white.opacity(0.7)).help(events.dropFirst().map(\.title).joined(separator: "\n")) }
+            if events.count > 2 { Text(LF("week.more", events.count - 1)).font(.system(size: 9.5)).foregroundStyle(.ink.opacity(0.7)).help(events.dropFirst().map(\.title).joined(separator: "\n")) }
         }.padding(.horizontal, 2).frame(maxWidth: .infinity)
     }
 
@@ -99,8 +100,8 @@ struct WeekCard: View {
         GeometryReader { proxy in
             let width = proxy.size.width - 5
             ZStack(alignment: .topLeading) {
-                ForEach(hours.lowerBound...hours.upperBound, id: \.self) { hour in Rectangle().fill(.white.opacity(0.13)).frame(height: 1).offset(y: CGFloat(hour - hours.lowerBound) * hourHeight) }
-                Rectangle().fill(.white.opacity(0.13)).frame(width: 1)
+                ForEach(hours.lowerBound...hours.upperBound, id: \.self) { hour in Rectangle().fill(.ink.opacity(0.13)).frame(height: 1).offset(y: CGFloat(hour - hours.lowerBound) * hourHeight) }
+                Rectangle().fill(.ink.opacity(0.13)).frame(width: 1)
                 // 空いている所のクリック・ドラッグで、予定を追加
                 Color.clear.contentShape(Rectangle()).gesture(DragGesture(minimumDistance: 0)
                     .onChanged { drag = (day, $0.startLocation.y, $0.location.y) }
@@ -114,7 +115,7 @@ struct WeekCard: View {
                 if calendar.isDate(day, inSameDayAs: store.now) {
                     let hour = store.now.timeIntervalSince(calendar.startOfDay(for: store.now)) / 3600
                     if hour >= Double(hours.lowerBound), hour <= Double(hours.upperBound) {
-                        HStack(spacing: 0) { Circle().frame(width: 6, height: 6); Rectangle().frame(height: 1.5) }.foregroundStyle(mustard)
+                        HStack(spacing: 0) { Circle().frame(width: 6, height: 6); Rectangle().frame(height: 1.5) }.foregroundStyle(mustardMark)
                             .offset(x: -2, y: (hour - Double(hours.lowerBound)) * hourHeight - 3).allowsHitTesting(false).accessibilityHidden(true)
                     }
                 }
@@ -126,7 +127,7 @@ struct WeekCard: View {
                         .offset(x: 2 + slot * CGFloat(block.column), y: (CGFloat(block.start) - CGFloat(hours.lowerBound)) * hourHeight + 1)
                 }
                 if let range = pending(day, hourHeight, calendar) {
-                    RoundedRectangle(cornerRadius: 5).fill(mustard.opacity(0.35)).overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(mustard, lineWidth: 1.5))
+                    RoundedRectangle(cornerRadius: 5).fill(mustard.opacity(0.35)).overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(mustardMark, lineWidth: 1.5))
                         .frame(width: width - 1, height: max(8, (range.end - range.start) * hourHeight - 1.5)).offset(x: 2, y: (range.start - CGFloat(hours.lowerBound)) * hourHeight + 1)
                         .allowsHitTesting(false).accessibilityHidden(true)
                 }
@@ -140,6 +141,7 @@ private struct WeekBlock: View {
     let height: CGFloat
     let isPast: Bool
     let open: () -> Void
+    @Environment(\.colorScheme) private var scheme
     @State private var hovering = false
     var body: some View {
         let event = block.event
@@ -151,10 +153,10 @@ private struct WeekBlock: View {
                 if height >= 48, let place = event.location, !place.isEmpty { Text(place).font(.system(size: 9)).lineLimit(1).opacity(0.85) }
             }
             .padding(.horizontal, 5).padding(.top, 1).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background { RoundedRectangle(cornerRadius: 5).fill(.black).overlay(RoundedRectangle(cornerRadius: 5).fill(Color(rgb: event.color).opacity(hovering ? 0.75 : 0.55))) }
+            .background { RoundedRectangle(cornerRadius: 5).fill(blockBase).overlay(RoundedRectangle(cornerRadius: 5).fill(Color(rgb: event.color).opacity((hovering ? 0.75 : 0.55) - (scheme == .light ? 0.12 : 0)))) }
             .clipShape(RoundedRectangle(cornerRadius: 5)).contentShape(Rectangle())
         }
-        .buttonStyle(.plain).onHover { hovering = $0 }.opacity(isPast && !hovering ? 0.6 : 1).background(Color(white: 0.1), in: RoundedRectangle(cornerRadius: 5))
+        .buttonStyle(.plain).onHover { hovering = $0 }.opacity(isPast && !hovering ? 0.6 : 1).background(blockUnder, in: RoundedRectangle(cornerRadius: 5))
         .help([event.title, time, event.location ?? ""].filter { !$0.isEmpty }.joined(separator: "\n"))
         .accessibilityElement(children: .ignore).accessibilityLabel("\(event.title), \(time)").accessibilityAddTraits(.isButton)
     }

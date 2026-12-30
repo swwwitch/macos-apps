@@ -61,14 +61,21 @@ tasks.link|Thingsと連携…|Connect to Things…|连接 Things…|Things 연�
 tasks.denied|Thingsの読み取りが許可されていません。システム設定の「オートメーション」でDayStripのThingsをオンにしてください。|Access to Things is off. Turn on Things under DayStrip in Automation in System Settings.|未允许访问 Things。请在系统设置的“自动化”中打开 DayStrip 下的 Things。|Things 접근이 허용되지 않았습니다. 시스템 설정의 '자동화'에서 DayStrip의 Things를 켜세요.
 tasks.failed|Thingsのタスクを読み込めませんでした。|Could not load to-dos from Things.|无法读取 Things 中的待办事项。|Things의 할 일을 불러올 수 없습니다.
 tasks.due|期限 %@|Deadline: %@|截止日期 %@|마감일 %@
+theme.title|パネルの外観|Panel Appearance|面板外观|패널 모양
+theme.dark|ダーク|Dark|深色|다크
+theme.light|ライト|Light|浅色|라이트
+theme.system|システムに合わせる|Match System|跟随系统|시스템에 맞춤
+theme.hint|閉じているときの上端の表示は、いつも黒です。|The small display is always black while the panel is closed.|面板关闭时，顶部显示始终为黑色。|패널이 닫혀 있을 때 위쪽 표시는 항상 검은색입니다.
 backdrop.title|パネルを開いているときの、パネル以外の画面|Rest of the screen while the panel is open|面板打开时的其余画面|패널이 열려 있을 때 나머지 화면
 backdrop.blur|ぼかす|Blur|模糊|흐리게
 backdrop.black|黒を重ねる|Black Overlay|叠加黑色|검은색 겹치기
 backdrop.none|そのまま|No Change|保持不变|그대로
 backdrop.opacity|不透明度|Opacity|不透明度|불투명도
-backdrop.hint|ピンで開いたままにしているときは、そのまま表示します。|The rest of the screen is unchanged while the panel is pinned open.|用图钉保持打开时，其余画面保持不变。|핀으로 열어 둔 상태에서는 나머지 화면을 그대로 표시합니다.
+backdrop.hint|パネルを開いているときは、⌘Bでぼかす、⌘Dで黒を重ねる、⌘Tでそのままに切り替わります。ピンで開いたままにしているときは、いつもそのままです。|While the panel is open, press ⌘B for Blur, ⌘D for Black Overlay or ⌘T for No Change. Nothing changes while the panel is pinned open.|面板打开时，按 ⌘B 模糊，按 ⌘D 叠加黑色，按 ⌘T 保持不变。用图钉保持打开时，其余画面始终不变。|패널이 열려 있을 때 ⌘B는 흐리게, ⌘D는 검은색 겹치기, ⌘T는 그대로로 바꿉니다. 핀으로 열어 둔 상태에서는 항상 그대로 표시합니다.
 display.capture|録画・スクリーンショットに上端の表示を含めない|Leave the menu bar display out of recordings and screenshots|录屏和截屏时不包含顶部显示|화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음
 display.captureHint|録画・画面共有の間は、画面からも消えます。開いたパネルは写ります。|It also disappears from your screen while recording or sharing. The open panel is still captured.|录屏或共享屏幕期间，屏幕上也不显示。打开的面板会被拍到。|화면을 기록하거나 공유하는 동안에는 화면에서도 사라집니다. 열린 패널은 찍힙니다.
+display.fullHeight|画面の高さいっぱいで開く|Open at full screen height|以屏幕全高打开|화면 높이에 맞춰 열기
+display.fullHeightHint|週の表の1時間の幅を広げます。開いている間にドラッグで変えた高さは、次に開くと戻ります。|Makes each hour in the week view taller. If you drag to change the height, it returns to full height next time.|增加周视图中每小时的高度。拖移更改的高度会在下次打开时恢复。|주간 보기의 한 시간 높이를 늘립니다. 드래그로 바꾼 높이는 다음에 열 때 원래대로 돌아갑니다.
 display.week|今週の予定を表示|Show this week’s events|显示本周日程|이번 주 일정 표시
 week.this|今週の予定|This Week|本周日程|이번 주 일정
 week.other|%@〜%@の予定|%@ – %@|%@ – %@的日程|%@ ~ %@ 일정

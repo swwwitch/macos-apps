@@ -1,11 +1,9 @@
 import AppKit
 import SwiftUI
 
-let mustard = Color(.sRGB, red: 1, green: 0.79, blue: 0.2)
-private let softRed = Color(.sRGB, red: 1, green: 0.47, blue: 0.43), softBlue = Color(.sRGB, red: 0.5, green: 0.72, blue: 1)
 
 /// 日曜・祝日は赤、土曜は青
-func dayTint(_ weekday: Int, _ holiday: Bool) -> Color { holiday || weekday == 1 ? softRed : weekday == 7 ? softBlue : .white }
+func dayTint(_ weekday: Int, _ holiday: Bool) -> Color { holiday || weekday == 1 ? softRed : weekday == 7 ? softBlue : .ink }
 
 struct Actions {
     let settings: () -> Void
@@ -24,20 +22,27 @@ struct StripView: View {
     let toggle: () -> Void
     let measured: (CGFloat) -> Void
     let resize: ResizeActions
+    @Environment(\.colorScheme) private var scheme
 
     private var size: CGSize { state.isOpen ? state.openSize : CGSize(width: state.compactWidth, height: state.barHeight) }
 
     var body: some View {
         ZStack(alignment: .top) {
-            UnevenRoundedRectangle(bottomLeadingRadius: state.isOpen ? 24 : 10, bottomTrailingRadius: state.isOpen ? 24 : 10, style: .continuous).fill(.black)
+            UnevenRoundedRectangle(bottomLeadingRadius: state.isOpen ? 24 : 10, bottomTrailingRadius: state.isOpen ? 24 : 10, style: .continuous).fill(state.isOpen ? panelFill : .black)
             open.frame(width: state.openSize.width, height: state.openSize.height).opacity(state.isOpen ? 1 : 0).allowsHitTesting(state.isOpen).accessibilityHidden(!state.isOpen)
             CompactView(state: state, weather: weather, calendar: calendar, open: toggle)
+                .foregroundStyle(.white).environment(\.colorScheme, .dark)   // 地がいつも黒
                 .fixedSize()
                 .background(GeometryReader { proxy in Color.clear.onAppear { measured(proxy.size.width) }.onChange(of: proxy.size.width) { _, width in measured(width) } })
                 .opacity(state.isOpen ? 0 : 1).allowsHitTesting(!state.isOpen).accessibilityHidden(state.isOpen)
         }
         .frame(width: size.width, height: size.height, alignment: .top)
         .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: state.isOpen ? 24 : 10, bottomTrailingRadius: state.isOpen ? 24 : 10, style: .continuous))
+        .overlay {
+            // 上端は画面の端なので、線を画面の外に逃がす
+            UnevenRoundedRectangle(bottomLeadingRadius: 24, bottomTrailingRadius: 24, style: .continuous).strokeBorder(panelEdge, lineWidth: 1).padding(.top, -2)
+                .opacity(state.isOpen ? 1 : 0).allowsHitTesting(false).accessibilityHidden(true)
+        }
         .contextMenu {
             Button(L("settings"), action: actions.settings)
             Button(L("help"), action: actions.help)
@@ -45,8 +50,7 @@ struct StripView: View {
             Button(L("quit"), action: actions.quit)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .foregroundStyle(.white)
-        .environment(\.colorScheme, .dark)
+        .foregroundStyle(.ink)
     }
 
     private var open: some View {
@@ -58,12 +62,16 @@ struct StripView: View {
             }
             .padding(.horizontal, 14).frame(height: state.barHeight)
             HStack(spacing: 8) {
-                WeatherCard(store: weather, settings: actions.settings).frame(width: 420)
+                WeatherCard(store: weather, settings: actions.settings)
+                    .foregroundStyle(.ink).environment(\.colorScheme, weather.weather == nil ? scheme : .dark)   // 天気の色の地は濃いので、ライトでも白い文字
+                    .frame(width: 420)
                 MonthCard(store: calendar).frame(width: 226)
                 EventsCard(store: calendar, isOpen: state.isOpen)
             }
             .frame(width: StripState.cards.width, height: StripState.cards.height)
-            if state.showsWeek { WeekCard(store: calendar).frame(width: StripState.cards.width, height: state.weekHeight).padding(.top, 8) }
+            if state.showsWeek { WeekCard(store: calendar).frame(width: StripState.cards.width, height: state.weekHeight)
+                // 表の下の余白に置く。下の段がないときは、パネルの下端のものだけにする
+                .overlay(alignment: .bottom) { if state.showsTasks || state.showsMilestones { ResizeHandle(actions: resize) } }.padding(.top, 8) }
             if state.showsTasks || state.showsMilestones {
                 HStack(spacing: 8) {
                     if state.showsTasks { TasksCard(store: tasks, columns: state.showsMilestones ? 2 : 3) }
@@ -78,13 +86,13 @@ struct StripView: View {
 
 struct ResizeActions { let drag: () -> Void, end: () -> Void, reset: () -> Void, step: (CGFloat) -> Void }
 
-/// パネルの下端。ドラッグで週の表の高さを変え、ダブルクリックで元に戻す
+/// 週の表の下とパネルの下端に置く。ドラッグで週の表の高さを変え、ダブルクリックで元に戻す
 private struct ResizeHandle: View {
     let actions: ResizeActions
     @State private var hovering = false
     @State private var dragging = false
     var body: some View {
-        Capsule().fill(.white.opacity(hovering || dragging ? 0.9 : 0.35)).frame(width: 44, height: 4)
+        Capsule().fill(.ink.opacity(hovering || dragging ? 0.9 : 0.35)).frame(width: 44, height: 4)
             .frame(maxWidth: .infinity).frame(height: 12).contentShape(Rectangle())
             .onContinuousHover { phase in
                 if case .active = phase { hovering = true; NSCursor.resizeUpDown.set() } else { hovering = false; if !dragging { NSCursor.arrow.set() } }
@@ -105,8 +113,8 @@ private struct BarButton: View {
     @State private var hovering = false
     var body: some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.system(size: 11, weight: .medium)).foregroundStyle(active ? mustard : .white.opacity(hovering ? 1 : 0.7))
-                .frame(width: 24, height: 20).background(.white.opacity(hovering ? 0.16 : 0), in: RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
+            Image(systemName: symbol).font(.system(size: 11, weight: .medium)).foregroundStyle(active ? mustardText : .ink.opacity(hovering ? 1 : 0.7))
+                .frame(width: 24, height: 20).background(.ink.opacity(hovering ? 0.16 : 0), in: RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
         }
         .buttonStyle(.plain).onHover { hovering = $0 }.help(label).accessibilityLabel(label)
     }
@@ -131,7 +139,7 @@ private struct CompactView: View {
                 }
                 // ノッチのある画面では、ノッチの左右に分ける
                 if state.notchWidth > 0 { Color.clear.frame(width: state.notchWidth + 12, height: 1) }
-                else { Rectangle().fill(.white.opacity(0.25)).frame(width: 1, height: 11).padding(.horizontal, 9) }
+                else { Rectangle().fill(.ink.opacity(0.25)).frame(width: 1, height: 11).padding(.horizontal, 9) }
                 HStack(spacing: 5) {
                     if let next = calendar.next {
                         Circle().fill(Color(rgb: next.color)).frame(width: 7, height: 7)
@@ -149,12 +157,13 @@ private struct CompactView: View {
 }
 
 struct Card<Content: View>: View {
-    var fill = AnyShapeStyle(Color.white.opacity(0.1))
+    var fill = AnyShapeStyle(cardFill)
     @ViewBuilder let content: () -> Content
     var body: some View {
         VStack(alignment: .leading, spacing: 0, content: content)
             .padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background(fill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(cardEdge, lineWidth: 1).allowsHitTesting(false))
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
@@ -191,14 +200,14 @@ private struct WeatherCard: View {
                         HStack(spacing: 0) {
                             ForEach(now.hours) { hour in
                                 VStack(spacing: 4) {
-                                    Text(LF("weather.hour", hour.label)).foregroundStyle(.white.opacity(0.75))
+                                    Text(LF("weather.hour", hour.label)).foregroundStyle(.ink.opacity(0.75))
                                     Image(systemName: hour.sky.symbol(day: hour.isDay)).symbolRenderingMode(.multicolor).font(.system(size: 13)).frame(height: 15).accessibilityLabel(hour.sky.name)
                                     Text(Weather.degrees(hour.temperature)).fontWeight(.medium)
                                 }.frame(maxWidth: .infinity).accessibilityElement(children: .combine)
                             }
                         }.font(.system(size: 10.5)).monospacedDigit()
                     }.frame(width: 188)
-                    Rectangle().fill(.white.opacity(0.2)).frame(width: 1)
+                    Rectangle().fill(.ink.opacity(0.2)).frame(width: 1)
                     week(now.days)
                 }
             } else {
@@ -220,12 +229,12 @@ private struct WeatherCard: View {
                 let weekday = Weather.dayCalendar.component(.weekday, from: day.date)
                 HStack(spacing: 0) {
                     Text(day.id == 0 ? L("calendar.today") : Self.label.string(from: day.date)).fontWeight(day.id == 0 ? .bold : .medium)
-                        .foregroundStyle(weekday == 1 ? softRed : weekday == 7 ? softBlue : .white).frame(width: 50, alignment: .leading)
+                        .foregroundStyle(weekday == 1 ? softRed : weekday == 7 ? softBlue : .ink).frame(width: 50, alignment: .leading)
                     Image(systemName: day.sky.symbol(day: true)).symbolRenderingMode(.multicolor).font(.system(size: 12)).frame(width: 24).help(day.sky.name).accessibilityLabel(day.sky.name)
-                    Text(day.rainChance.map { "\($0)%" } ?? "–").foregroundStyle(.white.opacity(0.75)).frame(maxWidth: .infinity, alignment: .trailing)
+                    Text(day.rainChance.map { "\($0)%" } ?? "–").foregroundStyle(.ink.opacity(0.75)).frame(maxWidth: .infinity, alignment: .trailing)
                         .accessibilityLabel(day.rainChance.map { LF("weather.chance", "\($0)%") } ?? "")
                     Text(Weather.degrees(day.high)).fontWeight(.medium).frame(width: 32, alignment: .trailing)
-                    Text(Weather.degrees(day.low)).foregroundStyle(.white.opacity(0.7)).frame(width: 30, alignment: .trailing)
+                    Text(Weather.degrees(day.low)).foregroundStyle(.ink.opacity(0.7)).frame(width: 30, alignment: .trailing)
                 }.lineLimit(1).frame(maxHeight: .infinity).accessibilityElement(children: .combine)
             }
         }.font(.system(size: 11)).monospacedDigit().accessibilityElement(children: .contain).accessibilityLabel(L("weather.week"))
@@ -234,7 +243,7 @@ private struct WeatherCard: View {
         let f = DateFormatter(); f.timeZone = TimeZone(identifier: "UTC"); f.setLocalizedDateFormatFromTemplate("dEEE"); return f
     }()
     private var colors: [Color] {
-        guard let now = store.weather else { return [.white.opacity(0.1), .white.opacity(0.1)] }
+        guard let now = store.weather else { return [cardFill, cardFill] }
         func pair(_ a: UInt32, _ b: UInt32) -> [Color] { [Color(rgb: a), Color(rgb: b)] }
         switch now.sky {
         case .clear, .partly: return now.isDay ? pair(0x1F63A8, 0x2F7DB8) : pair(0x141B3C, 0x2B3566)
@@ -257,7 +266,7 @@ private struct MonthCard: View {
                 Text(store.month, format: .dateTime.year().month(.wide)).font(.system(size: 13, weight: .semibold))
                 Spacer()
                 if !store.isTodaySelected || !calendar.isDate(store.month, equalTo: store.now, toGranularity: .month) {
-                    Button(L("calendar.today")) { store.showToday() }.buttonStyle(.plain).font(.system(size: 11, weight: .medium)).foregroundStyle(mustard).padding(.trailing, 4)
+                    Button(L("calendar.today")) { store.showToday() }.buttonStyle(.plain).font(.system(size: 11, weight: .medium)).foregroundStyle(mustardText).padding(.trailing, 4)
                 }
                 arrow("chevron.left", L("calendar.previous"), -1)
                 arrow("chevron.right", L("calendar.next"), 1)
@@ -278,7 +287,7 @@ private struct MonthCard: View {
     }
     private func arrow(_ symbol: String, _ label: String, _ delta: Int) -> some View {
         Button { store.moveMonth(delta) } label: { Image(systemName: symbol).font(.system(size: 10, weight: .bold)).frame(width: 20, height: 18).contentShape(Rectangle()) }
-            .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(label).accessibilityLabel(label)
+            .buttonStyle(.plain).foregroundStyle(.ink.opacity(0.8)).help(label).accessibilityLabel(label)
     }
     private func tint(_ weekday: Int, _ holiday: Bool) -> Color { dayTint(weekday, holiday) }
 
@@ -290,8 +299,8 @@ private struct MonthCard: View {
             Text("\(calendar.component(.day, from: day))").font(.system(size: 11, weight: isToday ? .bold : .regular)).monospacedDigit()
                 .foregroundStyle(isToday ? .black : tint(calendar.component(.weekday, from: day), events.contains(where: \.isHoliday)))
                 .frame(width: 24, height: 17)
-                .background { if isToday { Capsule().fill(mustard) } else if isSelected { Capsule().strokeBorder(.white.opacity(0.7), lineWidth: 1) } }
-                .overlay(alignment: .bottom) { if events.contains(where: { !$0.isHoliday }) { Circle().fill(isToday ? mustard : .white.opacity(0.75)).frame(width: 3, height: 3).offset(y: 4) } }
+                .background { if isToday { Capsule().fill(mustard) } else if isSelected { Capsule().strokeBorder(.ink.opacity(0.7), lineWidth: 1) } }
+                .overlay(alignment: .bottom) { if events.contains(where: { !$0.isHoliday }) { Circle().fill(isToday ? mustardMark : .ink.opacity(0.75)).frame(width: 3, height: 3).offset(y: 4) } }
                 .padding(.bottom, 5).frame(maxWidth: .infinity).contentShape(Rectangle())
         }
         .buttonStyle(.plain).opacity(inMonth ? 1 : 0.35)
@@ -313,7 +322,7 @@ private struct EventsCard: View {
                 else { Text(LF("events.day", store.selected.formatted(.dateTime.month().day().weekday(.abbreviated)))) }
                 Spacer()
                 Button { store.openCalendarApp() } label: { Image(systemName: "calendar").font(.system(size: 11)).frame(width: 20, height: 18).contentShape(Rectangle()) }
-                    .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("events.openApp")).accessibilityLabel(L("events.openApp"))
+                    .buttonStyle(.plain).foregroundStyle(.ink.opacity(0.8)).help(L("events.openApp")).accessibilityLabel(L("events.openApp"))
             }.font(.system(size: 13, weight: .semibold)).frame(height: 18)
             switch store.access {
             case .granted:
@@ -338,7 +347,7 @@ private struct EventsCard: View {
     }
     private func message(_ text: String, button: String? = nil) -> some View {
         VStack(spacing: 10) {
-            Text(text).font(.system(size: 12)).foregroundStyle(.white.opacity(0.8)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            Text(text).font(.system(size: 12)).foregroundStyle(.ink.opacity(0.8)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             if let button { Button(button) { store.requestAccess() }.controlSize(.small) }
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -359,13 +368,13 @@ private struct EventRow: View {
                     HStack(spacing: 6) {
                         if event.isAllDay { Text(L("events.allDay")) }
                         else { Text(event.start.formatted(date: .omitted, time: .shortened) + "–" + event.end.formatted(date: .omitted, time: .shortened)).monospacedDigit() }
-                        if running { Text(L("events.now")).fontWeight(.semibold).foregroundStyle(mustard) }
+                        if running { Text(L("events.now")).fontWeight(.semibold).foregroundStyle(mustardText) }
                         if let location = event.location, !location.isEmpty { Text(location).lineLimit(1) }
-                    }.font(.system(size: 10.5)).foregroundStyle(.white.opacity(0.7))
+                    }.font(.system(size: 10.5)).foregroundStyle(.ink.opacity(0.7))
                 }
                 Spacer(minLength: 0)
             }
-            .padding(.vertical, 3).padding(.horizontal, 4).background(.white.opacity(hovering ? 0.12 : 0), in: RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
+            .padding(.vertical, 3).padding(.horizontal, 4).background(.ink.opacity(hovering ? 0.12 : 0), in: RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
         }
         .buttonStyle(.plain).onHover { hovering = $0 }.opacity(event.end <= now ? 0.5 : 1).help(event.title).accessibilityElement(children: .combine)
     }
@@ -389,25 +398,25 @@ private struct TasksCard: View {
         HStack(spacing: 8) {
             TextField(L("tasks.add"), text: Binding(get: { store.draft ?? "" }, set: { if store.draft != nil { store.draft = $0 } })).textFieldStyle(.plain).font(.system(size: 12.5)).focused($focused)
                 .onSubmit { store.add(); focused = true }.accessibilityLabel(L("tasks.add"))
-                .padding(.horizontal, 7).frame(height: 22).background(.white.opacity(0.14), in: RoundedRectangle(cornerRadius: 6))
+                .padding(.horizontal, 7).frame(height: 22).background(.ink.opacity(0.14), in: RoundedRectangle(cornerRadius: 6))
             if store.addFailed { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange).help(L(isReminders ? "reminders.addFailed" : "tasks.addFailed")).accessibilityLabel(L(isReminders ? "reminders.addFailed" : "tasks.addFailed")) }
             if store.isAdding { ProgressView().controlSize(.small) }
             Button(L("new.add")) { store.add() }.controlSize(.small).disabled(store.isAdding)
             Button { store.cancelAdd() } label: { Image(systemName: "xmark").font(.system(size: 10, weight: .semibold)).frame(width: 20, height: 18).contentShape(Rectangle()) }
-                .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("tasks.close")).accessibilityLabel(L("tasks.close"))
+                .buttonStyle(.plain).foregroundStyle(.ink.opacity(0.8)).help(L("tasks.close")).accessibilityLabel(L("tasks.close"))
         }.frame(height: 18).onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { focused = true } }   // もう一方の入力欄が消えてから
     }
     private var header: some View {
             HStack(spacing: 6) {
                 Text(L("tasks.title"))
-                if store.state == .ready, !store.tasks.isEmpty { Text(store.tasks.count > store.shown.count ? "\(store.shown.count)/\(store.tasks.count)" : "\(store.tasks.count)").foregroundStyle(.white.opacity(0.6)).monospacedDigit().accessibilityLabel(LF("tasks.count", store.tasks.count)) }
+                if store.state == .ready, !store.tasks.isEmpty { Text(store.tasks.count > store.shown.count ? "\(store.shown.count)/\(store.tasks.count)" : "\(store.tasks.count)").foregroundStyle(.ink.opacity(0.6)).monospacedDigit().accessibilityLabel(LF("tasks.count", store.tasks.count)) }
                 Spacer()
                 if store.state == .ready {
                     Button { store.beginAdd() } label: { Image(systemName: "plus").font(.system(size: 12, weight: .medium)).frame(width: 24, height: 18).contentShape(Rectangle()) }
-                        .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("tasks.add")).accessibilityLabel(L("tasks.add"))
+                        .buttonStyle(.plain).foregroundStyle(.ink.opacity(0.8)).help(L("tasks.add")).accessibilityLabel(L("tasks.add"))
                 }
                 Button { store.open() } label: { Image(systemName: "arrow.up.forward.app").font(.system(size: 11)).frame(width: 20, height: 18).contentShape(Rectangle()) }
-                    .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L(isReminders ? "reminders.show" : "tasks.show")).accessibilityLabel(L(isReminders ? "reminders.show" : "tasks.show"))
+                    .buttonStyle(.plain).foregroundStyle(.ink.opacity(0.8)).help(L(isReminders ? "reminders.show" : "tasks.show")).accessibilityLabel(L(isReminders ? "reminders.show" : "tasks.show"))
             }.font(.system(size: 13, weight: .semibold)).frame(height: 18)
     }
     @ViewBuilder private var content: some View {
@@ -429,7 +438,7 @@ private struct TasksCard: View {
     }
     private func message(_ text: String, _ button: String? = nil, action: @escaping () -> Void = {}) -> some View {
         HStack(spacing: 16) {
-            Text(text).font(.system(size: 12)).foregroundStyle(.white.opacity(0.8)).fixedSize(horizontal: false, vertical: true)
+            Text(text).font(.system(size: 12)).foregroundStyle(.ink.opacity(0.8)).fixedSize(horizontal: false, vertical: true)
             if let button { Button(button, action: action).controlSize(.small) }
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -442,18 +451,18 @@ private struct TaskRow: View {
     var body: some View {
         Button(action: open) {
             HStack(spacing: 7) {
-                Circle().fill(mustard).frame(width: 5, height: 5).accessibilityHidden(true)
+                Circle().fill(mustardMark).frame(width: 5, height: 5).accessibilityHidden(true)
                 Text(task.name.isEmpty ? L("event.untitled") : task.name).lineLimit(1)
                 Spacer(minLength: 0)
-                if let time = task.time { Text(time, style: .time).font(.system(size: 10.5)).monospacedDigit().foregroundStyle(time <= Date() ? softRed : .white.opacity(0.7)).fixedSize() }
+                if let time = task.time { Text(time, style: .time).font(.system(size: 10.5)).monospacedDigit().foregroundStyle(time <= Date() ? softRed : .ink.opacity(0.7)).fixedSize() }
                 if let due = task.due {
                     HStack(spacing: 3) { Image(systemName: "flag.fill").font(.system(size: 8)); Text(due, format: .dateTime.month(.defaultDigits).day()) }
-                        .font(.system(size: 10.5)).monospacedDigit().foregroundStyle(due <= Date() ? softRed : .white.opacity(0.7)).fixedSize()
+                        .font(.system(size: 10.5)).monospacedDigit().foregroundStyle(due <= Date() ? softRed : .ink.opacity(0.7)).fixedSize()
                         .accessibilityElement(children: .ignore).accessibilityLabel(LF("tasks.due", due.formatted(.dateTime.month().day())))
                 }
             }
             .font(.system(size: 12)).padding(.vertical, 3).padding(.horizontal, 4)
-            .background(.white.opacity(hovering ? 0.12 : 0), in: RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
+            .background(.ink.opacity(hovering ? 0.12 : 0), in: RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
         }
         .buttonStyle(.plain).onHover { hovering = $0 }.help(task.name).accessibilityElement(children: .combine)
     }

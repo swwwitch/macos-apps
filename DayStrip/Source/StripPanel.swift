@@ -33,7 +33,12 @@ private final class StripWindow: NSPanel {
     var cancel: (() -> Void)?
     var moveWeek: ((Int) -> Void)?
     var isEditing: (() -> Bool)?
+    var setBackdrop: ((BackdropStyle) -> Void)?
     override var canBecomeKey: Bool { true }
+    override func performKeyEquivalent(with event: NSEvent) -> Bool {
+        if let setBackdrop, let style = BackdropStyle.shortcut(event) { setBackdrop(style); return true }
+        return super.performKeyEquivalent(with: event)
+    }
     override var canBecomeMain: Bool { false }
     /// N：翌週、P：前の週。日本語入力がオンでも効くよう、変換に渡る前に受ける
     override func sendEvent(_ event: NSEvent) {
@@ -70,6 +75,9 @@ private final class StripWindow: NSPanel {
     var onMoveWeek: ((Int) -> Void)?
     /// 高さを変えるドラッグの始まり
     private var resize: (mouse: CGFloat, height: CGFloat)?
+    /// 「画面の高さいっぱいで開く」のとき、開いている間だけ使う、ドラッグで変えた高さ
+    private var heightWhileOpen: CGFloat?
+    private var opensFullHeight: Bool { UserDefaults.standard.bool(forKey: "opensFullHeight") }
     var mouseY: () -> CGFloat = { NSEvent.mouseLocation.y }   // 試験で差し替える
     /// 予定を入力中か。入力中は、カーソルが外れても閉じず、キーも返さない
     var isEditing: () -> Bool = { false }
@@ -96,10 +104,16 @@ private final class StripWindow: NSPanel {
         panel.level = .statusBar
         panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]   // フルスクリーンのアプリには重ねない
         panel.hidesOnDeactivate = false; panel.becomesKeyOnlyIfNeeded = true; panel.isReleasedWhenClosed = false
-        panel.appearance = NSAppearance(named: .darkAqua)
+        panel.appearance = PanelTheme.current.appearance
         panel.title = "DayStrip"
         panel.cancel = { [weak self] in guard let self else { return }; self.isEditing() ? self.cancelEditing?() : self.close() }
         panel.isEditing = { [weak self] in self?.isEditing() ?? false }
+        panel.setBackdrop = { [weak self] style in
+            guard let self, self.state.isOpen else { return }
+            self.leftForOtherApp = false
+            UserDefaults.standard.set(style.rawValue, forKey: BackdropStyle.key)
+            self.updateBackdrop()
+        }
         panel.moveWeek = { [weak self] in self?.onMoveWeek?($0) }
     }
 
@@ -109,10 +123,20 @@ private final class StripWindow: NSPanel {
         started = true
         updateCapture()
         CaptureWatch.start { [weak self] in self?.updateCapture() }
-        NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.updateCapture(); self?.updateBackdrop() } }   // ピンの切り替えもここに届く
+        NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.updateCapture(); self?.updateBackdrop(); self?.updateTheme(); self?.updateHeight() } }   // ピンの切り替えもここに届く
         if state.isOpen { onOpen?() }
     }
 
+    private func updateHeight() {
+        guard started, resize == nil else { return }
+        let before = state.weekHeight
+        fitWeek()
+        if state.isOpen, state.weekHeight != before { place() }
+    }
+    private func updateTheme() {
+        let appearance = PanelTheme.current.appearance
+        if panel.appearance?.name != appearance?.name { panel.appearance = appearance }
+    }
     /// ピンで開いたままのときは、ほかの作業ができるように、ぼかしも黒も出さない
     private func updateBackdrop() {
         guard started else { return }
@@ -162,7 +186,8 @@ private final class StripWindow: NSPanel {
         guard let screen else { return }
         let others = state.barHeight + StripState.cards.height + 12 + 8 + (state.showsTasks || state.showsMilestones ? state.tasksHeight + 8 : 0)
         let saved = UserDefaults.standard.double(forKey: "weekHeight")
-        let height = CGFloat(WeekLayout.height(choice: choice.map(Double.init) ?? (saved > 0 ? saved : nil), available: screen.frame.height - others - 12)).rounded()
+        let wanted = (choice ?? heightWhileOpen).map(Double.init) ?? (opensFullHeight ? .infinity : saved > 0 ? saved : nil)
+        let height = CGFloat(WeekLayout.height(choice: wanted, available: screen.frame.height - others - 12)).rounded()
         if height != state.weekHeight { state.weekHeight = height }
     }
     /// 下端のドラッグで、週の表の高さを変える。上端は動かない
@@ -175,13 +200,16 @@ private final class StripWindow: NSPanel {
         guard let start = resize else { return }
         resize = nil
         guard state.weekHeight != start.height else { return }   // 押しただけ
-        UserDefaults.standard.set(Double(state.weekHeight), forKey: "weekHeight")
+        keepHeight()
+    }
+    private func keepHeight() {
+        if opensFullHeight { heightWhileOpen = state.weekHeight } else { UserDefaults.standard.set(Double(state.weekHeight), forKey: "weekHeight") }
     }
     func stepHeight(_ delta: CGFloat) {
         fitWeek(state.weekHeight + delta); place()
-        UserDefaults.standard.set(Double(state.weekHeight), forKey: "weekHeight")
+        keepHeight()
     }
-    func resetHeight() { resize = nil; UserDefaults.standard.removeObject(forKey: "weekHeight"); fitWeek(); place() }
+    func resetHeight() { resize = nil; heightWhileOpen = nil; UserDefaults.standard.removeObject(forKey: "weekHeight"); fitWeek(); place() }
 
     func setCompactWidth(_ width: CGFloat) {
         guard abs(width - state.compactWidth) > 0.5 else { return }
@@ -250,6 +278,7 @@ private final class StripWindow: NSPanel {
         pending?.cancel(); shrink?.cancel(); shrink = nil
         if !state.isOpen {
             leftForOtherApp = false
+            heightWhileOpen = nil; fitWeek()
             onOpen?()
             // 先にウインドウを広げ、中身だけを動かす
             let size = state.openSize

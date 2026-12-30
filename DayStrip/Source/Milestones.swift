@@ -44,14 +44,14 @@ struct MilestonesCard: View {
         Card {
             HStack(spacing: 6) {
                 Text(L("milestones.title"))
-                if all.count > shown.count { Text("\(shown.count)/\(all.count)").foregroundStyle(.white.opacity(0.6)).monospacedDigit() }
+                if all.count > shown.count { Text("\(shown.count)/\(all.count)").foregroundStyle(.ink.opacity(0.6)).monospacedDigit() }
                 Spacer()
                 Button(action: edit) { Image(systemName: "plus").font(.system(size: 12)).frame(width: 20, height: 18).contentShape(Rectangle()) }
-                    .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help(L("milestones.edit")).accessibilityLabel(L("milestones.edit"))
+                    .buttonStyle(.plain).foregroundStyle(.ink.opacity(0.8)).help(L("milestones.edit")).accessibilityLabel(L("milestones.edit"))
             }.font(.system(size: 13, weight: .semibold)).frame(height: 18)
             if shown.isEmpty {
                 HStack(spacing: 16) {
-                    Text(L("milestones.none")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.8))
+                    Text(L("milestones.none")).font(.system(size: 12)).foregroundStyle(.ink.opacity(0.8))
                     Button(L("milestones.add"), action: edit).controlSize(.small)
                 }.frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -62,8 +62,8 @@ struct MilestonesCard: View {
     private func row(_ item: Milestone) -> some View {
         let days = item.days(from: calendar.now) ?? 0
         return HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text(days == 0 ? L("calendar.today") : LF("milestones.days", days)).font(.system(size: 14, weight: .bold)).foregroundStyle(days <= 7 ? mustard : .white).frame(width: 58, alignment: .trailing)
-            Text(item.date.map { $0.formatted(.dateTime.month(.defaultDigits).day().weekday(.abbreviated)) } ?? "").font(.system(size: 11)).foregroundStyle(.white.opacity(0.7)).frame(width: 62, alignment: .leading)
+            Text(days == 0 ? L("calendar.today") : LF("milestones.days", days)).font(.system(size: 14, weight: .bold)).foregroundStyle(days <= 7 ? mustardText : .ink).frame(width: 58, alignment: .trailing)
+            Text(item.date.map { $0.formatted(.dateTime.month(.defaultDigits).day().weekday(.abbreviated)) } ?? "").font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)).frame(width: 62, alignment: .leading)
             Text(item.title.isEmpty ? L("event.untitled") : item.title).font(.system(size: 12)).lineLimit(1)
             Spacer(minLength: 0)
         }

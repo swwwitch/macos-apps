@@ -3,6 +3,16 @@ import AppKit
 /// パネル以外の画面の見せ方
 enum BackdropStyle: String, CaseIterable {
     case blur, black, none
+    /// パネルを開いているときのショートカット：⌘B ぼかす、⌘D 黒を重ねる、⌘T そのまま
+    static func shortcut(_ event: NSEvent) -> Self? {
+        guard event.type == .keyDown, event.modifierFlags.intersection([.command, .shift, .option, .control]) == .command else { return nil }
+        switch event.charactersIgnoringModifiers?.lowercased() {
+        case "b": return .blur
+        case "d": return .black
+        case "t": return BackdropStyle.none
+        default: return nil
+        }
+    }
     static let key = "backdropStyle", opacityKey = "backdropOpacity"
     static let defaultOpacity = 30.0
     static var current: Self { UserDefaults.standard.string(forKey: key).flatMap(Self.init) ?? .blur }
@@ -23,16 +33,21 @@ enum BackdropStyle: String, CaseIterable {
     }
     private var windows: [Window] = []
     private(set) var isShown = false
+    private var look = ""   // 表示中の見せ方
     var clicked: (() -> Void)?
 
     /// panel のすぐ下に重ねる
     func show(below panel: NSWindow) {
-        guard !isShown else { return }
+        let wanted = "\(BackdropStyle.current.rawValue) \(BackdropStyle.opacity)"
+        guard !isShown else {
+            if wanted != look { look = wanted; replace(below: panel) }
+            return
+        }
+        look = wanted
         isShown = true
         discard()
         windows = NSScreen.screens.map(make)
-        for window in windows { window.alphaValue = 0; window.orderFrontRegardless() }
-        panel.orderFrontRegardless()
+        for window in windows { window.alphaValue = 0; window.order(.below, relativeTo: panel.windowNumber) }
         fade(windows, to: 1)
     }
     func hide() {
@@ -48,10 +63,12 @@ enum BackdropStyle: String, CaseIterable {
     /// ディスプレイの構成が変わったとき
     func rebuild(below panel: NSWindow) {
         guard isShown, windows.map(\.frame) != NSScreen.screens.map(\.frame) else { return }
+        replace(below: panel)
+    }
+    private func replace(below panel: NSWindow) {
         discard()
         windows = NSScreen.screens.map(make)
-        for window in windows { window.orderFrontRegardless() }
-        panel.orderFrontRegardless()
+        for window in windows { window.order(.below, relativeTo: panel.windowNumber) }
     }
     private func discard() { for window in windows { window.orderOut(nil) }; windows = [] }
 

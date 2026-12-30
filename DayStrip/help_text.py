@@ -4,7 +4,8 @@ HELP = {
  "ja": """## 基本操作
 画面の上端の中央に、天気と次の予定の時刻を小さく表示します。カーソルを合わせるかクリックすると、天気・カレンダー・今日の予定が開きます。
 - カーソルを外すか、ほかの場所をクリックすると閉じます。Escでも閉じます。
-- 開いている間は、パネル以外の画面をぼかします。設定の「表示」で、黒を重ねる表示（不透明度を0〜100%で指定）や、そのままの表示に切り替えられます。
+- 開いている間は、パネル以外の画面をぼかします。設定の「表示」で、黒を重ねる表示（不透明度を0〜100%で指定）や、そのままの表示に切り替えられます。パネルを開いているときは、⌘Bでぼかす、⌘Dで黒を重ねる、⌘Tでそのままに切り替わります。
+- パネルの外観は、設定の「表示」でダーク・ライト・システムに合わせる から選べます。閉じているときの表示は、いつも黒です。
 - ピンのボタンを押すと、開いたままになります。ほかの作業ができるように、ぼかしや黒は消えます。
 - 今日の残りの予定がないときは、時刻の代わりに日付を表示します。
 - フルスクリーンのアプリの上には表示しません。複数のディスプレイでは、メニューバーのある主ディスプレイに表示します。
@@ -14,7 +15,7 @@ HELP = {
 macOSの「カレンダー」に登録されている予定を表示します。GoogleカレンダーやExchangeは、システム設定＞インターネットアカウントに追加すると表示できます。
 - 日付をクリックすると、その日の予定に切り替わります。［今日］で戻ります。
 - 「今週の予定」には、1週間の予定を8:00〜23:00の表で表示します。それより早い・遅い予定は、終日の予定と一緒に日付の下に出ます。パネルの上にカーソルがあるときに、Nキーで翌週、Pキーで前の週に切り替わります。別の週の日付をクリックしても切り替わります。［今日］で戻ります。設定の「表示」でオフにできます。
-- パネルの下端を上下にドラッグすると、「今週の予定」の1時間の幅が変わります。高さは次に開いたときも残り、ダブルクリックで元に戻ります。
+- 「今週の予定」の下かパネルの下端の短い線を上下にドラッグすると、「今週の予定」の1時間の幅が変わります。高さは次に開いたときも残り、ダブルクリックで元に戻ります。いつも画面の高さいっぱいで開くには、設定の「表示」で「画面の高さいっぱいで開く」をオンにします。
 - 点のある日には予定があります。祝日のカレンダーを登録していると、祝日を赤で表示します。
 - 予定をクリックすると、カレンダーAppで開きます。
 - 予定を追加するには、「今週の予定」の空いている時間をクリックします。ドラッグすると、時間の長さを決められます。右上の［＋］からも追加できます。件名を入力し、保存先のアカウントとカレンダーを選んで［追加］を押します。次からは、前回の保存先が選ばれています。
@@ -51,7 +52,8 @@ macOSの「カレンダー」に登録されている予定を表示します。
  "en": """## Basics
 A small display at the top center of the screen shows the weather and the time of your next event. Point at it or click it to open the weather, calendar and today's events.
 - Move the pointer away or click elsewhere to close it. Esc also closes it.
-- Everything else on screen is blurred while the panel is open. In Settings > Display you can switch to a black overlay (opacity 0–100%) or no change.
+- Everything else on screen is blurred while the panel is open. In Settings > Display you can switch to a black overlay (opacity 0–100%) or no change. While the panel is open, press ⌘B for blur, ⌘D for the black overlay or ⌘T for no change.
+- Choose Dark, Light or Match System for the panel in Settings > Display. The small display stays black.
 - Click the pin to keep it open. The blur or overlay goes away so you can keep working.
 - When nothing is left today, the date is shown instead of a time.
 - It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
@@ -61,7 +63,7 @@ Shows the current temperature and conditions, today's high, low and chance of ra
 Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
 - Click a date to see its events. Click Today to return.
 - This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
-- Drag the bottom edge of the panel up or down to change the height of each hour in This Week. The height is remembered. Double-click the edge to reset it.
+- Drag the short line below This Week, or at the bottom edge of the panel, up or down to change the height of each hour. The height is remembered. Double-click the line to reset it. To always use the whole height of the screen, turn on Open at full screen height in Settings > Display.
 - Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
 - Click an event to open it in Calendar.
 - To add an event, click an empty time in This Week, or drag to set its length. You can also click +. Enter a title, choose the account and calendar, then click Add. Your last choice is selected next time.
@@ -98,7 +100,8 @@ The menu bar display is left out of recordings and screenshots. While you record
  "zh-Hans": """## 基本操作
 屏幕顶部中央会以小尺寸显示天气和下一日程的时间。将指针移到上面或点按，即可打开天气、日历和今日日程。
 - 移开指针或点按其他位置即可关闭。也可按 Esc 关闭。
-- 打开期间，面板以外的画面会变模糊。可在设置的“显示”中改为叠加黑色（不透明度 0–100%）或保持不变。
+- 打开期间，面板以外的画面会变模糊。可在设置的“显示”中改为叠加黑色（不透明度 0–100%）或保持不变。面板打开时，按 ⌘B 模糊，按 ⌘D 叠加黑色，按 ⌘T 保持不变。
+- 可在设置的“显示”中为面板选择深色、浅色或跟随系统。关闭时的顶部显示始终为黑色。
 - 点按图钉按钮可保持打开。此时不再模糊或变暗，方便继续其他工作。
 - 今天没有剩余日程时，显示日期而不是时间。
 - 不会显示在全屏应用上方。使用多台显示器时，显示在带菜单栏的主显示器上。
@@ -108,7 +111,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 显示 macOS“日历”中的日程。要显示 Google 日历或 Exchange，请在“系统设置”>“互联网账户”中添加账户。
 - 点按日期可查看当天日程。点按“今天”返回。
 - “本周日程”显示一周内 8:00 至 23:00 的日程。更早或更晚的日程与全天日程一起显示在日期下方。指针位于面板上时，按 N 键切换到下一周，按 P 键切换到上一周，也可点按其他周的日期。点按“今天”返回。可在设置的“显示”中关闭。
-- 上下拖移面板底边，可更改“本周日程”中每小时的高度。高度会保留，连按两次底边可还原。
+- 上下拖移“本周日程”下方或面板底边的短线，可更改每小时的高度。高度会保留，连按两次短线可还原。要始终以屏幕全高打开，请在设置的“显示”中打开“以屏幕全高打开”。
 - 带圆点的日期有日程。如已订阅节假日日历，节假日以红色显示。
 - 点按日程可在“日历”中打开。
 - 要添加日程，请在“本周日程”中点按空闲时间，拖移可设定时长，也可点按“+”。输入标题，选择要保存到的账户和日历，然后点按“添加”。下次会自动选中上次使用的日历。
@@ -145,7 +148,8 @@ The menu bar display is left out of recordings and screenshots. While you record
  "ko": """## 기본 조작
 화면 위쪽 가운데에 날씨와 다음 일정의 시간을 작게 표시합니다. 포인터를 올리거나 클릭하면 날씨, 캘린더, 오늘 일정이 열립니다.
 - 포인터를 치우거나 다른 곳을 클릭하면 닫힙니다. Esc로도 닫을 수 있습니다.
-- 열려 있는 동안 패널 이외의 화면을 흐리게 표시합니다. 설정의 '표시'에서 검은색 겹치기(불투명도 0~100%)나 그대로 표시로 바꿀 수 있습니다.
+- 열려 있는 동안 패널 이외의 화면을 흐리게 표시합니다. 설정의 '표시'에서 검은색 겹치기(불투명도 0~100%)나 그대로 표시로 바꿀 수 있습니다. 패널이 열려 있을 때 ⌘B는 흐리게, ⌘D는 검은색 겹치기, ⌘T는 그대로로 바꿉니다.
+- 설정의 '표시'에서 패널을 다크, 라이트, 시스템에 맞춤 중에서 선택할 수 있습니다. 닫혀 있을 때의 표시는 항상 검은색입니다.
 - 핀 버튼을 누르면 열린 상태로 유지됩니다. 다른 작업을 할 수 있도록 흐림 효과나 검은색은 사라집니다.
 - 오늘 남은 일정이 없으면 시간 대신 날짜를 표시합니다.
 - 전체 화면 앱 위에는 표시하지 않습니다. 디스플레이가 여러 개이면 메뉴 막대가 있는 주 디스플레이에 표시합니다.
@@ -155,7 +159,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Exchange는 시스템 설정 > 인터넷 계정에 추가하면 표시됩니다.
 - 날짜를 클릭하면 그날의 일정을 표시합니다. '오늘'로 돌아옵니다.
 - '이번 주 일정'은 한 주의 8:00~23:00 일정을 표시합니다. 더 이르거나 늦은 일정은 종일 일정과 함께 날짜 아래에 표시합니다. 포인터가 패널 위에 있을 때 N 키를 누르면 다음 주, P 키를 누르면 이전 주로 바뀝니다. 다른 주의 날짜를 클릭해도 됩니다. '오늘'로 돌아옵니다. 설정의 '표시'에서 끌 수 있습니다.
-- 패널 아래쪽 가장자리를 위아래로 드래그하면 '이번 주 일정'의 한 시간 높이가 바뀝니다. 높이는 유지되며 이중 클릭하면 원래대로 돌아갑니다.
+- '이번 주 일정' 아래나 패널 아래쪽 가장자리의 짧은 선을 위아래로 드래그하면 한 시간 높이가 바뀝니다. 높이는 유지되며 이중 클릭하면 원래대로 돌아갑니다. 항상 화면 높이에 맞춰 열려면 설정의 '표시'에서 '화면 높이에 맞춰 열기'를 켜세요.
 - 점이 있는 날에는 일정이 있습니다. 공휴일 캘린더를 구독하면 공휴일을 빨간색으로 표시합니다.
 - 일정을 클릭하면 캘린더 앱에서 엽니다.
 - 일정을 추가하려면 이번 주 일정에서 빈 시간을 클릭합니다. 드래그하면 길이를 정할 수 있으며 +를 눌러도 됩니다. 제목을 입력하고 저장할 계정과 캘린더를 선택한 뒤 '추가'를 누릅니다. 다음에는 마지막으로 사용한 캘린더가 선택됩니다.

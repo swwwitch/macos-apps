@@ -79,7 +79,7 @@ enum SingleInstance {
         MenuBarPresence.shared.install(name: "DayStrip", symbol: "calendar.day.timeline.left", show: { [weak self] in self?.show() }, settings: { [weak self] in self?.showSettings() }, help: { [weak self] in self?.showHelp() })
         WindowActivationPolicy.install()
         SettingsSync.shared.onImport = { [weak self] in self?.milestones.reload() }
-        SettingsSync.shared.start(.init(keys: ["hoverOpens", "compactTitle", "hidesFromCapture", BackdropStyle.key, BackdropStyle.opacityKey, "showsMilestones", MilestoneStore.key], prefixes: [], note: L("sync.note"), perMac: L("sync.perMac")))
+        SettingsSync.shared.start(.init(keys: ["hoverOpens", "compactTitle", "hidesFromCapture", PanelTheme.key, "opensFullHeight", BackdropStyle.key, BackdropStyle.opacityKey, "showsMilestones", MilestoneStore.key], prefixes: [], note: L("sync.note"), perMac: L("sync.perMac")))
         let login = LaunchPolicy.isLoginLaunch(NSAppleEventManager.shared().currentAppleEvent)
         calendar.onLayout = { [weak self] in guard let self else { return }; self.strip.setWeek(shown: self.calendar.isWeekShown) }
         tasks.onLayout = { [weak self] in self?.layoutBottom() }
@@ -101,7 +101,7 @@ enum SingleInstance {
         AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation()
         if !strip.state.pinned { strip.close() }
         if settings == nil {
-            settings = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 720, height: 520), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
+            settings = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 720, height: 680), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
             let hosting = NSHostingView(rootView: SettingsView(weather: weather, calendar: calendar, tasks: tasks, milestones: milestones, launcher: launcher)); hosting.sizingOptions = [.minSize]
             settings!.title = L("settingsWindow"); settings!.contentView = hosting; settings!.contentMinSize = NSSize(width: 700, height: 460); settings!.isReleasedWhenClosed = false; settings!.center()
         }

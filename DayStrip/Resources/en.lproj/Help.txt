@@ -1,7 +1,8 @@
 ## Basics
 A small display at the top center of the screen shows the weather and the time of your next event. Point at it or click it to open the weather, calendar and today's events.
 - Move the pointer away or click elsewhere to close it. Esc also closes it.
-- Everything else on screen is blurred while the panel is open. In Settings > Display you can switch to a black overlay (opacity 0–100%) or no change.
+- Everything else on screen is blurred while the panel is open. In Settings > Display you can switch to a black overlay (opacity 0–100%) or no change. While the panel is open, press ⌘B for blur, ⌘D for the black overlay or ⌘T for no change.
+- Choose Dark, Light or Match System for the panel in Settings > Display. The small display stays black.
 - Click the pin to keep it open. The blur or overlay goes away so you can keep working.
 - When nothing is left today, the date is shown instead of a time.
 - It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
@@ -11,7 +12,7 @@ Shows the current temperature and conditions, today's high, low and chance of ra
 Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
 - Click a date to see its events. Click Today to return.
 - This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
-- Drag the bottom edge of the panel up or down to change the height of each hour in This Week. The height is remembered. Double-click the edge to reset it.
+- Drag the short line below This Week, or at the bottom edge of the panel, up or down to change the height of each hour. The height is remembered. Double-click the line to reset it. To always use the whole height of the screen, turn on Open at full screen height in Settings > Display.
 - Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
 - Click an event to open it in Calendar.
 - To add an event, click an empty time in This Week, or drag to set its length. You can also click +. Enter a title, choose the account and calendar, then click Add. Your last choice is selected next time.

@@ -12,23 +12,23 @@ struct NewEventForm: View {
                 HStack {
                     Text(L("new.title")).font(.system(size: 13, weight: .semibold))
                     Spacer()
-                    Text(draft.day, format: .dateTime.month().day().weekday(.abbreviated)).font(.system(size: 12)).foregroundStyle(.white.opacity(0.8))
+                    Text(draft.day, format: .dateTime.month().day().weekday(.abbreviated)).font(.system(size: 12)).foregroundStyle(.ink.opacity(0.8))
                 }
                 TextField(L("new.name"), text: bind(\.title)).textFieldStyle(.plain).font(.system(size: 14)).focused($titleFocused)
-                    .padding(.horizontal, 9).padding(.vertical, 7).background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 7))
+                    .padding(.horizontal, 9).padding(.vertical, 7).background(.ink.opacity(0.12), in: RoundedRectangle(cornerRadius: 7))
                     .accessibilityLabel(L("new.name"))
                 HStack(spacing: 8) {
                     if !draft.isAllDay {
                         time(L("new.start"), \.startMinute)
                         Text("–").accessibilityHidden(true)
                         time(L("new.end"), \.endMinute)
-                        if draft.endMinute < draft.startMinute { Text(L("new.nextDay")).font(.system(size: 11)).foregroundStyle(mustard) }
+                        if draft.endMinute < draft.startMinute { Text(L("new.nextDay")).font(.system(size: 11)).foregroundStyle(mustardText) }
                     }
                     Spacer(minLength: 0)
                     Button { store.draft?.isAllDay.toggle() } label: { pill(L("new.allDay"), nil, draft.isAllDay) }
                         .buttonStyle(.plain).accessibilityAddTraits(draft.isAllDay ? .isSelected : [])
                 }.frame(height: 24)
-                Text(L("new.calendar")).font(.system(size: 11)).foregroundStyle(.white.opacity(0.7))
+                Text(L("new.calendar")).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7))
                 // 中身の高さに合わせ、多いときだけスクロール
                 ScrollView {
                     accounts.background(GeometryReader { proxy in Color.clear.onAppear { accountsHeight = proxy.size.height }.onChange(of: proxy.size.height) { _, height in accountsHeight = height } })
@@ -43,9 +43,8 @@ struct NewEventForm: View {
                 }.controlSize(.regular).padding(.top, 2)
             }
             .padding(16).frame(width: 390)
-            .background(Color(white: 0.17), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.white.opacity(0.25), lineWidth: 1))
-            .shadow(color: .black.opacity(0.5), radius: 14)
+            .background { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(formFill).shadow(color: .black.opacity(0.4), radius: 14) }   // 影は地だけに付ける（中のボタンに付けない）
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.ink.opacity(0.25), lineWidth: 1))
             .contentShape(Rectangle())
             .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { titleFocused = true } }
             .accessibilityElement(children: .contain).accessibilityLabel(L("new.title"))
@@ -76,8 +75,8 @@ struct NewEventForm: View {
             if chosen { Image(systemName: "checkmark").font(.system(size: 9, weight: .bold)) }
         }
         .padding(.horizontal, 9).padding(.vertical, 5)
-        .background(chosen ? (color ?? mustard).opacity(0.4) : .white.opacity(0.08), in: Capsule())
-        .overlay(Capsule().strokeBorder(.white.opacity(chosen ? 0.8 : 0.25), lineWidth: 1)).contentShape(Capsule())
+        .background(chosen ? (color ?? mustard).opacity(0.4) : .ink.opacity(0.08), in: Capsule())
+        .overlay(Capsule().strokeBorder(.ink.opacity(chosen ? 0.8 : 0.25), lineWidth: 1)).contentShape(Capsule())
     }
 
     private func bind<T>(_ path: WritableKeyPath<EventDraft, T>) -> Binding<T> {
