@@ -1854,3 +1854,17 @@ SHA-256: 7a3b23dbf14d5ab933736f602285f58831605d5b482430f4d2991fe9227086fa
 - 2026-12-30 追記：DayStrip 1.23.0（29）、ソース 5b4f1f2a を、鷹野さんの明示の指示で開発Macの /Applications と Latest Builds に配置（公証なし、決まりの例外）。署名・内容の一致・起動、標準の時計の設定の書き換えと控えは確認済み。公証・別Macでの起動・公開は未確認または未実施。
 - 2026-12-30 追記：鷹野さんの指示で、DayStrip の分だけ（DayStrip/、更新履歴とこのキューの DayStrip の項目）を origin/main a5daf6bd から作ったブランチ claude/daystrip-only-20261230 に移した。元はブランチ claude/daystrip-20261230 の efee9cb9 で、DayStrip/ の内容は同じ。上の各SHAは元のブランチのもの。1.23.0（29）の公証の対象SHAは、この追記を含むコミット。main への合流・公証・公開は未実施。
 - 2026-12-30 追記：鷹野さんの指示で、claude/daystrip-only-20261230 を main に合流（早送り、競合なし）。1.23.0（29）の公証の対象SHAは ae01ecf7 のまま。公証・公開は未実施。
+
+## 2026-11-22 IdBackgroundOff：InDesign 2027の［オフにする］で書き込み拒否
+
+- 受付：2026-11-22 JST。元チャット：本チャットのエラー画面。状態：受付・実装待ち。開発担当Mac：MacBook-Pro-14-2024-sw。作業ブランチ・対象SHA・開発開始日時は未確定。
+- IdBackgroundOff v1.1.2（build 22）、InDesign 2027 v22.0.0.104。管理者権限で実行する `touch` が `Contents/MacOS/DisableAsyncExports.txt` の作成時に `Operation not permitted` で失敗し、状態はオンのまま。2027と2026の配置先ディレクトリはいずれも root:admin・755、表示上の追加フラグなし。LayoutMateでも2027に同じエラーの報告あり。IdBackgroundOffのアプリ管理の許可状態、OS側の拒否理由、Finder経由での配置可否は未確認。
+- 追記（2026-11-22 JST）：利用者の実機では、ターミナルから `sudo cp` でデスクトップの空の `DisableAsyncExports.txt` を同じ InDesign 2027 の `Contents/MacOS` に配置できた。IdBackgroundOff の AppleScript 経由の `touch` は失敗。実行元とファイル操作の両方が異なるため、どちらが成否に影響したかは未確定。
+- 開発開始：2026-11-22 10:40 JST。開発Mac MacBook-Pro-14-2024-sw、ブランチ `codex/filesorter-screenshot-rename-20261101`、基点 `8bafa97615cf183f5d2dc14da9664a55bef02ee8`。ユーザー指定のターミナル経由の sudo touch を実装。対象SHA未確定。
+- 検証：同じ実行元で `touch` と `cp` を比較し、失敗時のOSログと許可状態を照合する。2027でオフ・オンの往復とInDesign再起動後の反映を確認する。書き込み拒否、認証キャンセル、一括変更の部分失敗を区別して案内する。
+
+## 2026-11-22 IdBackgroundOff：バックグラウンド書き出しの行ボタン文言
+
+- 受付・仕様確定：2026-11-22 JST。元チャット：本チャット（v1.1.2 build 22の添付画面）。開発担当Mac：MacBook-Pro-14-2024-sw。作業ブランチ・対象SHA・開発開始日時は未確定。状態：受付・実装待ち。
+- バックグラウンド書き出し／保存が「オフ」の行で、［元に戻す］を［オンにする］に変更する。押すと既存の処理でオンに戻す。「オン」の行では［オフにする］と表示する。4言語のボタン、読み上げラベル、同梱ヘルプの表記を合わせる。
+- 2026-12-30 追記：上の2件（ターミナルでの管理者認証、［オンにする］）は 1.1.3（23）で実装済みのまま未コミットだったため、鷹野さんの指示で、origin/main から作ったブランチ claude/idbackgroundoff-1.1.3-20261230 にコミット。対象SHAはこの追記を含むコミット。InDesign 2027 での実機確認・公証・配置・公開は未実施。

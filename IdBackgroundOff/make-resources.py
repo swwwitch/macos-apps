@@ -11,7 +11,7 @@ rows = [
 ('invalidDetail', '同じ名前の項目が通常のファイルではありません。Finderで確認してください。', 'An item with this name is not a regular file. Check it in Finder.', '同名项目不是普通文件。请在访达中确认。', '같은 이름의 항목이 일반 파일이 아닙니다. Finder에서 확인하세요.'),
 ('running', '起動中', 'Running', '运行中', '실행 중'),
 ('turnOff', 'オフにする', 'Turn Off', '关闭', '끄기'),
-('restore', '元に戻す', 'Restore', '恢复', '되돌리기'),
+('restore', 'オンにする', 'Turn On', '开启', '켜기'),
 ('turnOffAll', 'すべてオフにする', 'Turn Off All', '全部关闭', '모두 끄기'),
 ('reload', '再読み込み', 'Reload', '重新载入', '새로 고침'),
 ('reveal', 'Finderで表示', 'Show in Finder', '在访达中显示', 'Finder에서 보기'),
@@ -21,8 +21,8 @@ rows = [
 ('notFoundDetail', '/Applications 以外にある場合は「InDesignを追加…」で選んでください。', 'If it is outside /Applications, choose it with Add InDesign….', '如果不在 /Applications 中，请通过“添加 InDesign…”选择。', '/Applications 밖에 있다면 InDesign 추가…로 선택하세요.'),
 ('notInDesign', '選んだアプリはInDesignではありません（InDesign Serverは対象外です）。', 'The selected app is not InDesign (InDesign Server is not supported).', '所选应用不是 InDesign（不支持 InDesign Server）。', '선택한 앱은 InDesign이 아닙니다(InDesign Server는 지원하지 않음).'),
 ('nothingToDo', '変更が必要なInDesignはありませんでした。表示を最新の状態にしました。', 'Nothing needed changing. The list has been refreshed.', '没有需要更改的 InDesign。列表已刷新。', '변경할 InDesign이 없습니다. 목록을 새로 고쳤습니다.'),
-('authPrompt', 'InDesignのアプリ内にファイルを配置・削除するため、管理者パスワードが必要です。', 'An administrator password is needed to add or remove a file inside the InDesign app.', '需要管理员密码才能在 InDesign 应用内放置或删除文件。', 'InDesign 앱 내부에 파일을 배치하거나 삭제하려면 관리자 암호가 필요합니다.'),
-('authCancelled', '認証がキャンセルされたため、変更していません。', 'Authentication was cancelled. Nothing was changed.', '已取消认证，未做任何更改。', '인증이 취소되어 변경하지 않았습니다.'),
+('terminalPending', 'ターミナルで管理者認証を完了してください。', 'Complete administrator authentication in Terminal.', '请在终端完成管理员认证。', '터미널에서 관리자 인증을 완료하세요.'),
+('terminalFailed', '変更を確認できませんでした。ターミナルに表示された結果を確認してください。', 'Could not confirm the change. Check the result in Terminal.', '无法确认更改。请检查终端中显示的结果。', '변경을 확인할 수 없습니다. 터미널에 표시된 결과를 확인하세요.'),
 ('failed', '変更できませんでした：', 'Could not make the change: ', '无法更改：', '변경할 수 없습니다: '),
 ('invalidPath', '想定外の場所のため中止しました。', 'Stopped because the location was unexpected.', '位置异常，已中止。', '예상하지 못한 위치여서 중단했습니다.'),
 ('partial', '一部を変更できませんでした（成功 %ld件・失敗 %ld件）。各行の状態を確認してください。', 'Some changes failed (%ld succeeded, %ld failed). Check the status of each row.', '部分更改失败（成功 %ld 个，失败 %ld 个）。请确认各行状态。', '일부를 변경하지 못했습니다(성공 %ld개, 실패 %ld개). 각 행의 상태를 확인하세요.'),
@@ -80,7 +80,7 @@ helptexts = [
 InDesignのアプリ内の Contents/MacOS フォルダに、空のファイル DisableAsyncExports.txt を置くと、PDFなどの書き出しがバックグラウンド処理ではなく通常の処理で行われます。このアプリはそのファイルの配置と削除だけを行います。ファイルの中身は空で、InDesignの設定ファイルや書類には触れません。
 
 基本操作
-起動すると /Applications と ~/Applications にあるInDesign（2025、2026 など）を一覧表示します。各行の「オフにする」で配置、「元に戻す」で削除します。「すべてオフにする」は、オンのままのバージョンをまとめてオフにします。虫めがねのボタンでFinderに表示します。
+起動すると /Applications と ~/Applications にあるInDesign（2025、2026 など）を一覧表示します。各行の「オフにする」で配置、「オンにする」で削除します。「すべてオフにする」は、オンのままのバージョンをまとめてオフにします。虫めがねのボタンでFinderに表示します。
 別の場所にあるInDesignは「InDesignを追加…」（⌘O）で選びます。InDesign Serverは対象外です。
 反映はInDesignの次回起動からです。起動中のInDesignは終了して起動し直してください。
 
@@ -91,7 +91,7 @@ InDesignは終了するときにワークスペースを書き戻すため、InD
 参考：https://note.com/dtp_tranist/n/n08559ccb6a3b
 
 管理者パスワード
-InDesignのアプリ内は管理者の権限で保護されているため、変更時にmacOSの認証ダイアログが表示されます。パスワードはmacOSが扱い、このアプリは保存しません。キャンセルした場合は何も変更しません。アクセシビリティ、フルディスクアクセスなどの権限は不要です。
+管理者権限が必要な場合はターミナルが開きます。ターミナルで管理者認証を完了してください。処理後に一覧の状態を確認できます。
 
 アップデートしたとき
 InDesignのアップデートや再インストールでファイルが消え、「オン」に戻ることがあります。毎年秋のメジャーバージョンは別のフォルダ（例：Adobe InDesign 2027）にインストールされるため、新しいバージョンは改めてオフにしてください。アプリに戻ると状態を読み直します。⌘Rでも再読み込みできます。
@@ -117,7 +117,7 @@ How it works
 Placing an empty file named DisableAsyncExports.txt in the Contents/MacOS folder inside InDesign makes exports such as PDF run in the foreground instead of as background tasks. This app only adds or removes that file. The file is empty, and InDesign preferences and documents are not touched.
 
 Basic use
-The app lists InDesign versions (2025, 2026 and so on) found in /Applications and ~/Applications. Turn Off adds the file and Restore removes it. Turn Off All handles every version that is still on. The magnifier button shows the location in Finder.
+The app lists InDesign versions (2025, 2026 and so on) found in /Applications and ~/Applications. Turn Off adds the file and Turn On removes it. Turn Off All handles every version that is still on. The magnifier button shows the location in Finder.
 Use Add InDesign… (⌘O) for a copy in another location. InDesign Server is not supported.
 Changes take effect the next time InDesign starts. Quit and reopen InDesign if it is running.
 
@@ -128,7 +128,7 @@ InDesign writes its workspaces back when it quits, so changes are not allowed wh
 Reference (Japanese): https://note.com/dtp_tranist/n/n08559ccb6a3b
 
 Administrator password
-The inside of the InDesign app is protected, so macOS asks for an administrator password when you make a change. macOS handles the password; this app never stores it. If you cancel, nothing is changed. Accessibility, Full Disk Access and similar permissions are not required.
+When administrator privileges are required, complete authentication in Terminal. The list shows the resulting state.
 
 After updating InDesign
 An update or reinstall can remove the file and turn background export back on. Each autumn's major version installs into a new folder (for example Adobe InDesign 2027), so turn it off again for the new version. The list is re-read when you return to the app, or with ⌘R.
@@ -154,7 +154,7 @@ Support: see the bundled README.md (Contents/Resources/README.md inside the app)
 在 InDesign 应用内的 Contents/MacOS 文件夹中放置名为 DisableAsyncExports.txt 的空文件后，PDF 等导出将不再作为后台任务运行。本应用只负责放置或删除该文件。文件为空，不会改动 InDesign 的偏好设置或文档。
 
 基本操作
-应用会列出 /Applications 和 ~/Applications 中的 InDesign（2025、2026 等）。“关闭”放置文件，“恢复”删除文件。“全部关闭”会处理所有仍为开启的版本。放大镜按钮可在访达中显示位置。
+应用会列出 /Applications 和 ~/Applications 中的 InDesign（2025、2026 等）。“关闭”放置文件，“开启”删除文件。“全部关闭”会处理所有仍为开启的版本。放大镜按钮可在访达中显示位置。
 其他位置的 InDesign 可通过“添加 InDesign…”（⌘O）选择。不支持 InDesign Server。
 更改将在下次启动 InDesign 时生效。若 InDesign 正在运行，请退出后重新启动。
 
@@ -164,7 +164,7 @@ InDesign 退出时会写回工作区，因此 InDesign 运行时无法更改，�
 参考（日语）：https://note.com/dtp_tranist/n/n08559ccb6a3b
 
 管理员密码
-InDesign 应用内部受到保护，因此更改时 macOS 会要求输入管理员密码。密码由 macOS 处理，本应用不会保存。取消时不做任何更改。不需要辅助功能、完全磁盘访问等权限。
+需要管理员权限时，请在终端完成认证。列表会显示处理后的状态。
 
 更新 InDesign 之后
 更新或重新安装可能会删除该文件并恢复为开启。每年秋季的大版本会安装到新的文件夹（例如 Adobe InDesign 2027），请为新版本再次关闭。返回本应用或按 ⌘R 时会重新读取状态。
@@ -190,7 +190,7 @@ InDesign 应用内部受到保护，因此更改时 macOS 会要求输入管理�
 InDesign 앱 내부의 Contents/MacOS 폴더에 DisableAsyncExports.txt라는 빈 파일을 두면 PDF 등의 내보내기가 백그라운드 작업이 아닌 일반 처리로 실행됩니다. 이 앱은 그 파일을 배치하거나 삭제하기만 합니다. 파일은 비어 있으며 InDesign 환경 설정이나 문서는 변경하지 않습니다.
 
 기본 사용법
-/Applications와 ~/Applications에 있는 InDesign(2025, 2026 등)을 목록으로 표시합니다. 끄기는 파일을 배치하고 되돌리기는 삭제합니다. 모두 끄기는 아직 켜져 있는 모든 버전을 처리합니다. 돋보기 버튼으로 Finder에서 위치를 표시합니다.
+/Applications와 ~/Applications에 있는 InDesign(2025, 2026 등)을 목록으로 표시합니다. 끄기는 파일을 배치하고 켜기는 삭제합니다. 모두 끄기는 아직 켜져 있는 모든 버전을 처리합니다. 돋보기 버튼으로 Finder에서 위치를 표시합니다.
 다른 위치의 InDesign은 InDesign 추가…(⌘O)로 선택하세요. InDesign Server는 지원하지 않습니다.
 변경 사항은 다음 InDesign 실행부터 적용됩니다. 실행 중이라면 종료 후 다시 실행하세요.
 
@@ -200,7 +200,7 @@ InDesign은 종료할 때 작업 영역을 다시 저장하므로 InDesign이 �
 참고(일본어): https://note.com/dtp_tranist/n/n08559ccb6a3b
 
 관리자 암호
-InDesign 앱 내부는 보호되어 있어 변경할 때 macOS가 관리자 암호를 요청합니다. 암호는 macOS가 처리하며 이 앱은 저장하지 않습니다. 취소하면 아무것도 변경하지 않습니다. 손쉬운 사용, 전체 디스크 접근 권한 등은 필요하지 않습니다.
+관리자 권한이 필요하면 터미널에서 인증을 완료하세요. 목록에서 변경 결과를 확인할 수 있습니다.
 
 InDesign 업데이트 후
 업데이트나 재설치로 파일이 사라져 켬으로 돌아갈 수 있습니다. 매년 가을의 메이저 버전은 새 폴더(예: Adobe InDesign 2027)에 설치되므로 새 버전에서 다시 끄세요. 앱으로 돌아오거나 ⌘R을 누르면 상태를 다시 읽습니다.

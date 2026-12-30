@@ -77,22 +77,31 @@ enum AsyncExports {
         path.hasPrefix("/") && path.hasSuffix(".app/Contents/MacOS/" + fileName) && !path.contains("/../")
     }
 
-    /// Shell command for the privileged path. `-n` checks keep a concurrent change from being clobbered.
-    static func command(for apps: [InDesignApp], turnOff: Bool) -> String? {
+    /// Build a command for validated marker paths only.
+    static func command(for apps: [InDesignApp], turnOff: Bool, elevated: Bool = false) -> String? {
         let paths = apps.map { $0.markerFile.path }
         guard !paths.isEmpty, paths.allSatisfy(isMarkerPath) else { return nil }
+        let prefix = elevated ? "/usr/bin/sudo -n " : ""
         return paths.map { path in
             let q = shellQuote(path)
-            return turnOff ? "{ [ -e \(q) ] || /usr/bin/touch \(q); }" : "{ [ ! -f \(q) ] || [ -L \(q) ] || /bin/rm -f \(q); }"
-        }.joined(separator: " && ")
+            if turnOff {
+                return "{ [ -f \(q) ] && [ ! -L \(q) ]; } || { [ ! -e \(q) ] && [ ! -L \(q) ] && \(prefix)/usr/bin/touch \(q); }"
+            }
+            return "{ [ ! -f \(q) ] || [ -L \(q) ] || \(prefix)/bin/rm -f \(q); }"
+        }.map { "{ \($0); }" }.joined(separator: " && ")
     }
 
-    static func appleScriptString(_ text: String) -> String {
-        "\"" + text.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\""
-    }
+    static func terminalScript(command: String, result: URL) -> String {
+        let resultPath = shellQuote(result.path)
+        let report = shellQuote("/usr/bin/printf \"%s\" \"$?\" > " + resultPath)
+        return """
+        #!/bin/sh
+        [ -f "$0" ] && /bin/rm -f -- "$0" || exit 1
+        trap 'exit 130' HUP INT TERM
+        trap \(report) EXIT
+        /usr/bin/sudo -v && [ -d \(shellQuote(result.deletingLastPathComponent().path)) ] && { \(command); }
 
-    static func appleScript(command: String, prompt: String) -> String {
-        "do shell script \(appleScriptString(command)) with prompt \(appleScriptString(prompt)) with administrator privileges"
+        """
     }
 
     /// Writes without a password when the folder is writable (e.g. a user-owned copy). Returns false to fall back to admin.

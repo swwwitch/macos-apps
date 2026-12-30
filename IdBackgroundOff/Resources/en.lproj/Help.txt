@@ -4,7 +4,7 @@ How it works
 Placing an empty file named DisableAsyncExports.txt in the Contents/MacOS folder inside InDesign makes exports such as PDF run in the foreground instead of as background tasks. This app only adds or removes that file. The file is empty, and InDesign preferences and documents are not touched.
 
 Basic use
-The app lists InDesign versions (2025, 2026 and so on) found in /Applications and ~/Applications. Turn Off adds the file and Restore removes it. Turn Off All handles every version that is still on. The magnifier button shows the location in Finder.
+The app lists InDesign versions (2025, 2026 and so on) found in /Applications and ~/Applications. Turn Off adds the file and Turn On removes it. Turn Off All handles every version that is still on. The magnifier button shows the location in Finder.
 Use Add InDesign… (⌘O) for a copy in another location. InDesign Server is not supported.
 Changes take effect the next time InDesign starts. Quit and reopen InDesign if it is running.
 
@@ -15,7 +15,7 @@ InDesign writes its workspaces back when it quits, so changes are not allowed wh
 Reference (Japanese): https://note.com/dtp_tranist/n/n08559ccb6a3b
 
 Administrator password
-The inside of the InDesign app is protected, so macOS asks for an administrator password when you make a change. macOS handles the password; this app never stores it. If you cancel, nothing is changed. Accessibility, Full Disk Access and similar permissions are not required.
+When administrator privileges are required, complete authentication in Terminal. The list shows the resulting state.
 
 After updating InDesign
 An update or reinstall can remove the file and turn background export back on. Each autumn's major version installs into a new folder (for example Adobe InDesign 2027), so turn it off again for the new version. The list is re-read when you return to the app, or with ⌘R.

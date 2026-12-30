@@ -81,20 +81,54 @@ final class Model: ObservableObject {
         let targets = AsyncExports.targets(selection.compactMap { AsyncExports.app(at: $0.url) }, turnOff: turnOff)
         guard !targets.isEmpty else { refresh(); status = L("nothingToDo"); return }
         busy = true
-        defer { busy = false }
         var pending: [InDesignApp] = []
         for app in targets where !AsyncExports.changeWithoutPrivileges(app, turnOff: turnOff) { pending.append(app) }
-        var failure: String?
-        if !pending.isEmpty, let command = AsyncExports.command(for: pending, turnOff: turnOff) {
-            var error: NSDictionary?
-            NSAppleScript(source: AsyncExports.appleScript(command: command, prompt: L("authPrompt")))?.executeAndReturnError(&error)
-            if let error {
-                let code = error[NSAppleScript.errorNumber] as? Int ?? 0
-                failure = code == -128 ? L("authCancelled") : L("failed") + (error[NSAppleScript.errorMessage] as? String ?? String(code))
-            }
-        } else if !pending.isEmpty {
-            failure = L("failed") + L("invalidPath")
+        guard !pending.isEmpty else {
+            finishChange(targets, turnOff: turnOff)
+            return
         }
+        guard let command = AsyncExports.command(for: pending, turnOff: turnOff, elevated: true) else {
+            finishChange(targets, turnOff: turnOff, failure: L("failed") + L("invalidPath"))
+            return
+        }
+
+        let fm = FileManager.default
+        let directory = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let script = directory.appendingPathComponent("IdBackgroundOff.command")
+        let result = directory.appendingPathComponent("result")
+        do {
+            try fm.createDirectory(at: directory, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
+            try AsyncExports.terminalScript(command: command, result: result).write(to: script, atomically: true, encoding: .utf8)
+            try fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: script.path)
+            guard let terminal = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.Terminal") else {
+                throw CocoaError(.fileNoSuchFile)
+            }
+            status = L("terminalPending")
+            NSWorkspace.shared.open([script], withApplicationAt: terminal, configuration: .init()) { _, error in
+                DispatchQueue.main.async {
+                    if let error {
+                        try? fm.removeItem(at: directory)
+                        self.finishChange(targets, turnOff: turnOff, failure: L("failed") + error.localizedDescription)
+                        return
+                    }
+                    let deadline = Date().addingTimeInterval(300)
+                    Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { timer in
+                        let exitCode = (try? String(contentsOf: result, encoding: .utf8)).flatMap(Int.init)
+                        guard exitCode != nil || Date() >= deadline else { return }
+                        timer.invalidate()
+                        try? fm.removeItem(at: directory)
+                        self.finishChange(targets, turnOff: turnOff, failure: exitCode == 0 ? nil : L("terminalFailed"))
+                    }
+                }
+            }
+        } catch {
+            try? fm.removeItem(at: directory)
+            finishChange(targets, turnOff: turnOff, failure: L("failed") + error.localizedDescription)
+        }
+    }
+
+    private func finishChange(_ targets: [InDesignApp], turnOff: Bool, failure: String? = nil) {
+        defer { busy = false }
         refresh()
         let succeeded = targets.filter { AsyncExports.state(of: $0) == (turnOff ? .off : .on) }.count
         let failed = targets.count - succeeded

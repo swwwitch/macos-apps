@@ -82,17 +82,8 @@ check(!AsyncExports.isMarkerPath("/Applications/X.app/Contents/MacOS/../../../et
 check(!AsyncExports.isMarkerPath("/Applications/X.app/Contents/MacOS/other.txt"), "other file name rejected")
 check(AsyncExports.command(for: [], turnOff: true) == nil, "empty selection has no command")
 check(AsyncExports.shellQuote("a'b") == "'a'\\''b'", "single quote escaped")
-check(AsyncExports.appleScriptString("a\"b\\c") == "\"a\\\"b\\\\c\"", "AppleScript string escaped")
-let script = AsyncExports.appleScript(command: "echo 'x'", prompt: "p")
-check(script.hasPrefix("do shell script \"echo 'x'\"") && script.hasSuffix("with administrator privileges"), "AppleScript shape")
-
-// Full AppleScript round trip (without the admin clause) against the hostile path.
-let oddApp = AsyncExports.app(at: odd)!
-let viaScript = AsyncExports.appleScript(command: AsyncExports.command(for: [oddApp], turnOff: true)!, prompt: "p \"q\"")
-    .replacingOccurrences(of: " with administrator privileges", with: "")
-let osa = Process(); osa.executableURL = URL(fileURLWithPath: "/usr/bin/osascript"); osa.arguments = ["-e", viaScript]
-try! osa.run(); osa.waitUntilExit()
-check(osa.terminationStatus == 0 && AsyncExports.state(of: oddApp) == .off, "AppleScript round trip creates marker at hostile path")
+let elevated = AsyncExports.command(for: apps, turnOff: true, elevated: true)!
+check(elevated.contains("/usr/bin/sudo -n /usr/bin/touch"), "terminal command uses sudo touch")
 
 // Application bar: workspace discovery and the is-closed rewrite.
 let prefs = base.appendingPathComponent("Prefs", isDirectory: true)

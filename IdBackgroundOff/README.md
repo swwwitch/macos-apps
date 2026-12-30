@@ -7,8 +7,8 @@ macOS 13以降 / Intel・Apple Silicon対応（Universal）のネイティブア
 もう1つの機能として、InDesignのアプリケーションバーを非表示にします（参考：[InDesignのアプリケーションバーを非表示にする（note）](https://note.com/dtp_tranist/n/n08559ccb6a3b)）。上部の切り替えで「アプリケーションバー」を選ぶと、`~/Library/Preferences/Adobe InDesign/Version <n>/<言語>/Workspaces` のワークスペースを一覧表示し、`<app-container-control-bar … is-closed="…">` だけを書き換えます。保存したワークスペース（`名前.xml`）と現在の状態（`名前_CurrentWorkspace.xml`）の両方が対象で、競合コピーは無視します。InDesignは終了時にワークスペースを書き戻すため、InDesignの起動中は変更できません。アプリケーションフレームを使っている場合は効きません。
 
 - `/Applications`・`~/Applications`（`Adobe InDesign 20xx/Adobe InDesign 20xx.app`）とLaunch Servicesから検出。Bundle ID `com.adobe.InDesign` だけを対象にし、InDesign Serverは除外。ほかの場所は「InDesignを追加…」（⌘O）。
-- バージョンごとに状態（オフ／オン（標準）／確認不可）、起動中の表示。行ごとの「オフにする」「元に戻す」と「すべてオフにする」。
-- 書き込み不可の場所（通常のインストール）はmacOSの管理者認証（`do shell script … with administrator privileges`）で1回にまとめて実行。書き込める場所はパスワードなしで変更。
+- バージョンごとに状態（オフ／オン（標準）／確認不可）、起動中の表示。行ごとの「オフにする」「オンにする」と「すべてオフにする」。
+- 書き込み不可の場所（通常のインストール）はターミナルで管理者認証を行い、`sudo touch` または `sudo rm` で変更。書き込める場所はパスワードなしで変更。
 - 実行直前に状態を再確認。同名のフォルダ・シンボリックリンクがある場合は「確認不可」とし、変更しない。パスはシングルクォートで固定し、`…/.app/Contents/MacOS/DisableAsyncExports.txt` 以外は拒否。
 - アプリに戻るたびに再読み込み（⌘R）。InDesignのアップデートでファイルが消えた場合も表示に反映。
 - 常駐しません。ウインドウを閉じると終了（メニューバーアイコンを表示している間は終了しない）。設定画面はありません。

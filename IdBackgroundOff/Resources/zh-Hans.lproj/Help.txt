@@ -4,7 +4,7 @@ IdBackgroundOff — 关闭 InDesign 后台导出
 在 InDesign 应用内的 Contents/MacOS 文件夹中放置名为 DisableAsyncExports.txt 的空文件后，PDF 等导出将不再作为后台任务运行。本应用只负责放置或删除该文件。文件为空，不会改动 InDesign 的偏好设置或文档。
 
 基本操作
-应用会列出 /Applications 和 ~/Applications 中的 InDesign（2025、2026 等）。“关闭”放置文件，“恢复”删除文件。“全部关闭”会处理所有仍为开启的版本。放大镜按钮可在访达中显示位置。
+应用会列出 /Applications 和 ~/Applications 中的 InDesign（2025、2026 等）。“关闭”放置文件，“开启”删除文件。“全部关闭”会处理所有仍为开启的版本。放大镜按钮可在访达中显示位置。
 其他位置的 InDesign 可通过“添加 InDesign…”（⌘O）选择。不支持 InDesign Server。
 更改将在下次启动 InDesign 时生效。若 InDesign 正在运行，请退出后重新启动。
 
@@ -14,7 +14,7 @@ InDesign 退出时会写回工作区，因此 InDesign 运行时无法更改，�
 参考（日语）：https://note.com/dtp_tranist/n/n08559ccb6a3b
 
 管理员密码
-InDesign 应用内部受到保护，因此更改时 macOS 会要求输入管理员密码。密码由 macOS 处理，本应用不会保存。取消时不做任何更改。不需要辅助功能、完全磁盘访问等权限。
+需要管理员权限时，请在终端完成认证。列表会显示处理后的状态。
 
 更新 InDesign 之后
 更新或重新安装可能会删除该文件并恢复为开启。每年秋季的大版本会安装到新的文件夹（例如 Adobe InDesign 2027），请为新版本再次关闭。返回本应用或按 ⌘R 时会重新读取状态。
