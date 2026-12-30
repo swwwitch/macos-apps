@@ -194,4 +194,6 @@
 "zoom" = "확대/축소";
 "bringAllToFront" = "모두 앞으로 가져오기";
 "about" = "DayStrip에 관하여";
+"controlTap.title" = "Control 키를 두 번 눌러 열기/닫기";
+"controlTap.hint" = "Control 키만 빠르게 두 번 누릅니다. ⌃C처럼 다른 키와 함께 누르면 동작하지 않습니다. 일정이나 할 일을 입력하는 동안에는 닫히지 않습니다.";
 "appHotkeyHint" = "어느 앱에서든 누르면 패널을 열고, 다시 누르면 닫습니다. DayStrip이 실행 중일 때 사용할 수 있습니다.";

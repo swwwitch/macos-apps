@@ -3,6 +3,7 @@
 HELP = {
  "ja": """## 基本操作
 画面の上端の中央に、天気と次の予定の時刻を小さく表示します。カーソルを合わせるかクリックすると、天気・カレンダー・今日の予定が開きます。
+- controlキーだけをすばやく2回押しても、開閉できます。設定の「起動・常駐」でオフにできます。予定やタスクの入力中は閉じません。
 - カーソルを外すか、ほかの場所をクリックすると閉じます。Escでも閉じます。
 - 開いている間は、パネル以外の画面をぼかします。設定の「表示」で、黒を重ねる表示（不透明度を0〜100%で指定）や、そのままの表示に切り替えられます。パネルを開いているときは、⌘Bでぼかす、⌘Dで黒を重ねる、⌘Tでそのままに切り替わります。
 - パネルの外観は、設定の「表示」でダーク・ライト・システムに合わせる から選べます。閉じているときの表示は、いつも黒です。
@@ -58,6 +59,7 @@ macOSの「カレンダー」に登録されている予定を表示します。
 """,
  "en": """## Basics
 A small display at the top center of the screen shows the weather and the time of your next event. Point at it or click it to open the weather, calendar and today's events.
+- You can also press Control twice quickly to open or close it. Turn this off in the startup tab of Settings. It does not close while you are entering an event or to-do.
 - Move the pointer away or click elsewhere to close it. Esc also closes it.
 - Everything else on screen is blurred while the panel is open. In Settings > Display you can switch to a black overlay (opacity 0–100%) or no change. While the panel is open, press ⌘B for blur, ⌘D for the black overlay or ⌘T for no change.
 - Choose Dark, Light or Match System for the panel in Settings > Display. The small display stays black.
@@ -113,6 +115,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 """,
  "zh-Hans": """## 基本操作
 屏幕顶部中央会以小尺寸显示天气和下一日程的时间。将指针移到上面或点按，即可打开天气、日历和今日日程。
+- 快速连按两次 Control 键也可打开或关闭。可在设置的启动标签页中关闭此功能。正在输入日程或待办事项时不会关闭。
 - 移开指针或点按其他位置即可关闭。也可按 Esc 关闭。
 - 打开期间，面板以外的画面会变模糊。可在设置的“显示”中改为叠加黑色（不透明度 0–100%）或保持不变。面板打开时，按 ⌘B 模糊，按 ⌘D 叠加黑色，按 ⌘T 保持不变。
 - 可在设置的“显示”中为面板选择深色、浅色或跟随系统。关闭时的顶部显示始终为黑色。
@@ -168,6 +171,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 """,
  "ko": """## 기본 조작
 화면 위쪽 가운데에 날씨와 다음 일정의 시간을 작게 표시합니다. 포인터를 올리거나 클릭하면 날씨, 캘린더, 오늘 일정이 열립니다.
+- Control 키만 빠르게 두 번 눌러도 여닫을 수 있습니다. 설정의 시작 탭에서 끌 수 있습니다. 일정이나 할 일을 입력하는 동안에는 닫히지 않습니다.
 - 포인터를 치우거나 다른 곳을 클릭하면 닫힙니다. Esc로도 닫을 수 있습니다.
 - 열려 있는 동안 패널 이외의 화면을 흐리게 표시합니다. 설정의 '표시'에서 검은색 겹치기(불투명도 0~100%)나 그대로 표시로 바꿀 수 있습니다. 패널이 열려 있을 때 ⌘B는 흐리게, ⌘D는 검은색 겹치기, ⌘T는 그대로로 바꿉니다.
 - 설정의 '표시'에서 패널을 다크, 라이트, 시스템에 맞춤 중에서 선택할 수 있습니다. 닫혀 있을 때의 표시는 항상 검은색입니다.

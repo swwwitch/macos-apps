@@ -451,3 +451,33 @@ enum WeatherLog {
         return log
     }
 }
+
+// MARK: - control の2度押し
+
+/// control だけを短く2回押して離したか。2回目を離した時点で決める。
+/// activity はキー・クリック・スクロールの累計。間に増えていたら（⌃C、⌃クリックなど）数えない
+struct ControlDoubleTap {
+    static let limit = 0.4   // 押している長さと、1回目と2回目の間
+    enum Keys { case none, control, other }
+    private var pressed: (time: Double, activity: UInt32)?
+    private var tapped: (time: Double, activity: UInt32)?
+    private var blocked = false   // ほかの修飾キーが混ざったら、すべて離すまで待つ
+
+    mutating func handle(_ keys: Keys, time: Double, activity: UInt32) -> Bool {
+        switch keys {
+        case .other: pressed = nil; tapped = nil; blocked = true
+        case .control:
+            guard !blocked, pressed == nil else { return false }   // もう一方の control を足しても、1回のまま
+            if let tap = tapped, time - tap.time > Self.limit || tap.activity != activity { tapped = nil }
+            pressed = (time, activity)
+        case .none:
+            blocked = false
+            guard let press = pressed else { return false }
+            pressed = nil
+            guard time - press.time <= Self.limit, press.activity == activity else { tapped = nil; return false }
+            if tapped != nil { tapped = nil; return true }
+            tapped = (time, activity)
+        }
+        return false
+    }
+}

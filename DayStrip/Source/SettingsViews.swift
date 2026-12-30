@@ -13,6 +13,7 @@ struct SettingsView: View {
     let tasks: TaskStore
     let milestones: MilestoneStore
     @ObservedObject var launcher: AppLauncherHotkey
+    @ObservedObject var controlTap: ControlTapMonitor
 
     var body: some View {
         SettingsTabs(sections: [
@@ -23,6 +24,8 @@ struct SettingsView: View {
                 Toggle(HotkeyText.enable, isOn: $launcher.enabled)
                 HotkeyField(id: AppLauncherHotkey.fieldID, combo: $launcher.combo, allowsClear: true, registered: launcher.registered, isEnabled: launcher.enabled)
                 Explanation(L("appHotkeyHint"))
+                Toggle(L("controlTap.title"), isOn: $controlTap.enabled).padding(.top, 4)
+                Explanation(L("controlTap.hint"))
             })),
             (SettingsUI.displayTitle, AnyView(DisplaySettings(calendar: calendar, tasks: tasks))),
             (L("tab.weather"), AnyView(WeatherSettings(store: weather))),

@@ -22,6 +22,37 @@ import Carbon
     }
 }
 
+/// control の2度押し。修飾キーの監視と回数の読み取りだけなので、アクセシビリティの許可は要らない（押したキーの内容は受け取らない）
+@MainActor final class ControlTapMonitor: ObservableObject {
+    static let key = "controlDoubleTap"
+    var action: (() -> Void)?
+    private var monitors: [Any] = []
+    private var state = ControlDoubleTap()
+    @Published var enabled = UserDefaults.standard.object(forKey: ControlTapMonitor.key) as? Bool ?? true {
+        didSet { UserDefaults.standard.set(enabled, forKey: Self.key); update() }
+    }
+    func update() {
+        monitors.forEach(NSEvent.removeMonitor); monitors = []; state = ControlDoubleTap()
+        guard enabled else { return }
+        // ほかのアプリを使っているときと、このパネルがキーを受け取っているとき
+        if let global = NSEvent.addGlobalMonitorForEvents(matching: .flagsChanged, handler: { [weak self] event in
+            let flags = event.modifierFlags, time = event.timestamp
+            MainActor.assumeIsolated { self?.handle(flags, time) }
+        }) { monitors.append(global) }
+        if let local = NSEvent.addLocalMonitorForEvents(matching: .flagsChanged, handler: { [weak self] event in
+            let flags = event.modifierFlags, time = event.timestamp
+            MainActor.assumeIsolated { self?.handle(flags, time) }
+            return event
+        }) { monitors.append(local) }
+    }
+    private func handle(_ flags: NSEvent.ModifierFlags, _ time: Double) {
+        let held = flags.intersection([.control, .command, .option, .shift, .function])
+        let types: [CGEventType] = [.keyDown, .leftMouseDown, .rightMouseDown, .otherMouseDown, .scrollWheel]
+        let activity = types.reduce(UInt32(0)) { $0 &+ CGEventSource.counterForEventType(.combinedSessionState, eventType: $1) }
+        if state.handle(held.isEmpty ? .none : held == .control ? .control : .other, time: time, activity: activity), HotkeyRecorder.shared.recordingID == nil { action?() }
+    }
+}
+
 /// 同じ Mac で2つ同時に動かさない（ほぼ同時に開いたときも、ロックを取れた1つだけが続ける）
 enum SingleInstance {
     private static var descriptor: Int32 = -1
@@ -40,6 +71,7 @@ enum SingleInstance {
     private let tasks = TaskStore()
     private let milestones = MilestoneStore()
     let launcher = AppLauncherHotkey()
+    let controlTap = ControlTapMonitor()
     private var strip: StripController!
     var settings: NSWindow?
     var helpWindow: NSWindow?
@@ -80,6 +112,9 @@ enum SingleInstance {
         strip.onClose = { [weak self] in self?.calendar.forgetMoves(); self?.calendar.cancelDraft(); self?.calendar.showToday(); self?.tasks.cancelAdd(); self?.tasks.closed() }   // 次に開いたときは今日から
         launcher.keys.action = { [weak self] _ in self?.strip.toggle() }
         launcher.register()
+        // 入力中は、書きかけの予定やタスクを消さないように閉じない
+        controlTap.action = { [weak self] in if let strip = self?.strip, !strip.isEditing() { strip.toggle() } }
+        controlTap.update()
         MenuBarPresence.shared.install(name: "DayStrip", symbol: "calendar.day.timeline.left", show: { [weak self] in self?.show() }, settings: { [weak self] in self?.showSettings() }, help: { [weak self] in self?.showHelp() })
         WindowActivationPolicy.install()
         SettingsSync.shared.onImport = { [weak self] in self?.milestones.reload() }
@@ -106,7 +141,7 @@ enum SingleInstance {
         if !strip.state.pinned { strip.close() }
         if settings == nil {
             settings = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 720, height: 680), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-            let hosting = NSHostingView(rootView: SettingsView(weather: weather, calendar: calendar, tasks: tasks, milestones: milestones, launcher: launcher)); hosting.sizingOptions = [.minSize]
+            let hosting = NSHostingView(rootView: SettingsView(weather: weather, calendar: calendar, tasks: tasks, milestones: milestones, launcher: launcher, controlTap: controlTap)); hosting.sizingOptions = [.minSize]
             settings!.title = L("settingsWindow"); settings!.contentView = hosting; settings!.contentMinSize = NSSize(width: 700, height: 460); settings!.isReleasedWhenClosed = false; settings!.center()
         }
         if settings!.isMiniaturized { settings!.deminiaturize(nil) }

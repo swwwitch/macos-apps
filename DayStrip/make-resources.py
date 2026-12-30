@@ -201,6 +201,8 @@ minimize|しまう|Minimize|最小化|최소화
 zoom|拡大／縮小|Zoom|缩放|확대/축소
 bringAllToFront|すべてを手前に移動|Bring All to Front|前置全部窗口|모두 앞으로 가져오기
 about|{APP}について|About {APP}|关于 {APP}|{APP}에 관하여
+controlTap.title|controlキーの2度押しで開閉|Press Control twice to open or close|连按两次 Control 键打开或关闭|Control 키를 두 번 눌러 열기/닫기
+controlTap.hint|controlキーだけを、すばやく2回押します。⌃Cなど、ほかのキーと組み合わせたときは反応しません。予定やタスクの入力中は閉じません。|Press only Control, twice quickly. Combinations such as ⌃C do not count. It does not close the panel while you are entering an event or to-do.|快速连按两次 Control 键。与其他键组合（如 ⌃C）时不会触发。正在输入日程或待办事项时不会关闭。|Control 키만 빠르게 두 번 누릅니다. ⌃C처럼 다른 키와 함께 누르면 동작하지 않습니다. 일정이나 할 일을 입력하는 동안에는 닫히지 않습니다.
 appHotkeyHint|どのアプリからでも、押すとパネルを開き、もう一度押すと閉じます。{APP}の起動中に使えます。|Press it in any app to open the panel, and again to close it. Works while {APP} is running.|在任何应用中按下即可打开面板，再按一次关闭。仅在 {APP} 运行时可用。|어느 앱에서든 누르면 패널을 열고, 다시 누르면 닫습니다. {APP}이 실행 중일 때 사용할 수 있습니다.
 '''
 # Shared menu / settings rows carry {APP}.

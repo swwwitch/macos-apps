@@ -194,4 +194,6 @@
 "zoom" = "缩放";
 "bringAllToFront" = "前置全部窗口";
 "about" = "关于 DayStrip";
+"controlTap.title" = "连按两次 Control 键打开或关闭";
+"controlTap.hint" = "快速连按两次 Control 键。与其他键组合（如 ⌃C）时不会触发。正在输入日程或待办事项时不会关闭。";
 "appHotkeyHint" = "在任何应用中按下即可打开面板，再按一次关闭。仅在 DayStrip 运行时可用。";

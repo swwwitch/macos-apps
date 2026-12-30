@@ -194,4 +194,6 @@
 "zoom" = "Zoom";
 "bringAllToFront" = "Bring All to Front";
 "about" = "About DayStrip";
+"controlTap.title" = "Press Control twice to open or close";
+"controlTap.hint" = "Press only Control, twice quickly. Combinations such as ⌃C do not count. It does not close the panel while you are entering an event or to-do.";
 "appHotkeyHint" = "Press it in any app to open the panel, and again to close it. Works while DayStrip is running.";

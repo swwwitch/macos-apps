@@ -140,4 +140,12 @@ let second = reply("2027-01-01", [61, 71, 0], ["2026-12-30", "2026-12-31", "2027
 let log2 = WeatherLog.merged(log1, second, place: "東京", latitude: 35.69, longitude: 139.69), log3 = WeatherLog.merged(log1, second, place: "大阪", latitude: 34.69, longitude: 135.5)
 check(log2.mapValues(\.sky) == ["2026-12-30": "rain", "2026-12-31": "snow", "2027-01-01": "clear"], "記録：過ぎた日は実績で確定、使わなかった日も補う")
 check(log3["2026-12-30"] == log1["2026-12-30"] && log3["2027-01-01"]?.place == "大阪", "記録：場所を変えても、前の場所の日は変えない")
+// control の2度押し。(キー, 時刻, 操作の累計)
+func taps(_ steps: [(ControlDoubleTap.Keys, Double, UInt32)]) -> [Bool] { var s = ControlDoubleTap(); return steps.map { s.handle($0.0, time: $0.1, activity: $0.2) } }
+check(taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.25, 5), (.none, 0.35, 5)]) == [false, false, false, true], "2度押し：2回目を離したとき")
+check(!taps([(.control, 0, 5), (.none, 0.1, 6), (.control, 0.2, 6), (.none, 0.3, 7)]).contains(true), "2度押し：⌃C を2回は数えない")
+check(!taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.2, 5), (.none, 0.3, 6)]).contains(true) && !taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.2, 6), (.none, 0.3, 6)]).contains(true), "2度押し：2回目が ⌃C・間に文字を打ったときは数えない")
+check(!taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.6, 5), (.none, 0.7, 5)]).contains(true) && !taps([(.control, 0, 5), (.none, 0.6, 5), (.control, 0.7, 5), (.none, 0.8, 5)]).contains(true), "2度押し：間があく・長く押すときは数えない")
+check(!taps([(.control, 0, 5), (.other, 0.05, 5), (.control, 0.1, 5), (.none, 0.15, 5), (.control, 0.2, 5), (.none, 0.3, 5)]).contains(true), "2度押し：ほかの修飾キーが混ざったら数えない")
+check(taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.2, 5), (.none, 0.3, 5), (.control, 0.4, 5), (.none, 0.5, 5)]).filter { $0 }.count == 1, "2度押し：3回押しても1回だけ")
 print("PASS: \(count) checks")
