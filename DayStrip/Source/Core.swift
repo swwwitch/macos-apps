@@ -20,6 +20,8 @@ struct DayEvent: Identifiable, Equatable {
     var edit: EditTarget? = nil
     /// オンライン会議のリンク
     var meeting: URL? = nil
+    /// リマインドの設定を結び付ける ID。先頭を優先。繰り返しは、どの回も同じ
+    var reminderKeys: [String] = []
 
     /// その日に少しでもかかるか。0:00 ちょうどに終わる予定は、その日に含めない
     func covers(_ day: Date, _ calendar: Calendar) -> Bool {
@@ -91,12 +93,19 @@ enum Reminder {
     static let range = 1...120, defaultMinutes = 5
     /// 始まってから、表示を残す時間
     static let stays = 300.0
+    /// 予定ごとに選べる分
+    static let choices = [1, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120]
+    /// 予定ごとの設定（なければ nil、0 は知らせない）と、設定画面の分から。知らせないなら nil
+    static func effective(_ own: Int?, standard: Int) -> Int? { own == 0 ? nil : own.map { minutes($0) } ?? standard }
     static func minutes(_ saved: Int?) -> Int { min(range.upperBound, max(range.lowerBound, saved ?? defaultMinutes)) }
     /// いま知らせる予定。スリープや直前の追加で〓分前を過ぎていても、始まる前なら知らせる。終日は除き、別のカレンダーにある同じ予定は1つにする
-    static func due(_ events: [DayEvent], at now: Date, minutes: Int, done: Set<String>) -> [DayEvent] {
+    static func due(_ events: [DayEvent], at now: Date, done: Set<String>, minutes: (DayEvent) -> Int?) -> [DayEvent] {
         func key(_ event: DayEvent) -> String { "\(event.start.timeIntervalSince1970) \(event.title)" }
         var seen = Set(events.filter { done.contains($0.id) }.map(key))
-        return events.filter { !$0.isAllDay && $0.start > now && $0.start.addingTimeInterval(-Double(minutes) * 60) <= now && seen.insert(key($0)).inserted }
+        return events.filter { event in
+            guard !event.isAllDay, event.start > now, let minutes = minutes(event), event.start.addingTimeInterval(-Double(minutes) * 60) <= now else { return false }
+            return seen.insert(key(event)).inserted
+        }
     }
     static func minutesLeft(until start: Date, at now: Date) -> Int { max(0, Int((start.timeIntervalSince(now) / 60).rounded(.up))) }
 }
@@ -231,6 +240,8 @@ struct EventDraft: Equatable {
     var extraDays = 0
     /// もとから長さ0の予定（時刻だけの印）
     private(set) var isMoment = false
+    /// リマインドの分。nil は設定どおり、0 は知らせない。カレンダーには書かない
+    var reminder: Int?
     /// すでにある予定の編集なら、その予定
     var edit: EditTarget?
 

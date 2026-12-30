@@ -37,10 +37,15 @@ import SwiftUI
             if shown.isEmpty { close() }
         }
         guard enabled, !isHeld() else { return }
-        let due = Reminder.due(calendar.coming, at: now, minutes: minutes, done: done)
+        let due = Reminder.due(calendar.coming, at: now, done: done) { Reminder.effective(self.calendar.reminder(for: $0), standard: self.minutes) }
         guard !due.isEmpty else { return }
         done.formUnion(due.map(\.id))
         show((isSample ? [] : shown) + due)
+    }
+    /// 予定ごとの分を変えたとき。新しい時刻がこれからなら、もう一度知らせる
+    func changed(_ event: DayEvent) {
+        if let minutes = Reminder.effective(calendar.reminder(for: event), standard: minutes), event.start.addingTimeInterval(-Double(minutes) * 60) > now() { done.remove(event.id) }
+        check()
     }
     /// 設定の［表示を試す］
     func showSample() {
@@ -172,6 +177,7 @@ struct ReminderSettings: View {
                 Text(L("reminder.before"))
             }.disabled(!center.enabled).padding(.leading, 20)
             Button(L("reminder.try")) { center.showSample() }.padding(.leading, 20)
+            Explanation(L("reminder.eachHint"))
             Explanation(L("reminder.hint"))
         }
     }

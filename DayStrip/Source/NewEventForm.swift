@@ -5,6 +5,8 @@ struct NewEventForm: View {
     @ObservedObject var store: CalendarStore
     @FocusState private var titleFocused: Bool
     @State private var accountsHeight: CGFloat = 0
+    @AppStorage("reminderEnabled") private var reminds = false
+    @AppStorage("reminderMinutes") private var standardMinutes = Reminder.defaultMinutes
 
     var body: some View {
         if let draft = store.draft {
@@ -44,6 +46,7 @@ struct NewEventForm: View {
                         if edit.hasGuests { note(L("edit.guests")) }
                     }
                 }
+                if !draft.isAllDay { reminder(draft) }
                 if draft.edit?.canMove != false {
                 Text(L("new.calendar")).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7))
                 // 中身の高さに合わせ、多いときだけスクロール
@@ -69,8 +72,9 @@ struct NewEventForm: View {
                     if draft.edit != nil { Button(L("edit.openApp")) { store.openEditing() } }
                     if draft.edit != nil, !isLocked { Button { store.confirmsDelete = true } label: { Text(L("delete.button")).foregroundStyle(softRed) } }
                     Spacer()
-                    Button(L(isLocked ? "edit.close" : "new.cancel")) { store.cancelDraft() }
-                    if !isLocked { Button(L(draft.edit == nil ? "new.add" : "edit.save")) { store.saveDraft() }.keyboardShortcut(.defaultAction).disabled(!draft.canSubmit) }
+                    let onlyReminder = store.changesOnlyReminder
+                    Button(L(isLocked && !onlyReminder ? "edit.close" : "new.cancel")) { store.cancelDraft() }
+                    if !isLocked || onlyReminder { Button(L(draft.edit == nil ? "new.add" : "edit.save")) { store.saveDraft() }.keyboardShortcut(.defaultAction).disabled(!draft.canSubmit && !onlyReminder) }
                 }.controlSize(.regular).padding(.top, 2)
                 }
             }
@@ -82,6 +86,20 @@ struct NewEventForm: View {
             .accessibilityElement(children: .contain).accessibilityLabel(L(draft.edit == nil ? "new.title" : "edit.title"))
             .id(draft.edit)   // 別の予定に移ったら、入力欄を作り直す
         }
+    }
+    /// リマインドの分。編集できない予定でも選べる
+    @ViewBuilder private func reminder(_ draft: EventDraft) -> some View {
+        HStack(spacing: 8) {
+            Text(L("reminder.label")).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7))
+            Picker(L("reminder.label"), selection: bind(\.reminder)) {
+                Text(LF("reminder.standard", Reminder.minutes(standardMinutes))).tag(Int?.none)
+                Text(L("reminder.none")).tag(Int?.some(0))
+                Divider()
+                ForEach(Set(Reminder.choices + [draft.reminder ?? 0]).subtracting([0]).sorted(), id: \.self) { Text(LF("reminder.ahead", $0)).tag(Int?.some($0)) }
+            }.labelsHidden().fixedSize().controlSize(.small).disabled(!reminds)
+            if !reminds { Text(L("reminder.off")).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)) }
+        }
+        if reminds, draft.edit?.isRecurring == true { note(L("reminder.series")) }
     }
     private var isLocked: Bool { store.draft?.edit?.lock != nil }
     private func note(_ text: String) -> some View {

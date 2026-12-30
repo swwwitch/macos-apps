@@ -134,6 +134,13 @@ reminder.minutes|何分前に表示するか|Minutes before the event|提前几�
 reminder.before|分前|minutes before|分钟前|분 전
 reminder.try|表示を試す|Try It|试用|표시해 보기
 reminder.hint|表示しているカレンダーの、終日でない予定が対象です。Escか［閉じる］で消えます。「録画・スクリーンショットに上端の表示を含めない」がオンなら、録画・画面共有の間は出さず、終わったときに予定が始まる前なら表示します。|Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. If the menu bar display is left out of recordings, reminders wait while you record or share your screen, and appear afterward if the event hasn’t started.|适用于所显示日历中的非全天日程。按 Esc 或点按“关闭”即可关闭。如果已打开“录屏和截屏时不包含顶部显示”，录屏或共享屏幕期间不会提醒，结束后若日程尚未开始则会显示。|표시 중인 캘린더에서 종일이 아닌 일정이 대상입니다. Esc 키나 ‘닫기’로 닫습니다. ‘화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음’이 켜져 있으면 화면을 기록하거나 공유하는 동안에는 표시하지 않고, 끝난 뒤 일정이 시작되기 전이면 표시합니다.
+reminder.label|リマインド|Reminder|提醒|알림
+reminder.standard|設定どおり（%d分前）|Default (%d min before)|按设置（提前 %d 分钟）|설정대로(%d분 전)
+reminder.none|なし|None|无|없음
+reminder.ahead|%d分前|%d min before|提前 %d 分钟|%d분 전
+reminder.off|設定の「カレンダー」でオフになっています|Off in Settings > Calendar|已在设置的“日历”中关闭|설정의 ‘캘린더’에서 꺼져 있습니다
+reminder.series|リマインドは、繰り返しのすべての回に使います。|The reminder applies to every occurrence.|提醒适用于此重复日程的每一次。|알림은 반복되는 모든 일정에 적용됩니다.
+reminder.eachHint|予定ごとに変えるには、「今週の予定」で予定をダブルクリックし、「リマインド」で選びます。|To change it for one event, double-click the event in This Week and choose a time under Reminder.|要为单个日程更改，请在“本周日程”中连按该日程，然后在“提醒”中选择。|일정마다 바꾸려면 ‘이번 주 일정’에서 일정을 이중 클릭하고 ‘알림’에서 선택하세요.
 reminder.in|%d分後に始まります|Starts in %d min|%d 分钟后开始|%d분 후에 시작합니다
 reminder.started|始まりました|Started|已开始|시작했습니다
 reminder.sample|予定の件名|Event title|日程标题|일정 제목

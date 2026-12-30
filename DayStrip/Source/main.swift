@@ -137,6 +137,7 @@ enum SingleInstance {
         layoutBottom()
         tasks.start()
         strip.start()
+        calendar.onReminder = { [weak self] in self?.reminder.changed($0) }
         calendar.onCheck = { [weak self] in self?.reminder.check() }
         CaptureWatch.start { [weak self] in self?.reminder.check() }
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.reminder.layout() } }

@@ -22,6 +22,23 @@ import EventKit
     /// リマインド用：今日と、日付が変わってから3時間までの予定
     private(set) var coming: [DayEvent] = []
     var onCheck: (() -> Void)?
+    /// 予定ごとのリマインドの分。0 は知らせない、ないものは設定どおり。この Mac だけに残し、カレンダーには書かない
+    private(set) var reminders = UserDefaults.standard.dictionary(forKey: "eventReminders") as? [String: Int] ?? [:]
+    var onReminder: ((DayEvent) -> Void)?
+    func reminder(for event: DayEvent) -> Int? { event.reminderKeys.lazy.compactMap { self.reminders[$0] }.first }
+    private func setReminder(_ minutes: Int?, keys: [String]) {
+        guard let key = keys.first else { return }
+        for key in keys { reminders[key] = nil }
+        reminders[key] = minutes
+        if !Self.demo { UserDefaults.standard.set(reminders, forKey: "eventReminders") }
+    }
+    /// 変えたのがリマインドだけか。予定は書き換えないので、編集できない予定でも保存できる
+    var changesOnlyReminder: Bool {
+        guard var draft, let before, draft.edit != nil, draft.reminder != before.reminder else { return false }
+        draft.reminder = before.reminder
+        return draft == before
+    }
+    nonisolated private static func reminderKeys(_ event: EKEvent) -> [String] { [event.calendarItemExternalIdentifier, event.eventIdentifier].compactMap { $0 }.filter { !$0.isEmpty } }
     var isWeekShown: Bool { showsWeek && access == .granted }
     @Published private(set) var sources: [Source] = []
     @Published private(set) var hidden = Set(UserDefaults.standard.stringArray(forKey: "hiddenCalendars") ?? [])
@@ -160,7 +177,7 @@ import EventKit
             return DayEvent(id: "\(day)-\(from)-\(title)", title: title, start: start, end: start.addingTimeInterval(hours * 3600), isAllDay: hours == 24, location: place, color: color,
                             calendarID: [0x4A90D9: "a", 0xE0A81C: "b", 0xC65BC0: "c", 0x63B35C: "d", 0x9A7FC0: "e"][color],
                             edit: EditTarget(eventID: title, start: start, calendarName: "見本", lock: title == "歯科" ? .readOnly : title == "取材" ? .invited : nil, isRecurring: title == "定例ミーティング", hasGuests: title == "電話会議"),
-                            meeting: ["オンライン", "東銀座ルーム"].contains(place) ? URL(string: "https://meet.google.com/abc-defg-hij") : nil)
+                            meeting: ["オンライン", "東銀座ルーム"].contains(place) ? URL(string: "https://meet.google.com/abc-defg-hij") : nil, reminderKeys: [title])
         }
         let now = (Date().timeIntervalSince(base) / 1800).rounded(.down) / 2
         return [make(0, 0, 24, "大掃除", 0x63B35C), make(0, now - 2, 1, "原稿の確認", 0x4A90D9), make(0, now, 1, "定例ミーティング", 0xE0A81C, "オンライン"),
@@ -178,7 +195,7 @@ import EventKit
         return DayEvent(id: "\(event.calendarItemIdentifier)-\(start.timeIntervalSince1970)", title: event.title?.isEmpty == false ? event.title : L("event.untitled"),
                         start: start, end: end, isAllDay: event.isAllDay, location: event.location?.components(separatedBy: .newlines).first,
                         color: rgb(event.calendar?.cgColor), isHoliday: event.isAllDay && ["祝日", "Holidays", "节假日", "공휴일"].contains { title.localizedCaseInsensitiveContains($0) },
-                        link: URL(string: "ical://ekevent/\(stamp.string(from: start))/\(event.calendarItemIdentifier)?method=show&options=more"), calendarID: event.calendar?.calendarIdentifier, edit: target(event, start), meeting: MeetingLink.find(in: [event.url?.absoluteString, event.location, event.notes]))
+                        link: URL(string: "ical://ekevent/\(stamp.string(from: start))/\(event.calendarItemIdentifier)?method=show&options=more"), calendarID: event.calendar?.calendarIdentifier, edit: target(event, start), meeting: MeetingLink.find(in: [event.url?.absoluteString, event.location, event.notes]), reminderKeys: reminderKeys(event))
     }
     nonisolated private static func target(_ event: EKEvent, _ start: Date) -> EditTarget? {
         guard let id = event.eventIdentifier else { return nil }
@@ -235,6 +252,7 @@ import EventKit
         if draft?.edit == next.edit { return }
         guard leaveDraft() else { return }
         next.edit?.start = event.start
+        next.reminder = reminder(for: event)
         confirmsDelete = false
         before = next; editing = event; draft = next
         onEdit?()
@@ -252,12 +270,15 @@ import EventKit
         guard let time = draft.interval(calendar), let id = draft.calendarID else { return }
         if Self.demo, let event = editing {
             edited[event.id] = DayEvent(id: event.id, title: draft.title.isEmpty ? L("event.untitled") : draft.title, start: time.start, end: draft.isAllDay ? time.end.addingTimeInterval(86399) : time.end, isAllDay: draft.isAllDay, location: event.location,
-                                        color: sources.first { $0.id == id }?.color ?? event.color, calendarID: id, edit: event.edit, meeting: event.meeting)
+                                        color: sources.first { $0.id == id }?.color ?? event.color, calendarID: id, edit: event.edit, meeting: event.meeting, reminderKeys: event.reminderKeys)
+            if draft.reminder != before?.reminder { setReminder(draft.reminder, keys: event.reminderKeys) }
         } else {
             guard let event = Self.find(target, in: store) else { saveError = L("edit.missing"); return }
             do {
                 try Self.apply(draft, before: before, to: event, in: store, calendar)
                 try store.save(event, span: .thisEvent, commit: true)   // 繰り返しは、この回だけ
+                // カレンダーを移すと ID が変わることがあるので、決めてあるものは付け直す
+                if draft.reminder != nil || before?.reminder != nil { setReminder(draft.reminder, keys: Self.reminderKeys(event)) }
             } catch {
                 event.rollback()
                 saveError = L("edit.failed") + "\n" + error.localizedDescription
@@ -295,6 +316,7 @@ import EventKit
                 return
             }
         }
+        if !target.isRecurring { setReminder(nil, keys: event.reminderKeys) }
         undoStack.removeAll { $0.moved.edit?.eventID == target.eventID && $0.moved.start == target.start }
         cancelDraft()
         weekEvents.removeAll { $0.id == event.id }; events.removeAll { $0.id == event.id }; today.removeAll { $0.id == event.id }
@@ -342,7 +364,7 @@ import EventKit
         // 参加者に知らせが届くことがあるので、編集欄で確かめてから保存する
         if from.edit?.hasGuests == true {
             beginEdit(from)
-            if let edit = draft?.edit, var next = EventDraft(editing: to, untitled: L("event.untitled"), calendar) { next.edit = edit; draft = next }
+            if let edit = draft?.edit, var next = EventDraft(editing: to, untitled: L("event.untitled"), calendar) { next.edit = edit; next.reminder = draft?.reminder; draft = next }
             return
         }
         guard let moved = reschedule(from, to.start, to.end) else { return }
@@ -393,12 +415,18 @@ import EventKit
         DispatchQueue.main.async { [weak self] in MainActor.assumeIsolated { self?.save() } }
     }
     private func save() {
+        if changesOnlyReminder, let draft, let event = editing {
+            setReminder(draft.reminder, keys: event.reminderKeys)
+            cancelDraft(); onReminder?(event)
+            return
+        }
         if let draft, let target = draft.edit { if draft.isValid { saveEdit(draft, target) }; return }
         guard draft?.isValid != false else { saveError = L("new.needsTitle"); onEdit?(); return }
         guard let draft, let id = draft.calendarID, let time = draft.interval(calendar) else { return }
         let title = draft.title.trimmingCharacters(in: .whitespacesAndNewlines)
         if Self.demo {
-            added.append(DayEvent(id: UUID().uuidString, title: title, start: time.start, end: draft.isAllDay ? time.start.addingTimeInterval(86399) : time.end, isAllDay: draft.isAllDay, color: sources.first { $0.id == id }?.color ?? 0, calendarID: id))
+            added.append(DayEvent(id: UUID().uuidString, title: title, start: time.start, end: draft.isAllDay ? time.start.addingTimeInterval(86399) : time.end, isAllDay: draft.isAllDay, color: sources.first { $0.id == id }?.color ?? 0, calendarID: id, reminderKeys: [title]))
+            if draft.reminder != nil { setReminder(draft.reminder, keys: [title]) }
         } else {
             guard let target = store.calendar(withIdentifier: id), target.allowsContentModifications else { saveError = L("new.failed"); return }
             let event = EKEvent(eventStore: store)
@@ -409,6 +437,7 @@ import EventKit
                 return   // 入力は残す
             }
             UserDefaults.standard.set(id, forKey: "newEventCalendar")
+            if draft.reminder != nil { setReminder(draft.reminder, keys: Self.reminderKeys(event)) }
         }
         cancelDraft()
         select(draft.day); reload()

@@ -127,6 +127,13 @@
 "reminder.before" = "분 전";
 "reminder.try" = "표시해 보기";
 "reminder.hint" = "표시 중인 캘린더에서 종일이 아닌 일정이 대상입니다. Esc 키나 ‘닫기’로 닫습니다. ‘화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음’이 켜져 있으면 화면을 기록하거나 공유하는 동안에는 표시하지 않고, 끝난 뒤 일정이 시작되기 전이면 표시합니다.";
+"reminder.label" = "알림";
+"reminder.standard" = "설정대로(%d분 전)";
+"reminder.none" = "없음";
+"reminder.ahead" = "%d분 전";
+"reminder.off" = "설정의 ‘캘린더’에서 꺼져 있습니다";
+"reminder.series" = "알림은 반복되는 모든 일정에 적용됩니다.";
+"reminder.eachHint" = "일정마다 바꾸려면 ‘이번 주 일정’에서 일정을 이중 클릭하고 ‘알림’에서 선택하세요.";
 "reminder.in" = "%d분 후에 시작합니다";
 "reminder.started" = "시작했습니다";
 "reminder.sample" = "일정 제목";

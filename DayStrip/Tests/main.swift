@@ -79,8 +79,10 @@ do {
     let now = Date(timeIntervalSince1970: 1_800_000_000)
     func at(_ minutes: Double, _ title: String, allDay: Bool = false, id: String? = nil) -> DayEvent { DayEvent(id: id ?? title, title: title, start: now.addingTimeInterval(minutes * 60), end: now.addingTimeInterval(minutes * 60 + 3600), isAllDay: allDay) }
     let list = [at(5, "ちょうど"), at(5.1, "まだ"), at(2, "過ぎた"), at(0, "開始"), at(-3, "開始後"), at(3, "終日", allDay: true), at(5, "ちょうど", id: "写し")]
-    check(Reminder.due(list, at: now, minutes: 5, done: []).map(\.id) == ["ちょうど", "過ぎた"], "リマインド：〓分前から開始まで・終日と重複を除く")
-    check(Reminder.due(list, at: now, minutes: 5, done: ["ちょうど", "過ぎた"]).isEmpty, "リマインド：一度だけ")
+    check(Reminder.due(list, at: now, done: []) { _ in 5 }.map(\.id) == ["ちょうど", "過ぎた"], "リマインド：〓分前から開始まで・終日と重複を除く")
+    check(Reminder.due(list, at: now, done: ["ちょうど", "過ぎた"]) { _ in 5 }.isEmpty, "リマインド：一度だけ")
+    let own = [at(30, "30分前"), at(30, "設定どおり"), at(4, "なし"), at(4, "3分前")], table = ["30分前": 30, "なし": 0, "3分前": 3]
+    check(Reminder.due(own, at: now, done: []) { Reminder.effective(table[$0.title], standard: 5) }.map(\.title) == ["30分前"], "リマインド：予定ごとの分")
     check(Reminder.minutes(nil) == 5 && Reminder.minutes(0) == 1 && Reminder.minutes(999) == 120 && Reminder.minutes(30) == 30, "リマインド：分の範囲")
     check(Reminder.minutesLeft(until: now.addingTimeInterval(298), at: now) == 5 && Reminder.minutesLeft(until: now.addingTimeInterval(-1), at: now) == 0, "リマインド：残りの分")
 }
