@@ -75,8 +75,8 @@
 "backdrop.none" = "No Change";
 "backdrop.opacity" = "Opacity";
 "backdrop.hint" = "While the panel is open, press ⌘B for Blur, ⌘D for Black Overlay or ⌘T for No Change. Nothing changes while the panel is pinned open.";
-"display.capture" = "Leave the menu bar display out of recordings and screenshots";
-"display.captureHint" = "It also disappears from your screen while recording or sharing. The open panel is still captured.";
+"display.capture" = "Leave the closed display out of recordings and screenshots";
+"display.captureHint" = "It also disappears from your screen while recording or sharing. The open panel and full-screen event reminders are still captured.";
 "display.fullHeight" = "Open at full screen height";
 "display.fullHeightHint" = "Makes each hour in the week view taller. If you drag to change the height, it returns to full height next time.";
 "display.week" = "Show this week’s events";
@@ -128,7 +128,7 @@
 "reminder.minutes" = "Minutes before the event";
 "reminder.before" = "minutes before";
 "reminder.try" = "Try It";
-"reminder.hint" = "Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. If the menu bar display is left out of recordings, reminders wait while you record or share your screen, and appear afterward if the event hasn’t started. They are also left out of screenshots, except when you use Try It.";
+"reminder.hint" = "Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. Reminders also appear while you record or share your screen, and are captured in recordings and screenshots.";
 "reminder.label" = "Reminder";
 "reminder.standard" = "Default (%d min before)";
 "reminder.none" = "None";

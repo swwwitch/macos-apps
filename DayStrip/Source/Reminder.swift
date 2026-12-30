@@ -16,8 +16,6 @@ import SwiftUI
     /// 表示中だけ Esc を受ける。ほかのアプリがキーを受け取っていても閉じられるように（許可は要らない）
     private let escape = HotkeySet(signature: "DyEs")
     var now: () -> Date = { Date() }   // 試験で差し替える
-    /// 録画・画面共有の間は、予定が写らないように出さない（上端の表示と同じ設定に従う）
-    var isHeld: () -> Bool = { UserDefaults.standard.bool(forKey: "hidesFromCapture") && CaptureWatch.isRecording }
 
     init(calendar: CalendarStore) {
         self.calendar = calendar
@@ -32,7 +30,7 @@ import SwiftUI
         minutes = value; UserDefaults.standard.set(value, forKey: "reminderMinutes")
         check()
     }
-    /// 予定を読み直したとき、分の変わり目、録画の開始・終了のときに呼ぶ
+    /// 予定を読み直したときと、分の変わり目に呼ぶ
     func check() {
         let now = now()
         if !shown.isEmpty {
@@ -40,15 +38,13 @@ import SwiftUI
             let ids = Set(calendar.coming.map(\.id))
             let kept = shown.filter { (isSample || ids.contains($0.id)) && now < $0.start.addingTimeInterval(Reminder.stays) }
             if kept != shown { shown = kept }
-            if isHeld(), !isSample { done.subtract(shown.map(\.id)); shown = [] }
             if shown.isEmpty { close() }
         }
-        guard enabled, !isHeld() else { return }
+        guard enabled else { return }
         let due = Reminder.due(calendar.coming, at: now, done: done) { Reminder.effective(self.calendar.reminder(for: $0), standard: self.minutes) }
         guard !due.isEmpty else { return }
         done.formUnion(due.map(\.id))
-        if isSample { close() }   // 見本のウインドウは写るので、作り直す
-        show(shown + due)
+        show((isSample ? [] : shown) + due)
     }
     /// 予定ごとの分を変えたとき。新しい時刻がこれからなら、もう一度知らせる
     func changed(_ event: DayEvent) {
@@ -61,7 +57,6 @@ import SwiftUI
         show([DayEvent(id: "sample", title: L("reminder.sample"), start: start, end: start.addingTimeInterval(3600), isAllDay: false)], sample: true)
     }
     func show(_ events: [DayEvent], sample: Bool = false) {
-        if sample { close() }
         isSample = sample
         shown = events.sorted { $0.start < $1.start }
         if windows.isEmpty { before = NSApp.keyWindow; openedAt = ProcessInfo.processInfo.systemUptime; build(); escape.register(1, KeyCombo(code: 53, modifiers: 0)) }
@@ -89,7 +84,6 @@ import SwiftUI
             window.hidesOnDeactivate = false; window.isReleasedWhenClosed = false; window.animationBehavior = .none
             window.appearance = NSAppearance(named: .darkAqua)
             window.title = "DayStrip"
-            if !isSample, UserDefaults.standard.bool(forKey: "hidesFromCapture") { window.sharingType = .none }   // ［表示を試す］は、スクリーンショットに写せるように
             let host = NSHostingView(rootView: ReminderView(center: self)); host.sizingOptions = []
             window.contentView = host
             window.setFrame(screen.frame, display: true)

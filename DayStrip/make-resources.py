@@ -82,8 +82,8 @@ backdrop.black|黒を重ねる|Black Overlay|叠加黑色|검은색 겹치기
 backdrop.none|そのまま|No Change|保持不变|그대로
 backdrop.opacity|不透明度|Opacity|不透明度|불투명도
 backdrop.hint|パネルを開いているときは、⌘Bでぼかす、⌘Dで黒を重ねる、⌘Tでそのままに切り替わります。ピンで開いたままにしているときは、いつもそのままです。|While the panel is open, press ⌘B for Blur, ⌘D for Black Overlay or ⌘T for No Change. Nothing changes while the panel is pinned open.|面板打开时，按 ⌘B 模糊，按 ⌘D 叠加黑色，按 ⌘T 保持不变。用图钉保持打开时，其余画面始终不变。|패널이 열려 있을 때 ⌘B는 흐리게, ⌘D는 검은색 겹치기, ⌘T는 그대로로 바꿉니다. 핀으로 열어 둔 상태에서는 항상 그대로 표시합니다.
-display.capture|録画・スクリーンショットに上端の表示を含めない|Leave the menu bar display out of recordings and screenshots|录屏和截屏时不包含顶部显示|화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음
-display.captureHint|録画・画面共有の間は、画面からも消えます。開いたパネルは写ります。|It also disappears from your screen while recording or sharing. The open panel is still captured.|录屏或共享屏幕期间，屏幕上也不显示。打开的面板会被拍到。|화면을 기록하거나 공유하는 동안에는 화면에서도 사라집니다. 열린 패널은 찍힙니다.
+display.capture|閉じているときの表示を、録画・スクリーンショットに含めない|Leave the closed display out of recordings and screenshots|录屏和截屏时不包含收起时的显示|닫혀 있을 때의 표시를 화면 기록과 스크린샷에 포함하지 않음
+display.captureHint|録画・画面共有の間は、画面からも消えます。開いたパネルと、予定のリマインドの全画面表示は写ります。|It also disappears from your screen while recording or sharing. The open panel and full-screen event reminders are still captured.|录屏或共享屏幕期间，屏幕上也不显示。打开的面板和全屏日程提醒会被拍到。|화면을 기록하거나 공유하는 동안에는 화면에서도 사라집니다. 열린 패널과 전체 화면 일정 알림은 찍힙니다.
 display.fullHeight|画面の高さいっぱいで開く|Open at full screen height|以屏幕全高打开|화면 높이에 맞춰 열기
 display.fullHeightHint|週の表の1時間の幅を広げます。開いている間にドラッグで変えた高さは、次に開くと戻ります。|Makes each hour in the week view taller. If you drag to change the height, it returns to full height next time.|增加周视图中每小时的高度。拖移更改的高度会在下次打开时恢复。|주간 보기의 한 시간 높이를 늘립니다. 드래그로 바꾼 높이는 다음에 열 때 원래대로 돌아갑니다.
 display.week|今週の予定を表示|Show this week’s events|显示本周日程|이번 주 일정 표시
@@ -135,7 +135,7 @@ reminder.enable|予定の前に、画面全体に表示|Show a full-screen remin
 reminder.minutes|何分前に表示するか|Minutes before the event|提前几分钟|몇 분 전에 표시할지
 reminder.before|分前|minutes before|分钟前|분 전
 reminder.try|表示を試す|Try It|试用|표시해 보기
-reminder.hint|表示しているカレンダーの、終日でない予定が対象です。Escか［閉じる］で消えます。「録画・スクリーンショットに上端の表示を含めない」がオンなら、録画・画面共有の間は出さず、終わったときに予定が始まる前なら表示します。スクリーンショットにも写りません（［表示を試す］は写せます）。|Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. If the menu bar display is left out of recordings, reminders wait while you record or share your screen, and appear afterward if the event hasn’t started. They are also left out of screenshots, except when you use Try It.|适用于所显示日历中的非全天日程。按 Esc 或点按“关闭”即可关闭。如果已打开“录屏和截屏时不包含顶部显示”，录屏或共享屏幕期间不会提醒，结束后若日程尚未开始则会显示。截屏中也不会出现（“试用”除外）。|표시 중인 캘린더에서 종일이 아닌 일정이 대상입니다. Esc 키나 ‘닫기’로 닫습니다. ‘화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음’이 켜져 있으면 화면을 기록하거나 공유하는 동안에는 표시하지 않고, 끝난 뒤 일정이 시작되기 전이면 표시합니다. 스크린샷에도 찍히지 않습니다(‘표시해 보기’는 찍을 수 있습니다).
+reminder.hint|表示しているカレンダーの、終日でない予定が対象です。Escか［閉じる］で消えます。録画・画面共有の間も表示し、録画やスクリーンショットにも写ります。|Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. Reminders also appear while you record or share your screen, and are captured in recordings and screenshots.|适用于所显示日历中的非全天日程。按 Esc 或点按“关闭”即可关闭。录屏或共享屏幕期间也会显示，并会出现在录屏和截屏中。|표시 중인 캘린더에서 종일이 아닌 일정이 대상입니다. Esc 키나 ‘닫기’로 닫습니다. 화면을 기록하거나 공유하는 동안에도 표시되며, 화면 기록과 스크린샷에도 찍힙니다.
 reminder.label|リマインド|Reminder|提醒|알림
 reminder.standard|設定どおり（%d分前）|Default (%d min before)|按设置（提前 %d 分钟）|설정대로(%d분 전)
 reminder.none|なし|None|无|없음

@@ -141,7 +141,6 @@ enum SingleInstance {
         strip.start()
         calendar.onReminder = { [weak self] in self?.reminder.changed($0) }
         calendar.onCheck = { [weak self] in self?.reminder.check() }
-        CaptureWatch.start { [weak self] in self?.reminder.check() }
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.reminder.layout() } }
         calendar.start(); weather.start()
         if !login && !StartupWindow.suppressInitialWindow { strip.open(takingKey: true) }   // 自分で開いたときは、すぐ N・P・Esc が効くように

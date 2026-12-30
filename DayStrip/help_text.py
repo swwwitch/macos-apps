@@ -48,7 +48,7 @@ macOSの「カレンダー」に登録されている予定を表示します。
 セミナーに出演する日までの日数を、パネルの右下に近い順で5件まで表示します。［＋］を押すと設定が開き、日付とタイトルを追加・変更・削除できます。日付を過ぎたものは表示しません。
 ## 設定とホットキー
 設定は、パネルの歯車のボタンか、上端の表示の右クリックから開きます。「起動・常駐」で、ログイン時の起動、メニューバーのアイコン、パネルを開閉するホットキーを選べます。
-上端の表示は、録画・スクリーンショットに写りません。録画・画面共有の間は画面からも消えるので、パネルはホットキーで開いてください。開いたパネルは写ります。写すときは、設定の「表示」でオフにします。
+上端の表示は、録画・スクリーンショットに写りません。録画・画面共有の間は画面からも消えるので、パネルはホットキーで開いてください。開いたパネルと、リマインドの全画面表示は写ります。上端の表示も写すときは、設定の「表示」でオフにします。
 ## 権限とデータ
 - カレンダー：予定の表示・追加・編集・削除に使います。変更は、そのアカウントのカレンダーに保存・同期されます。会議のリンクは、このMacの中だけで探します。
 - リマインダー：選んだときだけ、今日のタスクの表示・追加・完了に使います。
@@ -110,7 +110,7 @@ Its Today list appears at the bottom of the panel. The first time, click Connect
 Counts the days to your talks at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
 ## Settings and shortcuts
 Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
-The menu bar display is left out of recordings and screenshots. While you record or share the screen it also disappears from your screen, so open the panel with its shortcut. The open panel is captured. To include the display, change this in Settings > Display.
+The menu bar display is left out of recordings and screenshots. While you record or share the screen it also disappears from your screen, so open the panel with its shortcut. The open panel and full-screen event reminders are captured. To include the display, change this in Settings > Display.
 ## Privacy
 - Calendars: used to show, add, edit and delete events. Changes are saved to, and synced with, the account of that calendar. Meeting links are found on this Mac only.
 - Reminders: used only if you choose Reminders, to show, add and complete tasks for today.
@@ -172,7 +172,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 在面板右下方按由近及远的顺序显示距讲座出演日的天数，最多 5 项。点按“+”可在设置中添加、更改或删除日期和标题。已过日期的不显示。
 ## 设置与快捷键
 点按面板中的齿轮按钮，或右键点按顶部显示区域可打开设置。在启动标签页中，可以选择登录时启动、菜单栏图标以及打开和关闭面板的快捷键。
-顶部显示不会出现在录屏和截屏中。录屏或共享屏幕期间，屏幕上也不显示，请使用快捷键打开面板。打开的面板会被拍到。如需包含，可在设置的“显示”中关闭此选项。
+顶部显示不会出现在录屏和截屏中。录屏或共享屏幕期间，屏幕上也不显示，请使用快捷键打开面板。打开的面板和全屏日程提醒会被拍到。如需包含，可在设置的“显示”中关闭此选项。
 ## 权限与数据
 - 日历：用于显示、添加、编辑和删除日程。更改会保存并同步到相应账户的日历。会议链接仅在本机上查找。
 - 提醒事项：仅在选择提醒事项时，用于显示、添加和完成今天的事项。
@@ -234,7 +234,7 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 세미나에 출연하는 날까지 남은 일수를 패널 오른쪽 아래에 가까운 순서로 5개까지 표시합니다. +를 누르면 설정에서 날짜와 제목을 추가, 변경, 삭제할 수 있습니다. 지난 항목은 표시하지 않습니다.
 ## 설정과 단축키
 패널의 톱니바퀴 버튼이나 위쪽 표시의 오른쪽 클릭으로 설정을 엽니다. 시작 탭에서 로그인 시 실행, 메뉴 막대 아이콘, 패널을 여닫는 단축키를 선택할 수 있습니다.
-위쪽 표시는 화면 기록과 스크린샷에 찍히지 않습니다. 화면을 기록하거나 공유하는 동안에는 화면에서도 사라지므로 단축키로 패널을 여세요. 열린 패널은 찍힙니다. 포함하려면 설정의 '표시'에서 끄세요.
+위쪽 표시는 화면 기록과 스크린샷에 찍히지 않습니다. 화면을 기록하거나 공유하는 동안에는 화면에서도 사라지므로 단축키로 패널을 여세요. 열린 패널과 전체 화면 일정 알림은 찍힙니다. 포함하려면 설정의 '표시'에서 끄세요.
 ## 권한과 데이터
 - 캘린더: 일정을 표시, 추가, 편집, 삭제하는 데 사용합니다. 변경 내용은 해당 계정의 캘린더에 저장되고 동기화됩니다. 회의 링크는 이 Mac에서만 찾습니다.
 - 미리 알림: 선택했을 때만 오늘 할 일을 표시, 추가, 완료하는 데 사용합니다.
