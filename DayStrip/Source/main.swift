@@ -98,6 +98,7 @@ enum SingleInstance {
                               resize: ResizeActions(drag: { [weak controller] in controller?.dragHeight() }, end: { [weak controller] in controller?.endDragHeight() }, reset: { [weak controller] in controller?.resetHeight() }, step: { [weak controller] in controller?.stepHeight($0) })))
         }
         strip.isEditing = { [weak self] in self?.calendar.draft != nil || self?.tasks.draft != nil || self?.calendar.moving != nil }
+        strip.onSettings = { [weak self] in self?.showSettings() }
         strip.onUndo = { [weak self] in self?.calendar.undoMove() ?? false }
         strip.cancelEditing = { [weak self] in
             if self?.calendar.confirmsDelete == true { self?.calendar.confirmsDelete = false; return }   // 確認だけをやめて、編集欄に戻る
@@ -146,6 +147,7 @@ enum SingleInstance {
         }
         if settings!.isMiniaturized { settings!.deminiaturize(nil) }
         settings!.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
+        settings!.orderFrontRegardless()   // 前面に出る許可が下りなくても、ほかのアプリの後ろに隠さない
     }
     /// 下の段：左に Things のタスク、右にマイルストーン
     private func layoutBottom() {

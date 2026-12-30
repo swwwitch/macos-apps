@@ -171,11 +171,15 @@ access.title|カレンダーへのアクセス|Calendar Access|日历访问权�
 access.granted|許可済み|Allowed|已允许|허용됨
 access.unknown|未確認|Not asked yet|尚未确认|아직 확인하지 않음
 access.open|カレンダーのアクセス設定を開く|Open Calendar Access Settings|打开日历访问设置|캘린더 접근 설정 열기
-access.detail|予定の表示と、週の予定からの追加・編集に使います。予定の削除はしません。|Used to show events, and to add and edit them in the week view. Events are never deleted.|用于显示日程，以及在周视图中添加和编辑日程。不会删除日程。|일정을 표시하고 주간 보기에서 추가하거나 편집하는 데 사용합니다. 일정은 삭제하지 않습니다.
-calendars.title|表示するカレンダー|Calendars to Show|要显示的日历|표시할 캘린더
+access.detail|予定の表示と、週の予定からの追加・編集・削除に使います。削除する前には、毎回確認します。|Used to show events, and to add, edit and delete them in the week view. You are always asked before an event is deleted.|用于显示日程，以及在周视图中添加、编辑和删除日程。删除前每次都会确认。|일정을 표시하고 주간 보기에서 추가, 편집, 삭제하는 데 사용합니다. 삭제하기 전에는 매번 확인합니다.
+calendars.title|表示するカレンダーと色|Calendars and Colors|要显示的日历和颜色|표시할 캘린더와 색상
 calendars.none|カレンダーがありません。|No calendars.|没有日历。|캘린더가 없습니다.
+calendars.colorOf|%@の色|Color for %@|%@的颜色|%@ 색상
+calendars.resetColor|元の色に戻す|Reset Color|恢复原来的颜色|원래 색상으로
+calendars.resetColorOf|%@を元の色に戻す|Reset the color for %@|恢复%@原来的颜色|%@ 색상을 원래대로
+calendars.colorDetail|右の色をクリックすると、予定の色を選べます。カレンダーAppやほかのデバイスの色は変わりません。|Click the color on the right to choose the color of that calendar’s events. Colors in the Calendar app and on your other devices stay the same.|点按右侧的颜色，可选择该日历日程的颜色。“日历”App 和其他设备上的颜色不变。|오른쪽 색상을 클릭하면 해당 캘린더의 일정 색상을 선택할 수 있습니다. 캘린더 앱과 다른 기기의 색상은 바뀌지 않습니다.
 sync.note|「表示」の設定とセミナー出演予定を書き出し・同期します。|Exports and syncs the Display settings and upcoming talks.|导出并同步“显示”设置和讲座出演安排。|'표시' 설정과 세미나 출연 예정을 내보내고 동기화합니다.
-sync.perMac|起動・常駐、ホットキー、天気の場所、表示するカレンダーはMacごとです。|Startup, shortcuts, the weather location and the calendars to show stay on each Mac.|启动与后台、快捷键、天气地点和要显示的日历按每台 Mac 保存。|시작 및 백그라운드, 단축키, 날씨 위치, 표시할 캘린더는 Mac마다 따로 저장됩니다.
+sync.perMac|起動・常駐、ホットキー、天気の場所、表示するカレンダーと色はMacごとです。|Startup, shortcuts, the weather location and the calendars to show and their colors stay on each Mac.|启动与后台、快捷键、天气地点和要显示的日历和颜色按每台 Mac 保存。|시작 및 백그라운드, 단축키, 날씨 위치, 표시할 캘린더와 색상은 Mac마다 따로 저장됩니다.
 aboutDetail|天気・カレンダー・今日の予定を画面の上端に表示します。天気：Open-Meteo.com（CC BY 4.0）|Shows the weather, a calendar and today’s events at the top of the screen. Weather data by Open-Meteo.com (CC BY 4.0)|在屏幕顶部显示天气、日历和今日日程。天气：Open-Meteo.com（CC BY 4.0）|화면 위쪽에 날씨, 캘린더, 오늘 일정을 표시합니다. 날씨: Open-Meteo.com(CC BY 4.0)
 openMainWindow|メインウインドウを開く|Open Main Window|打开主窗口|메인 윈도우 열기
 settings|設定…|Settings…|设置…|설정…

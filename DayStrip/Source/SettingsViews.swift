@@ -147,14 +147,22 @@ private struct CalendarSettings: View {
                 SettingsSection(L("calendars.title")) {
                     if store.sources.isEmpty { Text(L("calendars.none")).foregroundStyle(.secondary) }
                     ForEach(store.sources) { source in
-                        Toggle(isOn: Binding(get: { !store.hidden.contains(source.id) }, set: { store.setShown(source.id, $0) })) {
-                            HStack(spacing: 6) {
-                                Circle().fill(Color(rgb: source.color)).frame(width: 9, height: 9)
-                                Text(source.title)
-                                Text(source.account).font(.caption).foregroundStyle(.secondary)
+                        HStack(spacing: 8) {
+                            Toggle(isOn: Binding(get: { !store.hidden.contains(source.id) }, set: { store.setShown(source.id, $0) })) {
+                                HStack(spacing: 6) {
+                                    Text(source.title)
+                                    Text(source.account).font(.caption).foregroundStyle(.secondary)
+                                }
                             }
+                            Spacer(minLength: 8)
+                            if store.colors[source.id] != nil {
+                                Button(L("calendars.resetColor")) { store.setColor(source.id, nil) }.controlSize(.small).accessibilityLabel(LF("calendars.resetColorOf", source.title))
+                            }
+                            ColorPicker(LF("calendars.colorOf", source.title), selection: Binding(get: { Color(rgb: source.color) }, set: { if let color = $0.rgb { store.setColor(source.id, color) } }), supportsOpacity: false)
+                                .labelsHidden().help(LF("calendars.colorOf", source.title))
                         }
                     }
+                    if !store.sources.isEmpty { Explanation(L("calendars.colorDetail")) }
                 }
             }
         }

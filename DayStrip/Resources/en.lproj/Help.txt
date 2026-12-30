@@ -25,6 +25,7 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - An end time earlier than the start time means the next day.
 - You can choose any calendar that is shown and can be written to.
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
+- Click the color on the right of a calendar there to choose the color of its events. Reset Color returns to the color in the Calendar app.
 ## To-dos for today
 In Settings > Display, choose Things, Reminders or Hide.
 With Reminders, you see reminders due today and overdue ones. Those you add with + are due today and go to the list chosen in Settings.

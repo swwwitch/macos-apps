@@ -498,4 +498,9 @@ private struct TaskRow: View {
 
 extension Color {
     init(rgb: UInt32) { self.init(.sRGB, red: Double(rgb >> 16 & 255) / 255, green: Double(rgb >> 8 & 255) / 255, blue: Double(rgb & 255) / 255) }
+    var rgb: UInt32? {
+        guard let color = NSColor(self).usingColorSpace(.sRGB) else { return nil }
+        func byte(_ value: CGFloat) -> UInt32 { UInt32((min(1, max(0, value)) * 255).rounded()) }
+        return byte(color.redComponent) << 16 | byte(color.greenComponent) << 8 | byte(color.blueComponent)
+    }
 }

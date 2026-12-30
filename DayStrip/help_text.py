@@ -28,6 +28,7 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 終了を開始より早い時刻にすると、翌日までの予定になります。
 - 保存先に出るのは、表示しているカレンダーのうち、書き込めるものです。
 - 表示するカレンダーは、設定の「カレンダー」で選べます。辞退した予定は表示しません。
+- 同じ欄の右の色をクリックすると、予定の色をカレンダーごとに選べます。［元の色に戻す］で、カレンダーAppの色に戻ります。
 ## 今日のタスク
 設定の「表示」で、Things・リマインダー・表示しない から選びます。
 リマインダーを選ぶと、今日が期限のものと、期限を過ぎたものを表示します。［＋］で追加したものは今日が期限になり、設定で選んだリストに入ります。
@@ -84,6 +85,7 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - An end time earlier than the start time means the next day.
 - You can choose any calendar that is shown and can be written to.
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
+- Click the color on the right of a calendar there to choose the color of its events. Reset Color returns to the color in the Calendar app.
 ## To-dos for today
 In Settings > Display, choose Things, Reminders or Hide.
 With Reminders, you see reminders due today and overdue ones. Those you add with + are due today and go to the list chosen in Settings.
@@ -140,6 +142,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 结束时间早于开始时间时，视为次日。
 - 可选择正在显示且可写入的日历。
 - 可在设置的“日历”中选择要显示的日历。已拒绝的日程不显示。
+- 点按日历右侧的颜色，可为每个日历选择日程的颜色。“恢复原来的颜色”会恢复为“日历”App 中的颜色。
 ## 今日待办
 可在设置的“显示”中选择 Things、提醒事项或不显示。
 选择提醒事项时，显示今天到期和已过期的事项。用“+”添加的事项以今天为到期日，并保存到设置中所选的列表。
@@ -196,6 +199,7 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - 종료 시간이 시작 시간보다 이르면 다음 날로 처리합니다.
 - 표시 중이며 쓸 수 있는 캘린더를 선택할 수 있습니다.
 - 표시할 캘린더는 설정의 '캘린더'에서 선택합니다. 거절한 일정은 표시하지 않습니다.
+- 캘린더 오른쪽의 색상을 클릭하면 캘린더마다 일정 색상을 선택할 수 있습니다. '원래 색상으로'를 누르면 캘린더 앱의 색상으로 돌아갑니다.
 ## 오늘 할 일
 설정의 '표시'에서 Things, 미리 알림, 표시 안 함 중에서 선택합니다.
 미리 알림을 선택하면 오늘 마감인 항목과 기한이 지난 항목을 표시합니다. +로 추가한 항목은 오늘이 마감일이며 설정에서 선택한 목록에 저장됩니다.

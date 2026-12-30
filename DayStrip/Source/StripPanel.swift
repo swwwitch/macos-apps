@@ -49,9 +49,12 @@ private final class StripWindow: NSPanel {
     var isEditing: (() -> Bool)?
     var setBackdrop: ((BackdropStyle) -> Void)?
     var undo: (() -> Bool)?
+    var settings: (() -> Void)?
     override var canBecomeKey: Bool { true }
     override func performKeyEquivalent(with event: NSEvent) -> Bool {
         if let setBackdrop, let style = BackdropStyle.shortcut(event) { setBackdrop(style); return true }
+        // ⌘,：メニュー任せにすると、かな入力などで「、」になったときに届かない
+        if let settings, SettingsShortcut.matches(event) { settings(); return true }
         // ⌘Z：予定のドラッグを取り消す。入力中は、文字の取り消しに使う
         if event.type == .keyDown, isEditing?() != true, event.modifierFlags.intersection([.command, .shift, .option, .control]) == .command, event.charactersIgnoringModifiers?.lowercased() == "z", undo?() == true { return true }
         return super.performKeyEquivalent(with: event)
@@ -106,6 +109,7 @@ private final class StripWindow: NSPanel {
     var isEditing: () -> Bool = { false }
     var cancelEditing: (() -> Void)?
     var onUndo: (() -> Bool)?
+    var onSettings: (() -> Void)?
     var onOpen: (() -> Void)?
     var onClose: (() -> Void)?
 
@@ -138,6 +142,7 @@ private final class StripWindow: NSPanel {
             UserDefaults.standard.set(style.rawValue, forKey: BackdropStyle.key)
             self.updateBackdrop()
         }
+        panel.settings = { [weak self] in self?.onSettings?() }
         panel.undo = { [weak self] in self?.onUndo?() ?? false }
         panel.moveWeek = { [weak self] in self?.onMoveWeek?($0) }
     }

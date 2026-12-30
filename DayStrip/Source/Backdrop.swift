@@ -1,5 +1,15 @@
 import AppKit
 
+/// 設定を開く ⌘,
+enum SettingsShortcut {
+    static func matches(_ event: NSEvent) -> Bool {
+        guard event.type == .keyDown, event.modifierFlags.intersection([.command, .shift, .option, .control]) == .command else { return false }
+        let key = event.charactersIgnoringModifiers ?? ""
+        // 英字でない入力では、キーの位置で見る
+        return key == "," || (event.keyCode == 43 && key.unicodeScalars.first.map { !$0.isASCII } ?? true)
+    }
+}
+
 /// パネル以外の画面の見せ方
 enum BackdropStyle: String, CaseIterable {
     case blur, black, none
