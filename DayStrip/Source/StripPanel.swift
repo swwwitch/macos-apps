@@ -115,6 +115,12 @@ private final class StripWindow: NSPanel {
     var onSettings: (() -> Void)?
     var onOpen: (() -> Void)?
     var onClose: (() -> Void)?
+    /// 見えている設定・ヘルプのウインドウ
+    var windows: () -> [NSWindow] = { [] }
+    /// ピンで開いたまま、設定・ヘルプと同じ重なりにあるとき
+    private var isBehind: Bool { panel.level == .normal }
+    /// 設定・ヘルプを開いたときから、カーソルが上端の表示に乗ったままか。外れるまでは、乗っていても開かない
+    private var staysInside = false
 
     init(content: (StripController) -> AnyView) {
         configure(panel)
@@ -126,6 +132,10 @@ private final class StripWindow: NSPanel {
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { [weak self] note in
             let other = (note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.processIdentifier != ProcessInfo.processInfo.processIdentifier
             MainActor.assumeIsolated { guard let self, other, self.state.isOpen else { return }; self.leftForOtherApp = true; self.updateBackdrop() }
+        }
+        for name in [NSWindow.willCloseNotification, NSWindow.didMiniaturizeNotification, NSWindow.didDeminiaturizeNotification] {
+            // 閉じる通知は、見えなくなる前に届く
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in DispatchQueue.main.async { self?.updateLevel() } }
         }
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.layout() } }
     }
@@ -170,9 +180,23 @@ private final class StripWindow: NSPanel {
         let appearance = PanelTheme.current.appearance
         if panel.appearance?.name != appearance?.name { panel.appearance = appearance }
     }
+    /// パネルはふだん、どのウインドウよりも手前。ピンで開いたまま設定・ヘルプを出している間だけ同じ重なりにして、クリックした方を手前にする
+    func updateLevel() {
+        let shown = windows()
+        let behind = state.isOpen && state.pinned && !shown.isEmpty
+        guard behind != isBehind else { return }
+        panel.level = behind ? .normal : .statusBar
+        if behind, let last = shown.max(by: { $0.orderedIndex < $1.orderedIndex }) { panel.order(.below, relativeTo: last.windowNumber) }
+    }
+    /// 設定・ヘルプを出す直前に呼ぶ。ピンで開いたままなら閉じない
+    func makeWay() {
+        if state.isOpen, !state.pinned { staysInside = true; close() } else { staysInside = !state.isOpen && mouseInside }
+    }
+
     /// ピンで開いたままのときは、ほかの作業ができるように、ぼかしも黒も出さない
     private func updateBackdrop() {
         guard started else { return }
+        updateLevel()
         let shown = state.isOpen && !state.pinned && !leftForOtherApp && BackdropStyle.current != .none
         shown ? backdrop.show(below: panel) : backdrop.hide()
     }
@@ -279,9 +303,10 @@ private final class StripWindow: NSPanel {
 
     private func hover(_ inside: Bool) {
         pending?.cancel(); pending = nil
-        guard resize == nil else { return }   // 高さを変えている間は、カーソルが外れても閉じない
+        if !inside, !mouseInside { staysInside = false }
+        guard resize == nil, !isBehind else { return }   // 高さを変えている間は、カーソルが外れても閉じない。設定・ヘルプを出している間は、キーを取らない
         if inside, !state.isOpen {
-            guard UserDefaults.standard.bool(forKey: "hoverOpens") else { return }
+            guard UserDefaults.standard.bool(forKey: "hoverOpens"), !staysInside else { return }
             // 通り過ぎただけでは開かない
             later(0.18) { [weak self] in if self?.mouseInside == true { self?.open(takingKey: true) } }
         } else if inside, !panel.isKeyWindow {
@@ -320,6 +345,7 @@ private final class StripWindow: NSPanel {
     /// takingKey：キー操作で開いたとき。Esc で閉じられるようにする
     func open(takingKey: Bool = false) {
         pending?.cancel(); shrink?.cancel(); shrink = nil
+        staysInside = false
         if !state.isOpen {
             leftForOtherApp = false
             heightWhileOpen = nil; fitWeek()
@@ -350,7 +376,7 @@ private final class StripWindow: NSPanel {
         state.pinned = false   // 閉じてから外す（先に外すと、一瞬背景が覆われる）
         updateBackdrop()
         releaseKey()
-        let item = DispatchWorkItem { [weak self] in MainActor.assumeIsolated { self?.shrink = nil; self?.place(); self?.updateCapture(); self?.onClose?() } }
+        let item = DispatchWorkItem { [weak self] in MainActor.assumeIsolated { self?.shrink = nil; self?.place(); if self?.mouseInside == false { self?.staysInside = false }; self?.updateCapture(); self?.onClose?() } }
         shrink = item
         DispatchQueue.main.asyncAfter(deadline: .now() + (Self.animation == nil ? 0 : 0.32), execute: item)
     }

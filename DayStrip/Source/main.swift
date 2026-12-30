@@ -100,6 +100,7 @@ enum SingleInstance {
         }
         strip.isEditing = { [weak self] in self?.calendar.draft != nil || self?.tasks.draft != nil || self?.inbox.draft != nil || self?.calendar.moving != nil }
         strip.onSettings = { [weak self] in self?.showSettings() }
+        strip.windows = { [weak self] in self?.auxiliaryWindows ?? [] }
         strip.onUndo = { [weak self] in self?.calendar.undoMove() ?? false }
         strip.cancelEditing = { [weak self] in
             if self?.calendar.confirmsDelete == true { self?.calendar.confirmsDelete = false; return }   // 確認だけをやめて、編集欄に戻る
@@ -120,6 +121,8 @@ enum SingleInstance {
         controlTap.action = { [weak self] in if let strip = self?.strip, !strip.isEditing() { strip.toggle() } }
         controlTap.update()
         MenuBarPresence.shared.install(name: "DayStrip", symbol: "calendar.day.timeline.left", show: { [weak self] in self?.show() }, settings: { [weak self] in self?.showSettings() }, help: { [weak self] in self?.showHelp() })
+        // 設定・ヘルプを開くと、Dock への表示の切り替えでアプリが前面に出直す。そのたびにパネルを開くと設定に重なるので、設定・ヘルプがあるときは開かない
+        AppSwitcherWindowReveal.install { [weak self] in if let self, self.auxiliaryWindows.isEmpty { self.show() } }
         WindowActivationPolicy.install()
         SettingsSync.shared.onImport = { [weak self] in self?.milestones.reload() }
         SettingsSync.shared.start(.init(keys: ["hoverOpens", "compactTitle", "hidesFromCapture", PanelTheme.key, "opensFullHeight", BackdropStyle.key, BackdropStyle.opacityKey, "showsMilestones", MilestoneStore.key], prefixes: [], note: L("sync.note"), perMac: L("sync.perMac")))
@@ -135,6 +138,8 @@ enum SingleInstance {
         if !login && !StartupWindow.suppressInitialWindow { strip.open(takingKey: true) }   // 自分で開いたときは、すぐ N・P・Esc が効くように
     }
 
+    /// 見えている設定・ヘルプ
+    private var auxiliaryWindows: [NSWindow] { [settings, helpWindow].compactMap { $0 }.filter(\.isVisible) }
     /// このアプリのメインウインドウは、上端のパネル
     @objc func show() { strip?.open(takingKey: true) }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool { show(); return false }
@@ -143,7 +148,7 @@ enum SingleInstance {
 
     @objc func showSettings() {
         AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation()
-        if !strip.state.pinned { strip.close() }
+        strip.makeWay()
         if settings == nil {
             settings = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 720, height: 680), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
             let hosting = NSHostingView(rootView: SettingsView(weather: weather, calendar: calendar, tasks: tasks, milestones: milestones, launcher: launcher, controlTap: controlTap)); hosting.sizingOptions = [.minSize]
@@ -152,6 +157,7 @@ enum SingleInstance {
         if settings!.isMiniaturized { settings!.deminiaturize(nil) }
         settings!.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
         settings!.orderFrontRegardless()   // 前面に出る許可が下りなくても、ほかのアプリの後ろに隠さない
+        strip.updateLevel()
     }
     /// 下の段：今日のタスク、Things のインボックス、マイルストーン
     private func layoutBottom() {
@@ -171,12 +177,15 @@ enum SingleInstance {
     }
     @objc func showHelp() {
         AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation()
-        if !strip.state.pinned { strip.close() }
+        strip.makeWay()
         if helpWindow == nil {
             let text = Bundle.main.url(forResource: "Help", withExtension: "txt").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? L("help")
             helpWindow = HelpDocument.makeWindow(windowTitle: L("help"), text: text, heading: "DayStrip")
         }
+        if helpWindow!.isMiniaturized { helpWindow!.deminiaturize(nil) }
         helpWindow!.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
+        helpWindow!.orderFrontRegardless()
+        strip.updateLevel()
     }
     @objc func about() {
         let info = Bundle.main.infoDictionary ?? [:]
