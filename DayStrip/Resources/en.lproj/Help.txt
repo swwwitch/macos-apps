@@ -1,0 +1,62 @@
+## Basics
+A small display at the top center of the screen shows the weather and today's date. Point at it or click it to open the weather, calendar and today's events.
+- You can also press Control twice quickly to open or close it. Turn this off in the startup tab of Settings. It does not close while you are entering an event or to-do.
+- Move the pointer away or click elsewhere to close it. Esc also closes it.
+- Everything else on screen is blurred while the panel is open. In Settings > Display you can switch to a black overlay (opacity 0–100%) or no change. While the panel is open, press ⌘B for blur, ⌘D for the black overlay or ⌘T for no change.
+- Choose Dark, Light or Match System for the panel in Settings > Display. The small display stays black.
+- While the panel is open, the current date and time appear at the top center (to the left of the notch, if there is one).
+- Click the pin to keep it open. The blur or overlay goes away so you can keep working. While Settings or Help is open, whichever you click comes to the front.
+- When closed, “8° (9-4)” means the current temperature and today’s high and low. On days below zero it looks like “8° (3/-2)”.
+- Option-click the closed display to cycle through the temperature and date, the temperature with the high and low, and the time until your next event. In Settings > Display you can also choose the next event’s time and title. When nothing is left today, the date is shown.
+- While the closed display shows the date, the date and day of the week are hidden from the clock at the right of the menu bar. Your original setting returns when you switch to another display or quit DayStrip. You can turn this off in Settings > Display. If the date does not return after a force quit, reopen and quit DayStrip, or change it in System Settings > Control Center > Clock Options.
+- It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
+## Weather
+Shows the current temperature and conditions, today's high, low and chance of rain, a forecast every 3 hours, and a 7-day forecast starting today. The default location is Tokyo. Click the location name to open Settings and enter a place or use your current location.
+## Calendar and events
+Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
+- Click a date to see its events. Click Today to return.
+- This Week shows your week as a table, from 8:00 to 23:00 by default. Change the day’s start and end times and the first day of the week in Settings > Calendar. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one or T to return to today, or click a date in another week. Clicking Today also returns. You can turn it off in Settings > Display.
+- Drag the short line below This Week, or at the bottom edge of the panel, up or down to change the height of each hour. The height is remembered. Double-click the line to reset it. To always use the whole height of the screen, turn on Open at full screen height in Settings > Display.
+- Drag the short line between Today’s To-Dos, Inbox and Upcoming Talks left or right to change the widths of the lists on either side. The widths are remembered. Double-click the line to reset them.
+- In the week that includes today, each date also shows that day's weather. Weather is recorded daily from December 30, 2026, so past days, including earlier weeks, show what it actually was. Point at the symbol for the high and low. Days when the Mac was off are filled in if you open DayStrip within 7 days.
+- Holidays are red when you subscribe to a holiday calendar.
+- Click an event in the list for the day to open it in Calendar.
+- When the URL, location or notes of an event contain an online meeting link (Zoom, Google Meet, Teams, Webex, FaceTime or Slack), Join appears in the list for the day and in the edit form. Click it to open the meeting. For past events it appears only in the form.
+- Double-click an event in This Week to edit its title, date, time and calendar right there. For a repeating event, only that occurrence changes. Events in read-only calendars, and those organized by someone else, are shown but cannot be edited.
+- Drag an event in This Week to change its date and time in 15-minute steps, or drag its bottom edge to change its length. Press Esc while dragging to cancel. Afterwards, click Undo or press ⌘Z until you close the panel. For events with guests, you confirm in the edit form before saving. All-day events and those outside 8:00–23:00 can be changed with a double-click.
+- To delete an event, click Delete… in the edit form, then Delete. For a repeating event, only that occurrence is deleted. This cannot be undone.
+- To add an event, click an empty time in This Week, or drag to set its length. You can also click +. Enter a title, choose the account and calendar, then click Add. Your last choice is selected next time.
+- An end time earlier than the start time means the next day.
+- You can choose any calendar that is shown and can be written to.
+- Choose which calendars to show in Settings > Calendar. Declined events are hidden.
+- Click the color on the right of a calendar there to choose the color of its events. Reset Color returns to the color in the Calendar app.
+- DayStrip can show a full-screen reminder before events. In Settings > Calendar, turn on Show a full-screen reminder before events and choose how many minutes before (1–120). To change it for one event, double-click the event in This Week and choose a time or None under Reminder; you can also choose when adding an event. For repeating events it applies to every occurrence. This choice stays on this Mac and is not written to your calendar. Press Esc or click Close to dismiss it. For online meetings you can join from the reminder. Otherwise it disappears about 5 minutes after the event starts.
+## To-dos for today
+In Settings > Display, choose Things, Reminders or Hide.
+With Reminders, you see reminders due today and overdue ones. Those you add with + are due today and go to the list chosen in Settings.
+The rest of this section is about Things.
+Its Today list appears at the bottom of the panel. The first time, click Connect to Things… and allow access.
+- Scroll to see the rest when they don’t all fit. Click the button at the top right to open Today in Things.
+- Inbox appears on the right. You can add, complete and open to-dos there just like in Today. Turn it off in Settings > Display.
+- Click +, type a title and press Return to add it to Today in Things. Keep typing to add more, or press Esc to close.
+- Click the circle to complete a to-do. It stays in the list until you close the panel, and another click marks it incomplete (repeating reminders cannot be undone). Reminders work the same way.
+- Click a to-do to open it in its app, where you can change its title or date.
+- To-dos are read only while Things is running, and every minute while the panel is open.
+## Upcoming Talks (Countdown)
+Counts the days to your talks at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
+## Settings and shortcuts
+Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
+The menu bar display is left out of recordings and screenshots. While you record or share the screen it also disappears from your screen, so open the panel with its shortcut. The open panel and full-screen event reminders are captured. To include the display, change this in Settings > Display.
+## Privacy
+- Calendars: used to show, add, edit and delete events. Changes are saved to, and synced with, the account of that calendar. Meeting links are found on this Mac only.
+- Reminders: used only if you choose Reminders, to show, add and complete tasks for today.
+- Location: used only when you turn on “Use my current location”.
+- The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service.
+- Weather log: the weather, temperatures and place for each day are kept on this Mac only.
+- Weather data by Open-Meteo.com (CC BY 4.0)
+## Troubleshooting
+- No events: give DayStrip Full Access in System Settings > Privacy & Security > Calendars.
+- No weather: check your network connection. DayStrip tries again every 5 minutes.
+- Overlapping menus: in apps with many menus, the display may cover some of them.
+- To quit: right-click the display and choose Quit DayStrip.
+- To remove: quit, then move the app to the Trash.

@@ -1,0 +1,200 @@
+import Foundation
+var count = 0
+func check(_ condition: Bool, _ name: String) { count += 1; if !condition { print("FAIL: \(name)"); exit(1) } }
+var calendar = Calendar(identifier: .gregorian)
+calendar.timeZone = TimeZone(identifier: "Asia/Tokyo")!; calendar.locale = Locale(identifier: "ja_JP"); calendar.firstWeekday = 1
+func at(_ y: Int, _ m: Int, _ d: Int, _ h: Int = 0, _ min: Int = 0, _ s: Int = 0) -> Date { calendar.date(from: DateComponents(year: y, month: m, day: d, hour: h, minute: min, second: s))! }
+func event(_ id: String, _ a: Date, _ b: Date, all: Bool = false) -> DayEvent { DayEvent(id: id, title: id, start: a, end: b, isAllDay: all) }
+
+// 月の表
+let december = MonthGrid.days(of: at(2026, 12, 30), calendar)
+check(december.count == 42 && december[0] == at(2026, 11, 29) && december[41] == at(2027, 1, 9), "2026年12月（日曜始まり）")
+calendar.firstWeekday = 2
+check(MonthGrid.days(of: at(2026, 12, 30), calendar)[0] == at(2026, 11, 30), "月曜始まり")
+check(MonthGrid.days(of: at(2026, 11, 1), calendar)[6] == at(2026, 11, 1), "1日が日曜で月曜始まり")
+check(MonthGrid.weekdaySymbols(calendar).map(\.weekday) == [2, 3, 4, 5, 6, 7, 1], "曜日の並び")
+calendar.firstWeekday = 1
+check(MonthGrid.weekdaySymbols(calendar).first?.symbol == "日", "日曜")
+
+// 予定
+let day = at(2026, 12, 30)
+let night = event("night", at(2026, 12, 29, 22), at(2026, 12, 30, 1)), midnight = event("midnight", at(2026, 12, 29, 22), at(2026, 12, 30))
+let holiday = event("holiday", at(2026, 12, 30), at(2026, 12, 30, 23, 59, 59), all: true), trip = event("trip", at(2026, 12, 28), at(2026, 12, 31, 23, 59, 59), all: true)
+let morning = event("morning", at(2026, 12, 30, 9), at(2026, 12, 30, 10)), evening = event("evening", at(2026, 12, 30, 21), at(2026, 12, 30, 22)), instant = event("instant", at(2026, 12, 30), at(2026, 12, 30))
+let tomorrow = event("tomorrow", at(2026, 12, 31, 8), at(2026, 12, 31, 9))
+let all = [evening, tomorrow, morning, trip, midnight, night, holiday, instant]
+check(Agenda.events(on: day, from: all, calendar).map(\.id) == ["trip", "holiday", "night", "instant", "morning", "evening"], "その日の予定と並び")
+check(!holiday.covers(at(2026, 12, 31), calendar), "終日は翌日に出ない")
+check(Agenda.next(after: at(2026, 12, 30, 9, 30), in: all, calendar)?.id == "evening", "次の予定")
+check(Agenda.next(after: at(2026, 12, 30, 21), in: all, calendar) == nil, "明日の予定は「次」に出さない")
+
+// 週の表
+check(WeekLayout.days(containing: at(2026, 12, 30, 15), calendar).first == at(2026, 12, 27), "週の始まり")
+let a = event("a", at(2026, 12, 30, 9), at(2026, 12, 30, 11)), b = event("b", at(2026, 12, 30, 10), at(2026, 12, 30, 12)), c = event("c", at(2026, 12, 30, 11), at(2026, 12, 30, 13)), d = event("d", at(2026, 12, 30, 13), at(2026, 12, 30, 13, 10))
+let blocks = WeekLayout.blocks(on: day, from: [d, c, b, a, holiday], hours: 8..<23, calendar)
+check(blocks.map(\.id) == ["a", "b", "c", "d"] && blocks.map(\.column) == [0, 1, 0, 0] && blocks.map(\.columns) == [2, 2, 2, 1], "重なりの並べ方")
+check(blocks[3].end == 13.5, "短い予定の高さ")
+let party = event("party", at(2026, 12, 30, 21), at(2026, 12, 31, 5)), dawn = event("dawn", at(2026, 12, 30, 7), at(2026, 12, 30, 8)), edge = event("edge", at(2026, 12, 30, 7, 30), at(2026, 12, 30, 9)), midnightCall = event("call", at(2026, 12, 30, 23), at(2026, 12, 31))
+let mixed = [party, dawn, edge, midnightCall, holiday], next = at(2026, 12, 31)
+let shownBlocks = WeekLayout.blocks(on: day, from: mixed, hours: 8..<23, calendar)
+check(shownBlocks.map(\.id) == ["edge", "party"] && shownBlocks[0].start == 8 && shownBlocks[0].end == 9 && shownBlocks[1].end == 23, "8〜23時に収める")
+check(WeekLayout.chips(on: day, from: mixed, hours: 8..<23, calendar).map(\.id) == ["holiday", "dawn", "call"], "時間帯の外の予定も消さない")
+check(WeekLayout.blocks(on: next, from: mixed, hours: 8..<23, calendar).isEmpty && WeekLayout.chips(on: next, from: mixed, hours: 8..<23, calendar).isEmpty, "翌日の早朝への続きは出さない")
+
+// マイルストーン
+let tokyo = calendar.timeZone
+func stone(_ day: String) -> Milestone { Milestone(id: day, day: day, title: day) }
+check(stone("2027-01-05").days(from: at(2026, 12, 30, 23, 59), tokyo) == 6 && stone("2026-12-30").days(from: at(2026, 12, 30), tokyo) == 0, "あと何日")
+check(Milestone.upcoming([stone("2027-01-05"), stone("2026-12-29"), stone("2026-12-30"), stone("x")], at(2026, 12, 30, 12), tokyo).map(\.id) == ["2026-12-30", "2027-01-05"], "近い順・過ぎたものは除く")
+check(Milestone(stone("2027-01-05").dictionary) == stone("2027-01-05") && Milestone(["id": "a"]) == nil, "保存と読み込み")
+
+// 天気
+let json = """
+{"current":{"time":"2026-12-30T06:00","temperature_2m":-0.4,"weather_code":65,"is_day":0},
+"hourly":{"time":["2026-12-30T06:00","2026-12-30T07:00","2026-12-30T08:00","2026-12-30T09:00","2026-12-30T10:00","2026-12-30T11:00","2026-12-30T12:00"],"temperature_2m":[1,2,3,4,5,6,null],"weather_code":[0,0,0,2,0,0,0],"is_day":[0,0,1,1,1,1,1]},
+"daily":{"time":["2026-12-30","2026-12-31","2027-01-01"],"weather_code":[2,63,null],"temperature_2m_max":[9.1,10,15],"temperature_2m_min":[-2.6,2.3,1.1],"precipitation_probability_max":[null,94,98]}}
+"""
+let weather = try Weather.parse(Data(json.utf8))
+check(weather.sky == .heavyRain && !weather.isDay && weather.rainChance == nil, "現在の天気")
+check(weather.hours.map(\.label) == ["9"] && weather.hours[0].sky == .partly, "3時間おき・欠けた値は飛ばす")
+check(Weather.degrees(weather.temperature) == "0°" && Weather.degrees(weather.low) == "-3°", "気温の丸め")
+func range(_ high: Double, _ low: Double) -> String { Weather(temperature: 8, sky: .clear, isDay: true, high: high, low: low, rainChance: nil, hours: [], days: []).compactRange }
+check(range(9.1, 3.6) == "9-4" && range(5, -0.4) == "5-0" && weather.compactRange == "9/-3" && range(-1, -4) == "-1/-4", "閉じているときの最高-最低")
+check(weather.days.count == 2 && weather.days[1].sky == .rain && weather.days[1].rainChance == 94 && Weather.dayCalendar.component(.weekday, from: weather.days[1].date) == 5, "日ごとの天気・欠けた日は飛ばす")
+check(Weather.url(latitude: 0, longitude: 0).query!.contains("forecast_days=7"), "7日分を取る")
+check((try? Weather.parse(Data("{\"error\":true}".utf8))) == nil, "エラーの返事")
+check(Weather.url(latitude: 35.6895, longitude: 139.6917).query!.hasPrefix("latitude=35.69&longitude=139.69&"), "位置は丸めて送る")
+let things = try TodayTask.parse(Data(#"{"ids":["a","b"],"names":["1","2"],"statuses":["open","completed"],"due":[0,null]}"#.utf8))
+check(things.map(\.id) == ["a"] && things[0].due == Date(timeIntervalSince1970: 0), "Things：未完了だけ")
+check((try? TodayTask.parse(Data(#"{"ids":["a","b"],"names":["1"],"statuses":["open","open"],"due":[null,null]}"#.utf8))) == nil, "Things：数が合わない返事は使わない")
+let reminderNow = at(2026, 12, 30, 10)
+let reminders = TodayTask.reminders([
+    TodayTask(id: "allday", name: "b", due: at(2026, 12, 30), hasTime: false), TodayTask(id: "evening", name: "a", due: at(2026, 12, 30, 18), hasTime: true),
+    TodayTask(id: "morning", name: "c", due: at(2026, 12, 30, 9), hasTime: true), TodayTask(id: "old", name: "d", due: at(2026, 12, 28), hasTime: false),
+    TodayTask(id: "tomorrow", name: "e", due: at(2026, 12, 31), hasTime: false), TodayTask(id: "allday2", name: "a", due: at(2026, 12, 30), hasTime: false)], now: reminderNow, calendar)
+check(reminders.map(\.id) == ["old", "morning", "evening", "allday2", "allday"], "リマインダー：過ぎたもの・時刻順・時刻なし、明日は除く")
+check(reminders.map(\.due) == [at(2026, 12, 28), nil, nil, nil, nil] && reminders.map(\.time) == [nil, at(2026, 12, 30, 9), at(2026, 12, 30, 18), nil, nil], "リマインダー：日付は過ぎたものだけ、時刻は今日のものだけ")
+check(WeekLayout.height(choice: nil, available: 700) == 505 && WeekLayout.height(choice: nil, available: 420) == 420 && WeekLayout.height(choice: 640, available: 700) == 640, "週の表の高さ：初期値・小さい画面・選んだ高さ")
+do {
+    let now = Date(timeIntervalSince1970: 1_800_000_000)
+    func at(_ minutes: Double, _ title: String, allDay: Bool = false, id: String? = nil) -> DayEvent { DayEvent(id: id ?? title, title: title, start: now.addingTimeInterval(minutes * 60), end: now.addingTimeInterval(minutes * 60 + 3600), isAllDay: allDay) }
+    let list = [at(5, "ちょうど"), at(5.1, "まだ"), at(2, "過ぎた"), at(0, "開始"), at(-3, "開始後"), at(3, "終日", allDay: true), at(5, "ちょうど", id: "写し")]
+    check(Reminder.due(list, at: now, done: []) { _ in 5 }.map(\.id) == ["ちょうど", "過ぎた"], "リマインド：〓分前から開始まで・終日と重複を除く")
+    check(Reminder.due(list, at: now, done: ["ちょうど", "過ぎた"]) { _ in 5 }.isEmpty, "リマインド：一度だけ")
+    let own = [at(30, "30分前"), at(30, "設定どおり"), at(4, "なし"), at(4, "3分前")], table = ["30分前": 30, "なし": 0, "3分前": 3]
+    check(Reminder.due(own, at: now, done: []) { Reminder.effective(table[$0.title], standard: 5) }.map(\.title) == ["30分前"], "リマインド：予定ごとの分")
+    check(Reminder.minutes(nil) == 5 && Reminder.minutes(0) == 1 && Reminder.minutes(999) == 120 && Reminder.minutes(30) == 30, "リマインド：分の範囲")
+    check(Reminder.minutesLeft(until: now.addingTimeInterval(298), at: now) == 5 && Reminder.minutesLeft(until: now.addingTimeInterval(-1), at: now) == 0, "リマインド：残りの分")
+}
+check(CompactMode.date.next == .range && CompactMode.range.next == .until && CompactMode.until.next == .date && CompactMode.title.next == .date, "閉じているときの表示の切り替え")
+let bottom = BottomLayout.widths(nil, count: 3, total: 988)
+check(bottom.map { ($0 * 7 / 972).rounded() } == [2, 2, 3] && abs(bottom.reduce(0, +) - 972) < 0.01 && BottomLayout.widths(nil, count: 2, total: 988) == [490, 490] && BottomLayout.widths([1], count: 1, total: 988) == [988], "下の段の幅：2:2:3、2つなら半分ずつ")
+let widened = BottomLayout.moved(bottom, edge: 1, by: 60)
+check(widened[0] == bottom[0] && abs(widened[1] - bottom[1] - 60) < 0.01 && abs(widened.reduce(0, +) - 972) < 0.01 && zip(BottomLayout.widths(widened, count: 3, total: 988), widened).allSatisfy { abs($0 - $1) < 0.01 }, "下の段の幅：境目を動かす・保存した幅に戻る")
+check(abs(BottomLayout.moved(bottom, edge: 0, by: -999)[0] - 170) < 0.01 && abs(BottomLayout.moved(bottom, edge: 1, by: 999)[2] - 170) < 0.01 && BottomLayout.moved(bottom, edge: 2, by: 50) == bottom, "下の段の幅：最小の幅")
+check(BottomLayout.widths([1, 1], count: 3, total: 988) == bottom && BottomLayout.widths([0, 1, 1], count: 3, total: 988) == bottom && BottomLayout.widths([1, 50, 50], count: 3, total: 988) == bottom, "下の段の幅：使えない値は初期値")
+check(BottomLayout.columns(988) == 3 && BottomLayout.columns(490) == 2 && BottomLayout.columns(277) == 1 && BottomLayout.columns(170) == 1, "タスクの列の数")
+check(WeekLayout.height(choice: 900, available: 700) == 700 && WeekLayout.height(choice: 10, available: 700) == 300 && WeekLayout.height(choice: 900, available: 200) == 300, "週の表の高さ：画面と最小の範囲に収める")
+var jst = Calendar(identifier: .gregorian); jst.timeZone = TimeZone(identifier: "Asia/Tokyo")!
+let draftDay = jst.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 15))!
+var draft = EventDraft(title: " ", day: draftDay, startMinute: 21 * 60, endMinute: 5 * 60, calendarID: "a")
+check(!draft.isValid, "件名が空なら追加できない")
+draft.title = "朝まで"
+check(draft.isValid && draft.interval(jst)! == (jst.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 21))!, jst.date(from: DateComponents(year: 2027, month: 1, day: 1, hour: 5))!), "終わりが早い時刻なら翌日（年またぎ）")
+draft.endMinute = 21 * 60
+check(!draft.isValid && draft.interval(jst) == nil, "長さ0は追加できない")
+draft.isAllDay = true
+check(draft.isValid && draft.interval(jst)!.start == jst.startOfDay(for: draftDay) && draft.interval(jst)!.end == jst.startOfDay(for: draftDay), "終日")
+draft.calendarID = nil
+check(!draft.isValid, "保存先がなければ追加できない")
+func editing(_ a: Date, _ b: Date, all: Bool = false, _ edit: EditTarget = EditTarget(eventID: "x", start: Date())) -> EventDraft {
+    var e = event("無題", a, b, all: all); e.calendarID = "a"; e.edit = edit; return EventDraft(editing: e, untitled: "無題", calendar)! }
+func same(_ d: EventDraft, _ a: Date, _ b: Date) -> Bool { d.interval(calendar).map { $0.start == a && $0.end == b } ?? false }
+check(same(editing(at(2026, 12, 30, 9), at(2026, 12, 30, 10, 30)), at(2026, 12, 30, 9), at(2026, 12, 30, 10, 30)), "編集：同じ日")
+let overnight = editing(at(2026, 12, 31, 21), at(2027, 1, 1, 5))
+check(overnight.extraDays == 0 && same(overnight, at(2026, 12, 31, 21), at(2027, 1, 1, 5)), "編集：朝まで")
+let long = editing(at(2026, 12, 30, 9), at(2027, 1, 2, 18)), overDays = editing(at(2026, 12, 30, 21), at(2027, 1, 2, 5)), whole = editing(at(2026, 12, 30, 9), at(2026, 12, 31, 9)), toMidnight = editing(at(2026, 12, 30, 22), at(2026, 12, 31))
+check(long.extraDays == 3 && same(long, at(2026, 12, 30, 9), at(2027, 1, 2, 18)) && overDays.extraDays == 2 && same(overDays, at(2026, 12, 30, 21), at(2027, 1, 2, 5)), "編集：何日か続く予定の長さを保つ")
+check(whole.isValid && same(whole, at(2026, 12, 30, 9), at(2026, 12, 31, 9)) && same(toMidnight, at(2026, 12, 30, 22), at(2026, 12, 31)), "編集：ちょうど24時間・0:00まで")
+for end in [at(2027, 1, 1, 23, 59, 59), at(2027, 1, 2)] { let d = editing(at(2026, 12, 30), end, all: true); check(d.extraDays == 2 && same(d, at(2026, 12, 30), at(2027, 1, 1)), "編集：3日間の終日") }
+check(editing(at(2026, 12, 30), at(2026, 12, 30, 23, 59, 59), all: true).extraDays == 0 && overnight.title.isEmpty && overnight.isValid, "編集：1日の終日・件名のない予定")
+check(!editing(at(2026, 12, 30, 9), at(2026, 12, 30, 10), EditTarget(eventID: "x", start: Date(), lock: .invited)).canSubmit && EventDraft(editing: event("x", Date(), Date()), untitled: "", calendar) == nil, "編集：できない予定")
+let moment = editing(at(2026, 12, 30, 9), at(2026, 12, 30, 9)); check(moment.canSubmit && same(moment, at(2026, 12, 30, 9), at(2026, 12, 30, 9)), "編集：長さ0の予定")
+check(!EditTarget(eventID: "x", start: Date(), isRecurring: true).canMove && EditTarget(eventID: "x", start: Date()).canMove, "編集：繰り返しはカレンダーを移さない")
+func drag(_ a: CGFloat, _ b: CGFloat) -> [Int] { let r = EventDraft.minutes(from: a, to: b, hourHeight: 24, hours: 8..<23); return [r.start, r.end] }
+check(drag(0, 0) == [480, 540] && drag(37, 38) == [570, 630], "クリックは30分刻みで1時間")
+check(drag(24, 70) == [540, 660] && drag(70, 24) == [540, 660], "ドラッグは上下どちらからでも")
+check(drag(359, 359) == [1350, 1410] && drag(-50, 900) == [480, 1380], "表の端に収める")
+// 予定のドラッグ
+func clock(_ d: Date) -> String { let c = calendar.dateComponents([.day, .hour, .minute], from: d); return "\(c.day!) \(c.hour!):\(c.minute!)" }
+func move(_ e: DayEvent, _ minutes: Double, _ days: Int = 0) -> [String] { EventMove.moved(e, minutes: minutes, days: days, hours: 8..<23, calendar).map { [clock($0.start), clock($0.end)] } ?? [] }
+func size(_ e: DayEvent, _ minutes: Double) -> [String] { EventMove.resized(e, minutes: minutes, hours: 8..<23, calendar).map { [clock($0.start), clock($0.end)] } ?? [] }
+let lesson = event("x", at(2026, 12, 30, 10, 10), at(2026, 12, 30, 11, 10)), allNight = event("y", at(2026, 12, 30, 21), at(2026, 12, 31, 5))
+check(move(lesson, 22) == ["30 10:30", "30 11:30"] && move(lesson, -30) == ["30 9:45", "30 10:45"], "ドラッグ：15分刻み")
+check(move(lesson, 5, 2) == ["1 10:10", "1 11:10"] && move(lesson, 5) == ["30 10:10", "30 11:10"], "ドラッグ：横だけなら時刻を保つ（年またぎ）")
+check(move(lesson, -900) == ["30 8:0", "30 9:0"] && move(lesson, 9000) == ["30 22:45", "30 23:45"], "ドラッグ：表の外へ出さない")
+check(move(allNight, 60) == ["30 22:0", "31 6:0"], "ドラッグ：日をまたぐ長さを保つ")
+check(move(event("z", at(2026, 12, 30, 7), at(2026, 12, 30, 9)), -60) == ["30 7:0", "30 9:0"], "ドラッグ：もとから早い予定")
+check(size(lesson, 20) == ["30 10:10", "30 11:30"] && size(lesson, -300) == ["30 10:10", "30 10:25"] && size(lesson, 9000) == ["30 10:10", "30 23:0"], "下端：長さ、最短15分、表の終わりまで")
+check(size(allNight, 30).isEmpty && !EventMove.canResize(event("m", at(2026, 12, 30, 9), at(2026, 12, 30, 9)), hours: 8..<23, calendar), "下端：日をまたぐ予定・長さ0の予定は対象外")
+// 時間帯の設定
+check(WeekLayout.hours(start: nil, end: nil) == 8..<23 && WeekLayout.hours(start: 9, end: 18) == 9..<18 && WeekLayout.hours(start: 0, end: 24) == 0..<24, "時間帯：初期値と設定")
+check(WeekLayout.hours(start: 18, end: 9) == 8..<23 && WeekLayout.hours(start: -1, end: 30) == 8..<23, "時間帯：正しくない値は初期値")
+let dinner = event("e", at(2026, 12, 30, 19), at(2026, 12, 30, 20)), late = event("l", at(2026, 12, 30, 22), at(2026, 12, 31)), eve = at(2026, 12, 30)
+check(WeekLayout.chips(on: eve, from: [dinner, lesson], hours: 8..<18, calendar).map(\.id) == [dinner.id] && WeekLayout.blocks(on: eve, from: [dinner, lesson], hours: 8..<18, calendar).map(\.id) == [lesson.id], "時間帯：18時までなら夜の予定は日付の下")
+check(WeekLayout.blocks(on: eve, from: [late], hours: 0..<24, calendar).first?.end == 24 && WeekLayout.chips(on: eve, from: [late], hours: 0..<24, calendar).isEmpty, "時間帯：24時間")
+check(EventMove.canResize(late, hours: 0..<24, calendar) && !EventMove.canResize(late, hours: 8..<23, calendar), "時間帯：0:00までの予定の下端")
+check(EventMove.resized(late, minutes: -60, hours: 0..<24, calendar).map { clock($0.end) } == "30 23:0" && EventMove.resized(lesson, minutes: 9000, hours: 0..<24, calendar).map { clock($0.end) } == "31 0:0", "時間帯：24:00まで伸ばす・戻す")
+calendar.firstWeekday = 4
+check(calendar.component(.weekday, from: WeekLayout.days(containing: eve, calendar)[0]) == 4 && MonthGrid.weekdaySymbols(calendar)[0].weekday == 4, "週の始まり：水曜")
+calendar.firstWeekday = 1
+var finished = TodayTask(id: "b", name: "b"); finished.isDone = true
+let rest = ["a", "c"].map { TodayTask(id: $0, name: $0) }
+check(TodayTask.merge(rest, done: [(1, finished)]).map(\.id) == ["a", "b", "c"] && TodayTask.merge([], done: [(1, finished)]).map(\.id) == ["b"], "完了：元の位置に残す")
+check(TodayTask.merge([TodayTask(id: "b", name: "b")], done: [(0, finished)]).count == 1, "完了：二重に出さない")
+// オンライン会議
+func meeting(_ texts: String?...) -> String? { MeetingLink.find(in: texts)?.absoluteString }
+check(meeting(nil, "会議室", "参加：https://us02web.zoom.us/j/123?pwd=a.1）です") == "https://us02web.zoom.us/j/123?pwd=a.1", "会議：Zoom、日本語の文の中")
+check(meeting(#"<a href="https://example.com/">x</a> <a href="https://teams.microsoft.com/l/meetup-join/19%3a/0?a=1&amp;b=2">"#) == "https://teams.microsoft.com/l/meetup-join/19%3a/0?a=1&b=2", "会議：HTML のメモ、ほかのリンクは飛ばす")
+check(meeting("https://meet.google.com/abc-defg-hij.") == "https://meet.google.com/abc-defg-hij" && meeting("https://company.webex.com/meet/taro") != nil && meeting("https://facetime.apple.com/join#v=1") != nil, "会議：Meet・Webex・FaceTime")
+check(meeting("https://zoom.us.example.com/j/1", "https://evilzoom.us/j/1", "https://zoom.us@example.com/j/1", "http://zoom.us/j/1", "https://zoom.us/pricing", "https://meet.google.com/", nil) == nil, "会議：似た別のサイト・会議でないページは出さない")
+check(weather.day(at(2026, 12, 31, 23), calendar)?.sky == .rain && weather.day(at(2026, 12, 29), calendar) == nil && weather.day(at(2027, 1, 1), calendar) == nil, "日付から天気を探す")
+// 天気の記録
+func reply(_ today: String, _ codes: [Int], _ days: [String]) -> Weather { try! Weather.parse(Data("""
+{"current":{"time":"\(today)T10:30","temperature_2m":5,"weather_code":0,"is_day":1},"hourly":{"time":[],"temperature_2m":[],"weather_code":[],"is_day":[]},
+"daily":{"time":\(days),"weather_code":\(codes),"temperature_2m_max":\(codes),"temperature_2m_min":\(codes),"precipitation_probability_max":\(codes)}}
+""".utf8)) }
+let first = reply("2026-12-30", [61, 2, 63], ["2026-12-29", "2026-12-30", "2026-12-31"])
+check(first.days.map(\.id) == [0, 1] && first.past.count == 1 && first.high == 2 && first.rainChance == 2 && first.day(at(2026, 12, 30), calendar)?.sky == .partly, "過ぎた日が付いても、今日は今日のまま")
+let log1 = WeatherLog.merged([:], first, place: "東京", latitude: 35.69, longitude: 139.69)
+check(log1.keys.sorted() == ["2026-12-30"] && log1["2026-12-30"]?.sky == "partly", "記録：始めた日より前と、先の予報は残さない")
+let second = reply("2027-01-01", [61, 71, 0], ["2026-12-30", "2026-12-31", "2027-01-01"])
+let log2 = WeatherLog.merged(log1, second, place: "東京", latitude: 35.69, longitude: 139.69), log3 = WeatherLog.merged(log1, second, place: "大阪", latitude: 34.69, longitude: 135.5)
+check(log2.mapValues(\.sky) == ["2026-12-30": "rain", "2026-12-31": "snow", "2027-01-01": "clear"], "記録：過ぎた日は実績で確定、使わなかった日も補う")
+check(log3["2026-12-30"] == log1["2026-12-30"] && log3["2027-01-01"]?.place == "大阪", "記録：場所を変えても、前の場所の日は変えない")
+// control の2度押し。(キー, 時刻, 操作の累計)
+func taps(_ steps: [(ControlDoubleTap.Keys, Double, UInt32)]) -> [Bool] { var s = ControlDoubleTap(); return steps.map { s.handle($0.0, time: $0.1, activity: $0.2) } }
+check(taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.25, 5), (.none, 0.35, 5)]) == [false, false, false, true], "2度押し：2回目を離したとき")
+check(!taps([(.control, 0, 5), (.none, 0.1, 6), (.control, 0.2, 6), (.none, 0.3, 7)]).contains(true), "2度押し：⌃C を2回は数えない")
+check(!taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.2, 5), (.none, 0.3, 6)]).contains(true) && !taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.2, 6), (.none, 0.3, 6)]).contains(true), "2度押し：2回目が ⌃C・間に文字を打ったときは数えない")
+check(!taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.6, 5), (.none, 0.7, 5)]).contains(true) && !taps([(.control, 0, 5), (.none, 0.6, 5), (.control, 0.7, 5), (.none, 0.8, 5)]).contains(true), "2度押し：間があく・長く押すときは数えない")
+check(!taps([(.control, 0, 5), (.other, 0.05, 5), (.control, 0.1, 5), (.none, 0.15, 5), (.control, 0.2, 5), (.none, 0.3, 5)]).contains(true), "2度押し：ほかの修飾キーが混ざったら数えない")
+check(taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.2, 5), (.none, 0.3, 5), (.control, 0.4, 5), (.none, 0.5, 5)]).filter { $0 }.count == 1, "2度押し：3回押しても1回だけ")
+// 標準の時計の日付。本物の設定ではなく、試験用の保存先で確かめる
+check(CompactMode.date.showsDate(hasNext: true) && CompactMode.range.showsDate(hasNext: true) && !CompactMode.until.showsDate(hasNext: true) && !CompactMode.title.showsDate(hasNext: true) && CompactMode.until.showsDate(hasNext: false), "時計：日付が出ている表示")
+do {
+    let domain = "test.daystrip.clock.\(getpid())", mine = "test.daystrip.mine.\(getpid())"
+    let clock = MenuBarClock(domain: domain, defaults: UserDefaults(suiteName: mine)!), prefs = UserDefaults(suiteName: domain)!
+    func now() -> [Int?] { ["ShowDate", "ShowDayOfWeek"].map { (CFPreferencesCopyAppValue($0 as CFString, domain as CFString) as? NSNumber)?.intValue } }
+    func set(_ name: String, _ value: Int) { CFPreferencesSetAppValue(name as CFString, value as CFNumber, domain as CFString); CFPreferencesAppSynchronize(domain as CFString) }
+    set("ShowDate", 1); set("ShowDayOfWeek", 1)
+    clock.setHidden(false); check(now() == [1, 1], "時計：消していなければ触らない")
+    clock.setHidden(true); clock.setHidden(true); check(now() == [2, 0], "時計：日付と曜日を消す")
+    clock.setHidden(false); check(now() == [1, 1], "時計：2回消しても、元の値に戻す")
+    clock.setHidden(true); set("ShowDate", 0); clock.setHidden(true); check(now() == [0, 0], "時計：利用者が変えた値は消し直さない")
+    clock.setHidden(false); check(now() == [0, 1], "時計：利用者が変えた値は残して、ほかを戻す")
+    for name in ["ShowDate", "ShowDayOfWeek"] { CFPreferencesSetAppValue(name as CFString, nil, domain as CFString) }
+    clock.setHidden(true); clock.setHidden(false); check(now() == [nil, nil], "時計：未設定だった値は、未設定に戻す")
+    prefs.removePersistentDomain(forName: domain); prefs.removePersistentDomain(forName: mine)
+}
+print("PASS: \(count) checks")

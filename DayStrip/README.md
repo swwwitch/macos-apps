@@ -1,0 +1,44 @@
+# DayStrip
+
+天気・カレンダー・今日の予定を、画面上端の中央に表示する Mac アプリ。
+
+- 閉じているときの表示は4種類（CompactMode、compactMode に保存。既定は range）：気温と日付、気温（最高-最低。「8°（9-4）」、氷点下があれば「8°（3/-2）」）と日付、気温と次の予定までの時間、次の予定の時刻と件名（設定からだけ）。option＋クリックで前の3つを順に切り替える。カーソルを合わせるかクリックで開く。ピンで開いたままにできる。
+- 閉じているときの表示に日付が出ている間（日付の2種類と、次の予定がなくて日付を出しているとき）は、標準の時計の日付と曜日を消す（MenuBarClock、hidesClockDate、既定はオン）。com.apple.menuextra.clock の ShowDate・ShowDayOfWeek を書き換え、元の値は clockDateBefore に控えて、表示の切り替え・終了のときに戻す。消している間に利用者が変えた値は書き換えない。強制終了では戻らず、次に起動して終了したときに戻る。見本モードでは触らない。
+- 予定は macOS の「カレンダー」から読む（EventKit）。週の表から追加・編集・削除できる（空きのクリックで追加、ダブルクリックで編集、ドラッグで移動、下端のドラッグで長さ。15分刻み、［取り消す］か ⌘Z で戻す。変えた項目だけを保存し、繰り返しはその回だけ。参加者のいる予定のドラッグは、編集欄で確かめてから保存。削除は編集欄で確認してから。書き込めないカレンダーと、ほかの方が主催の予定は表示だけ）。
+- 予定の URL・場所・メモにオンライン会議のリンクがあれば、［参加］を出す（MeetingLink。Zoom・Google Meet・Teams・Webex・FaceTime・Slack のホストだけ）。
+- 天気は Open-Meteo（APIキー不要）。初期値は東京、地名か現在地に変更できる。30分ごとに更新。現在・3時間おき・今日から7日間。
+- control の2度押しで開閉（ControlTapMonitor、controlDoubleTap、既定はオン）。修飾キーの監視と、キー・クリックの回数の読み取りだけなので、アクセシビリティの許可は不要。
+- 予定の色は、設定の「カレンダー」でカレンダーごとに選べる（calendarColors。カレンダーの識別子がMacごとに違うので同期しない。カレンダーAppの色は変えない）。
+- 週の表の時間帯（weekStartHour・weekEndHour、初期値は8〜23、0〜24）と週の始まり（weekStartDay、0はmacOSの「言語と地域」、1＝日曜〜7＝土曜。月のカレンダーにも使う）は、設定の「カレンダー」で選ぶ。Macごと。
+- 画面はメニューバーのある主ディスプレイだけ。フルスクリーンのアプリには重ねない。ノッチのある画面では、閉じているときの表示をノッチの左右に分ける（左右の幅が違うときは compactShift でずらす）。
+
+- 今週の予定を、横に7日・縦に時刻の表で表示。日付を選ぶとその週に切り替わる。今日を含む週は、見出しに天気の印を付ける。過ぎた日は記録から出す（WeatherLog。2026-12-30 から、~/Library/Application Support/DayStrip/weather-log.json に日付ごとに保存。過ぎた日は past_days=7 の実績で確定し、場所を変えても前の場所の記録は書き換えない）。表の下かパネルの下端のハンドルのドラッグで表の高さ（1時間の幅）を変える（weekHeight。画面に入る範囲、300〜。ダブルクリックで初期値の505）。opensFullHeight がオンなら、いつも画面の高さいっぱいで開く。
+- 今日のタスクを下の段に表示。読み込み元は、設定で Things・リマインダー・表示しない から選ぶ（taskSource。初期値は Things があれば Things、なければリマインダー）。すべて並べ、5行を超えたらスクロール。
+- Things のときは、右に「インボックス」も出す（TaskStore(inbox: true)、showsThingsInbox、既定はオン）。「今日」を読めたときだけ読み込む。
+- リマインダー：EventKit で、今日が期限のものと過ぎたものを読む。追加は今日が期限・時刻なしで、追加先のリストは設定で選ぶ（reminderList）。完了にでき、ほかの変更はしない。項目を開く x-apple-reminderkit は非公開の URL。
+- Things：「今日」のタスクを表示（JXA で読む。追加は AppleScript、完了は JXA の status。ほかの変更はしない。オートメーションの許可が必要）。Things が起動していないときは読まない。
+- 閉じているときの上端の表示は、録画・スクリーンショットに写さない（スクリーンショットは NSWindow.sharingType、録画中は CaptureWatch で検知して表示を消す。設定 hidesFromCapture、既定はオン）。CaptureWatch は非公開の SkyLight を使うので、App Store 版を作るときは外す。
+- 開いたパネルの外観は、ダーク（既定）・ライト・システムに合わせる（Theme.swift、panelTheme）。閉じているときの表示は、ノッチになじむようにいつも黒。天気の欄は、背景の色が濃いのでどちらでも白い文字。
+- 開いている間は、パネル以外の画面（全ディスプレイ）をぼかすか、黒を重ねる（Backdrop。設定 backdropStyle：blur・black・none、既定は blur。黒の不透明度は backdropOpacity、既定は30。パネルを開いているときは ⌘B・⌘D・⌘T でも切り替える）。ピンで開いたままのときと、ほかのアプリへ移ったあとは、そのまま表示する。覆った部分のクリックは、下の画面に渡さず閉じるだけ。ぼかしは「透明度を下げる」がオンでも効くように、非公開の CGSSetWindowBackgroundBlurRadius を使うので、App Store 版を作るときは NSVisualEffectView だけにする。
+- 予定のリマインド（ReminderCenter、初期値オフ）：〓分前（1〜120、初期値5）に全ディスプレイへ重ねる。分の変わり目・予定の読み直し・復帰で確かめ、始まる前なら遅れても出す。知らせるのは1回だけで、時刻が変わればもう一度。録画・スクリーンショットにはいつも写る（hidesFromCapture は、閉じているときの表示だけが対象）。開始の5分後に自動で消える。Esc は、表示中だけ Carbon のホットキーでも受ける。予定ごとの分は編集欄で選び、eventReminders に保存（キーは calendarItemExternalIdentifier、0 はなし。Macごと。カレンダーには書かない）。
+- 下の段の幅は、3つ並ぶときは 2:2:3、2つのときは半分ずつ（BottomLayout）。間のハンドルのドラッグで変え、ダブルクリックで元に戻す。並ぶ欄の組み合わせごとに bottomWidths.* に保存（Macごと）。タスクの列の数は幅で決まる。
+- 設定・ヘルプを出すとアプリが前面に出直す（Dock の表示の切り替え）ので、見えている間は AppSwitcherWindowReveal でパネルを開かない。
+- セミナー出演予定（カウントダウン。あと何日・日付・タイトル）を右下に5件まで。設定で編集し、UserDefaults の milestones に保存。
+
+## 外部との通信
+
+- api.open-meteo.com：約1km単位に丸めた緯度・経度だけ。
+- 地名の検索：Apple（CLGeocoder）。
+- Weather data by Open-Meteo.com（CC BY 4.0）。無料の API は非営利の利用が条件なので、有料で配布するときは契約か別の情報元が必要。
+
+## ビルド
+
+```
+./test.sh     # 月の表・予定・天気の単体テスト＋4言語のキー確認
+./build.sh    # build/DayStrip.app（開発Macはここまで）
+```
+
+- Bundle ID：jp.dtp-transit.daystrip
+- 対応：macOS 14 以降（Apple Silicon）
+- Hardened Runtime で署名するときも DayStrip.entitlements（カレンダーとリマインダー・位置情報・オートメーション）が必要
+- サポート：© 2026 swwwitch

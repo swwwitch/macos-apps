@@ -1,0 +1,281 @@
+# -*- coding: utf-8 -*-
+from pathlib import Path
+import json
+root = Path(__file__).parent
+APP = 'DayStrip'
+# Japanese, English, Simplified Chinese, Korean. All UI keys share one validated table.
+rows = '''
+strip.open|DayStripを開く|Open DayStrip|打开 DayStrip|DayStrip 열기
+strip.pin|開いたままにする|Keep Open|保持打开|열린 상태로 유지
+strip.unpin|開いたままにするのをやめる|Stop Keeping Open|取消保持打开|열린 상태 유지 해제
+tab.weather|天気|Weather|天气|날씨
+tab.calendar|カレンダー|Calendar|日历|캘린더
+sky.clear|晴れ|Clear|晴|맑음
+sky.partly|晴れ時々くもり|Partly Cloudy|多云|구름 조금
+sky.cloudy|くもり|Cloudy|阴|흐림
+sky.fog|霧|Fog|雾|안개
+sky.drizzle|小雨|Drizzle|毛毛雨|이슬비
+sky.rain|雨|Rain|雨|비
+sky.heavyRain|強い雨|Heavy Rain|大雨|강한 비
+sky.sleet|みぞれ|Sleet|雨夹雪|진눈깨비
+sky.snow|雪|Snow|雪|눈
+sky.thunder|雷雨|Thunderstorm|雷雨|뇌우
+weather.tokyo|東京|Tokyo|东京|도쿄
+weather.here|現在地|Current Location|当前位置|현재 위치
+weather.change|場所を変更|Change location|更改地点|위치 변경
+weather.failed|天気を取得できませんでした。|Could not load the weather.|无法获取天气。|날씨를 가져올 수 없습니다.
+weather.retry|再試行|Try Again|重试|다시 시도
+weather.range|最高%@、最低%@|High %@, low %@|最高 %@，最低 %@|최고 %@, 최저 %@
+weather.compact|%@（%@）|%@ (%@)|%@（%@）|%@ (%@)
+weather.rain|今日の降水確率 %@|Chance of rain today: %@|今日降水概率 %@|오늘 강수 확률 %@
+weather.week|今日から7日間の天気|7-day forecast|7 天天气预报|7일간의 날씨
+weather.chance|降水確率 %@|Chance of rain: %@|降水概率 %@|강수 확률 %@
+weather.hour|%@時|%@:00|%@时|%@시
+calendar.today|今日|Today|今天|오늘
+calendar.previous|前の月|Previous Month|上个月|이전 달
+calendar.next|次の月|Next Month|下个月|다음 달
+calendar.count|予定 %d件|Events: %d|%d 个日程|일정 %d개
+event.untitled|名称未設定|Untitled|未命名|제목 없음
+events.today|今日の予定|Today|今日日程|오늘 일정
+events.day|%@の予定|%@|%@的日程|%@ 일정
+events.none|予定はありません|No Events|没有日程|일정 없음
+events.allDay|終日|All day|全天|종일
+events.now|進行中|Now|进行中|진행 중
+events.openApp|カレンダーAppを開く|Open Calendar|打开“日历”|캘린더 앱 열기
+events.ask|予定を表示するには、\\nカレンダーへのアクセスを許可してください。|Allow access to your calendars to show events.|要显示日程，请允许访问日历。|일정을 표시하려면 캘린더 접근을 허용하세요.
+events.allow|アクセスを許可…|Allow Access…|允许访问…|접근 허용…
+events.denied|カレンダーへのフルアクセスが許可されていません。システム設定でDayStripをフルアクセスにしてください。|Full access to calendars is off. Give DayStrip full access in System Settings.|未允许完全访问日历。请在系统设置中允许 DayStrip 完全访问。|캘린더 전체 접근이 허용되지 않았습니다. 시스템 설정에서 DayStrip에 전체 접근을 허용하세요.
+events.openSettings|システム設定を開く|Open System Settings|打开系统设置|시스템 설정 열기
+strip.resize|週の表の高さ|Height of the week view|周视图高度|주간 보기 높이
+strip.clock|現在の日付と時刻|Current date and time|当前日期和时间|현재 날짜와 시각
+strip.dateTime|%1$@（%2$@）%3$@|%2$@, %1$@  %3$@|%1$@（%2$@）%3$@|%1$@(%2$@) %3$@
+strip.width|両側の欄の幅|Width of the lists on either side|两侧栏目的宽度|양쪽 목록의 너비
+strip.widthHint|ドラッグで両側の欄の幅を変更、ダブルクリックで元に戻す|Drag to change the width of the lists on either side. Double-click to reset.|拖移可更改两侧栏目的宽度，连按两次可还原。|드래그하여 양쪽 목록의 너비를 변경하고, 이중 클릭하면 원래대로 돌아갑니다.
+strip.resizeHint|ドラッグで週の表の高さを変更、ダブルクリックで元に戻す|Drag to change the height of the week view. Double-click to reset.|拖移可更改周视图高度，连按两次可还原。|드래그하여 주간 보기 높이를 변경하고, 이중 클릭하면 원래대로 돌아갑니다.
+tasks.title|今日のタスク|Today’s To-Dos|今日待办|오늘 할 일
+tasks.add|今日のタスクを追加|Add a to-do for today|添加今日待办|오늘 할 일 추가
+tasks.addFailed|追加を確認できませんでした。Thingsをご確認ください。|Could not confirm it was added. Check Things.|无法确认是否已添加，请查看 Things。|추가되었는지 확인할 수 없습니다. Things를 확인하세요.
+tasks.close|入力を閉じる|Close|关闭输入|입력 닫기
+tasks.count|%d件|%d to-dos|%d 项|%d개
+tasks.show|Thingsで「今日」を開く|Open Today in Things|在 Things 中打开“今天”|Things에서 '오늘' 열기
+tasks.none|今日のタスクはありません|No To-Dos|没有待办事项|할 일 없음
+inbox.title|インボックス|Inbox|收件箱|수신함
+inbox.add|インボックスに追加|Add to Inbox|添加到收件箱|수신함에 추가
+inbox.show|Thingsで「インボックス」を開く|Open Inbox in Things|在 Things 中打开“收件箱”|Things에서 '수신함' 열기
+inbox.none|インボックスは空です|Inbox is empty|收件箱为空|수신함이 비어 있음
+inbox.setting|Thingsの「インボックス」も表示|Also show the Things Inbox|同时显示 Things 的“收件箱”|Things의 '수신함'도 표시
+tasks.notRunning|Thingsが起動していません。|Things is not running.|Things 未运行。|Things가 실행 중이 아닙니다.
+tasks.launch|Thingsを起動|Start Things|启动 Things|Things 실행
+tasks.ask|Thingsの「今日」のタスクを表示できます。次の確認で許可してください。|Show your Today list from Things. Allow access when asked.|可显示 Things“今天”列表中的待办事项。请在随后的提示中允许。|Things의 '오늘' 할 일을 표시할 수 있습니다. 다음 확인 창에서 허용하세요.
+tasks.link|Thingsと連携…|Connect to Things…|连接 Things…|Things 연결…
+tasks.denied|Thingsの読み取りが許可されていません。システム設定の「オートメーション」でDayStripのThingsをオンにしてください。|Access to Things is off. Turn on Things under DayStrip in Automation in System Settings.|未允许访问 Things。请在系统设置的“自动化”中打开 DayStrip 下的 Things。|Things 접근이 허용되지 않았습니다. 시스템 설정의 '자동화'에서 DayStrip의 Things를 켜세요.
+tasks.failed|Thingsのタスクを読み込めませんでした。|Could not load to-dos from Things.|无法读取 Things 中的待办事项。|Things의 할 일을 불러올 수 없습니다.
+tasks.due|期限 %@|Deadline: %@|截止日期 %@|마감일 %@
+theme.title|パネルの外観|Panel Appearance|面板外观|패널 모양
+theme.dark|ダーク|Dark|深色|다크
+theme.light|ライト|Light|浅色|라이트
+theme.system|システムに合わせる|Match System|跟随系统|시스템에 맞춤
+theme.hint|閉じているときの上端の表示は、いつも黒です。|The small display is always black while the panel is closed.|面板关闭时，顶部显示始终为黑色。|패널이 닫혀 있을 때 위쪽 표시는 항상 검은색입니다.
+backdrop.title|パネルを開いているときの、パネル以外の画面|Rest of the screen while the panel is open|面板打开时的其余画面|패널이 열려 있을 때 나머지 화면
+backdrop.blur|ぼかす|Blur|模糊|흐리게
+backdrop.black|黒を重ねる|Black Overlay|叠加黑色|검은색 겹치기
+backdrop.none|そのまま|No Change|保持不变|그대로
+backdrop.opacity|不透明度|Opacity|不透明度|불투명도
+backdrop.hint|パネルを開いているときは、⌘Bでぼかす、⌘Dで黒を重ねる、⌘Tでそのままに切り替わります。ピンで開いたままにしているときは、いつもそのままです。|While the panel is open, press ⌘B for Blur, ⌘D for Black Overlay or ⌘T for No Change. Nothing changes while the panel is pinned open.|面板打开时，按 ⌘B 模糊，按 ⌘D 叠加黑色，按 ⌘T 保持不变。用图钉保持打开时，其余画面始终不变。|패널이 열려 있을 때 ⌘B는 흐리게, ⌘D는 검은색 겹치기, ⌘T는 그대로로 바꿉니다. 핀으로 열어 둔 상태에서는 항상 그대로 표시합니다.
+display.capture|閉じているときの表示を、録画・スクリーンショットに含めない|Leave the closed display out of recordings and screenshots|录屏和截屏时不包含收起时的显示|닫혀 있을 때의 표시를 화면 기록과 스크린샷에 포함하지 않음
+display.captureHint|録画・画面共有の間は、画面からも消えます。開いたパネルと、予定のリマインドの全画面表示は写ります。|It also disappears from your screen while recording or sharing. The open panel and full-screen event reminders are still captured.|录屏或共享屏幕期间，屏幕上也不显示。打开的面板和全屏日程提醒会被拍到。|화면을 기록하거나 공유하는 동안에는 화면에서도 사라집니다. 열린 패널과 전체 화면 일정 알림은 찍힙니다.
+display.fullHeight|画面の高さいっぱいで開く|Open at full screen height|以屏幕全高打开|화면 높이에 맞춰 열기
+display.fullHeightHint|週の表の1時間の幅を広げます。開いている間にドラッグで変えた高さは、次に開くと戻ります。|Makes each hour in the week view taller. If you drag to change the height, it returns to full height next time.|增加周视图中每小时的高度。拖移更改的高度会在下次打开时恢复。|주간 보기의 한 시간 높이를 늘립니다. 드래그로 바꾼 높이는 다음에 열 때 원래대로 돌아갑니다.
+display.week|今週の予定を表示|Show this week’s events|显示本周日程|이번 주 일정 표시
+week.this|今週の予定|This Week|本周日程|이번 주 일정
+week.other|%@〜%@の予定|%@ – %@|%@ – %@的日程|%@ ~ %@ 일정
+week.other.hours|終日など|All day +|全天等|종일 등
+week.more|ほか%d件|%d more|还有 %d 项|외 %d개
+new.title|予定を追加|Add Event|添加日程|일정 추가
+new.name|件名|Title|标题|제목
+new.start|開始|Start|开始|시작
+new.end|終了|End|结束|종료
+new.nextDay|翌日|Next day|次日|다음 날
+new.allDay|終日|All day|全天|하루 종일
+new.calendar|保存先のアカウントとカレンダー|Account and calendar|保存到的账户和日历|저장할 계정과 캘린더
+new.cancel|キャンセル|Cancel|取消|취소
+new.add|追加|Add|添加|추가
+new.failed|予定を追加できませんでした。|The event could not be added.|无法添加日程。|일정을 추가할 수 없습니다.
+new.needsTitle|件名を入力してください。|Enter a title.|请输入标题。|제목을 입력하세요.
+new.noCalendar|書き込めるカレンダーがありません。|No calendar can be written to.|没有可写入的日历。|쓸 수 있는 캘린더가 없습니다.
+new.date|日付|Date|日期|날짜
+edit.title|予定を編集|Edit Event|编辑日程|일정 편집
+edit.view|予定の内容|Event Details|日程详情|일정 내용
+edit.save|保存|Save|保存|저장
+edit.close|閉じる|Close|关闭|닫기
+edit.openApp|カレンダーAppで開く|Open in Calendar|在“日历”中打开|캘린더 앱에서 열기
+edit.until|%@まで|Until %@|至%@|%@까지
+edit.calendar|カレンダー：%@|Calendar: %@|日历：%@|캘린더: %@
+edit.place|場所：%@|Location: %@|地点：%@|위치: %@
+edit.readOnly|このカレンダーには書き込めないので、編集できません。|This calendar is read-only, so the event cannot be edited.|此日历为只读，无法编辑。|읽기 전용 캘린더이므로 편집할 수 없습니다.
+edit.invited|ほかの方が主催している予定なので、編集できません。|Someone else organized this event, so it cannot be edited.|此日程由他人组织，无法编辑。|다른 사람이 주최한 일정이므로 편집할 수 없습니다.
+edit.recurring|繰り返しの予定です。この回だけを変えます。|This event repeats. Only this occurrence will change.|此日程为重复日程，仅更改本次。|반복 일정입니다. 이번 일정만 변경합니다.
+edit.guests|参加者がいる予定です。変更が参加者に通知されることがあります。|This event has guests. They may be notified of changes.|此日程有参与者，更改可能会通知参与者。|참석자가 있는 일정입니다. 변경 내용이 참석자에게 알려질 수 있습니다.
+edit.unsaved|入力中の内容があります。保存するか、キャンセルしてください。|You have unsaved changes. Save or cancel them first.|有未保存的内容，请先保存或取消。|저장하지 않은 내용이 있습니다. 저장하거나 취소하세요.
+edit.failed|予定を保存できませんでした。|The event could not be saved.|无法保存日程。|일정을 저장할 수 없습니다.
+move.done|「%1$@」を%2$@に変更しました|Moved “%1$@” to %2$@|已将“%1$@”改为 %2$@|'%1$@'을(를) %2$@(으)로 변경했습니다
+move.undo|取り消す|Undo|撤销|실행 취소
+move.undone|「%1$@」を%2$@に戻しました|Moved “%1$@” back to %2$@|已将“%1$@”恢复为 %2$@|'%1$@'을(를) %2$@(으)로 되돌렸습니다
+delete.button|削除…|Delete…|删除…|삭제…
+delete.ask|この予定を削除しますか？|Delete this event?|要删除此日程吗？|이 일정을 삭제할까요?
+delete.askOnce|この回だけを削除しますか？|Delete only this occurrence?|仅删除本次日程吗？|이번 일정만 삭제할까요?
+delete.note|削除すると、元に戻せません。|This cannot be undone.|删除后无法恢复。|삭제하면 되돌릴 수 없습니다.
+delete.guests|参加者に、中止が通知されることがあります。削除すると、元に戻せません。|Guests may be notified. This cannot be undone.|可能会通知参与者。删除后无法恢复。|참석자에게 취소가 알려질 수 있습니다. 삭제하면 되돌릴 수 없습니다.
+delete.back|やめる|Keep|不删除|취소
+delete.confirm|削除する|Delete|删除|삭제
+delete.done|「%@」を削除しました|Deleted “%@”|已删除“%@”|'%@'을(를) 삭제했습니다
+delete.failed|予定を削除できませんでした。|The event could not be deleted.|无法删除日程。|일정을 삭제할 수 없습니다.
+reminder.title|予定のリマインド|Event Reminders|日程提醒|일정 알림
+reminder.enable|予定の前に、画面全体に表示|Show a full-screen reminder before events|日程开始前全屏提醒|일정 전에 전체 화면으로 표시
+reminder.minutes|何分前に表示するか|Minutes before the event|提前几分钟|몇 분 전에 표시할지
+reminder.before|分前|minutes before|分钟前|분 전
+reminder.try|表示を試す|Try It|试用|표시해 보기
+reminder.hint|表示しているカレンダーの、終日でない予定が対象です。Escか［閉じる］で消えます。録画・画面共有の間も表示し、録画やスクリーンショットにも写ります。|Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. Reminders also appear while you record or share your screen, and are captured in recordings and screenshots.|适用于所显示日历中的非全天日程。按 Esc 或点按“关闭”即可关闭。录屏或共享屏幕期间也会显示，并会出现在录屏和截屏中。|표시 중인 캘린더에서 종일이 아닌 일정이 대상입니다. Esc 키나 ‘닫기’로 닫습니다. 화면을 기록하거나 공유하는 동안에도 표시되며, 화면 기록과 스크린샷에도 찍힙니다.
+reminder.label|リマインド|Reminder|提醒|알림
+reminder.standard|設定どおり（%d分前）|Default (%d min before)|按设置（提前 %d 分钟）|설정대로(%d분 전)
+reminder.none|なし|None|无|없음
+reminder.ahead|%d分前|%d min before|提前 %d 分钟|%d분 전
+reminder.off|設定の「カレンダー」でオフになっています|Off in Settings > Calendar|已在设置的“日历”中关闭|설정의 ‘캘린더’에서 꺼져 있습니다
+reminder.series|リマインドは、繰り返しのすべての回に使います。|The reminder applies to every occurrence.|提醒适用于此重复日程的每一次。|알림은 반복되는 모든 일정에 적용됩니다.
+reminder.eachHint|予定ごとに変えるには、「今週の予定」で予定をダブルクリックし、「リマインド」で選びます。|To change it for one event, double-click the event in This Week and choose a time under Reminder.|要为单个日程更改，请在“本周日程”中连按该日程，然后在“提醒”中选择。|일정마다 바꾸려면 ‘이번 주 일정’에서 일정을 이중 클릭하고 ‘알림’에서 선택하세요.
+reminder.in|%d分後に始まります|Starts in %d min|%d 分钟后开始|%d분 후에 시작합니다
+reminder.started|始まりました|Started|已开始|시작했습니다
+reminder.sample|予定の件名|Event title|日程标题|일정 제목
+join.button|参加|Join|加入|참가
+join.meeting|オンライン会議に参加|Join Online Meeting|加入线上会议|온라인 회의 참가
+tasks.complete|完了にする|Mark as Complete|标记为完成|완료로 표시
+tasks.reopen|未完了に戻す|Mark as Incomplete|标记为未完成|미완료로 되돌리기
+tasks.completeFailed|完了を確認できませんでした。Thingsをご確認ください。|Could not confirm the change. Check Things.|无法确认更改，请查看 Things。|변경되었는지 확인할 수 없습니다. Things를 확인하세요.
+reminders.completeFailed|リマインダーを更新できませんでした。|The reminder could not be updated.|无法更新提醒事项。|미리 알림을 업데이트할 수 없습니다.
+edit.missing|予定が見つかりません。ほかの場所で変更・削除された可能性があります。|The event was not found. It may have been changed or deleted elsewhere.|找不到此日程，可能已在其他位置更改或删除。|일정을 찾을 수 없습니다. 다른 곳에서 변경되거나 삭제되었을 수 있습니다.
+milestones.title|セミナー出演予定（カウントダウン）|Upcoming Talks (Countdown)|讲座出演安排（倒计时）|세미나 출연 예정(카운트다운)
+milestones.tab|セミナー出演予定|Talks|讲座出演|세미나 출연
+milestones.days|%d日|%dd|%d天|%d일
+milestones.left|あと%d日|%d days left|还有 %d 天|%d일 남음
+milestones.none|セミナー出演予定はありません|No upcoming talks|没有讲座出演安排|세미나 출연 예정 없음
+milestones.add|追加|Add|添加|추가
+milestones.edit|セミナー出演予定を追加・編集|Add or edit talks|添加或编辑讲座出演安排|세미나 출연 예정 추가 및 편집
+milestones.show|セミナー出演予定を表示|Show upcoming talks|显示讲座出演安排|세미나 출연 예정 표시
+milestones.date|日付|Date|日期|날짜
+milestones.name|タイトル|Title|标题|제목
+milestones.delete|削除|Delete|删除|삭제
+milestones.hint|近い順に5件までパネルに表示します。日付を過ぎたものは表示しません。|The next 5 appear in the panel, nearest first. Past ones are hidden.|面板中按日期由近及远最多显示 5 项。已过日期的不显示。|가까운 순서로 5개까지 패널에 표시합니다. 지난 항목은 표시하지 않습니다.
+source.reminders|リマインダー|Reminders|提醒事项|미리 알림
+source.none|表示しない|Hide|不显示|표시 안 함
+reminders.list|追加先のリスト|Add to List|添加到列表|추가할 목록
+display.remindersHint|今日が期限のものと、期限を過ぎたものを表示します。パネルから追加したものは、今日が期限になります。○を押すと完了にできます。|Shows reminders due today and overdue ones. Those you add from the panel are due today. Click a circle to complete one.|显示今天到期和已过期的提醒事项。从面板添加的提醒事项以今天为到期日。点按圆圈即可标记为完成。|오늘 마감인 항목과 기한이 지난 항목을 표시합니다. 패널에서 추가한 항목은 오늘이 마감일입니다. 동그라미를 누르면 완료됩니다.
+reminders.addFailed|リマインダーに追加できませんでした。追加先のリストをご確認ください。|Could not add it to Reminders. Check the list in Settings.|无法添加到“提醒事项”，请检查目标列表。|미리 알림에 추가할 수 없습니다. 추가할 목록을 확인하세요.
+reminders.show|リマインダーを開く|Open Reminders|打开“提醒事项”|미리 알림 열기
+reminders.ask|リマインダーの今日のタスクを表示できます。次の確認で許可してください。|Show today’s reminders. Allow access when asked.|可显示今天的提醒事项。请在随后的提示中允许。|오늘의 미리 알림을 표시할 수 있습니다. 다음 확인 창에서 허용하세요.
+reminders.link|アクセスを許可…|Allow Access…|允许访问…|접근 허용…
+reminders.denied|リマインダーへのアクセスが許可されていません。システム設定の「リマインダー」でDayStripをオンにしてください。|Access to Reminders is off. Turn on DayStrip under Reminders in System Settings.|未允许访问提醒事项。请在系统设置的“提醒事项”中打开 DayStrip。|미리 알림 접근이 허용되지 않았습니다. 시스템 설정의 '미리 알림'에서 DayStrip을 켜세요.
+reminders.failed|リマインダーを読み込めませんでした。|Could not load reminders.|无法读取提醒事项。|미리 알림을 불러올 수 없습니다.
+display.thingsHint|パネルから「今日」に追加できます。○を押すと完了にできます。|You can add to Today from the panel. Click a circle to complete a to-do.|可从面板添加到“今天”。点按圆圈即可标记为完成。|패널에서 '오늘'에 추가할 수 있습니다. 동그라미를 누르면 완료됩니다.
+display.thingsMissing|Thingsがインストールされていません。|Things is not installed.|未安装 Things。|Things가 설치되어 있지 않습니다.
+display.hover|カーソルを合わせると開く|Open when the pointer is over it|指针悬停时打开|포인터를 올리면 열기
+display.hoverHint|オフにすると、クリックかホットキーで開きます。|When off, click it or use the shortcut to open.|关闭后，点按或使用快捷键打开。|끄면 클릭하거나 단축키로 엽니다.
+display.compact|閉じているときの表示|When closed, show|收起时显示|닫혀 있을 때 표시
+compact.modeDate|気温と日付|Temperature and date|气温和日期|기온과 날짜
+compact.modeRange|気温（最高-最低）と日付|Temperature (high-low) and date|气温（最高-最低）和日期|기온(최고-최저)과 날짜
+compact.modeUntil|気温と、次の予定までの時間|Temperature and time until the next event|气温和距下一日程的时间|기온과 다음 일정까지 남은 시간
+compact.modeTitle|気温（最高-最低）と、次の予定の時刻・件名|Temperature (high-low) and the next event’s time and title|气温（最高-最低）和下一日程的时间、标题|기온(최고-최저)과 다음 일정의 시간·제목
+compact.date|%1$@（%2$@）|%2$@ %1$@|%1$@日（%2$@）|%1$@일(%2$@)
+compact.until|次の予定まで%@|Next event in %@|距下一日程%@|다음 일정까지 %@
+compact.minutes|%d分|%d min|%d 分钟|%d분
+compact.hours|%d時間|%d hr|%d 小时|%d시간
+compact.hoursMinutes|%1$d時間%2$d分|%1$d hr %2$d min|%1$d 小时 %2$d 分钟|%1$d시간 %2$d분
+display.titleHint|上端の表示をoption＋クリックすると、上の3つを順に切り替えます。今日の残りの予定がないときは、日付を表示します。件名は、画面共有や配信で見えることがあります。|Option-click the menu bar display to cycle through the first three. When nothing is left today, the date is shown. Event titles may be visible while you share your screen.|按住 Option 点按顶部显示，可依次切换前三项。今天没有剩余日程时显示日期。共享屏幕时，他人可能会看到日程标题。|위쪽 표시를 Option-클릭하면 위의 세 가지가 차례로 바뀝니다. 오늘 남은 일정이 없으면 날짜를 표시합니다. 화면을 공유할 때 일정 제목이 보일 수 있습니다.
+display.clock|日付を表示している間、標準の時計の日付を隠す|Hide the date in the menu bar clock while the date is shown|显示日期时，隐藏系统时钟的日期|날짜를 표시하는 동안 기본 시계의 날짜 숨기기
+display.clockHint|メニューバー右端の時計から、日付と曜日を消します。ほかの表示に切り替えたときと、DayStripを終了したときは、元の設定に戻します。|Removes the date and day of the week from the clock at the right of the menu bar. Your original setting returns when you switch to another display or quit DayStrip.|从菜单栏右端的时钟中隐藏日期和星期。切换到其他显示或退出 DayStrip 时，会恢复原来的设置。|메뉴 막대 오른쪽 끝의 시계에서 날짜와 요일을 숨깁니다. 다른 표시로 바꾸거나 DayStrip을 종료하면 원래 설정으로 돌아갑니다.
+place.title|場所|Location|地点|위치
+place.current|現在の設定：%@|Showing: %@|当前设置：%@|현재 설정: %@
+place.prompt|市区町村名など|City or town|城市或地区|도시 또는 지역
+place.set|設定|Set|设定|설정
+place.useCurrent|現在地を使う|Use my current location|使用当前位置|현재 위치 사용
+place.searching|場所を調べています…|Looking up the location…|正在查找地点…|위치를 찾는 중…
+place.notFound|場所が見つかりませんでした。都道府県名を付けてお試しください。|Location not found. Try adding the region or country.|找不到该地点。请尝试加上省份或国家。|위치를 찾을 수 없습니다. 지역이나 국가 이름을 붙여 보세요.
+place.failed|場所を調べられませんでした。ネットワーク接続を確認してください。|Could not look up the location. Check your network connection.|无法查找地点。请检查网络连接。|위치를 찾을 수 없습니다. 네트워크 연결을 확인하세요.
+place.denied|位置情報の利用が許可されていません。|Location access is off.|未允许使用定位服务。|위치 접근이 허용되지 않았습니다.
+place.openSettings|位置情報サービスの設定を開く|Open Location Services Settings|打开定位服务设置|위치 서비스 설정 열기
+source.title|天気の情報元|Weather Source|天气数据来源|날씨 정보 출처
+source.detail|30分ごとに更新します。送信するのは、約1km単位に丸めた緯度・経度だけです。|Updated every 30 minutes. Only the latitude and longitude, rounded to about 1 km, are sent.|每 30 分钟更新一次。仅发送精确到约 1 公里的经纬度。|30분마다 업데이트합니다. 약 1km 단위로 반올림한 위도와 경도만 전송합니다.
+access.title|カレンダーへのアクセス|Calendar Access|日历访问权限|캘린더 접근
+access.granted|許可済み|Allowed|已允许|허용됨
+access.unknown|未確認|Not asked yet|尚未确认|아직 확인하지 않음
+access.open|カレンダーのアクセス設定を開く|Open Calendar Access Settings|打开日历访问设置|캘린더 접근 설정 열기
+access.detail|予定の表示と、週の予定からの追加・編集・削除に使います。削除する前には、毎回確認します。|Used to show events, and to add, edit and delete them in the week view. You are always asked before an event is deleted.|用于显示日程，以及在周视图中添加、编辑和删除日程。删除前每次都会确认。|일정을 표시하고 주간 보기에서 추가, 편집, 삭제하는 데 사용합니다. 삭제하기 전에는 매번 확인합니다.
+calendars.title|表示するカレンダーと色|Calendars and Colors|要显示的日历和颜色|표시할 캘린더와 색상
+calendars.none|カレンダーがありません。|No calendars.|没有日历。|캘린더가 없습니다.
+calendars.colorOf|%@の色|Color for %@|%@的颜色|%@ 색상
+calendars.resetColor|元の色に戻す|Reset Color|恢复原来的颜色|원래 색상으로
+calendars.resetColorOf|%@を元の色に戻す|Reset the color for %@|恢复%@原来的颜色|%@ 색상을 원래대로
+calendars.colorDetail|右の色をクリックすると、予定の色を選べます。カレンダーAppやほかのデバイスの色は変わりません。|Click the color on the right to choose the color of that calendar’s events. Colors in the Calendar app and on your other devices stay the same.|点按右侧的颜色，可选择该日历日程的颜色。“日历”App 和其他设备上的颜色不变。|오른쪽 색상을 클릭하면 해당 캘린더의 일정 색상을 선택할 수 있습니다. 캘린더 앱과 다른 기기의 색상은 바뀌지 않습니다.
+week.settings|週と時間|Week and Hours|周与时间|주와 시간
+week.startDay|週の始まり|First day of the week|每周开始日|한 주의 시작
+week.startSystem|システム設定（%@）|System setting (%@)|系统设置（%@）|시스템 설정(%@)
+week.startHour|1日の開始時刻|Day starts at|一天开始时间|하루 시작 시간
+week.endHour|1日の終了時刻|Day ends at|一天结束时间|하루 종료 시간
+week.settingsHint|週の始まりは、月のカレンダーと「今週の予定」に使います。「システム設定」は、macOSの「言語と地域」に従います。時刻は「今週の予定」の表に出す範囲で、外の予定は日付の下に出ます。|The first day applies to the month calendar and This Week. “System setting” follows Language & Region in macOS. The times set the range shown in This Week. Events outside it appear under the date.|每周开始日用于月历和“本周日程”。“系统设置”遵循 macOS 的“语言与地区”。时间为“本周日程”中显示的范围，范围以外的日程显示在日期下方。|한 주의 시작은 월 캘린더와 '이번 주 일정'에 적용됩니다. '시스템 설정'은 macOS의 '언어 및 지역'을 따릅니다. 시간은 '이번 주 일정'에 표시할 범위이며, 범위 밖의 일정은 날짜 아래에 표시됩니다.
+sync.note|「表示」の設定とセミナー出演予定を書き出し・同期します。|Exports and syncs the Display settings and upcoming talks.|导出并同步“显示”设置和讲座出演安排。|'표시' 설정과 세미나 출연 예정을 내보내고 동기화합니다.
+sync.perMac|起動・常駐、ホットキー、天気の場所、予定のリマインド、表示するカレンダーと色、週の始まりと時間帯、欄の幅はMacごとです。|Startup, shortcuts, the weather location, event reminders, the calendars to show and their colors, the week and hours settings, and the list widths stay on each Mac.|启动与后台、快捷键、天气地点、日程提醒、要显示的日历和颜色、周与时间的设置以及栏目宽度按每台 Mac 保存。|시작 및 백그라운드, 단축키, 날씨 위치, 일정 알림, 표시할 캘린더와 색상, 주와 시간 설정, 목록 너비는 Mac마다 따로 저장됩니다.
+aboutDetail|天気・カレンダー・今日の予定を画面の上端に表示します。天気：Open-Meteo.com（CC BY 4.0）|Shows the weather, a calendar and today’s events at the top of the screen. Weather data by Open-Meteo.com (CC BY 4.0)|在屏幕顶部显示天气、日历和今日日程。天气：Open-Meteo.com（CC BY 4.0）|화면 위쪽에 날씨, 캘린더, 오늘 일정을 표시합니다. 날씨: Open-Meteo.com(CC BY 4.0)
+openMainWindow|メインウインドウを開く|Open Main Window|打开主窗口|메인 윈도우 열기
+settings|設定…|Settings…|设置…|설정…
+settingsWindow|設定|Settings|设置|설정
+help|{APP}ヘルプ|{APP} Help|{APP} 帮助|{APP} 도움말
+helpMenu|ヘルプ|Help|帮助|도움말
+quit|{APP}を終了|Quit {APP}|退出 {APP}|{APP} 종료
+hide|{APP}を隠す|Hide {APP}|隐藏 {APP}|{APP} 가리기
+hideOthers|ほかを隠す|Hide Others|隐藏其他|기타 가리기
+showAll|すべてを表示|Show All|全部显示|모두 보기
+services|サービス|Services|服务|서비스
+fileMenu|ファイル|File|文件|파일
+close|ウインドウを閉じる|Close Window|关闭窗口|윈도우 닫기
+editMenu|編集|Edit|编辑|편집
+undo|取り消す|Undo|撤销|실행 취소
+redo|やり直す|Redo|重做|실행 복귀
+cut|カット|Cut|剪切|오려두기
+copy|コピー|Copy|拷贝|복사하기
+paste|ペースト|Paste|粘贴|붙여넣기
+selectAll|すべてを選択|Select All|全选|모두 선택
+windowMenu|ウインドウ|Window|窗口|윈도우
+minimize|しまう|Minimize|最小化|최소화
+zoom|拡大／縮小|Zoom|缩放|확대/축소
+bringAllToFront|すべてを手前に移動|Bring All to Front|前置全部窗口|모두 앞으로 가져오기
+about|{APP}について|About {APP}|关于 {APP}|{APP}에 관하여
+controlTap.title|controlキーの2度押しで開閉|Press Control twice to open or close|连按两次 Control 键打开或关闭|Control 키를 두 번 눌러 열기/닫기
+controlTap.hint|controlキーだけを、すばやく2回押します。⌃Cなど、ほかのキーと組み合わせたときは反応しません。予定やタスクの入力中は閉じません。|Press only Control, twice quickly. Combinations such as ⌃C do not count. It does not close the panel while you are entering an event or to-do.|快速连按两次 Control 键。与其他键组合（如 ⌃C）时不会触发。正在输入日程或待办事项时不会关闭。|Control 키만 빠르게 두 번 누릅니다. ⌃C처럼 다른 키와 함께 누르면 동작하지 않습니다. 일정이나 할 일을 입력하는 동안에는 닫히지 않습니다.
+appHotkeyHint|どのアプリからでも、押すとパネルを開き、もう一度押すと閉じます。{APP}の起動中に使えます。|Press it in any app to open the panel, and again to close it. Works while {APP} is running.|在任何应用中按下即可打开面板，再按一次关闭。仅在 {APP} 运行时可用。|어느 앱에서든 누르면 패널을 열고, 다시 누르면 닫습니다. {APP}이 실행 중일 때 사용할 수 있습니다.
+'''
+# Shared menu / settings rows carry {APP}.
+rows = rows.replace('{APP}', APP)
+table = [[cell.replace('\\n', '\n') for cell in line.split('|')] for line in rows.splitlines() if line]  # \\n in a row is a line break
+assert all(len(r) == 5 for r in table), [r[0] for r in table if len(r) != 5]
+assert len({r[0] for r in table}) == len(table), 'duplicate key'
+
+# Help text lives in help_text.py (markup rendered by Shared/AppStandards/HelpDocument.swift).
+from help_text import HELP
+# Shown by macOS when it asks for access to calendars and location.
+USAGE = {
+    'CalendarsFullAccess': ['予定の表示・追加・編集・削除に使います。', 'DayStrip shows your events, and adds, edits or deletes them when you ask.', 'DayStrip 用于显示、添加、编辑和删除日程。', '일정을 표시, 추가, 편집, 삭제하는 데 사용합니다.'],
+    'Location': ['現在地の天気を表示するために使います。', 'DayStrip shows the weather where you are.', 'DayStrip 用于显示当前位置的天气。', '현재 위치의 날씨를 표시하는 데 사용합니다.'],
+}
+USAGE['AppleEvents'] = ['Thingsの「今日」のタスクの表示・追加・完了に使います。', 'DayStrip shows your Today list from Things, adds to-dos to it and marks them complete.', 'DayStrip 用于显示 Things 的“今天”列表、添加待办事项并标记完成。', "Things의 '오늘' 할 일을 표시, 추가, 완료하는 데 사용합니다."]
+USAGE['RemindersFullAccess'] = ['リマインダーの今日のタスクの表示・追加・完了に使います。', 'DayStrip shows your reminders for today, adds new ones and marks them complete.', 'DayStrip 用于显示今天的提醒事项、添加新事项并标记完成。', '오늘의 미리 알림을 표시, 추가, 완료하는 데 사용합니다.']
+USAGE['LocationWhenInUse'] = USAGE['Location']
+# Only touch files that change, so a build and a test can run at the same time.
+def write(path, text):
+    if not path.exists() or path.read_text() != text: path.write_text(text)
+for i, lang in enumerate(['ja', 'en', 'zh-Hans', 'ko']):
+    p = root / 'Resources' / f'{lang}.lproj'
+    p.mkdir(parents=True, exist_ok=True)
+    write(p / 'Localizable.strings', '\n'.join(f'{json.dumps(r[0], ensure_ascii=False)} = {json.dumps(r[i + 1], ensure_ascii=False)};' for r in table) + '\n')
+    usage = ''.join(f'"NS{k}UsageDescription" = {json.dumps(v[i], ensure_ascii=False)};\n' for k, v in USAGE.items())
+    write(p / 'InfoPlist.strings', f'"CFBundleDisplayName" = "{APP}";\n' + usage)
+    write(p / 'Help.txt', HELP[lang])
+print('resources written')

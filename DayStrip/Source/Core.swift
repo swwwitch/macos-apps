@@ -1,0 +1,589 @@
+import Foundation
+
+func L(_ key: String) -> String { NSLocalizedString(key, comment: "") }
+func LF(_ key: String, _ args: CVarArg...) -> String { String(format: L(key), arguments: args) }
+
+// MARK: - 予定
+
+struct DayEvent: Identifiable, Equatable {
+    let id: String
+    let title: String
+    var start: Date
+    var end: Date
+    let isAllDay: Bool
+    var location: String? = nil
+    var color: UInt32 = 0xE0A81C        // RGB
+    var isHoliday = false
+    var link: URL? = nil
+    var calendarID: String? = nil
+    /// 編集のための情報。読み込んだ予定だけが持つ
+    var edit: EditTarget? = nil
+    /// オンライン会議のリンク
+    var meeting: URL? = nil
+    /// リマインドの設定を結び付ける ID。先頭を優先。繰り返しは、どの回も同じ
+    var reminderKeys: [String] = []
+
+    /// その日に少しでもかかるか。0:00 ちょうどに終わる予定は、その日に含めない
+    func covers(_ day: Date, _ calendar: Calendar) -> Bool {
+        let from = calendar.startOfDay(for: day)
+        guard let to = calendar.date(byAdding: .day, value: 1, to: from) else { return false }
+        return start < to && (end > from || start >= from)
+    }
+}
+
+/// 編集する予定の手がかりと、変えられる範囲
+struct EditTarget: Hashable {
+    enum Lock: Hashable { case readOnly, invited }   // 書き込めないカレンダー、ほかの方が主催の予定
+    var eventID: String
+    var start: Date          // 繰り返しのうち、どの回か
+    var calendarName = ""
+    var lock: Lock? = nil
+    var isRecurring = false
+    var hasGuests = false
+    /// 別のカレンダーへ移せるか。繰り返しの1回だけ・参加者のいる予定は移さない
+    var canMove: Bool { lock == nil && !isRecurring && !hasGuests }
+}
+
+/// 予定の URL・場所・メモから、オンライン会議のリンクを探す
+enum MeetingLink {
+    static func find(in texts: [String?]) -> URL? {
+        for text in texts.compactMap({ $0 }) {
+            var rest = text[...]
+            while let range = rest.range(of: #"https://[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+"#, options: [.regularExpression, .caseInsensitive]) {
+                var link = String(rest[range]); rest = rest[range.upperBound...]
+                for mark in ["&quot;", "&lt;", "&gt;", "&nbsp;"] { if let end = link.range(of: mark) { link = String(link[..<end.lowerBound]) } }   // メモが HTML のことがある
+                link = link.replacingOccurrences(of: "&amp;", with: "&")
+                while let last = link.last, ".,;:!?'()[]*".contains(last) { link.removeLast() }
+                if let url = URL(string: link), isMeeting(url) { return url }
+            }
+        }
+        return nil
+    }
+    /// 似た名前の別のサイトを開かないよう、ホストは完全に一致するか、そのサブドメインだけ
+    private static func isMeeting(_ url: URL) -> Bool {
+        guard let host = url.host?.lowercased(), url.user == nil else { return false }
+        let path = url.path
+        func on(_ domains: String...) -> Bool { domains.contains { host == $0 || host.hasSuffix("." + $0) } }
+        func starts(_ list: String...) -> Bool { list.contains { path.hasPrefix($0) } }
+        if on("zoom.us", "zoom.com", "zoomgov.com") { return starts("/j/", "/my/", "/w/", "/s/", "/wc/") }
+        if host == "meet.google.com" { return path.range(of: #"^/([a-z]{3}-[a-z]{4}-[a-z]{3}$|lookup/)"#, options: .regularExpression) != nil }
+        if ["teams.microsoft.com", "teams.live.com", "teams.cloud.microsoft"].contains(host) { return starts("/l/meetup-join/", "/meet/") }
+        if on("webex.com") { return path.contains("/meet/") || path.contains("/j.php") || path.contains("/join") }
+        if host == "facetime.apple.com" { return starts("/join") }
+        return host == "app.slack.com" && starts("/huddle/")
+    }
+}
+
+enum Agenda {
+    /// 終日が先、あとは開始の早い順
+    static func events(on day: Date, from all: [DayEvent], _ calendar: Calendar) -> [DayEvent] {
+        all.filter { $0.covers(day, calendar) }.sorted {
+            if $0.isAllDay != $1.isAllDay { return $0.isAllDay }
+            return $0.start == $1.start ? $0.title < $1.title : $0.start < $1.start
+        }
+    }
+    /// 今日これから始まる、いちばん早い予定（終日は除く）
+    static func next(after now: Date, in all: [DayEvent], _ calendar: Calendar) -> DayEvent? {
+        all.filter { !$0.isAllDay && $0.start > now && calendar.isDate($0.start, inSameDayAs: now) }.min { $0.start < $1.start }
+    }
+}
+
+/// 閉じているときの表示。option＋クリックで上の3つを順に切り替える
+enum CompactMode: String, CaseIterable {
+    case date, range, until, title
+    static let key = "compactMode"
+    var next: Self { switch self { case .date: return .range; case .range: return .until; case .until, .title: return .date } }
+    /// 日付が出ているか。次の予定がないときは、ほかの表示でも日付を出す
+    func showsDate(hasNext: Bool) -> Bool { self == .date || self == .range || !hasNext }
+}
+
+/// 上端に日付を出している間、メニューバーの標準の時計から日付と曜日を消す。
+/// macOS の設定（コントロールセンター > 時計のオプション）を書き換えるので、元の値を控えて、やめるとき・終了するときに戻す
+struct MenuBarClock {
+    static let key = "hidesClockDate"
+    private static let saved = "clockDateBefore", hidden = ["ShowDate": 2, "ShowDayOfWeek": 0]   // ShowDate：0 余裕があるとき、1 常に、2 表示しない
+    var domain = "com.apple.menuextra.clock"
+    var defaults = UserDefaults.standard
+
+    func setHidden(_ hides: Bool) { hides ? hide() : restore() }
+    /// 控えがあれば、もう消してある（強制終了のあとも）。その後に利用者が変えた値は書き換えない
+    private func hide() {
+        guard defaults.dictionary(forKey: Self.saved) == nil else { return }
+        defaults.set(Self.hidden.keys.reduce(into: [String: Int]()) { $0[$1] = value($1) }, forKey: Self.saved)
+        for (name, value) in Self.hidden { write(name, value) }
+        CFPreferencesAppSynchronize(domain as CFString)
+    }
+    private func restore() {
+        guard let before = defaults.dictionary(forKey: Self.saved) as? [String: Int] else { return }
+        defaults.removeObject(forKey: Self.saved)
+        for (name, ours) in Self.hidden where value(name) == ours { write(name, before[name]) }
+        CFPreferencesAppSynchronize(domain as CFString)
+    }
+    private func value(_ name: String) -> Int? {
+        CFPreferencesAppSynchronize(domain as CFString)
+        return (CFPreferencesCopyAppValue(name as CFString, domain as CFString) as? NSNumber)?.intValue
+    }
+    private func write(_ name: String, _ value: Int?) {
+        let new: CFPropertyList? = value.map { name == "ShowDate" ? NSNumber(value: $0) : NSNumber(value: $0 != 0) }
+        CFPreferencesSetAppValue(name as CFString, new, domain as CFString)
+    }
+}
+
+/// 予定の〓分前のお知らせ
+enum Reminder {
+    static let range = 1...120, defaultMinutes = 5
+    /// 始まってから、表示を残す時間
+    static let stays = 300.0
+    /// 予定ごとに選べる分
+    static let choices = [1, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120]
+    /// 予定ごとの設定（なければ nil、0 は知らせない）と、設定画面の分から。知らせないなら nil
+    static func effective(_ own: Int?, standard: Int) -> Int? { own == 0 ? nil : own.map { minutes($0) } ?? standard }
+    static func minutes(_ saved: Int?) -> Int { min(range.upperBound, max(range.lowerBound, saved ?? defaultMinutes)) }
+    /// いま知らせる予定。スリープや直前の追加で〓分前を過ぎていても、始まる前なら知らせる。終日は除き、別のカレンダーにある同じ予定は1つにする
+    static func due(_ events: [DayEvent], at now: Date, done: Set<String>, minutes: (DayEvent) -> Int?) -> [DayEvent] {
+        func key(_ event: DayEvent) -> String { "\(event.start.timeIntervalSince1970) \(event.title)" }
+        var seen = Set(events.filter { done.contains($0.id) }.map(key))
+        return events.filter { event in
+            guard !event.isAllDay, event.start > now, let minutes = minutes(event), event.start.addingTimeInterval(-Double(minutes) * 60) <= now else { return false }
+            return seen.insert(key(event)).inserted
+        }
+    }
+    static func minutesLeft(until start: Date, at now: Date) -> Int { max(0, Int((start.timeIntervalSince(now) / 60).rounded(.up))) }
+}
+
+// MARK: - 週の表
+
+/// 下の段（今日のタスク・インボックス・セミナー出演予定）の幅
+enum BottomLayout {
+    static let gap = 8.0, minWidth = 170.0
+    /// 3つ並ぶときは 2:2:3、2つのときは半分ずつ
+    static func defaults(_ count: Int) -> [Double] { count == 3 ? [2, 2, 3] : Array(repeating: 1, count: count) }
+    /// 比から幅を出す。保存した比が使えないときは初期値
+    static func widths(_ saved: [Double]?, count: Int, total: Double) -> [Double] {
+        guard count > 0 else { return [] }
+        let room = total - gap * Double(count - 1)
+        func split(_ parts: [Double]) -> [Double] { let sum = parts.reduce(0, +); return parts.map { room * $0 / sum } }
+        if let saved, saved.count == count, saved.allSatisfy({ $0.isFinite && $0 > 0 }) {
+            let widths = split(saved)
+            if widths.allSatisfy({ $0 >= minWidth - 0.5 }) { return widths }
+        }
+        return split(defaults(count))
+    }
+    /// 境目（index とその右の間）を動かす。ほかの欄の幅は変えない
+    static func moved(_ widths: [Double], edge index: Int, by delta: Double) -> [Double] {
+        guard widths.indices.contains(index), widths.indices.contains(index + 1) else { return widths }
+        let delta = max(minWidth - widths[index], min(widths[index + 1] - minWidth, delta))
+        var result = widths
+        result[index] += delta; result[index + 1] -= delta
+        return result
+    }
+    /// 幅に入るタスクの列の数
+    static func columns(_ width: Double) -> Int { min(3, max(1, Int(width / 240))) }
+}
+
+enum WeekLayout {
+    struct Block: Identifiable, Equatable {
+        let event: DayEvent
+        let start: Double, end: Double     // その日の 0:00 からの時間
+        var column = 0, columns = 1
+        var id: String { event.id }
+    }
+    static func days(containing day: Date, _ calendar: Calendar) -> [Date] {
+        let start = calendar.startOfDay(for: day), lead = (calendar.component(.weekday, from: start) - calendar.firstWeekday + 7) % 7
+        return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0 - lead, to: start) }
+    }
+    /// 週の表の高さ。choice は利用者が決めた高さ、available は画面に収まる高さ
+    static let defaultHeight = 505.0, minHeight = 300.0
+    static func height(choice: Double?, available: Double) -> Double { min(max(minHeight, choice ?? defaultHeight), max(minHeight, available)) }
+    /// 表示する時間帯の初期値。設定の「カレンダー」で変えられる
+    static let defaultHours = 8..<23
+    /// 保存した値から。欠けている・前後が逆・範囲の外なら初期値
+    static func hours(start: Int?, end: Int?) -> Range<Int> {
+        let from = start ?? defaultHours.lowerBound, to = end ?? defaultHours.upperBound
+        return from >= 0 && to <= 24 && from < to ? from..<to : defaultHours
+    }
+    private static func isOutside(_ event: DayEvent, _ from: Date, _ hours: Range<Int>) -> Bool {
+        let start = event.start.timeIntervalSince(from) / 3600, end = event.end.timeIntervalSince(from) / 3600
+        return start >= Double(hours.upperBound) || (start < Double(hours.lowerBound) && end <= Double(hours.lowerBound))
+    }
+    /// 表に入らない予定：終日と、時間帯の外で始まって終わるもの。前の日からの続きは、前の日の列に出ているので除く
+    static func chips(on day: Date, from all: [DayEvent], hours: Range<Int>, _ calendar: Calendar) -> [DayEvent] {
+        let from = calendar.startOfDay(for: day)
+        return Agenda.events(on: day, from: all, calendar).filter { $0.isAllDay || ($0.start >= from && isOutside($0, from, hours)) }
+    }
+    /// 終日を除く、その日の分。日をまたぐ予定は日ごとに分け、時間が重なる予定は横に並べる
+    static func blocks(on day: Date, from all: [DayEvent], hours: Range<Int>, _ calendar: Calendar) -> [Block] {
+        let from = calendar.startOfDay(for: day)
+        var result: [Block] = Agenda.events(on: day, from: all, calendar).filter { !$0.isAllDay && !isOutside($0, from, hours) }.map { event in
+            let start = min(Double(hours.upperBound) - 0.5, max(Double(hours.lowerBound), event.start.timeIntervalSince(from) / 3600)), end = min(Double(hours.upperBound), event.end.timeIntervalSince(from) / 3600)
+            return Block(event: event, start: start, end: max(start + 0.5, end))   // 短い予定も読める高さにする
+        }
+        var first = 0, ends: [Double] = []      // ひと続きに重なる組の先頭と、列ごとの終わり
+        func close(_ upTo: Int) { for index in first..<upTo { result[index].columns = max(1, ends.count) } }
+        for index in result.indices {
+            if let latest = ends.max(), result[index].start >= latest { close(index); first = index; ends = [] }
+            if let free = ends.firstIndex(where: { $0 <= result[index].start }) { result[index].column = free; ends[free] = result[index].end }
+            else { result[index].column = ends.count; ends.append(result[index].end) }
+        }
+        close(result.count)
+        return result
+    }
+}
+
+// MARK: - 予定のドラッグ
+
+/// 週の表で予定をつかんで動かす・長さを変える。15分刻み
+enum EventMove {
+    static let step = 15.0
+    /// 縦の動きが刻みの半分に満たなければ、時刻はそのまま（曜日だけを変えるとき）
+    private static func snapped(_ minute: Double, by delta: Double) -> Double { abs(delta) < step / 2 ? minute : ((minute + delta) / step).rounded() * step }
+    private static func at(_ minute: Double, _ day: Date, _ calendar: Calendar) -> Date? {
+        let whole = Int(minute)
+        if whole >= 1440 { return calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: day)) }   // 24:00
+        return calendar.date(bySettingHour: whole / 60, minute: whole % 60, second: 0, of: day)
+    }
+    static func moved(_ event: DayEvent, minutes: Double, days: Int, hours: Range<Int>, _ calendar: Calendar) -> (start: Date, end: Date)? {
+        let day = calendar.startOfDay(for: event.start), from = Double(calendar.component(.hour, from: event.start) * 60 + calendar.component(.minute, from: event.start))
+        guard let target = calendar.date(byAdding: .day, value: days, to: day) else { return nil }
+        // 表の外へ出さない。もとから外にある予定は、もとの位置まで
+        let to = min(max(snapped(from, by: minutes), min(from, Double(hours.lowerBound * 60))), max(from, Double(hours.upperBound * 60) - step))
+        if to == from, days == 0 { return (event.start, event.end) }
+        // 時刻が同じなら、秒も含めてそのまま日だけ移す
+        guard let start = to == from ? calendar.date(byAdding: .day, value: days, to: event.start) : at(to, target, calendar) else { return nil }
+        return (start, start.addingTimeInterval(event.end.timeIntervalSince(event.start)))
+    }
+    /// 下端のドラッグ。その日のうちに終わる予定だけ
+    static func resized(_ event: DayEvent, minutes: Double, hours: Range<Int>, _ calendar: Calendar) -> (start: Date, end: Date)? {
+        guard canResize(event, hours: hours, calendar) else { return nil }
+        let day = calendar.startOfDay(for: event.start)
+        func minute(_ date: Date) -> Double { Double(calendar.component(.hour, from: date) * 60 + calendar.component(.minute, from: date)) }
+        let from = calendar.isDate(event.end, inSameDayAs: event.start) ? minute(event.end) : 1440, to = min(max(snapped(from, by: minutes), minute(event.start) + step), Double(hours.upperBound * 60))
+        if to == from { return (event.start, event.end) }
+        return at(to, day, calendar).map { (event.start, $0) }
+    }
+    static func canResize(_ event: DayEvent, hours: Range<Int>, _ calendar: Calendar) -> Bool {
+        guard event.end > event.start, let limit = at(Double(hours.upperBound * 60), event.start, calendar) else { return false }
+        return event.end <= limit   // 24:00 までの表では、翌日の 0:00 ちょうどに終わる予定も入る
+    }
+}
+
+// MARK: - 予定の追加
+
+/// 入力中の予定。時刻は 0:00 からの分。終わりが始まりより前なら、翌日の時刻とみなす
+struct EventDraft: Equatable {
+    var title = ""
+    var day: Date
+    var startMinute: Int
+    var endMinute: Int
+    var isAllDay = false
+    var calendarID: String?
+    /// 何日か続く予定で、開始の日のあとに続く日数
+    var extraDays = 0
+    /// もとから長さ0の予定（時刻だけの印）
+    private(set) var isMoment = false
+    /// リマインドの分。nil は設定どおり、0 は知らせない。カレンダーには書かない
+    var reminder: Int?
+    /// すでにある予定の編集なら、その予定
+    var edit: EditTarget?
+
+    /// 件名のほかはそろっているか。変換中の件名は、［追加］を押した時点で確定してから確かめる
+    var canSubmit: Bool { calendarID != nil && edit?.lock == nil && (isAllDay || startMinute != endMinute || extraDays > 0 || isMoment) }
+    var isValid: Bool { canSubmit && (edit != nil || !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) }
+
+    func interval(_ calendar: Calendar) -> (start: Date, end: Date)? {
+        let base = calendar.startOfDay(for: day)
+        guard let last = calendar.date(byAdding: .day, value: extraDays, to: base) else { return nil }
+        if isAllDay { return (base, last) }   // EventKit の終日は、終わりの日を含む
+        guard startMinute != endMinute || extraDays > 0 || isMoment, let next = calendar.date(byAdding: .day, value: 1, to: last),
+              let start = calendar.date(bySettingHour: startMinute / 60, minute: startMinute % 60, second: 0, of: base),
+              let end = calendar.date(bySettingHour: endMinute / 60, minute: endMinute % 60, second: 0, of: endMinute < startMinute ? next : last) else { return nil }
+        return (start, end)
+    }
+
+    /// すでにある予定から。untitled は件名のない予定に付けた仮の名前
+    init?(editing event: DayEvent, untitled: String, _ calendar: Calendar) {
+        guard let edit = event.edit else { return nil }
+        let first = calendar.startOfDay(for: event.start)
+        // 終日の終わりは、その日の 23:59:59 か、翌日の 0:00
+        let last = calendar.startOfDay(for: event.isAllDay ? max(event.start, event.end.addingTimeInterval(-1)) : event.end)
+        let days = calendar.dateComponents([.day], from: first, to: last).day ?? 0
+        func minute(_ date: Date) -> Int { calendar.component(.hour, from: date) * 60 + calendar.component(.minute, from: date) }
+        self.init(title: event.title == untitled ? "" : event.title, day: first, startMinute: event.isAllDay ? 540 : minute(event.start), endMinute: event.isAllDay ? 600 : minute(event.end), isAllDay: event.isAllDay, calendarID: event.calendarID)
+        extraDays = event.isAllDay ? days : max(0, days - (endMinute < startMinute ? 1 : 0))
+        isMoment = !event.isAllDay && event.start == event.end
+        self.edit = edit
+    }
+    init(title: String = "", day: Date, startMinute: Int, endMinute: Int, isAllDay: Bool = false, calendarID: String? = nil) {
+        self.title = title; self.day = day; self.startMinute = startMinute; self.endMinute = endMinute; self.isAllDay = isAllDay; self.calendarID = calendarID
+    }
+
+    /// 表の上の位置（始点・終点）から時間帯を決める。30分刻み、クリックだけなら1時間
+    static func minutes(from a: CGFloat, to b: CGFloat, hourHeight: CGFloat, hours: Range<Int>) -> (start: Int, end: Int) {
+        let limit = hours.count * 2
+        func slot(_ y: CGFloat) -> Int { min(limit - 1, max(0, Int((y / hourHeight * 2).rounded(.down)))) }
+        let first = slot(min(a, b)), last = slot(max(a, b))
+        let end = abs(a - b) < 4 ? first + 2 : last + 1
+        return (hours.lowerBound * 60 + first * 30, (hours.lowerBound * 60 + end * 30) % 1440)
+    }
+}
+
+// MARK: - マイルストーン
+
+/// 日付は「2027-01-05」の形で持つ。時差のある場所へ移っても日がずれない
+struct Milestone: Identifiable, Equatable {
+    let id: String
+    var day: String
+    var title: String
+
+    init(id: String, day: String, title: String) { self.id = id; self.day = day; self.title = title }
+    init?(_ values: [String: String]) {
+        guard let id = values["id"], let day = values["day"], let title = values["title"] else { return nil }
+        self.init(id: id, day: day, title: title)
+    }
+    var dictionary: [String: String] { ["id": id, "day": day, "title": title] }
+
+    static func text(_ date: Date, _ zone: TimeZone = .current) -> String {
+        var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year!, parts.month!, parts.day!)
+    }
+    private static func date(_ day: String, _ zone: TimeZone) -> Date? {
+        let parts = day.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
+        return calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
+    }
+    var date: Date? { Self.date(day, .current) }
+    /// あと何日。今日は0、過ぎたら負
+    func days(from now: Date, _ zone: TimeZone = .current) -> Int? {
+        let utc = TimeZone(identifier: "UTC")!
+        guard let to = Self.date(day, utc), let from = Self.date(Self.text(now, zone), utc) else { return nil }
+        return Int((to.timeIntervalSince(from) / 86400).rounded())
+    }
+    /// 近い順。過ぎたものは除く
+    static func upcoming(_ items: [Milestone], _ now: Date, _ zone: TimeZone = .current) -> [Milestone] {
+        items.filter { ($0.days(from: now, zone) ?? -1) >= 0 }.sorted { ($0.day, $0.title) < ($1.day, $1.title) }
+    }
+}
+
+// MARK: - 今日のタスク（Things・リマインダー）
+
+struct TodayTask: Identifiable, Equatable {
+    let id: String
+    let name: String
+    var due: Date?
+    /// 期限に時刻があるか（リマインダー）
+    var hasTime = false
+    /// 今日の何時か。表示用
+    var time: Date?
+    /// パネルで完了にしたもの。閉じるまで残し、もう一度押すと戻せる
+    var isDone = false
+    /// 繰り返しは、完了にすると次の回へ進むので戻せない
+    var isRepeating = false
+
+    /// 読み直した一覧に、完了にしたものを元の位置で残す
+    static func merge(_ list: [TodayTask], done: [(index: Int, task: TodayTask)]) -> [TodayTask] {
+        var result = list
+        for (index, task) in done.sorted(by: { $0.index < $1.index }) where !result.contains(where: { $0.id == task.id }) { result.insert(task, at: min(index, result.count)) }
+        return result
+    }
+
+    /// 過ぎたもの→今日の時刻順→時刻のないもの。日付は過ぎたものだけに出す（今日のものは「今日のタスク」なので要らない）
+    static func reminders(_ items: [TodayTask], now: Date, _ calendar: Calendar) -> [TodayTask] {
+        let today = calendar.startOfDay(for: now)
+        func group(_ due: Date, _ hasTime: Bool) -> Int { due < today ? 0 : hasTime ? 1 : 2 }
+        return items.compactMap { item -> (TodayTask, Date)? in item.due.map { (item, $0) } }
+            .filter { calendar.startOfDay(for: $0.1) <= today }
+            .sorted { a, b in
+                let first = group(a.1, a.0.hasTime), second = group(b.1, b.0.hasTime)
+                return first != second ? first < second : a.1 != b.1 ? a.1 < b.1 : a.0.name.localizedStandardCompare(b.0.name) == .orderedAscending
+            }
+            .map { item, due in
+                var item = item
+                item.due = due < today ? due : nil
+                item.time = due >= today && item.hasTime ? due : nil
+                return item
+            }
+    }
+
+    /// 項目ごとに読むので、途中で一覧が変わると数が合わない。ずれた組み合わせを見せずに失敗とする
+    static func parse(_ data: Data) throws -> [TodayTask] {
+        struct Reply: Decodable { let ids: [String]; let names: [String]; let statuses: [String]; let due: [Double?] }
+        let reply = try JSONDecoder().decode(Reply.self, from: data), count = reply.ids.count
+        guard reply.names.count == count, reply.statuses.count == count, reply.due.count == count else { throw CocoaError(.coderReadCorrupt) }
+        return (0..<count).filter { reply.statuses[$0] == "open" }.map { TodayTask(id: reply.ids[$0], name: reply.names[$0], due: reply.due[$0].map(Date.init(timeIntervalSince1970:))) }
+    }
+}
+
+// MARK: - 月の表
+
+enum MonthGrid {
+    /// その月を含む6週間（42日）。週の始まりは calendar.firstWeekday に従う
+    static func days(of month: Date, _ calendar: Calendar) -> [Date] {
+        guard let first = calendar.dateInterval(of: .month, for: month)?.start else { return [] }
+        let lead = (calendar.component(.weekday, from: first) - calendar.firstWeekday + 7) % 7
+        return (0..<42).compactMap { calendar.date(byAdding: .day, value: $0 - lead, to: first) }
+    }
+    static func weekdaySymbols(_ calendar: Calendar) -> [(symbol: String, weekday: Int)] {
+        (0..<7).map { let index = (calendar.firstWeekday - 1 + $0) % 7; return (calendar.veryShortStandaloneWeekdaySymbols[index], index + 1) }
+    }
+}
+
+// MARK: - 天気
+
+enum Sky: String {
+    case clear, partly, cloudy, fog, drizzle, rain, heavyRain, sleet, snow, thunder
+
+    /// WMO の天気コード（Open-Meteo の weather_code）
+    init(code: Int) {
+        switch code {
+        case 0, 1: self = .clear
+        case 2: self = .partly
+        case 45, 48: self = .fog
+        case 51, 53, 55: self = .drizzle
+        case 61, 63, 80, 81: self = .rain
+        case 65, 82: self = .heavyRain
+        case 56, 57, 66, 67: self = .sleet
+        case 71, 73, 75, 77, 85, 86: self = .snow
+        case 95, 96, 99: self = .thunder
+        default: self = .cloudy
+        }
+    }
+    func symbol(day: Bool) -> String {
+        switch self {
+        case .clear: return day ? "sun.max.fill" : "moon.stars.fill"
+        case .partly: return day ? "cloud.sun.fill" : "cloud.moon.fill"
+        case .cloudy: return "cloud.fill"
+        case .fog: return "cloud.fog.fill"
+        case .drizzle: return "cloud.drizzle.fill"
+        case .rain: return "cloud.rain.fill"
+        case .heavyRain: return "cloud.heavyrain.fill"
+        case .sleet: return "cloud.sleet.fill"
+        case .snow: return "cloud.snow.fill"
+        case .thunder: return "cloud.bolt.rain.fill"
+        }
+    }
+    var name: String { L("sky." + rawValue) }
+}
+
+struct Weather: Equatable {
+    struct Hour: Equatable, Identifiable { let id: Int; let label: String; let temperature: Double; let sky: Sky; let isDay: Bool }
+    struct Day: Equatable, Identifiable { let id: Int; let date: Date; let sky: Sky; let high: Double; let low: Double; let rainChance: Int? }
+    /// 予報の日付は場所の現地の日付。Mac の時間帯に左右されないよう、UTC の暦で扱う
+    static let dayCalendar: Calendar = { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "UTC")!; return c }()
+    let temperature: Double
+    let sky: Sky
+    let isDay: Bool
+    let high: Double
+    let low: Double
+    let rainChance: Int?
+    let hours: [Hour]
+    let days: [Day]
+    /// 過ぎた7日間の実績
+    var past: [Day] = []
+    var fetched = Date()
+    /// その日の予報。なければ nil（過ぎた日と、7日より先）
+    func day(_ date: Date, _ calendar: Calendar) -> Day? {
+        var local = Calendar(identifier: .gregorian); local.timeZone = calendar.timeZone
+        let wanted = local.dateComponents([.year, .month, .day], from: date)
+        return days.first { Self.dayCalendar.dateComponents([.year, .month, .day], from: $0.date) == wanted }
+    }
+
+    static func url(latitude: Double, longitude: Double) -> URL {
+        // 約1km単位に丸めて送る
+        let position = String(format: "latitude=%.2f&longitude=%.2f", locale: Locale(identifier: "en_US_POSIX"), latitude, longitude)
+        return URL(string: "https://api.open-meteo.com/v1/forecast?\(position)&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7&past_days=7&forecast_hours=13")!
+    }
+
+    static func parse(_ data: Data) throws -> Weather {
+        struct Reply: Decodable {
+            struct Current: Decodable { let time: String; let temperature_2m: Double; let weather_code: Int; let is_day: Int }
+            struct Hourly: Decodable { let time: [String]; let temperature_2m: [Double?]; let weather_code: [Int?]; let is_day: [Int?] }
+            struct Daily: Decodable { let time: [String]; let weather_code: [Int?]; let temperature_2m_max: [Double?]; let temperature_2m_min: [Double?]; let precipitation_probability_max: [Int?]? }
+            let current: Current; let hourly: Hourly; let daily: Daily
+        }
+        let reply = try JSONDecoder().decode(Reply.self, from: data)
+        let now = reply.current, count = min(reply.hourly.time.count, reply.hourly.temperature_2m.count, reply.hourly.weather_code.count, reply.hourly.is_day.count)
+        // いまの時間を除き、3時間おきに4つ
+        let hours: [Hour] = stride(from: 3, to: count, by: 3).prefix(4).compactMap { index in
+            guard let temperature = reply.hourly.temperature_2m[index], let code = reply.hourly.weather_code[index],
+                  let hour = Int(reply.hourly.time[index].suffix(5).prefix(2)) else { return nil }
+            return Hour(id: index, label: "\(hour)", temperature: temperature, sky: Sky(code: code), isDay: reply.hourly.is_day[index] != 0)
+        }
+        let daily = reply.daily
+        // 先頭に過ぎた日が付くので、今日の位置を日付で探す
+        let today = daily.time.firstIndex(of: String(now.time.prefix(10))) ?? 0
+        let all: [Day] = daily.time.indices.compactMap { index in
+            let parts = daily.time[index].split(separator: "-").compactMap { Int($0) }
+            func value<T>(_ list: [T?]?) -> T? { list.flatMap { $0.indices.contains(index) ? $0[index] : nil } }
+            guard parts.count == 3, let date = dayCalendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])),
+                  let code = value(daily.weather_code), let high = value(daily.temperature_2m_max), let low = value(daily.temperature_2m_min) else { return nil }
+            return Day(id: index - today, date: date, sky: Sky(code: code), high: high, low: low, rainChance: value(daily.precipitation_probability_max))
+        }
+        func first<T>(_ list: [T?]?) -> T? { list.flatMap { $0.indices.contains(today) ? $0[today] : nil } }
+        return Weather(temperature: now.temperature_2m, sky: Sky(code: now.weather_code), isDay: now.is_day != 0,
+                       high: first(daily.temperature_2m_max) ?? now.temperature_2m,
+                       low: first(daily.temperature_2m_min) ?? now.temperature_2m,
+                       rainChance: first(daily.precipitation_probability_max), hours: hours, days: all.filter { (0..<7).contains($0.id) }, past: all.filter { $0.id < 0 })
+    }
+    /// −0° と表示しない
+    static func degrees(_ value: Double) -> String { "\(Int(value.rounded()))°" }
+    /// 閉じているときの「9-4」（今日の最高-最低）。氷点下があるときは、マイナスと紛れないよう「3/-2」
+    var compactRange: String {
+        let top = Int(high.rounded()), bottom = Int(low.rounded())
+        return "\(top)\(top < 0 || bottom < 0 ? "/" : "-")\(bottom)"
+    }
+}
+
+// MARK: - 天気の記録
+
+/// その日の天気の控え。日付（2026-12-30 の形）ごとに1つ
+struct WeatherRecord: Codable, Equatable {
+    var sky: String, high: Double, low: Double
+    var place: String, latitude: Double, longitude: Double
+}
+enum WeatherLog {
+    static let first = "2026-12-30"   // 記録を始めた日
+    /// 今日の分は取得のたびに新しくし、過ぎた日は実績で確定する。
+    /// 場所を変えたあとに、前の場所で記録した日を書き換えない
+    static func merged(_ log: [String: WeatherRecord], _ weather: Weather, place: String, latitude: Double, longitude: Double) -> [String: WeatherRecord] {
+        var log = log
+        for day in weather.past + weather.days.filter({ $0.id == 0 }) {
+            let key = Milestone.text(day.date, TimeZone(identifier: "UTC")!)
+            guard key >= first else { continue }
+            if day.id < 0, let old = log[key], abs(old.latitude - latitude) > 0.01 || abs(old.longitude - longitude) > 0.01 { continue }
+            log[key] = WeatherRecord(sky: day.sky.rawValue, high: day.high, low: day.low, place: place, latitude: (latitude * 100).rounded() / 100, longitude: (longitude * 100).rounded() / 100)
+        }
+        return log
+    }
+}
+
+// MARK: - control の2度押し
+
+/// control だけを短く2回押して離したか。2回目を離した時点で決める。
+/// activity はキー・クリック・スクロールの累計。間に増えていたら（⌃C、⌃クリックなど）数えない
+struct ControlDoubleTap {
+    static let limit = 0.4   // 押している長さと、1回目と2回目の間
+    enum Keys { case none, control, other }
+    private var pressed: (time: Double, activity: UInt32)?
+    private var tapped: (time: Double, activity: UInt32)?
+    private var blocked = false   // ほかの修飾キーが混ざったら、すべて離すまで待つ
+
+    mutating func handle(_ keys: Keys, time: Double, activity: UInt32) -> Bool {
+        switch keys {
+        case .other: pressed = nil; tapped = nil; blocked = true
+        case .control:
+            guard !blocked, pressed == nil else { return false }   // もう一方の control を足しても、1回のまま
+            if let tap = tapped, time - tap.time > Self.limit || tap.activity != activity { tapped = nil }
+            pressed = (time, activity)
+        case .none:
+            blocked = false
+            guard let press = pressed else { return false }
+            pressed = nil
+            guard time - press.time <= Self.limit, press.activity == activity else { tapped = nil; return false }
+            if tapped != nil { tapped = nil; return true }
+            tapped = (time, activity)
+        }
+        return false
+    }
+}
