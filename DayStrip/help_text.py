@@ -17,7 +17,7 @@ HELP = {
 ## カレンダーと予定
 macOSの「カレンダー」に登録されている予定を表示します。GoogleカレンダーやExchangeは、システム設定＞インターネットアカウントに追加すると表示できます。
 - 日付をクリックすると、その日の予定に切り替わります。［今日］で戻ります。
-- 「今週の予定」には、1週間の予定を表で表示します。表の時間帯は、初期値が8:00〜23:00で、設定の「カレンダー」の「1日の開始時刻」「1日の終了時刻」で変えられます。それより早い・遅い予定は、終日の予定と一緒に日付の下に出ます。週の始まりの曜日も、同じ欄で選べます。パネルの上にカーソルがあるときに、Nキーで翌週、Pキーで前の週に切り替わります。別の週の日付をクリックしても切り替わります。［今日］で戻ります。設定の「表示」でオフにできます。
+- 「今週の予定」には、1週間の予定を表で表示します。表の時間帯は、初期値が8:00〜23:00で、設定の「カレンダー」の「1日の開始時刻」「1日の終了時刻」で変えられます。それより早い・遅い予定は、終日の予定と一緒に日付の下に出ます。週の始まりの曜日も、同じ欄で選べます。パネルの上にカーソルがあるときに、Nキーで翌週、Pキーで前の週に切り替わり、Tキーで今日に戻ります。別の週の日付をクリックしても切り替わります。［今日］でも戻ります。設定の「表示」でオフにできます。
 - 「今週の予定」の下かパネルの下端の短い線を上下にドラッグすると、「今週の予定」の1時間の幅が変わります。高さは次に開いたときも残り、ダブルクリックで元に戻ります。いつも画面の高さいっぱいで開くには、設定の「表示」で「画面の高さいっぱいで開く」をオンにします。
 - 「今日のタスク」「インボックス」「セミナー出演予定」の間の短い線を左右にドラッグすると、両側の欄の幅が変わります。幅は次に開いたときも残り、ダブルクリックで元に戻ります。
 - 今日を含む週には、日付と曜日の横にその日の天気を表示します。2026年12月30日からの天気は毎日記録し、過ぎた日にはその日の実際の天気を表示します（前の週に戻っても見られます）。天気の印にカーソルを合わせると、最高・最低気温が出ます。Macを使わなかった日の分は、7日以内に開けば補います。
@@ -79,7 +79,7 @@ Shows the current temperature and conditions, today's high, low and chance of ra
 ## Calendar and events
 Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
 - Click a date to see its events. Click Today to return.
-- This Week shows your week as a table, from 8:00 to 23:00 by default. Change the day’s start and end times and the first day of the week in Settings > Calendar. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
+- This Week shows your week as a table, from 8:00 to 23:00 by default. Change the day’s start and end times and the first day of the week in Settings > Calendar. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one or T to return to today, or click a date in another week. Clicking Today also returns. You can turn it off in Settings > Display.
 - Drag the short line below This Week, or at the bottom edge of the panel, up or down to change the height of each hour. The height is remembered. Double-click the line to reset it. To always use the whole height of the screen, turn on Open at full screen height in Settings > Display.
 - Drag the short line between Today’s To-Dos, Inbox and Upcoming Talks left or right to change the widths of the lists on either side. The widths are remembered. Double-click the line to reset them.
 - In the week that includes today, each date also shows that day's weather. Weather is recorded daily from December 30, 2026, so past days, including earlier weeks, show what it actually was. Point at the symbol for the high and low. Days when the Mac was off are filled in if you open DayStrip within 7 days.
@@ -141,7 +141,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 ## 日历与日程
 显示 macOS“日历”中的日程。要显示 Google 日历或 Exchange，请在“系统设置”>“互联网账户”中添加账户。
 - 点按日期可查看当天日程。点按“今天”返回。
-- “本周日程”以表格显示一周的日程。默认时间范围为 8:00 至 23:00，可在设置的“日历”中更改一天的开始和结束时间，也可选择每周开始日。更早或更晚的日程与全天日程一起显示在日期下方。指针位于面板上时，按 N 键切换到下一周，按 P 键切换到上一周，也可点按其他周的日期。点按“今天”返回。可在设置的“显示”中关闭。
+- “本周日程”以表格显示一周的日程。默认时间范围为 8:00 至 23:00，可在设置的“日历”中更改一天的开始和结束时间，也可选择每周开始日。更早或更晚的日程与全天日程一起显示在日期下方。指针位于面板上时，按 N 键切换到下一周，按 P 键切换到上一周，按 T 键返回今天，也可点按其他周的日期。点按“今天”也可返回。可在设置的“显示”中关闭。
 - 上下拖移“本周日程”下方或面板底边的短线，可更改每小时的高度。高度会保留，连按两次短线可还原。要始终以屏幕全高打开，请在设置的“显示”中打开“以屏幕全高打开”。
 - 左右拖动“今日待办”“收件箱”“讲座出演安排”之间的短线，可更改两侧栏目的宽度。宽度会保留，连按两次可还原。
 - 在包含今天的一周中，日期旁会显示当天的天气。自 2026 年 12 月 30 日起每天记录天气，已过去的日期（包括之前的周）会显示当天的实际天气。将指针移到图标上可查看最高和最低气温。未使用 Mac 的日期，在 7 天内打开即可补全。
@@ -203,7 +203,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 ## 캘린더와 일정
 macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Exchange는 시스템 설정 > 인터넷 계정에 추가하면 표시됩니다.
 - 날짜를 클릭하면 그날의 일정을 표시합니다. '오늘'로 돌아옵니다.
-- '이번 주 일정'은 한 주의 일정을 표로 표시합니다. 기본 시간 범위는 8:00~23:00이며, 설정의 '캘린더'에서 하루 시작 시간과 종료 시간, 한 주의 시작 요일을 바꿀 수 있습니다. 더 이르거나 늦은 일정은 종일 일정과 함께 날짜 아래에 표시합니다. 포인터가 패널 위에 있을 때 N 키를 누르면 다음 주, P 키를 누르면 이전 주로 바뀝니다. 다른 주의 날짜를 클릭해도 됩니다. '오늘'로 돌아옵니다. 설정의 '표시'에서 끌 수 있습니다.
+- '이번 주 일정'은 한 주의 일정을 표로 표시합니다. 기본 시간 범위는 8:00~23:00이며, 설정의 '캘린더'에서 하루 시작 시간과 종료 시간, 한 주의 시작 요일을 바꿀 수 있습니다. 더 이르거나 늦은 일정은 종일 일정과 함께 날짜 아래에 표시합니다. 포인터가 패널 위에 있을 때 N 키를 누르면 다음 주, P 키를 누르면 이전 주로 바뀌고, T 키를 누르면 오늘로 돌아옵니다. 다른 주의 날짜를 클릭해도 됩니다. '오늘'을 클릭해도 돌아옵니다. 설정의 '표시'에서 끌 수 있습니다.
 - '이번 주 일정' 아래나 패널 아래쪽 가장자리의 짧은 선을 위아래로 드래그하면 한 시간 높이가 바뀝니다. 높이는 유지되며 이중 클릭하면 원래대로 돌아갑니다. 항상 화면 높이에 맞춰 열려면 설정의 '표시'에서 '화면 높이에 맞춰 열기'를 켜세요.
 - ‘오늘의 할 일’, ‘수신함’, ‘세미나 출연 예정’ 사이의 짧은 선을 좌우로 드래그하면 양쪽 목록의 너비가 바뀝니다. 너비는 유지되며 이중 클릭하면 원래대로 돌아갑니다.
 - 오늘이 포함된 주에는 날짜 옆에 그날의 날씨를 표시합니다. 2026년 12월 30일부터 날씨를 매일 기록하며, 지난 날짜(이전 주 포함)에는 그날의 실제 날씨를 표시합니다. 기호에 포인터를 올리면 최고·최저 기온이 나옵니다. Mac을 사용하지 않은 날은 7일 안에 열면 채워집니다.

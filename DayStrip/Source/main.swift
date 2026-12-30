@@ -117,7 +117,7 @@ enum SingleInstance {
         tasks.commitText = { [weak self] in self?.strip.commitText() }
         inbox.commitText = { [weak self] in self?.strip.commitText() }
         calendar.onJoin = { [weak self] in if let strip = self?.strip, !strip.state.pinned { strip.close() } }
-        strip.onMoveWeek = { [weak self] in self?.calendar.moveWeek($0) }
+        strip.onMoveWeek = { [weak self] in $0 == 0 ? self?.calendar.showToday() : self?.calendar.moveWeek($0) }
         strip.onOpen = { [weak self] in self?.weather.refreshIfStale(); self?.calendar.checkAccess(); self?.tasks.opened(); self?.inbox.opened(); self?.layoutBottom() }
         strip.onClose = { [weak self] in self?.calendar.forgetMoves(); self?.calendar.cancelDraft(); self?.calendar.showToday(); self?.tasks.cancelAdd(); self?.tasks.closed(); self?.inbox.cancelAdd(); self?.inbox.closed() }   // 次に開いたときは今日から
         launcher.keys.action = { [weak self] _ in self?.strip.toggle() }

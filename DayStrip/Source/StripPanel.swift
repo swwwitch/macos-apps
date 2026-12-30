@@ -69,7 +69,7 @@ private final class StripWindow: NSPanel {
         return super.performKeyEquivalent(with: event)
     }
     override var canBecomeMain: Bool { false }
-    /// N：翌週、P：前の週。日本語入力がオンでも効くよう、変換に渡る前に受ける
+    /// N：翌週、P：前の週、T：今日に戻る。日本語入力がオンでも効くよう、変換に渡る前に受ける
     override func sendEvent(_ event: NSEvent) {
         if event.type == .keyDown, event.modifierFlags.intersection([.command, .control, .option]).isEmpty {
             // 日本語入力の変換中の Esc は、変換の取り消しに使う
@@ -79,13 +79,15 @@ private final class StripWindow: NSPanel {
         }
         super.sendEvent(event)
     }
+    /// 0 は、今日に戻る
     private static func weekDelta(_ event: NSEvent) -> Int? {
         let key = event.charactersIgnoringModifiers?.lowercased() ?? ""
         if key == "n" { return 1 }
         if key == "p" { return -1 }
+        if key == "t" { return 0 }
         // かな入力などで英字にならないときは、キーの位置で見る
         guard key.unicodeScalars.first.map({ !$0.isASCII }) ?? true else { return nil }
-        return event.keyCode == 45 ? 1 : event.keyCode == 35 ? -1 : nil
+        return event.keyCode == 45 ? 1 : event.keyCode == 35 ? -1 : event.keyCode == 17 ? 0 : nil
     }
     override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }   // メニューバーに重ねる
 }
