@@ -151,8 +151,8 @@
 "display.thingsMissing" = "Things가 설치되어 있지 않습니다.";
 "display.hover" = "포인터를 올리면 열기";
 "display.hoverHint" = "끄면 클릭하거나 단축키로 엽니다.";
-"display.title" = "닫혀 있을 때 다음 일정의 제목도 표시";
-"display.titleHint" = "화면 공유 중에 제목이 보이지 않도록 기본값은 꺼짐입니다. 시간은 항상 표시합니다.";
+"display.title" = "닫혀 있을 때 다음 일정의 시간과 제목 표시";
+"display.titleHint" = "화면 공유 중에 일정이 보이지 않도록 기본값은 꺼짐입니다. 끄면 오늘 날짜를 표시합니다.";
 "place.title" = "위치";
 "place.current" = "현재 설정: %@";
 "place.prompt" = "도시 또는 지역";

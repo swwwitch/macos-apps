@@ -158,8 +158,8 @@ display.thingsHint|パネルから「今日」に追加できます。○を押�
 display.thingsMissing|Thingsがインストールされていません。|Things is not installed.|未安装 Things。|Things가 설치되어 있지 않습니다.
 display.hover|カーソルを合わせると開く|Open when the pointer is over it|指针悬停时打开|포인터를 올리면 열기
 display.hoverHint|オフにすると、クリックかホットキーで開きます。|When off, click it or use the shortcut to open.|关闭后，点按或使用快捷键打开。|끄면 클릭하거나 단축키로 엽니다.
-display.title|閉じているときに、次の予定の件名も表示|Show the next event’s title when closed|收起时也显示下一日程的标题|닫혀 있을 때 다음 일정의 제목도 표시
-display.titleHint|画面共有や配信で件名が見えないよう、初期値はオフです。オフでも時刻は表示します。|Off by default so titles stay private while you share your screen. The time is always shown.|默认关闭，以免在共享屏幕时泄露标题。时间始终显示。|화면 공유 중에 제목이 보이지 않도록 기본값은 꺼짐입니다. 시간은 항상 표시합니다.
+display.title|閉じているときに、次の予定の時刻と件名を表示|Show the next event’s time and title when closed|收起时显示下一日程的时间和标题|닫혀 있을 때 다음 일정의 시간과 제목 표시
+display.titleHint|画面共有や配信で予定が見えないよう、初期値はオフです。オフのときは、今日の日付を表示します。|Off by default so your events stay private while you share your screen. When off, today’s date is shown.|默认关闭，以免在共享屏幕时泄露日程。关闭时显示今天的日期。|화면 공유 중에 일정이 보이지 않도록 기본값은 꺼짐입니다. 끄면 오늘 날짜를 표시합니다.
 place.title|場所|Location|地点|위치
 place.current|現在の設定：%@|Showing: %@|当前设置：%@|현재 설정: %@
 place.prompt|市区町村名など|City or town|城市或地区|도시 또는 지역

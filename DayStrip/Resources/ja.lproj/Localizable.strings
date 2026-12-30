@@ -151,8 +151,8 @@
 "display.thingsMissing" = "Thingsがインストールされていません。";
 "display.hover" = "カーソルを合わせると開く";
 "display.hoverHint" = "オフにすると、クリックかホットキーで開きます。";
-"display.title" = "閉じているときに、次の予定の件名も表示";
-"display.titleHint" = "画面共有や配信で件名が見えないよう、初期値はオフです。オフでも時刻は表示します。";
+"display.title" = "閉じているときに、次の予定の時刻と件名を表示";
+"display.titleHint" = "画面共有や配信で予定が見えないよう、初期値はオフです。オフのときは、今日の日付を表示します。";
 "place.title" = "場所";
 "place.current" = "現在の設定：%@";
 "place.prompt" = "市区町村名など";

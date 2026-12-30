@@ -125,7 +125,7 @@ private struct BarButton: View {
     }
 }
 
-/// 閉じているときの表示：天気と気温、次の予定の時刻（なければ日付）
+/// 閉じているときの表示：天気と気温、日付。設定がオンなら、日付の代わりに次の予定の時刻と件名
 private struct CompactView: View {
     @ObservedObject var state: StripState
     @ObservedObject var weather: WeatherStore
@@ -148,10 +148,10 @@ private struct CompactView: View {
                 if state.notchWidth > 0 { Color.clear.frame(width: state.notchWidth + StripState.notchMargin * 2, height: 1) }
                 else { Rectangle().fill(.ink.opacity(0.25)).frame(width: 1, height: 11).padding(.horizontal, 9) }
                 HStack(spacing: 5) {
-                    if let next = calendar.next {
+                    if showsTitle, let next = calendar.next {
                         Circle().fill(Color(rgb: next.color)).frame(width: 7, height: 7)
                         Text(next.start, format: .dateTime.hour().minute()).monospacedDigit()
-                        if showsTitle { Text(next.title).lineLimit(1).truncationMode(.tail).frame(maxWidth: 140).fixedSize(horizontal: true, vertical: false) }
+                        Text(next.title).lineLimit(1).truncationMode(.tail).frame(maxWidth: 140).fixedSize(horizontal: true, vertical: false)
                     } else { Text(calendar.now, format: .dateTime.day().weekday(.abbreviated)) }
                 }
             }
@@ -159,7 +159,7 @@ private struct CompactView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(L("strip.open"))
-        .accessibilityValue([weather.weather.map { "\($0.sky.name) \(Weather.degrees($0.temperature))" }, calendar.next.map { $0.start.formatted(date: .omitted, time: .shortened) }].compactMap { $0 }.joined(separator: ", "))
+        .accessibilityValue([weather.weather.map { "\($0.sky.name) \(Weather.degrees($0.temperature))" }, showsTitle ? calendar.next.map { $0.start.formatted(date: .omitted, time: .shortened) + " " + $0.title } : nil].compactMap { $0 }.joined(separator: ", "))
     }
 }
 

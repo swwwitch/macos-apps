@@ -151,8 +151,8 @@
 "display.thingsMissing" = "未安装 Things。";
 "display.hover" = "指针悬停时打开";
 "display.hoverHint" = "关闭后，点按或使用快捷键打开。";
-"display.title" = "收起时也显示下一日程的标题";
-"display.titleHint" = "默认关闭，以免在共享屏幕时泄露标题。时间始终显示。";
+"display.title" = "收起时显示下一日程的时间和标题";
+"display.titleHint" = "默认关闭，以免在共享屏幕时泄露日程。关闭时显示今天的日期。";
 "place.title" = "地点";
 "place.current" = "当前设置：%@";
 "place.prompt" = "城市或地区";

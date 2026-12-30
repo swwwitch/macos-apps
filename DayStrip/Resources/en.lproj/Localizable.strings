@@ -151,8 +151,8 @@
 "display.thingsMissing" = "Things is not installed.";
 "display.hover" = "Open when the pointer is over it";
 "display.hoverHint" = "When off, click it or use the shortcut to open.";
-"display.title" = "Show the next event’s title when closed";
-"display.titleHint" = "Off by default so titles stay private while you share your screen. The time is always shown.";
+"display.title" = "Show the next event’s time and title when closed";
+"display.titleHint" = "Off by default so your events stay private while you share your screen. When off, today’s date is shown.";
 "place.title" = "Location";
 "place.current" = "Showing: %@";
 "place.prompt" = "City or town";
