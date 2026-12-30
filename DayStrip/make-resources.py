@@ -54,6 +54,11 @@ tasks.close|入力を閉じる|Close|关闭输入|입력 닫기
 tasks.count|%d件|%d to-dos|%d 项|%d개
 tasks.show|Thingsで「今日」を開く|Open Today in Things|在 Things 中打开“今天”|Things에서 '오늘' 열기
 tasks.none|今日のタスクはありません|No To-Dos|没有待办事项|할 일 없음
+inbox.title|インボックス|Inbox|收件箱|수신함
+inbox.add|インボックスに追加|Add to Inbox|添加到收件箱|수신함에 추가
+inbox.show|Thingsで「インボックス」を開く|Open Inbox in Things|在 Things 中打开“收件箱”|Things에서 '수신함' 열기
+inbox.none|インボックスは空です|Inbox is empty|收件箱为空|수신함이 비어 있음
+inbox.setting|Thingsの「インボックス」も表示|Also show the Things Inbox|同时显示 Things 的“收件箱”|Things의 '수신함'도 표시
 tasks.notRunning|Thingsが起動していません。|Things is not running.|Things 未运行。|Things가 실행 중이 아닙니다.
 tasks.launch|Thingsを起動|Start Things|启动 Things|Things 실행
 tasks.ask|Thingsの「今日」のタスクを表示できます。次の確認で許可してください。|Show your Today list from Things. Allow access when asked.|可显示 Things“今天”列表中的待办事项。请在随后的提示中允许。|Things의 '오늘' 할 일을 표시할 수 있습니다. 다음 확인 창에서 허용하세요.
@@ -178,8 +183,14 @@ calendars.colorOf|%@の色|Color for %@|%@的颜色|%@ 색상
 calendars.resetColor|元の色に戻す|Reset Color|恢复原来的颜色|원래 색상으로
 calendars.resetColorOf|%@を元の色に戻す|Reset the color for %@|恢复%@原来的颜色|%@ 색상을 원래대로
 calendars.colorDetail|右の色をクリックすると、予定の色を選べます。カレンダーAppやほかのデバイスの色は変わりません。|Click the color on the right to choose the color of that calendar’s events. Colors in the Calendar app and on your other devices stay the same.|点按右侧的颜色，可选择该日历日程的颜色。“日历”App 和其他设备上的颜色不变。|오른쪽 색상을 클릭하면 해당 캘린더의 일정 색상을 선택할 수 있습니다. 캘린더 앱과 다른 기기의 색상은 바뀌지 않습니다.
+week.settings|週と時間|Week and Hours|周与时间|주와 시간
+week.startDay|週の始まり|First day of the week|每周开始日|한 주의 시작
+week.startSystem|システム設定（%@）|System setting (%@)|系统设置（%@）|시스템 설정(%@)
+week.startHour|1日の開始時刻|Day starts at|一天开始时间|하루 시작 시간
+week.endHour|1日の終了時刻|Day ends at|一天结束时间|하루 종료 시간
+week.settingsHint|週の始まりは、月のカレンダーと「今週の予定」に使います。「システム設定」は、macOSの「言語と地域」に従います。時刻は「今週の予定」の表に出す範囲で、外の予定は日付の下に出ます。|The first day applies to the month calendar and This Week. “System setting” follows Language & Region in macOS. The times set the range shown in This Week. Events outside it appear under the date.|每周开始日用于月历和“本周日程”。“系统设置”遵循 macOS 的“语言与地区”。时间为“本周日程”中显示的范围，范围以外的日程显示在日期下方。|한 주의 시작은 월 캘린더와 '이번 주 일정'에 적용됩니다. '시스템 설정'은 macOS의 '언어 및 지역'을 따릅니다. 시간은 '이번 주 일정'에 표시할 범위이며, 범위 밖의 일정은 날짜 아래에 표시됩니다.
 sync.note|「表示」の設定とセミナー出演予定を書き出し・同期します。|Exports and syncs the Display settings and upcoming talks.|导出并同步“显示”设置和讲座出演安排。|'표시' 설정과 세미나 출연 예정을 내보내고 동기화합니다.
-sync.perMac|起動・常駐、ホットキー、天気の場所、表示するカレンダーと色はMacごとです。|Startup, shortcuts, the weather location and the calendars to show and their colors stay on each Mac.|启动与后台、快捷键、天气地点和要显示的日历和颜色按每台 Mac 保存。|시작 및 백그라운드, 단축키, 날씨 위치, 표시할 캘린더와 색상은 Mac마다 따로 저장됩니다.
+sync.perMac|起動・常駐、ホットキー、天気の場所、表示するカレンダーと色、週の始まりと時間帯はMacごとです。|Startup, shortcuts, the weather location, the calendars to show and their colors, and the week and hours settings stay on each Mac.|启动与后台、快捷键、天气地点、要显示的日历和颜色、周与时间的设置按每台 Mac 保存。|시작 및 백그라운드, 단축키, 날씨 위치, 표시할 캘린더와 색상, 주와 시간 설정은 Mac마다 따로 저장됩니다.
 aboutDetail|天気・カレンダー・今日の予定を画面の上端に表示します。天気：Open-Meteo.com（CC BY 4.0）|Shows the weather, a calendar and today’s events at the top of the screen. Weather data by Open-Meteo.com (CC BY 4.0)|在屏幕顶部显示天气、日历和今日日程。天气：Open-Meteo.com（CC BY 4.0）|화면 위쪽에 날씨, 캘린더, 오늘 일정을 표시합니다. 날씨: Open-Meteo.com(CC BY 4.0)
 openMainWindow|メインウインドウを開く|Open Main Window|打开主窗口|메인 윈도우 열기
 settings|設定…|Settings…|设置…|설정…

@@ -24,6 +24,9 @@ import SwiftUI
     @Published var showsTasks = false
     @Published var showsMilestones = false
     @Published var tasksHeight: CGFloat = 96
+    @Published var showsInbox = false
+    /// タスク1枚の列の数。並ぶ欄が増えるほど減らす
+    static func taskColumns(inbox: Bool, milestones: Bool) -> Int { inbox ? (milestones ? 1 : 2) : (milestones ? 2 : 3) }
     static let cards = CGSize(width: 988, height: 196)
     var openSize: CGSize { CGSize(width: Self.cards.width + 24, height: barHeight + Self.cards.height + 12 + (showsWeek ? weekHeight + 8 : 0) + (showsTasks || showsMilestones ? tasksHeight + 8 : 0)) }
 }
@@ -252,10 +255,11 @@ private final class StripWindow: NSPanel {
         state.showsWeek = shown
         if state.isOpen { place() }
     }
-    func setBottom(tasks: Bool, milestones: Bool, rows: Int) {
-        let height = 50 + 23 * CGFloat(min(5, max(2, rows)))
-        guard tasks != state.showsTasks || milestones != state.showsMilestones || height != state.tasksHeight else { return }
-        state.showsTasks = tasks; state.showsMilestones = milestones; state.tasksHeight = height
+    func setBottom(tasks: Bool, inbox: Bool, milestones: Bool, rows: Int) {
+        // 5行までは収まる高さ。それより多いときは、続きがあるとわかるよう半行のぞかせてスクロール
+        let height = (50 + 23 * (rows > 5 ? 5.5 : CGFloat(max(2, rows)))).rounded()
+        guard tasks != state.showsTasks || inbox != state.showsInbox || milestones != state.showsMilestones || height != state.tasksHeight else { return }
+        state.showsTasks = tasks; state.showsInbox = inbox; state.showsMilestones = milestones; state.tasksHeight = height
         fitWeek()
         if state.isOpen { place() }
     }

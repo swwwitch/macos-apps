@@ -8,12 +8,22 @@ enum TaskSource: String { case things, reminders, none }
 @MainActor final class TaskStore: ObservableObject {
     enum State: Equatable { case notRunning, unlinked, loading, ready, denied, failed }
     nonisolated static let bundleID = "com.culturedcode.ThingsMac"
-    @Published private(set) var state = State.loading
+    /// Things の「インボックス」を読むもの。読み込み元はいつも Things
+    let isInbox: Bool
+    /// インボックスを出しているか。「今日」を読めたときだけ、Delegate がオンにする
+    var isActive = false { didSet { if isActive, !oldValue { refresh() } } }
+    /// 「今日」の右にインボックスを出すか（設定）
+    @Published var wantsInbox = UserDefaults.standard.object(forKey: "showsThingsInbox") as? Bool ?? true { didSet { UserDefaults.standard.set(wantsInbox, forKey: "showsThingsInbox"); onLayout?() } }
+    var showsInbox: Bool { !isInbox && wantsInbox && source == .things && isInstalled && state == .ready }
+    init(inbox: Bool = false) {
+        isInbox = inbox
+        if inbox { source = .things }
+    }
+    nonisolated private static func listID(_ inbox: Bool) -> String { inbox ? "TMInboxListSource" : "TMTodayListSource" }
+    @Published private(set) var state = State.loading { didSet { if (state == .ready) != (oldValue == .ready) { onLayout?() } } }
     @Published private(set) var tasks: [TodayTask] = [] { didSet { if tasks.count != oldValue.count { onLayout?() } } }
-    static let limit = 10
-    var shown: [TodayTask] { Array(tasks.prefix(Self.limit)) }
     /// 全幅では3列、半分の幅では2列
-    func rows(columns: Int) -> Int { (shown.count + columns - 1) / columns }
+    func rows(columns: Int) -> Int { (tasks.count + columns - 1) / columns }
     @Published private(set) var isInstalled = false
     /// 選んでいないときは、Things があれば Things、なければリマインダー。1.8.0 までの「Things を表示」がオフなら表示しない
     @Published var source: TaskSource = {
@@ -37,7 +47,7 @@ enum TaskSource: String { case things, reminders, none }
     /// リマインダーの追加先。選んだリストがなくなったら、リマインダーAppのデフォルトのリスト
     @Published var listID = UserDefaults.standard.string(forKey: "reminderList") { didSet { UserDefaults.standard.set(listID, forKey: "reminderList") } }
     var targetList: String { lists.contains { $0.id == listID } ? listID! : reminders.defaultList ?? lists.first?.id ?? "" }
-    var isShown: Bool { source == .reminders || source == .things && isInstalled }
+    var isShown: Bool { isInbox ? isActive : source == .reminders || source == .things && isInstalled }
     var onLayout: (() -> Void)?
     private var timer: Timer?
     private var busy = false
@@ -49,20 +59,20 @@ enum TaskSource: String { case things, reminders, none }
     var commitText: (() -> Void)?
     private let demo = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)["demoEvents"] != nil
 
-    nonisolated private static let script = """
-    const d = Application("\(bundleID)").lists.byId("TMTodayListSource").toDos;
+    nonisolated private static func script(_ inbox: Bool) -> String { """
+    const d = Application("\(bundleID)").lists.byId("\(listID(inbox))").toDos;
     JSON.stringify({ids: d.id(), names: d.name(), statuses: d.status(), due: d.dueDate().map(x => x ? x.getTime() / 1000 : null)})
-    """
+    """ }
 
     /// 件名は引数で渡し、スクリプトの文には混ぜない
-    nonisolated private static let addScript = """
+    nonisolated private static func addScript(_ inbox: Bool) -> String { """
     on run argv
         tell application id "\(bundleID)"
-            set added to make new to do with properties {name:(item 1 of argv)} at beginning of list id "TMTodayListSource"
+            set added to make new to do with properties {name:(item 1 of argv)} at beginning of list id "\(listID(inbox))"
             return id of added
         end tell
     end run
-    """
+    """ }
 
     /// 読み書きの両方を確かめるため、書いたあとの状態を返す
     nonisolated private static let statusScript = """
@@ -136,7 +146,7 @@ enum TaskSource: String { case things, reminders, none }
     /// asking：許可の確認を出してよいのは、ボタンを押したときだけ
     func refresh(asking: Bool = false) {
         if demo {
-            tasks = TodayTask.merge((added + (source == .reminders ? Self.reminderSamples : Self.samples)).filter { task in !done.contains { $0.task.id == task.id } }, done: done); state = .ready
+            tasks = TodayTask.merge((added + (isInbox ? Self.inboxSamples : source == .reminders ? Self.reminderSamples : Self.samples)).filter { task in !done.contains { $0.task.id == task.id } }, done: done); state = .ready
             lists = [.init(id: "a", title: "リマインダー", account: "iCloud"), .init(id: "b", title: "仕事", account: "iCloud")]
             return
         }
@@ -145,9 +155,9 @@ enum TaskSource: String { case things, reminders, none }
         // Things を勝手に起動しない
         guard !NSRunningApplication.runningApplications(withBundleIdentifier: Self.bundleID).isEmpty else { tasks = []; state = .notRunning; return }
         busy = true
-        let current = generation
+        let current = generation, inbox = isInbox
         Task {
-            let result = await Task.detached(priority: .userInitiated) { Self.read(asking: asking) }.value
+            let result = await Task.detached(priority: .userInitiated) { Self.read(asking: asking, inbox: inbox) }.value
             guard current == generation else { return }
             busy = false
             switch result {
@@ -182,9 +192,9 @@ enum TaskSource: String { case things, reminders, none }
     }
 
     private struct Reason: Error { let state: State }
-    nonisolated private static func read(asking: Bool) -> Result<[TodayTask], Reason> {
+    nonisolated private static func read(asking: Bool, inbox: Bool) -> Result<[TodayTask], Reason> {
         if let reason = blocked(asking: asking) { return .failure(reason) }
-        guard let data = run(["-l", "JavaScript", "-e", script]), let list = try? TodayTask.parse(data) else { return .failure(Reason(state: .failed)) }
+        guard let data = run(["-l", "JavaScript", "-e", script(inbox)]), let list = try? TodayTask.parse(data) else { return .failure(Reason(state: .failed)) }
         return .success(list)
     }
     /// Things に話しかけられない理由。問題がなければ nil
@@ -229,10 +239,10 @@ enum TaskSource: String { case things, reminders, none }
             draft = ""; refresh(); return
         }
         isAdding = true
-        let current = generation
+        let current = generation, inbox = isInbox
         Task {
             // "--" は、"-" で始まる件名をオプションと間違えさせないため
-            let done = await Task.detached(priority: .userInitiated) { Self.blocked(asking: false) == nil && Self.run(["-e", Self.addScript, "--", name]) != nil }.value
+            let done = await Task.detached(priority: .userInitiated) { Self.blocked(asking: false) == nil && Self.run(["-e", Self.addScript(inbox), "--", name]) != nil }.value
             isAdding = false
             guard current == generation else { return }
             guard done else { addFailed = true; return }   // 入力は残す
@@ -253,12 +263,13 @@ enum TaskSource: String { case things, reminders, none }
     func open(_ task: TodayTask? = nil) {
         if source == .reminders { RemindersSource.open(task); return }
         var link = URLComponents(string: "things:///show")!
-        link.queryItems = [URLQueryItem(name: "id", value: task?.id ?? "today")]
+        link.queryItems = [URLQueryItem(name: "id", value: task?.id ?? (isInbox ? "inbox" : "today"))]
         if let url = link.url { NSWorkspace.shared.open(url) }
     }
     private static let samples = ["請求書を送る", "スライドの修正", "会場の予約を確認", "領収書の整理", "とても長い名前のタスクが入ったときに末尾が省略されるかの確認用", "メールの返信", "バックアップ", "年賀状", "本を返す", "写真の整理", "11件目", "12件目"].enumerated().map {
         TodayTask(id: "\($0.offset)", name: $0.element, due: $0.offset == 0 ? Date() : $0.offset == 2 ? Date().addingTimeInterval(5 * 86400) : nil)
     }
+    private static let inboxSamples = ["アイデアのメモ", "あとで読む記事", "電池を買う", "とても長い名前のタスクがインボックスに入ったときの確認用"].enumerated().map { TodayTask(id: "i\($0.offset)", name: $0.element, due: nil) }
     private static let reminderSamples = [
         TodayTask(id: "r0", name: "期限を過ぎたもの", due: Date().addingTimeInterval(-2 * 86400)),
         TodayTask(id: "r1", name: "時刻のあるもの", due: nil, time: Calendar.current.date(bySettingHour: 23, minute: 30, second: 0, of: Date())),

@@ -69,6 +69,7 @@ enum SingleInstance {
     private let weather = WeatherStore()
     private let calendar = CalendarStore()
     private let tasks = TaskStore()
+    private let inbox = TaskStore(inbox: true)
     private let milestones = MilestoneStore()
     let launcher = AppLauncherHotkey()
     let controlTap = ControlTapMonitor()
@@ -92,25 +93,27 @@ enum SingleInstance {
         UserDefaults.standard.register(defaults: ["hoverOpens": true, "compactTitle": false, "hidesFromCapture": true, BackdropStyle.key: BackdropStyle.blur.rawValue, BackdropStyle.opacityKey: BackdropStyle.defaultOpacity, MenuBarPresence.choiceKey: true])
         buildMenus()
         strip = StripController { [unowned self] controller in
-            AnyView(StripView(state: controller.state, weather: weather, calendar: calendar, tasks: tasks, milestones: milestones,
+            AnyView(StripView(state: controller.state, weather: weather, calendar: calendar, tasks: tasks, inbox: inbox, milestones: milestones,
                               actions: Actions(settings: { [weak self] in self?.showSettings() }, milestones: { [weak self] in self?.showMilestoneSettings() }, help: { [weak self] in self?.showHelp() }, quit: { NSApp.terminate(nil) }),
                               toggle: { [weak controller] in controller?.toggle() }, measured: { [weak controller] width, left in DispatchQueue.main.async { controller?.setCompact(width: width, left: left) } },
                               resize: ResizeActions(drag: { [weak controller] in controller?.dragHeight() }, end: { [weak controller] in controller?.endDragHeight() }, reset: { [weak controller] in controller?.resetHeight() }, step: { [weak controller] in controller?.stepHeight($0) })))
         }
-        strip.isEditing = { [weak self] in self?.calendar.draft != nil || self?.tasks.draft != nil || self?.calendar.moving != nil }
+        strip.isEditing = { [weak self] in self?.calendar.draft != nil || self?.tasks.draft != nil || self?.inbox.draft != nil || self?.calendar.moving != nil }
         strip.onSettings = { [weak self] in self?.showSettings() }
         strip.onUndo = { [weak self] in self?.calendar.undoMove() ?? false }
         strip.cancelEditing = { [weak self] in
             if self?.calendar.confirmsDelete == true { self?.calendar.confirmsDelete = false; return }   // 確認だけをやめて、編集欄に戻る
-            self?.calendar.cancelMove(); self?.calendar.cancelDraft(); self?.tasks.cancelAdd() }
-        calendar.onEdit = { [weak self] in self?.tasks.cancelAdd(); self?.strip.takeKey() }
-        tasks.onEdit = { [weak self] in self?.calendar.cancelDraft(); self?.strip.takeKey() }
+            self?.calendar.cancelMove(); self?.calendar.cancelDraft(); self?.tasks.cancelAdd(); self?.inbox.cancelAdd() }
+        calendar.onEdit = { [weak self] in self?.tasks.cancelAdd(); self?.inbox.cancelAdd(); self?.strip.takeKey() }
+        tasks.onEdit = { [weak self] in self?.calendar.cancelDraft(); self?.inbox.cancelAdd(); self?.strip.takeKey() }
+        inbox.onEdit = { [weak self] in self?.calendar.cancelDraft(); self?.tasks.cancelAdd(); self?.strip.takeKey() }
         calendar.commitText = { [weak self] in self?.strip.commitText() }
         tasks.commitText = { [weak self] in self?.strip.commitText() }
+        inbox.commitText = { [weak self] in self?.strip.commitText() }
         calendar.onJoin = { [weak self] in if let strip = self?.strip, !strip.state.pinned { strip.close() } }
         strip.onMoveWeek = { [weak self] in self?.calendar.moveWeek($0) }
-        strip.onOpen = { [weak self] in self?.weather.refreshIfStale(); self?.calendar.checkAccess(); self?.tasks.opened(); self?.layoutBottom() }
-        strip.onClose = { [weak self] in self?.calendar.forgetMoves(); self?.calendar.cancelDraft(); self?.calendar.showToday(); self?.tasks.cancelAdd(); self?.tasks.closed() }   // 次に開いたときは今日から
+        strip.onOpen = { [weak self] in self?.weather.refreshIfStale(); self?.calendar.checkAccess(); self?.tasks.opened(); self?.inbox.opened(); self?.layoutBottom() }
+        strip.onClose = { [weak self] in self?.calendar.forgetMoves(); self?.calendar.cancelDraft(); self?.calendar.showToday(); self?.tasks.cancelAdd(); self?.tasks.closed(); self?.inbox.cancelAdd(); self?.inbox.closed() }   // 次に開いたときは今日から
         launcher.keys.action = { [weak self] _ in self?.strip.toggle() }
         launcher.register()
         // 入力中は、書きかけの予定やタスクを消さないように閉じない
@@ -123,6 +126,7 @@ enum SingleInstance {
         let login = LaunchPolicy.isLoginLaunch(NSAppleEventManager.shared().currentAppleEvent)
         calendar.onLayout = { [weak self] in guard let self else { return }; self.strip.setWeek(shown: self.calendar.isWeekShown) }
         tasks.onLayout = { [weak self] in self?.layoutBottom() }
+        inbox.onLayout = { [weak self] in self?.layoutBottom() }
         milestones.onLayout = { [weak self] in self?.layoutBottom() }
         layoutBottom()
         tasks.start()
@@ -149,11 +153,12 @@ enum SingleInstance {
         settings!.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
         settings!.orderFrontRegardless()   // 前面に出る許可が下りなくても、ほかのアプリの後ろに隠さない
     }
-    /// 下の段：左に Things のタスク、右にマイルストーン
+    /// 下の段：今日のタスク、Things のインボックス、マイルストーン
     private func layoutBottom() {
-        let both = tasks.isShown && milestones.enabled
-        strip.setBottom(tasks: tasks.isShown, milestones: milestones.enabled,
-                        rows: max(tasks.isShown ? tasks.rows(columns: both ? 2 : 3) : 0, milestones.enabled ? milestones.upcoming(Date()).count : 0))
+        let columns = StripState.taskColumns(inbox: tasks.showsInbox, milestones: milestones.enabled)
+        if inbox.isActive != tasks.showsInbox { inbox.isActive = tasks.showsInbox; if !inbox.isActive { inbox.cancelAdd() } }
+        strip.setBottom(tasks: tasks.isShown, inbox: tasks.showsInbox, milestones: milestones.enabled,
+                        rows: max(tasks.isShown ? tasks.rows(columns: columns) : 0, tasks.showsInbox ? inbox.rows(columns: columns) : 0, milestones.enabled ? milestones.upcoming(Date()).count : 0))
     }
     private func showMilestoneSettings() {
         showSettings()

@@ -14,6 +14,10 @@ import EventKit
     @Published private(set) var today: [DayEvent] = []
     @Published private(set) var weekEvents: [DayEvent] = []
     @Published var showsWeek = UserDefaults.standard.object(forKey: "showsWeek") as? Bool ?? true { didSet { UserDefaults.standard.set(showsWeek, forKey: "showsWeek"); onLayout?() } }
+    /// 週の表に出す時間帯
+    @Published private(set) var weekHours = WeekLayout.hours(start: UserDefaults.standard.object(forKey: "weekStartHour") as? Int, end: UserDefaults.standard.object(forKey: "weekEndHour") as? Int)
+    /// 週の始まりの曜日（1＝日曜）。0 は macOS の「言語と地域」に従う
+    @Published private(set) var weekStart = { (0...7).contains($0) ? $0 : 0 }(UserDefaults.standard.integer(forKey: "weekStartDay"))
     var onLayout: (() -> Void)?
     var isWeekShown: Bool { showsWeek && access == .granted }
     @Published private(set) var sources: [Source] = []
@@ -35,7 +39,22 @@ import EventKit
     var commitText: (() -> Void)?
     private var added: [DayEvent] = []   // 見本モードで追加したもの
 
-    var calendar: Calendar { Calendar.autoupdatingCurrent }
+    var calendar: Calendar {
+        var calendar = Calendar.autoupdatingCurrent
+        if weekStart > 0 { calendar.firstWeekday = weekStart }
+        return calendar
+    }
+    func setWeekHours(_ hours: Range<Int>) {
+        guard hours != weekHours else { return }
+        weekHours = hours
+        UserDefaults.standard.set(hours.lowerBound, forKey: "weekStartHour"); UserDefaults.standard.set(hours.upperBound, forKey: "weekEndHour")
+    }
+    func setWeekStart(_ weekday: Int) {
+        guard weekday != weekStart else { return }
+        weekStart = weekday
+        UserDefaults.standard.set(weekday, forKey: "weekStartDay")
+        reload()   // 週と月の表に入る日が変わる
+    }
     private let store = EKEventStore()
     private var minute: Timer?
     private var loading: Task<Void, Never>?
@@ -200,8 +219,8 @@ import EventKit
     }
     /// ［＋］から：選んでいる日の、次の正時
     func beginDraft() {
-        let hour = min(22, max(8, calendar.component(.hour, from: Date()) + 1))
-        beginDraft(day: selected, start: hour * 60, end: (hour + 1) * 60)
+        let hour = min(weekHours.upperBound - 1, max(weekHours.lowerBound, calendar.component(.hour, from: Date()) + 1))
+        beginDraft(day: selected, start: hour * 60, end: (hour + 1) * 60 % 1440)
     }
     // MARK: 予定の編集
 

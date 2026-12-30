@@ -6,12 +6,13 @@ struct WeekCard: View {
     @ObservedObject var store: CalendarStore
     @ObservedObject var weather: WeatherStore
     @State private var drag: (day: Date, from: CGFloat, to: CGFloat)?
-    private let gutter: CGFloat = 38, hours = WeekLayout.hours
+    private let gutter: CGFloat = 38
+    private var hours: Range<Int> { store.weekHours }
 
     var body: some View {
         let calendar = store.calendar, days = store.week
-        let chips = days.map { WeekLayout.chips(on: $0, from: store.weekEvents, calendar) }
-        let columns = days.map { WeekLayout.blocks(on: $0, from: store.weekEvents, calendar) }
+        let chips = days.map { WeekLayout.chips(on: $0, from: store.weekEvents, hours: hours, calendar) }
+        let columns = days.map { WeekLayout.blocks(on: $0, from: store.weekEvents, hours: hours, calendar) }
         VStack(spacing: 0) {
             HStack {
                 Text(title(days, calendar)).font(.system(size: 13, weight: .semibold))
@@ -37,7 +38,7 @@ struct WeekCard: View {
                     ForEach(days.indices, id: \.self) { index in chipCell(chips[index]) }
                 }.padding(.top, 3)
             }
-            // 残りの高さに、8:00〜23:00 をちょうど収める
+            // 残りの高さに、設定した時間帯をちょうど収める
             GeometryReader { proxy in
                 let hourHeight = proxy.size.height / CGFloat(hours.count)
                 HStack(alignment: .top, spacing: 0) {
@@ -144,7 +145,7 @@ struct WeekCard: View {
                         .offset(x: 2 + slot * CGFloat(block.column), y: (CGFloat(block.start) - CGFloat(hours.lowerBound)) * hourHeight + 1)
                 }
                 if let moving = store.moving {
-                    ForEach(WeekLayout.blocks(on: day, from: [moving], calendar)) { block in
+                    ForEach(WeekLayout.blocks(on: day, from: [moving], hours: hours, calendar)) { block in
                         let height = max(15, CGFloat(block.end - block.start) * hourHeight - 1.5)
                         Text(moving.start.formatted(date: .omitted, time: .shortened) + "–" + moving.end.formatted(date: .omitted, time: .shortened)).font(.system(size: 10, weight: .semibold)).monospacedDigit().lineLimit(1).padding(.horizontal, 5).padding(.top, 1)
                             .frame(width: width - 1, height: height, alignment: .topLeading)

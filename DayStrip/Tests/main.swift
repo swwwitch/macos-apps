@@ -31,15 +31,15 @@ check(Agenda.next(after: at(2026, 12, 30, 21), in: all, calendar) == nil, "明�
 // 週の表
 check(WeekLayout.days(containing: at(2026, 12, 30, 15), calendar).first == at(2026, 12, 27), "週の始まり")
 let a = event("a", at(2026, 12, 30, 9), at(2026, 12, 30, 11)), b = event("b", at(2026, 12, 30, 10), at(2026, 12, 30, 12)), c = event("c", at(2026, 12, 30, 11), at(2026, 12, 30, 13)), d = event("d", at(2026, 12, 30, 13), at(2026, 12, 30, 13, 10))
-let blocks = WeekLayout.blocks(on: day, from: [d, c, b, a, holiday], calendar)
+let blocks = WeekLayout.blocks(on: day, from: [d, c, b, a, holiday], hours: 8..<23, calendar)
 check(blocks.map(\.id) == ["a", "b", "c", "d"] && blocks.map(\.column) == [0, 1, 0, 0] && blocks.map(\.columns) == [2, 2, 2, 1], "重なりの並べ方")
 check(blocks[3].end == 13.5, "短い予定の高さ")
 let party = event("party", at(2026, 12, 30, 21), at(2026, 12, 31, 5)), dawn = event("dawn", at(2026, 12, 30, 7), at(2026, 12, 30, 8)), edge = event("edge", at(2026, 12, 30, 7, 30), at(2026, 12, 30, 9)), midnightCall = event("call", at(2026, 12, 30, 23), at(2026, 12, 31))
 let mixed = [party, dawn, edge, midnightCall, holiday], next = at(2026, 12, 31)
-let shownBlocks = WeekLayout.blocks(on: day, from: mixed, calendar)
+let shownBlocks = WeekLayout.blocks(on: day, from: mixed, hours: 8..<23, calendar)
 check(shownBlocks.map(\.id) == ["edge", "party"] && shownBlocks[0].start == 8 && shownBlocks[0].end == 9 && shownBlocks[1].end == 23, "8〜23時に収める")
-check(WeekLayout.chips(on: day, from: mixed, calendar).map(\.id) == ["holiday", "dawn", "call"], "時間帯の外の予定も消さない")
-check(WeekLayout.blocks(on: next, from: mixed, calendar).isEmpty && WeekLayout.chips(on: next, from: mixed, calendar).isEmpty, "翌日の早朝への続きは出さない")
+check(WeekLayout.chips(on: day, from: mixed, hours: 8..<23, calendar).map(\.id) == ["holiday", "dawn", "call"], "時間帯の外の予定も消さない")
+check(WeekLayout.blocks(on: next, from: mixed, hours: 8..<23, calendar).isEmpty && WeekLayout.chips(on: next, from: mixed, hours: 8..<23, calendar).isEmpty, "翌日の早朝への続きは出さない")
 
 // マイルストーン
 let tokyo = calendar.timeZone
@@ -116,6 +116,17 @@ check(move(allNight, 60) == ["30 22:0", "31 6:0"], "ドラッグ：日をまた�
 check(move(event("z", at(2026, 12, 30, 7), at(2026, 12, 30, 9)), -60) == ["30 7:0", "30 9:0"], "ドラッグ：もとから早い予定")
 check(size(lesson, 20) == ["30 10:10", "30 11:30"] && size(lesson, -300) == ["30 10:10", "30 10:25"] && size(lesson, 9000) == ["30 10:10", "30 23:0"], "下端：長さ、最短15分、表の終わりまで")
 check(size(allNight, 30).isEmpty && !EventMove.canResize(event("m", at(2026, 12, 30, 9), at(2026, 12, 30, 9)), hours: 8..<23, calendar), "下端：日をまたぐ予定・長さ0の予定は対象外")
+// 時間帯の設定
+check(WeekLayout.hours(start: nil, end: nil) == 8..<23 && WeekLayout.hours(start: 9, end: 18) == 9..<18 && WeekLayout.hours(start: 0, end: 24) == 0..<24, "時間帯：初期値と設定")
+check(WeekLayout.hours(start: 18, end: 9) == 8..<23 && WeekLayout.hours(start: -1, end: 30) == 8..<23, "時間帯：正しくない値は初期値")
+let dinner = event("e", at(2026, 12, 30, 19), at(2026, 12, 30, 20)), late = event("l", at(2026, 12, 30, 22), at(2026, 12, 31)), eve = at(2026, 12, 30)
+check(WeekLayout.chips(on: eve, from: [dinner, lesson], hours: 8..<18, calendar).map(\.id) == [dinner.id] && WeekLayout.blocks(on: eve, from: [dinner, lesson], hours: 8..<18, calendar).map(\.id) == [lesson.id], "時間帯：18時までなら夜の予定は日付の下")
+check(WeekLayout.blocks(on: eve, from: [late], hours: 0..<24, calendar).first?.end == 24 && WeekLayout.chips(on: eve, from: [late], hours: 0..<24, calendar).isEmpty, "時間帯：24時間")
+check(EventMove.canResize(late, hours: 0..<24, calendar) && !EventMove.canResize(late, hours: 8..<23, calendar), "時間帯：0:00までの予定の下端")
+check(EventMove.resized(late, minutes: -60, hours: 0..<24, calendar).map { clock($0.end) } == "30 23:0" && EventMove.resized(lesson, minutes: 9000, hours: 0..<24, calendar).map { clock($0.end) } == "31 0:0", "時間帯：24:00まで伸ばす・戻す")
+calendar.firstWeekday = 4
+check(calendar.component(.weekday, from: WeekLayout.days(containing: eve, calendar)[0]) == 4 && MonthGrid.weekdaySymbols(calendar)[0].weekday == 4, "週の始まり：水曜")
+calendar.firstWeekday = 1
 var finished = TodayTask(id: "b", name: "b"); finished.isDone = true
 let rest = ["a", "c"].map { TodayTask(id: $0, name: $0) }
 check(TodayTask.merge(rest, done: [(1, finished)]).map(\.id) == ["a", "b", "c"] && TodayTask.merge([], done: [(1, finished)]).map(\.id) == ["b"], "完了：元の位置に残す")

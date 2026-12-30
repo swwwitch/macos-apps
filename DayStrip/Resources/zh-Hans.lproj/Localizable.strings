@@ -47,6 +47,11 @@
 "tasks.count" = "%d 项";
 "tasks.show" = "在 Things 中打开“今天”";
 "tasks.none" = "没有待办事项";
+"inbox.title" = "收件箱";
+"inbox.add" = "添加到收件箱";
+"inbox.show" = "在 Things 中打开“收件箱”";
+"inbox.none" = "收件箱为空";
+"inbox.setting" = "同时显示 Things 的“收件箱”";
 "tasks.notRunning" = "Things 未运行。";
 "tasks.launch" = "启动 Things";
 "tasks.ask" = "可显示 Things“今天”列表中的待办事项。请在随后的提示中允许。";
@@ -171,8 +176,14 @@
 "calendars.resetColor" = "恢复原来的颜色";
 "calendars.resetColorOf" = "恢复%@原来的颜色";
 "calendars.colorDetail" = "点按右侧的颜色，可选择该日历日程的颜色。“日历”App 和其他设备上的颜色不变。";
+"week.settings" = "周与时间";
+"week.startDay" = "每周开始日";
+"week.startSystem" = "系统设置（%@）";
+"week.startHour" = "一天开始时间";
+"week.endHour" = "一天结束时间";
+"week.settingsHint" = "每周开始日用于月历和“本周日程”。“系统设置”遵循 macOS 的“语言与地区”。时间为“本周日程”中显示的范围，范围以外的日程显示在日期下方。";
 "sync.note" = "导出并同步“显示”设置和讲座出演安排。";
-"sync.perMac" = "启动与后台、快捷键、天气地点和要显示的日历和颜色按每台 Mac 保存。";
+"sync.perMac" = "启动与后台、快捷键、天气地点、要显示的日历和颜色、周与时间的设置按每台 Mac 保存。";
 "aboutDetail" = "在屏幕顶部显示天气、日历和今日日程。天气：Open-Meteo.com（CC BY 4.0）";
 "openMainWindow" = "打开主窗口";
 "settings" = "设置…";

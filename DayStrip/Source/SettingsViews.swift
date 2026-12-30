@@ -92,6 +92,7 @@ private struct DisplaySettings: View {
                     ForEach(tasks.lists) { list in Text("\(list.title)（\(list.account)）").tag(list.id) }
                 }.fixedSize()
             }
+            if tasks.source == .things { Toggle(L("inbox.setting"), isOn: $tasks.wantsInbox) }
             if tasks.source == .things, !tasks.isInstalled { warning(L("display.thingsMissing")) }
             if tasks.source != .none { Explanation(L(tasks.source == .reminders ? "display.remindersHint" : "display.thingsHint")) }
         }
@@ -143,6 +144,22 @@ private struct CalendarSettings: View {
                 if store.access != .unknown { Button(L("access.open")) { store.openPrivacySettings() } }
                 Explanation(L("access.detail"))
             }
+            SettingsSection(L("week.settings")) {
+                Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 10, verticalSpacing: 8) {
+                    row("week.startDay", selection: Binding(get: { store.weekStart }, set: { store.setWeekStart($0) })) {
+                        Text(LF("week.startSystem", weekday(Calendar.autoupdatingCurrent.firstWeekday))).tag(0)
+                        Divider()
+                        ForEach(1...7, id: \.self) { Text(weekday($0)).tag($0) }
+                    }
+                    row("week.startHour", selection: Binding(get: { store.weekHours.lowerBound }, set: { store.setWeekHours($0..<store.weekHours.upperBound) })) {
+                        ForEach(0..<store.weekHours.upperBound, id: \.self) { Text(verbatim: "\($0):00").tag($0) }
+                    }
+                    row("week.endHour", selection: Binding(get: { store.weekHours.upperBound }, set: { store.setWeekHours(store.weekHours.lowerBound..<$0) })) {
+                        ForEach((store.weekHours.lowerBound + 1)...24, id: \.self) { Text(verbatim: "\($0):00").tag($0) }
+                    }
+                }
+                Explanation(L("week.settingsHint"))
+            }
             if store.access == .granted {
                 SettingsSection(L("calendars.title")) {
                     if store.sources.isEmpty { Text(L("calendars.none")).foregroundStyle(.secondary) }
@@ -165,6 +182,16 @@ private struct CalendarSettings: View {
                     if !store.sources.isEmpty { Explanation(L("calendars.colorDetail")) }
                 }
             }
+        }
+    }
+}
+
+private extension CalendarSettings {
+    func weekday(_ number: Int) -> String { Calendar.autoupdatingCurrent.standaloneWeekdaySymbols[number - 1] }
+    func row(_ key: String, selection: Binding<Int>, @ViewBuilder options: () -> some View) -> some View {
+        GridRow {
+            Text(L(key))
+            Picker(L(key), selection: selection, content: options).labelsHidden().fixedSize()
         }
     }
 }

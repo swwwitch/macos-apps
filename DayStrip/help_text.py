@@ -15,14 +15,14 @@ HELP = {
 ## カレンダーと予定
 macOSの「カレンダー」に登録されている予定を表示します。GoogleカレンダーやExchangeは、システム設定＞インターネットアカウントに追加すると表示できます。
 - 日付をクリックすると、その日の予定に切り替わります。［今日］で戻ります。
-- 「今週の予定」には、1週間の予定を8:00〜23:00の表で表示します。それより早い・遅い予定は、終日の予定と一緒に日付の下に出ます。パネルの上にカーソルがあるときに、Nキーで翌週、Pキーで前の週に切り替わります。別の週の日付をクリックしても切り替わります。［今日］で戻ります。設定の「表示」でオフにできます。
+- 「今週の予定」には、1週間の予定を表で表示します。表の時間帯は、初期値が8:00〜23:00で、設定の「カレンダー」の「1日の開始時刻」「1日の終了時刻」で変えられます。それより早い・遅い予定は、終日の予定と一緒に日付の下に出ます。週の始まりの曜日も、同じ欄で選べます。パネルの上にカーソルがあるときに、Nキーで翌週、Pキーで前の週に切り替わります。別の週の日付をクリックしても切り替わります。［今日］で戻ります。設定の「表示」でオフにできます。
 - 「今週の予定」の下かパネルの下端の短い線を上下にドラッグすると、「今週の予定」の1時間の幅が変わります。高さは次に開いたときも残り、ダブルクリックで元に戻ります。いつも画面の高さいっぱいで開くには、設定の「表示」で「画面の高さいっぱいで開く」をオンにします。
 - 今日を含む週には、日付と曜日の横にその日の天気を表示します。2026年12月30日からの天気は毎日記録し、過ぎた日にはその日の実際の天気を表示します（前の週に戻っても見られます）。天気の印にカーソルを合わせると、最高・最低気温が出ます。Macを使わなかった日の分は、7日以内に開けば補います。
 - 祝日のカレンダーを登録していると、祝日を赤で表示します。
 - 「今日の予定」の予定をクリックすると、カレンダーAppで開きます。
 - オンライン会議のリンク（Zoom・Google Meet・Teams・Webex・FaceTime・Slack）が予定のURL・場所・メモにあると、「今日の予定」と予定の編集欄に［参加］が出ます。押すと会議を開きます。終わった予定では、編集欄だけに出ます。
 - 「今週の予定」の予定をダブルクリックすると、その場で件名・日付・時刻・カレンダーを編集できます。繰り返しの予定は、その回だけが変わります。書き込めないカレンダーの予定と、ほかの方が主催の予定は、内容の表示だけです。
-- 「今週の予定」の予定をドラッグすると、日付と時刻を15分刻みで変えられます。下端をドラッグすると、長さが変わります。途中でEscを押すと中止し、放したあとは［取り消す］か⌘Zで戻せます（パネルを閉じるまで）。参加者のいる予定は、編集欄で確かめてから保存します。終日の予定と、8:00〜23:00の外の予定は、ダブルクリックで編集してください。
+- 「今週の予定」の予定をドラッグすると、日付と時刻を15分刻みで変えられます。下端をドラッグすると、長さが変わります。途中でEscを押すと中止し、放したあとは［取り消す］か⌘Zで戻せます（パネルを閉じるまで）。参加者のいる予定は、編集欄で確かめてから保存します。終日の予定と、表の時間帯の外の予定は、ダブルクリックで編集してください。
 - 予定を削除するには、編集欄の［削除…］を押し、［削除する］で確定します。繰り返しの予定は、その回だけを削除します。削除した予定は元に戻せません。
 - 予定を追加するには、「今週の予定」の空いている時間をクリックします。ドラッグすると、時間の長さを決められます。右上の［＋］からも追加できます。件名を入力し、保存先のアカウントとカレンダーを選んで［追加］を押します。次からは、前回の保存先が選ばれています。
 - 終了を開始より早い時刻にすると、翌日までの予定になります。
@@ -34,7 +34,8 @@ macOSの「カレンダー」に登録されている予定を表示します。
 リマインダーを選ぶと、今日が期限のものと、期限を過ぎたものを表示します。［＋］で追加したものは今日が期限になり、設定で選んだリストに入ります。
 以下は、Thingsを選んだときの説明です。
 「今日」のタスクをパネルの下に表示します。初回に［Thingsと連携…］を押して許可してください。
-- 上から10件までを表示します。残りは、右上のボタンを押してThingsで確認してください。
+- 入りきらないときは、スクロールすると続きを確認できます。右上のボタンを押すと、Thingsの「今日」が開きます。
+- 右には「インボックス」を表示します。「今日」と同じように、追加・完了・Thingsで開く操作ができます。設定の「表示」でオフにできます。
 - ［＋］を押して件名を入力し、Returnを押すと、Thingsの「今日」に追加します。続けて入力でき、Escで閉じます。
 - タスクの左の○を押すと、完了になります。パネルを閉じるまでは一覧に残り、もう一度押すと未完了に戻ります（繰り返しのリマインダーは戻せません）。リマインダーも同じです。
 - タスクをクリックすると、元のアプリで開きます。件名や期限の変更は、元のアプリで行ってください。
@@ -72,7 +73,7 @@ Shows the current temperature and conditions, today's high, low and chance of ra
 ## Calendar and events
 Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, add the account in System Settings > Internet Accounts.
 - Click a date to see its events. Click Today to return.
-- This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
+- This Week shows your week as a table, from 8:00 to 23:00 by default. Change the day’s start and end times and the first day of the week in Settings > Calendar. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
 - Drag the short line below This Week, or at the bottom edge of the panel, up or down to change the height of each hour. The height is remembered. Double-click the line to reset it. To always use the whole height of the screen, turn on Open at full screen height in Settings > Display.
 - In the week that includes today, each date also shows that day's weather. Weather is recorded daily from December 30, 2026, so past days, including earlier weeks, show what it actually was. Point at the symbol for the high and low. Days when the Mac was off are filled in if you open DayStrip within 7 days.
 - Holidays are red when you subscribe to a holiday calendar.
@@ -91,7 +92,8 @@ In Settings > Display, choose Things, Reminders or Hide.
 With Reminders, you see reminders due today and overdue ones. Those you add with + are due today and go to the list chosen in Settings.
 The rest of this section is about Things.
 Its Today list appears at the bottom of the panel. The first time, click Connect to Things… and allow access.
-- The first 10 are shown. Click the button at the top right to see the rest in Things.
+- Scroll to see the rest when they don’t all fit. Click the button at the top right to open Today in Things.
+- Inbox appears on the right. You can add, complete and open to-dos there just like in Today. Turn it off in Settings > Display.
 - Click +, type a title and press Return to add it to Today in Things. Keep typing to add more, or press Esc to close.
 - Click the circle to complete a to-do. It stays in the list until you close the panel, and another click marks it incomplete (repeating reminders cannot be undone). Reminders work the same way.
 - Click a to-do to open it in its app, where you can change its title or date.
@@ -129,14 +131,14 @@ The menu bar display is left out of recordings and screenshots. While you record
 ## 日历与日程
 显示 macOS“日历”中的日程。要显示 Google 日历或 Exchange，请在“系统设置”>“互联网账户”中添加账户。
 - 点按日期可查看当天日程。点按“今天”返回。
-- “本周日程”显示一周内 8:00 至 23:00 的日程。更早或更晚的日程与全天日程一起显示在日期下方。指针位于面板上时，按 N 键切换到下一周，按 P 键切换到上一周，也可点按其他周的日期。点按“今天”返回。可在设置的“显示”中关闭。
+- “本周日程”以表格显示一周的日程。默认时间范围为 8:00 至 23:00，可在设置的“日历”中更改一天的开始和结束时间，也可选择每周开始日。更早或更晚的日程与全天日程一起显示在日期下方。指针位于面板上时，按 N 键切换到下一周，按 P 键切换到上一周，也可点按其他周的日期。点按“今天”返回。可在设置的“显示”中关闭。
 - 上下拖移“本周日程”下方或面板底边的短线，可更改每小时的高度。高度会保留，连按两次短线可还原。要始终以屏幕全高打开，请在设置的“显示”中打开“以屏幕全高打开”。
 - 在包含今天的一周中，日期旁会显示当天的天气。自 2026 年 12 月 30 日起每天记录天气，已过去的日期（包括之前的周）会显示当天的实际天气。将指针移到图标上可查看最高和最低气温。未使用 Mac 的日期，在 7 天内打开即可补全。
 - 如已订阅节假日日历，节假日以红色显示。
 - 点按当天日程列表中的日程，可在“日历”中打开。
 - 如果日程的 URL、地点或备注中有线上会议链接（Zoom、Google Meet、Teams、Webex、FaceTime、Slack），当天日程列表和编辑栏中会显示“加入”。点按即可打开会议。已结束的日程仅在编辑栏中显示。
 - 连按两次“本周日程”中的日程，可直接编辑标题、日期、时间和日历。重复日程仅更改本次。只读日历中的日程和他人组织的日程只能查看。
-- 拖移“本周日程”中的日程，可按 15 分钟为单位更改日期和时间；拖移底边可更改时长。拖移时按 Esc 取消，松开后可点按“撤销”或按 ⌘Z 恢复（直到关闭面板）。有参与者的日程需在编辑栏中确认后保存。全天日程和 8:00 至 23:00 以外的日程请连按两次进行编辑。
+- 拖移“本周日程”中的日程，可按 15 分钟为单位更改日期和时间；拖移底边可更改时长。拖移时按 Esc 取消，松开后可点按“撤销”或按 ⌘Z 恢复（直到关闭面板）。有参与者的日程需在编辑栏中确认后保存。全天日程和表格时间范围以外的日程请连按两次进行编辑。
 - 要删除日程，请在编辑栏中点按“删除…”，再点按“删除”确认。重复日程仅删除本次。删除后无法恢复。
 - 要添加日程，请在“本周日程”中点按空闲时间，拖移可设定时长，也可点按“+”。输入标题，选择要保存到的账户和日历，然后点按“添加”。下次会自动选中上次使用的日历。
 - 结束时间早于开始时间时，视为次日。
@@ -148,7 +150,8 @@ The menu bar display is left out of recordings and screenshots. While you record
 选择提醒事项时，显示今天到期和已过期的事项。用“+”添加的事项以今天为到期日，并保存到设置中所选的列表。
 以下为选择 Things 时的说明。
 面板底部会显示“今天”列表。首次使用时请点按“连接 Things…”并允许访问。
-- 最多显示前 10 项。其余项目请点按右上角的按钮，在 Things 中查看。
+- 显示不下时，可滚动查看其余项目。点按右上角的按钮可打开 Things 的“今天”。
+- 右侧显示“收件箱”，可像“今天”一样添加、完成或在 Things 中打开。可在设置的“显示”中关闭。
 - 点按“+”，输入标题并按回车键，即可添加到 Things 的“今天”。可连续输入，按 Esc 关闭。
 - 点按左侧的圆圈即可标记为完成。关闭面板前会保留在列表中，再次点按可恢复为未完成（重复的提醒事项无法恢复）。提醒事项也是如此。
 - 点按待办事项可在原应用中打开，标题和日期请在原应用中更改。
@@ -186,14 +189,14 @@ The menu bar display is left out of recordings and screenshots. While you record
 ## 캘린더와 일정
 macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Exchange는 시스템 설정 > 인터넷 계정에 추가하면 표시됩니다.
 - 날짜를 클릭하면 그날의 일정을 표시합니다. '오늘'로 돌아옵니다.
-- '이번 주 일정'은 한 주의 8:00~23:00 일정을 표시합니다. 더 이르거나 늦은 일정은 종일 일정과 함께 날짜 아래에 표시합니다. 포인터가 패널 위에 있을 때 N 키를 누르면 다음 주, P 키를 누르면 이전 주로 바뀝니다. 다른 주의 날짜를 클릭해도 됩니다. '오늘'로 돌아옵니다. 설정의 '표시'에서 끌 수 있습니다.
+- '이번 주 일정'은 한 주의 일정을 표로 표시합니다. 기본 시간 범위는 8:00~23:00이며, 설정의 '캘린더'에서 하루 시작 시간과 종료 시간, 한 주의 시작 요일을 바꿀 수 있습니다. 더 이르거나 늦은 일정은 종일 일정과 함께 날짜 아래에 표시합니다. 포인터가 패널 위에 있을 때 N 키를 누르면 다음 주, P 키를 누르면 이전 주로 바뀝니다. 다른 주의 날짜를 클릭해도 됩니다. '오늘'로 돌아옵니다. 설정의 '표시'에서 끌 수 있습니다.
 - '이번 주 일정' 아래나 패널 아래쪽 가장자리의 짧은 선을 위아래로 드래그하면 한 시간 높이가 바뀝니다. 높이는 유지되며 이중 클릭하면 원래대로 돌아갑니다. 항상 화면 높이에 맞춰 열려면 설정의 '표시'에서 '화면 높이에 맞춰 열기'를 켜세요.
 - 오늘이 포함된 주에는 날짜 옆에 그날의 날씨를 표시합니다. 2026년 12월 30일부터 날씨를 매일 기록하며, 지난 날짜(이전 주 포함)에는 그날의 실제 날씨를 표시합니다. 기호에 포인터를 올리면 최고·최저 기온이 나옵니다. Mac을 사용하지 않은 날은 7일 안에 열면 채워집니다.
 - 공휴일 캘린더를 구독하면 공휴일을 빨간색으로 표시합니다.
 - 그날의 일정 목록에서 일정을 클릭하면 캘린더 앱에서 엽니다.
 - 일정의 URL, 위치, 메모에 온라인 회의 링크(Zoom, Google Meet, Teams, Webex, FaceTime, Slack)가 있으면 그날의 일정 목록과 편집 화면에 '참가'가 표시됩니다. 누르면 회의를 엽니다. 끝난 일정은 편집 화면에만 표시합니다.
 - '이번 주 일정'의 일정을 이중 클릭하면 제목, 날짜, 시간, 캘린더를 바로 편집할 수 있습니다. 반복 일정은 해당 일정만 바뀝니다. 읽기 전용 캘린더의 일정과 다른 사람이 주최한 일정은 내용만 표시합니다.
-- '이번 주 일정'의 일정을 드래그하면 날짜와 시간을 15분 단위로 바꿀 수 있습니다. 아래쪽 가장자리를 드래그하면 길이가 바뀝니다. 드래그 중 Esc를 누르면 취소되고, 놓은 뒤에는 패널을 닫을 때까지 '실행 취소'나 ⌘Z로 되돌릴 수 있습니다. 참석자가 있는 일정은 편집 화면에서 확인한 뒤 저장합니다. 종일 일정과 8:00~23:00 이외의 일정은 이중 클릭하여 편집하세요.
+- '이번 주 일정'의 일정을 드래그하면 날짜와 시간을 15분 단위로 바꿀 수 있습니다. 아래쪽 가장자리를 드래그하면 길이가 바뀝니다. 드래그 중 Esc를 누르면 취소되고, 놓은 뒤에는 패널을 닫을 때까지 '실행 취소'나 ⌘Z로 되돌릴 수 있습니다. 참석자가 있는 일정은 편집 화면에서 확인한 뒤 저장합니다. 종일 일정과 표의 시간 범위 밖의 일정은 이중 클릭하여 편집하세요.
 - 일정을 삭제하려면 편집 화면에서 '삭제…'를 누르고 '삭제'로 확정합니다. 반복 일정은 해당 일정만 삭제합니다. 삭제한 일정은 되돌릴 수 없습니다.
 - 일정을 추가하려면 이번 주 일정에서 빈 시간을 클릭합니다. 드래그하면 길이를 정할 수 있으며 +를 눌러도 됩니다. 제목을 입력하고 저장할 계정과 캘린더를 선택한 뒤 '추가'를 누릅니다. 다음에는 마지막으로 사용한 캘린더가 선택됩니다.
 - 종료 시간이 시작 시간보다 이르면 다음 날로 처리합니다.
@@ -205,7 +208,8 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 미리 알림을 선택하면 오늘 마감인 항목과 기한이 지난 항목을 표시합니다. +로 추가한 항목은 오늘이 마감일이며 설정에서 선택한 목록에 저장됩니다.
 다음은 Things를 선택했을 때의 설명입니다.
 패널 아래쪽에 '오늘' 할 일을 표시합니다. 처음에는 'Things 연결…'을 눌러 허용하세요.
-- 처음 10개까지 표시합니다. 나머지는 오른쪽 위 버튼을 눌러 Things에서 확인하세요.
+- 다 들어가지 않으면 스크롤하여 나머지를 볼 수 있습니다. 오른쪽 위 버튼을 누르면 Things의 '오늘'이 열립니다.
+- 오른쪽에는 '수신함'이 표시됩니다. '오늘'과 마찬가지로 추가, 완료, Things에서 열기를 할 수 있습니다. 설정의 '표시'에서 끌 수 있습니다.
 - +를 누르고 제목을 입력한 뒤 Return을 누르면 Things의 '오늘'에 추가됩니다. 계속 입력할 수 있고 Esc로 닫습니다.
 - 왼쪽 동그라미를 누르면 완료됩니다. 패널을 닫을 때까지 목록에 남으며, 다시 누르면 미완료로 돌아갑니다(반복 미리 알림은 되돌릴 수 없습니다). 미리 알림도 같습니다.
 - 할 일을 클릭하면 원래 앱에서 엽니다. 제목과 날짜는 원래 앱에서 변경하세요.

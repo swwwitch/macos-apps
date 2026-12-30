@@ -102,21 +102,26 @@ enum WeekLayout {
     /// 週の表の高さ。choice は利用者が決めた高さ、available は画面に収まる高さ
     static let defaultHeight = 505.0, minHeight = 300.0
     static func height(choice: Double?, available: Double) -> Double { min(max(minHeight, choice ?? defaultHeight), max(minHeight, available)) }
-    /// 表示する時間帯
-    static let hours = 8..<23
-    private static func isOutside(_ event: DayEvent, _ from: Date) -> Bool {
+    /// 表示する時間帯の初期値。設定の「カレンダー」で変えられる
+    static let defaultHours = 8..<23
+    /// 保存した値から。欠けている・前後が逆・範囲の外なら初期値
+    static func hours(start: Int?, end: Int?) -> Range<Int> {
+        let from = start ?? defaultHours.lowerBound, to = end ?? defaultHours.upperBound
+        return from >= 0 && to <= 24 && from < to ? from..<to : defaultHours
+    }
+    private static func isOutside(_ event: DayEvent, _ from: Date, _ hours: Range<Int>) -> Bool {
         let start = event.start.timeIntervalSince(from) / 3600, end = event.end.timeIntervalSince(from) / 3600
         return start >= Double(hours.upperBound) || (start < Double(hours.lowerBound) && end <= Double(hours.lowerBound))
     }
     /// 表に入らない予定：終日と、時間帯の外で始まって終わるもの。前の日からの続きは、前の日の列に出ているので除く
-    static func chips(on day: Date, from all: [DayEvent], _ calendar: Calendar) -> [DayEvent] {
+    static func chips(on day: Date, from all: [DayEvent], hours: Range<Int>, _ calendar: Calendar) -> [DayEvent] {
         let from = calendar.startOfDay(for: day)
-        return Agenda.events(on: day, from: all, calendar).filter { $0.isAllDay || ($0.start >= from && isOutside($0, from)) }
+        return Agenda.events(on: day, from: all, calendar).filter { $0.isAllDay || ($0.start >= from && isOutside($0, from, hours)) }
     }
     /// 終日を除く、その日の分。日をまたぐ予定は日ごとに分け、時間が重なる予定は横に並べる
-    static func blocks(on day: Date, from all: [DayEvent], _ calendar: Calendar) -> [Block] {
+    static func blocks(on day: Date, from all: [DayEvent], hours: Range<Int>, _ calendar: Calendar) -> [Block] {
         let from = calendar.startOfDay(for: day)
-        var result: [Block] = Agenda.events(on: day, from: all, calendar).filter { !$0.isAllDay && !isOutside($0, from) }.map { event in
+        var result: [Block] = Agenda.events(on: day, from: all, calendar).filter { !$0.isAllDay && !isOutside($0, from, hours) }.map { event in
             let start = min(Double(hours.upperBound) - 0.5, max(Double(hours.lowerBound), event.start.timeIntervalSince(from) / 3600)), end = min(Double(hours.upperBound), event.end.timeIntervalSince(from) / 3600)
             return Block(event: event, start: start, end: max(start + 0.5, end))   // 短い予定も読める高さにする
         }
@@ -141,6 +146,7 @@ enum EventMove {
     private static func snapped(_ minute: Double, by delta: Double) -> Double { abs(delta) < step / 2 ? minute : ((minute + delta) / step).rounded() * step }
     private static func at(_ minute: Double, _ day: Date, _ calendar: Calendar) -> Date? {
         let whole = Int(minute)
+        if whole >= 1440 { return calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: day)) }   // 24:00
         return calendar.date(bySettingHour: whole / 60, minute: whole % 60, second: 0, of: day)
     }
     static func moved(_ event: DayEvent, minutes: Double, days: Int, hours: Range<Int>, _ calendar: Calendar) -> (start: Date, end: Date)? {
@@ -158,13 +164,13 @@ enum EventMove {
         guard canResize(event, hours: hours, calendar) else { return nil }
         let day = calendar.startOfDay(for: event.start)
         func minute(_ date: Date) -> Double { Double(calendar.component(.hour, from: date) * 60 + calendar.component(.minute, from: date)) }
-        let from = minute(event.end), to = min(max(snapped(from, by: minutes), minute(event.start) + step), Double(hours.upperBound * 60))
+        let from = calendar.isDate(event.end, inSameDayAs: event.start) ? minute(event.end) : 1440, to = min(max(snapped(from, by: minutes), minute(event.start) + step), Double(hours.upperBound * 60))
         if to == from { return (event.start, event.end) }
         return at(to, day, calendar).map { (event.start, $0) }
     }
     static func canResize(_ event: DayEvent, hours: Range<Int>, _ calendar: Calendar) -> Bool {
-        guard event.end > event.start, calendar.isDate(event.start, inSameDayAs: event.end), let limit = calendar.date(bySettingHour: hours.upperBound, minute: 0, second: 0, of: event.start) else { return false }
-        return event.end <= limit
+        guard event.end > event.start, let limit = at(Double(hours.upperBound * 60), event.start, calendar) else { return false }
+        return event.end <= limit   // 24:00 までの表では、翌日の 0:00 ちょうどに終わる予定も入る
     }
 }
 

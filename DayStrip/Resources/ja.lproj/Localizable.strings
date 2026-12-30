@@ -47,6 +47,11 @@
 "tasks.count" = "%d件";
 "tasks.show" = "Thingsで「今日」を開く";
 "tasks.none" = "今日のタスクはありません";
+"inbox.title" = "インボックス";
+"inbox.add" = "インボックスに追加";
+"inbox.show" = "Thingsで「インボックス」を開く";
+"inbox.none" = "インボックスは空です";
+"inbox.setting" = "Thingsの「インボックス」も表示";
 "tasks.notRunning" = "Thingsが起動していません。";
 "tasks.launch" = "Thingsを起動";
 "tasks.ask" = "Thingsの「今日」のタスクを表示できます。次の確認で許可してください。";
@@ -171,8 +176,14 @@
 "calendars.resetColor" = "元の色に戻す";
 "calendars.resetColorOf" = "%@を元の色に戻す";
 "calendars.colorDetail" = "右の色をクリックすると、予定の色を選べます。カレンダーAppやほかのデバイスの色は変わりません。";
+"week.settings" = "週と時間";
+"week.startDay" = "週の始まり";
+"week.startSystem" = "システム設定（%@）";
+"week.startHour" = "1日の開始時刻";
+"week.endHour" = "1日の終了時刻";
+"week.settingsHint" = "週の始まりは、月のカレンダーと「今週の予定」に使います。「システム設定」は、macOSの「言語と地域」に従います。時刻は「今週の予定」の表に出す範囲で、外の予定は日付の下に出ます。";
 "sync.note" = "「表示」の設定とセミナー出演予定を書き出し・同期します。";
-"sync.perMac" = "起動・常駐、ホットキー、天気の場所、表示するカレンダーと色はMacごとです。";
+"sync.perMac" = "起動・常駐、ホットキー、天気の場所、表示するカレンダーと色、週の始まりと時間帯はMacごとです。";
 "aboutDetail" = "天気・カレンダー・今日の予定を画面の上端に表示します。天気：Open-Meteo.com（CC BY 4.0）";
 "openMainWindow" = "メインウインドウを開く";
 "settings" = "設定…";

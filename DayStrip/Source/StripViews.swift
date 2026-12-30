@@ -17,6 +17,7 @@ struct StripView: View {
     @ObservedObject var weather: WeatherStore
     @ObservedObject var calendar: CalendarStore
     let tasks: TaskStore
+    let inbox: TaskStore
     let milestones: MilestoneStore
     let actions: Actions
     let toggle: () -> Void
@@ -76,7 +77,9 @@ struct StripView: View {
                 .overlay(alignment: .bottom) { if state.showsTasks || state.showsMilestones { ResizeHandle(actions: resize) } }.padding(.top, 8) }
             if state.showsTasks || state.showsMilestones {
                 HStack(spacing: 8) {
-                    if state.showsTasks { TasksCard(store: tasks, columns: state.showsMilestones ? 2 : 3) }
+                    let columns = StripState.taskColumns(inbox: state.showsInbox, milestones: state.showsMilestones)
+                    if state.showsTasks { TasksCard(store: tasks, columns: columns) }
+                    if state.showsInbox { TasksCard(store: inbox, columns: columns) }
                     if state.showsMilestones { MilestonesCard(store: milestones, calendar: calendar, edit: actions.milestones) }
                 }.frame(width: StripState.cards.width, height: state.tasksHeight).padding(.top, 8)
             }
@@ -406,6 +409,8 @@ private struct TasksCard: View {
     let columns: Int
     @FocusState private var focused: Bool
     private var isReminders: Bool { store.source == .reminders }
+    private var addTitle: String { L(store.isInbox ? "inbox.add" : "tasks.add") }
+    private var showTitle: String { store.isInbox ? L("inbox.show") : L(isReminders ? "reminders.show" : "tasks.show") }
     var body: some View {
         Card {
             if store.draft != nil { input } else { header }
@@ -415,8 +420,8 @@ private struct TasksCard: View {
     /// 見出しの場所に出す入力欄。Return で追加して、続けて入力できる
     private var input: some View {
         HStack(spacing: 8) {
-            TextField(L("tasks.add"), text: Binding(get: { store.draft ?? "" }, set: { if store.draft != nil { store.draft = $0 } })).textFieldStyle(.plain).font(.system(size: 12.5)).focused($focused)
-                .onSubmit { store.add(); focused = true }.accessibilityLabel(L("tasks.add"))
+            TextField(addTitle, text: Binding(get: { store.draft ?? "" }, set: { if store.draft != nil { store.draft = $0 } })).textFieldStyle(.plain).font(.system(size: 12.5)).focused($focused)
+                .onSubmit { store.add(); focused = true }.accessibilityLabel(addTitle)
                 .padding(.horizontal, 7).frame(height: 22).background(.ink.opacity(0.14), in: RoundedRectangle(cornerRadius: 6))
             if store.addFailed { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange).help(L(isReminders ? "reminders.addFailed" : "tasks.addFailed")).accessibilityLabel(L(isReminders ? "reminders.addFailed" : "tasks.addFailed")) }
             if store.isAdding { ProgressView().controlSize(.small) }
@@ -427,15 +432,15 @@ private struct TasksCard: View {
     }
     private var header: some View {
             HStack(spacing: 6) {
-                Text(L("tasks.title"))
-                if store.state == .ready, !store.tasks.isEmpty { Text(store.tasks.count > store.shown.count ? "\(store.shown.count)/\(store.tasks.count)" : "\(store.openCount)").foregroundStyle(.ink.opacity(0.6)).monospacedDigit().accessibilityLabel(LF("tasks.count", store.tasks.count)) }
+                Text(L(store.isInbox ? "inbox.title" : "tasks.title"))
+                if store.state == .ready, !store.tasks.isEmpty { Text("\(store.openCount)").foregroundStyle(.ink.opacity(0.6)).monospacedDigit().accessibilityLabel(LF("tasks.count", store.tasks.count)) }
                 Spacer()
                 if store.state == .ready {
                     Button { store.beginAdd() } label: { Image(systemName: "plus").font(.system(size: 12, weight: .medium)).frame(width: 24, height: 18).contentShape(Rectangle()) }
-                        .buttonStyle(.plain).foregroundStyle(.ink.opacity(0.8)).help(L("tasks.add")).accessibilityLabel(L("tasks.add"))
+                        .buttonStyle(.plain).foregroundStyle(.ink.opacity(0.8)).help(addTitle).accessibilityLabel(addTitle)
                 }
                 Button { store.open() } label: { Image(systemName: "arrow.up.forward.app").font(.system(size: 11)).frame(width: 20, height: 18).contentShape(Rectangle()) }
-                    .buttonStyle(.plain).foregroundStyle(.ink.opacity(0.8)).help(L(isReminders ? "reminders.show" : "tasks.show")).accessibilityLabel(L(isReminders ? "reminders.show" : "tasks.show"))
+                    .buttonStyle(.plain).foregroundStyle(.ink.opacity(0.8)).help(showTitle).accessibilityLabel(showTitle)
             }.font(.system(size: 13, weight: .semibold)).frame(height: 18)
     }
     @ViewBuilder private var content: some View {
@@ -443,11 +448,13 @@ private struct TasksCard: View {
             if store.completeFailed, store.draft == nil { Text(L(isReminders ? "reminders.completeFailed" : "tasks.completeFailed")).font(.system(size: 11)).foregroundStyle(.orange).lineLimit(1).padding(.top, 6) }
             switch store.state {
             case .ready:
-                if store.tasks.isEmpty { message(L("tasks.none")) }
+                if store.tasks.isEmpty { message(L(store.isInbox ? "inbox.none" : "tasks.none")) }
                 else {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: columns), alignment: .leading, spacing: 2) {
-                        ForEach(store.shown) { task in TaskRow(task: task, toggle: { store.toggle(task) }) { store.open(task) } }
-                    }.padding(.top, 6)
+                    ScrollView {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: columns), alignment: .leading, spacing: 2) {
+                            ForEach(store.tasks) { task in TaskRow(task: task, toggle: { store.toggle(task) }) { store.open(task) } }
+                        }
+                    }.scrollBounceBehavior(.basedOnSize).padding(.top, 6)
                 }
             case .loading: ProgressView().controlSize(.small).frame(maxWidth: .infinity, maxHeight: .infinity)
             case .notRunning: message(L("tasks.notRunning"), L("tasks.launch")) { store.launch() }
