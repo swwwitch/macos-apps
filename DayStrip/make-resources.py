@@ -141,6 +141,7 @@ reminder.standard|設定どおり（%d分前）|Default (%d min before)|按设�
 reminder.none|なし|None|无|없음
 reminder.ahead|%d分前|%d min before|提前 %d 分钟|%d분 전
 reminder.off|設定の「カレンダー」でオフになっています|Off in Settings > Calendar|已在设置的“日历”中关闭|설정의 ‘캘린더’에서 꺼져 있습니다
+reminder.time|リマインドが出る時刻|Reminder time|提醒时间|알림 시간
 reminder.series|リマインドは、繰り返しのすべての回に使います。|The reminder applies to every occurrence.|提醒适用于此重复日程的每一次。|알림은 반복되는 모든 일정에 적용됩니다.
 reminder.eachHint|予定ごとに変えるには、「今週の予定」で予定をダブルクリックし、「リマインド」で選びます。|To change it for one event, double-click the event in This Week and choose a time under Reminder.|要为单个日程更改，请在“本周日程”中连按该日程，然后在“提醒”中选择。|일정마다 바꾸려면 ‘이번 주 일정’에서 일정을 이중 클릭하고 ‘알림’에서 선택하세요.
 reminder.in|%d分後に始まります|Starts in %d min|%d 分钟后开始|%d분 후에 시작합니다

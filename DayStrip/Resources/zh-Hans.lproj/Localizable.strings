@@ -134,6 +134,7 @@
 "reminder.none" = "无";
 "reminder.ahead" = "提前 %d 分钟";
 "reminder.off" = "已在设置的“日历”中关闭";
+"reminder.time" = "提醒时间";
 "reminder.series" = "提醒适用于此重复日程的每一次。";
 "reminder.eachHint" = "要为单个日程更改，请在“本周日程”中连按该日程，然后在“提醒”中选择。";
 "reminder.in" = "%d 分钟后开始";

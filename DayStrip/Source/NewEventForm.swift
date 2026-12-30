@@ -98,6 +98,14 @@ struct NewEventForm: View {
                 ForEach(Set(Reminder.choices + [draft.reminder ?? 0]).subtracting([0]).sorted(), id: \.self) { Text(LF("reminder.ahead", $0)).tag(Int?.some($0)) }
             }.labelsHidden().fixedSize().controlSize(.small).disabled(!reminds)
             if !reminds { Text(L("reminder.off")).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)) }
+            else if let start = draft.interval(store.calendar)?.start, let time = Reminder.time(start: start, own: draft.reminder, standard: Reminder.minutes(standardMinutes)) {
+                // 前の日になるときだけ、日付も付ける
+                let sameDay = store.calendar.isDate(time, inSameDayAs: start)
+                let text = (sameDay ? "" : time.formatted(.dateTime.month().day()) + " ") + time.formatted(date: .omitted, time: .shortened)
+                HStack(spacing: 4) { Image(systemName: "bell").font(.system(size: 10)); Text(text).font(.system(size: 12)).monospacedDigit() }
+                    .foregroundStyle(.ink.opacity(0.8)).fixedSize().help(L("reminder.time"))
+                    .accessibilityElement(children: .ignore).accessibilityLabel(L("reminder.time")).accessibilityValue(text)
+            }
         }
         if reminds, draft.edit?.isRecurring == true { note(L("reminder.series")) }
     }

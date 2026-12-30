@@ -134,6 +134,7 @@
 "reminder.none" = "なし";
 "reminder.ahead" = "%d分前";
 "reminder.off" = "設定の「カレンダー」でオフになっています";
+"reminder.time" = "リマインドが出る時刻";
 "reminder.series" = "リマインドは、繰り返しのすべての回に使います。";
 "reminder.eachHint" = "予定ごとに変えるには、「今週の予定」で予定をダブルクリックし、「リマインド」で選びます。";
 "reminder.in" = "%d分後に始まります";

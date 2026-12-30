@@ -134,6 +134,7 @@
 "reminder.none" = "None";
 "reminder.ahead" = "%d min before";
 "reminder.off" = "Off in Settings > Calendar";
+"reminder.time" = "Reminder time";
 "reminder.series" = "The reminder applies to every occurrence.";
 "reminder.eachHint" = "To change it for one event, double-click the event in This Week and choose a time under Reminder.";
 "reminder.in" = "Starts in %d min";

@@ -138,6 +138,8 @@ enum Reminder {
     static let choices = [1, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120]
     /// 予定ごとの設定（なければ nil、0 は知らせない）と、設定画面の分から。知らせないなら nil
     static func effective(_ own: Int?, standard: Int) -> Int? { own == 0 ? nil : own.map { minutes($0) } ?? standard }
+    /// リマインドを出す時刻。知らせないなら nil
+    static func time(start: Date, own: Int?, standard: Int) -> Date? { effective(own, standard: standard).map { start.addingTimeInterval(-Double($0) * 60) } }
     static func minutes(_ saved: Int?) -> Int { min(range.upperBound, max(range.lowerBound, saved ?? defaultMinutes)) }
     /// いま知らせる予定。スリープや直前の追加で〓分前を過ぎていても、始まる前なら知らせる。終日は除き、別のカレンダーにある同じ予定は1つにする
     static func due(_ events: [DayEvent], at now: Date, done: Set<String>, minutes: (DayEvent) -> Int?) -> [DayEvent] {
