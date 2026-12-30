@@ -70,6 +70,32 @@ enum BackdropStyle: String, CaseIterable {
             if self?.windows.first === old.first { self?.windows = [] }
         }
     }
+    // MARK: 設定の「不透明度」をドラッグしている間のプレビュー。パネルの代わりに、設定ウインドウを手前に残す
+    static let preview = Backdrop()
+    private var front: (window: NSWindow, level: NSWindow.Level)?
+    private var resign: NSObjectProtocol?
+    func startPreview(above window: NSWindow?) {
+        guard front == nil, let window else { return }
+        front = (window, window.level)
+        discard()
+        windows = NSScreen.screens.map(make)
+        for shade in windows { shade.ignoresMouseEvents = true; shade.orderFrontRegardless() }
+        window.level = NSWindow.Level(NSWindow.Level.statusBar.rawValue + 1)
+        // ドラッグの途中でほかのアプリに移っても、暗いまま残さない
+        resign = NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.endPreview() } }
+    }
+    func updatePreview(_ percent: Double) {
+        guard front != nil else { return }
+        for shade in windows { shade.backgroundColor = NSColor.black.withAlphaComponent(max(Self.clear, min(1, percent / 100))) }
+    }
+    func endPreview() {
+        guard let front else { return }
+        self.front = nil
+        discard()
+        front.window.level = front.level
+        if let resign { NotificationCenter.default.removeObserver(resign) }
+        resign = nil
+    }
     /// ディスプレイの構成が変わったとき
     func rebuild(below panel: NSWindow) {
         guard isShown, windows.map(\.frame) != NSScreen.screens.map(\.frame) else { return }

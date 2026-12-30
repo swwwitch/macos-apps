@@ -79,10 +79,13 @@ private struct DisplaySettings: View {
             if backdrop == .black {
                 HStack(spacing: 8) {
                     Text(L("backdrop.opacity"))
-                    Slider(value: $opacity, in: 0...100).frame(width: 200).accessibilityLabel(L("backdrop.opacity"))
+                    Slider(value: $opacity, in: 0...100) { isDragging in
+                        isDragging ? Backdrop.preview.startPreview(above: NSApp.windows.first { $0.isVisible && $0.title == L("settingsWindow") }) : Backdrop.preview.endPreview()
+                    }.frame(width: 200).accessibilityLabel(L("backdrop.opacity"))
                     Stepper(value: $opacity, in: 0...100, step: 1) { Text("\(Int(opacity.rounded()))%").monospacedDigit().frame(width: 40, alignment: .trailing) }
                 }
-                .onChange(of: opacity) { _, value in if value != value.rounded() { opacity = value.rounded() } }
+                .onChange(of: opacity) { _, value in Backdrop.preview.updatePreview(value.rounded()); if value != value.rounded() { opacity = value.rounded() } }
+                .onDisappear { Backdrop.preview.endPreview() }
             }
             Explanation(L("backdrop.hint"))
             Toggle(L("display.capture"), isOn: $hidesFromCapture).padding(.top, 4)
