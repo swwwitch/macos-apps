@@ -121,6 +121,15 @@
 "delete.confirm" = "삭제";
 "delete.done" = "'%@'을(를) 삭제했습니다";
 "delete.failed" = "일정을 삭제할 수 없습니다.";
+"reminder.title" = "일정 알림";
+"reminder.enable" = "일정 전에 전체 화면으로 표시";
+"reminder.minutes" = "몇 분 전에 표시할지";
+"reminder.before" = "분 전";
+"reminder.try" = "표시해 보기";
+"reminder.hint" = "표시 중인 캘린더에서 종일이 아닌 일정이 대상입니다. Esc 키나 ‘닫기’로 닫습니다. ‘화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음’이 켜져 있으면 화면을 기록하거나 공유하는 동안에는 표시하지 않고, 끝난 뒤 일정이 시작되기 전이면 표시합니다.";
+"reminder.in" = "%d분 후에 시작합니다";
+"reminder.started" = "시작했습니다";
+"reminder.sample" = "일정 제목";
 "join.button" = "참가";
 "join.meeting" = "온라인 회의 참가";
 "tasks.complete" = "완료로 표시";
@@ -186,7 +195,7 @@
 "week.endHour" = "하루 종료 시간";
 "week.settingsHint" = "한 주의 시작은 월 캘린더와 '이번 주 일정'에 적용됩니다. '시스템 설정'은 macOS의 '언어 및 지역'을 따릅니다. 시간은 '이번 주 일정'에 표시할 범위이며, 범위 밖의 일정은 날짜 아래에 표시됩니다.";
 "sync.note" = "'표시' 설정과 세미나 출연 예정을 내보내고 동기화합니다.";
-"sync.perMac" = "시작 및 백그라운드, 단축키, 날씨 위치, 표시할 캘린더와 색상, 주와 시간 설정, 목록 너비는 Mac마다 따로 저장됩니다.";
+"sync.perMac" = "시작 및 백그라운드, 단축키, 날씨 위치, 일정 알림, 표시할 캘린더와 색상, 주와 시간 설정, 목록 너비는 Mac마다 따로 저장됩니다.";
 "aboutDetail" = "화면 위쪽에 날씨, 캘린더, 오늘 일정을 표시합니다. 날씨: Open-Meteo.com(CC BY 4.0)";
 "openMainWindow" = "메인 윈도우 열기";
 "settings" = "설정…";

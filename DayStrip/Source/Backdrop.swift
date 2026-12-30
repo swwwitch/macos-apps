@@ -107,7 +107,7 @@ enum BackdropStyle: String, CaseIterable {
     private static let clear: CGFloat = 0.01
     /// NSVisualEffectView は「透明度を下げる」がオンだと灰色の板になるので、非公開の CGSSetWindowBackgroundBlurRadius を使う。
     /// 見つからないときは false（NSVisualEffectView で代える）
-    private static func blur(_ window: NSWindow) -> Bool {
+    @discardableResult static func blur(_ window: NSWindow) -> Bool {
         typealias Connection = @convention(c) () -> Int32
         typealias SetRadius = @convention(c) (Int32, UInt32, Int32) -> Int32
         guard let library = dlopen(nil, RTLD_LAZY), let connection = dlsym(library, "CGSMainConnectionID"), let set = dlsym(library, "CGSSetWindowBackgroundBlurRadius") else { return false }

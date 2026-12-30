@@ -28,6 +28,7 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - You can choose any calendar that is shown and can be written to.
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
 - Click the color on the right of a calendar there to choose the color of its events. Reset Color returns to the color in the Calendar app.
+- DayStrip can show a full-screen reminder before events. In Settings > Calendar, turn on Show a full-screen reminder before events and choose how many minutes before (1–120). Press Esc or click Close to dismiss it. For online meetings you can join from the reminder. Otherwise it disappears about 5 minutes after the event starts.
 ## To-dos for today
 In Settings > Display, choose Things, Reminders or Hide.
 With Reminders, you see reminders due today and overdue ones. Those you add with + are due today and go to the list chosen in Settings.

@@ -128,6 +128,15 @@ delete.back|やめる|Keep|不删除|취소
 delete.confirm|削除する|Delete|删除|삭제
 delete.done|「%@」を削除しました|Deleted “%@”|已删除“%@”|'%@'을(를) 삭제했습니다
 delete.failed|予定を削除できませんでした。|The event could not be deleted.|无法删除日程。|일정을 삭제할 수 없습니다.
+reminder.title|予定のリマインド|Event Reminders|日程提醒|일정 알림
+reminder.enable|予定の前に、画面全体に表示|Show a full-screen reminder before events|日程开始前全屏提醒|일정 전에 전체 화면으로 표시
+reminder.minutes|何分前に表示するか|Minutes before the event|提前几分钟|몇 분 전에 표시할지
+reminder.before|分前|minutes before|分钟前|분 전
+reminder.try|表示を試す|Try It|试用|표시해 보기
+reminder.hint|表示しているカレンダーの、終日でない予定が対象です。Escか［閉じる］で消えます。「録画・スクリーンショットに上端の表示を含めない」がオンなら、録画・画面共有の間は出さず、終わったときに予定が始まる前なら表示します。|Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. If the menu bar display is left out of recordings, reminders wait while you record or share your screen, and appear afterward if the event hasn’t started.|适用于所显示日历中的非全天日程。按 Esc 或点按“关闭”即可关闭。如果已打开“录屏和截屏时不包含顶部显示”，录屏或共享屏幕期间不会提醒，结束后若日程尚未开始则会显示。|표시 중인 캘린더에서 종일이 아닌 일정이 대상입니다. Esc 키나 ‘닫기’로 닫습니다. ‘화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음’이 켜져 있으면 화면을 기록하거나 공유하는 동안에는 표시하지 않고, 끝난 뒤 일정이 시작되기 전이면 표시합니다.
+reminder.in|%d分後に始まります|Starts in %d min|%d 分钟后开始|%d분 후에 시작합니다
+reminder.started|始まりました|Started|已开始|시작했습니다
+reminder.sample|予定の件名|Event title|日程标题|일정 제목
 join.button|参加|Join|加入|참가
 join.meeting|オンライン会議に参加|Join Online Meeting|加入线上会议|온라인 회의 참가
 tasks.complete|完了にする|Mark as Complete|标记为完成|완료로 표시
@@ -193,7 +202,7 @@ week.startHour|1日の開始時刻|Day starts at|一天开始时间|하루 시�
 week.endHour|1日の終了時刻|Day ends at|一天结束时间|하루 종료 시간
 week.settingsHint|週の始まりは、月のカレンダーと「今週の予定」に使います。「システム設定」は、macOSの「言語と地域」に従います。時刻は「今週の予定」の表に出す範囲で、外の予定は日付の下に出ます。|The first day applies to the month calendar and This Week. “System setting” follows Language & Region in macOS. The times set the range shown in This Week. Events outside it appear under the date.|每周开始日用于月历和“本周日程”。“系统设置”遵循 macOS 的“语言与地区”。时间为“本周日程”中显示的范围，范围以外的日程显示在日期下方。|한 주의 시작은 월 캘린더와 '이번 주 일정'에 적용됩니다. '시스템 설정'은 macOS의 '언어 및 지역'을 따릅니다. 시간은 '이번 주 일정'에 표시할 범위이며, 범위 밖의 일정은 날짜 아래에 표시됩니다.
 sync.note|「表示」の設定とセミナー出演予定を書き出し・同期します。|Exports and syncs the Display settings and upcoming talks.|导出并同步“显示”设置和讲座出演安排。|'표시' 설정과 세미나 출연 예정을 내보내고 동기화합니다.
-sync.perMac|起動・常駐、ホットキー、天気の場所、表示するカレンダーと色、週の始まりと時間帯、欄の幅はMacごとです。|Startup, shortcuts, the weather location, the calendars to show and their colors, the week and hours settings, and the list widths stay on each Mac.|启动与后台、快捷键、天气地点、要显示的日历和颜色、周与时间的设置以及栏目宽度按每台 Mac 保存。|시작 및 백그라운드, 단축키, 날씨 위치, 표시할 캘린더와 색상, 주와 시간 설정, 목록 너비는 Mac마다 따로 저장됩니다.
+sync.perMac|起動・常駐、ホットキー、天気の場所、予定のリマインド、表示するカレンダーと色、週の始まりと時間帯、欄の幅はMacごとです。|Startup, shortcuts, the weather location, event reminders, the calendars to show and their colors, the week and hours settings, and the list widths stay on each Mac.|启动与后台、快捷键、天气地点、日程提醒、要显示的日历和颜色、周与时间的设置以及栏目宽度按每台 Mac 保存。|시작 및 백그라운드, 단축키, 날씨 위치, 일정 알림, 표시할 캘린더와 색상, 주와 시간 설정, 목록 너비는 Mac마다 따로 저장됩니다.
 aboutDetail|天気・カレンダー・今日の予定を画面の上端に表示します。天気：Open-Meteo.com（CC BY 4.0）|Shows the weather, a calendar and today’s events at the top of the screen. Weather data by Open-Meteo.com (CC BY 4.0)|在屏幕顶部显示天气、日历和今日日程。天气：Open-Meteo.com（CC BY 4.0）|화면 위쪽에 날씨, 캘린더, 오늘 일정을 표시합니다. 날씨: Open-Meteo.com(CC BY 4.0)
 openMainWindow|メインウインドウを開く|Open Main Window|打开主窗口|메인 윈도우 열기
 settings|設定…|Settings…|设置…|설정…

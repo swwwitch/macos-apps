@@ -12,6 +12,7 @@ struct SettingsView: View {
     let calendar: CalendarStore
     let tasks: TaskStore
     let milestones: MilestoneStore
+    let reminder: ReminderCenter
     @ObservedObject var launcher: AppLauncherHotkey
     @ObservedObject var controlTap: ControlTapMonitor
 
@@ -29,7 +30,7 @@ struct SettingsView: View {
             })),
             (SettingsUI.displayTitle, AnyView(DisplaySettings(calendar: calendar, tasks: tasks))),
             (L("tab.weather"), AnyView(WeatherSettings(store: weather))),
-            (L("tab.calendar"), AnyView(CalendarSettings(store: calendar))),
+            (L("tab.calendar"), AnyView(CalendarSettings(store: calendar, reminder: reminder))),
             (L("milestones.tab"), AnyView(MilestoneSettings(store: milestones))),
             (SettingsSync.shared.tabTitle, AnyView(SettingsSharingView())),
             (AboutSection.title, AnyView(AboutView())),
@@ -131,6 +132,7 @@ private struct WeatherSettings: View {
 
 private struct CalendarSettings: View {
     @ObservedObject var store: CalendarStore
+    let reminder: ReminderCenter
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             SettingsSection(L("access.title")) {
@@ -144,6 +146,7 @@ private struct CalendarSettings: View {
                 if store.access != .unknown { Button(L("access.open")) { store.openPrivacySettings() } }
                 Explanation(L("access.detail"))
             }
+            ReminderSettings(center: reminder)
             SettingsSection(L("week.settings")) {
                 Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 10, verticalSpacing: 8) {
                     row("week.startDay", selection: Binding(get: { store.weekStart }, set: { store.setWeekStart($0) })) {

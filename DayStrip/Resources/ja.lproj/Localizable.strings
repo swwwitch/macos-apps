@@ -121,6 +121,15 @@
 "delete.confirm" = "削除する";
 "delete.done" = "「%@」を削除しました";
 "delete.failed" = "予定を削除できませんでした。";
+"reminder.title" = "予定のリマインド";
+"reminder.enable" = "予定の前に、画面全体に表示";
+"reminder.minutes" = "何分前に表示するか";
+"reminder.before" = "分前";
+"reminder.try" = "表示を試す";
+"reminder.hint" = "表示しているカレンダーの、終日でない予定が対象です。Escか［閉じる］で消えます。「録画・スクリーンショットに上端の表示を含めない」がオンなら、録画・画面共有の間は出さず、終わったときに予定が始まる前なら表示します。";
+"reminder.in" = "%d分後に始まります";
+"reminder.started" = "始まりました";
+"reminder.sample" = "予定の件名";
 "join.button" = "参加";
 "join.meeting" = "オンライン会議に参加";
 "tasks.complete" = "完了にする";
@@ -186,7 +195,7 @@
 "week.endHour" = "1日の終了時刻";
 "week.settingsHint" = "週の始まりは、月のカレンダーと「今週の予定」に使います。「システム設定」は、macOSの「言語と地域」に従います。時刻は「今週の予定」の表に出す範囲で、外の予定は日付の下に出ます。";
 "sync.note" = "「表示」の設定とセミナー出演予定を書き出し・同期します。";
-"sync.perMac" = "起動・常駐、ホットキー、天気の場所、表示するカレンダーと色、週の始まりと時間帯、欄の幅はMacごとです。";
+"sync.perMac" = "起動・常駐、ホットキー、天気の場所、予定のリマインド、表示するカレンダーと色、週の始まりと時間帯、欄の幅はMacごとです。";
 "aboutDetail" = "天気・カレンダー・今日の予定を画面の上端に表示します。天気：Open-Meteo.com（CC BY 4.0）";
 "openMainWindow" = "メインウインドウを開く";
 "settings" = "設定…";

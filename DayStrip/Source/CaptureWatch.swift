@@ -9,17 +9,17 @@ import Foundation
     private typealias Callback = @convention(c) (UInt32, UnsafeMutableRawPointer?, UInt32, UnsafeMutableRawPointer?) -> Void
     private typealias Register = @convention(c) (Callback, UInt32, UnsafeMutableRawPointer?) -> Int32
     private static let present = dlsym(library, "SLSIsScreenWatcherPresent").map { unsafeBitCast($0, to: Present.self) }
-    private static var onChange: (() -> Void)?
+    private static var onChange: [() -> Void] = []
 
     static var isRecording: Bool { present?() ?? false }
 
     static func start(_ change: @escaping () -> Void) {
-        let isFirst = onChange == nil
-        onChange = change
+        let isFirst = onChange.isEmpty
+        onChange.append(change)
         guard isFirst, present != nil, let symbol = dlsym(library, "SLSRegisterNotifyProc") else { return }
         let register = unsafeBitCast(symbol, to: Register.self)
         for event: UInt32 in [1502, 1503] {   // 録画の開始・終了
-            _ = register({ _, _, _, _ in DispatchQueue.main.async { MainActor.assumeIsolated { CaptureWatch.onChange?() } } }, event, nil)
+            _ = register({ _, _, _, _ in DispatchQueue.main.async { MainActor.assumeIsolated { for change in CaptureWatch.onChange { change() } } } }, event, nil)
         }
     }
 }

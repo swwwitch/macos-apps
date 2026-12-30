@@ -19,6 +19,9 @@ import EventKit
     /// 週の始まりの曜日（1＝日曜）。0 は macOS の「言語と地域」に従う
     @Published private(set) var weekStart = { (0...7).contains($0) ? $0 : 0 }(UserDefaults.standard.integer(forKey: "weekStartDay"))
     var onLayout: (() -> Void)?
+    /// リマインド用：今日と、日付が変わってから3時間までの予定
+    private(set) var coming: [DayEvent] = []
+    var onCheck: (() -> Void)?
     var isWeekShown: Bool { showsWeek && access == .granted }
     @Published private(set) var sources: [Source] = []
     @Published private(set) var hidden = Set(UserDefaults.standard.stringArray(forKey: "hiddenCalendars") ?? [])
@@ -83,6 +86,7 @@ import EventKit
     private func tick() {
         let before = now; now = Date()
         if !calendar.isDate(before, inSameDayAs: now) { showToday() }
+        onCheck?()
     }
 
     /// 状態を見るだけで、許可は求めない
@@ -107,25 +111,26 @@ import EventKit
 
     func reload() {
         loading?.cancel()
-        guard access == .granted else { events = []; today = []; weekEvents = []; sources = []; return }
-        guard !Self.demo else { sources = Self.demoSources.map { var source = $0; source.original = source.color; return source }; events = (demoEvents() + added).filter { !removed.contains($0.id) }.map { edited[$0.id] ?? $0 }; today = events; weekEvents = events; recolor(); return }
+        guard access == .granted else { events = []; today = []; weekEvents = []; sources = []; coming = []; onCheck?(); return }
+        guard !Self.demo else { sources = Self.demoSources.map { var source = $0; source.original = source.color; return source }; events = (demoEvents() + added).filter { !removed.contains($0.id) }.map { edited[$0.id] ?? $0 }; today = events; coming = events; defer { onCheck?() }; weekEvents = events; recolor(); return }
         let grid = days, calendar = calendar, store = store, hidden = hidden, start = calendar.startOfDay(for: Date())
         let week = self.week
         guard let monday = week.first, let sunday = week.last, let weekEnd = calendar.date(byAdding: .day, value: 1, to: sunday) else { return }
         guard let from = grid.first, let last = grid.last, let to = calendar.date(byAdding: .day, value: 1, to: last), let tomorrow = calendar.date(byAdding: .day, value: 1, to: start) else { return }
         loading = Task {
-            let result = await Task.detached(priority: .userInitiated) { () -> ([Source], [DayEvent], [DayEvent], [DayEvent]) in
+            let result = await Task.detached(priority: .userInitiated) { () -> ([Source], [DayEvent], [DayEvent], [DayEvent], [DayEvent]) in
                 let all = store.calendars(for: .event)
                 let sources = all.map { Source(id: $0.calendarIdentifier, title: $0.title, account: $0.source?.title ?? "", color: Self.rgb($0.cgColor), isWritable: $0.allowsContentModifications, original: Self.rgb($0.cgColor)) }
                     .sorted { ($0.account, $0.title) < ($1.account, $1.title) }
                 let shown = all.filter { !hidden.contains($0.calendarIdentifier) }
-                guard !shown.isEmpty else { return (sources, [], [], []) }   // 空の配列を渡すと、すべてのカレンダーが対象になる
+                guard !shown.isEmpty else { return (sources, [], [], [], []) }   // 空の配列を渡すと、すべてのカレンダーが対象になる
                 func read(_ a: Date, _ b: Date) -> [DayEvent] { store.events(matching: store.predicateForEvents(withStart: a, end: b, calendars: shown)).compactMap(Self.convert) }
-                return (sources, read(from, to), read(start, tomorrow), read(monday, weekEnd))
+                return (sources, read(from, to), read(start, tomorrow), read(monday, weekEnd), read(start, tomorrow.addingTimeInterval(3 * 3600)))
             }.value
             guard !Task.isCancelled else { return }
-            (sources, events, today, weekEvents) = result
+            (sources, events, today, weekEvents, coming) = result
             recolor()
+            onCheck?()
         }
     }
     /// 色を選ぶ。nil でカレンダーAppの色に戻す
@@ -140,7 +145,7 @@ import EventKit
         sources = sources.map { var source = $0; source.color = colors[source.id] ?? source.original; return source }
         let table = Dictionary(sources.map { ($0.id, $0.color) }, uniquingKeysWith: { first, _ in first })
         func paint(_ list: [DayEvent]) -> [DayEvent] { list.map { var event = $0; if let color = event.calendarID.flatMap({ table[$0] }) { event.color = color }; return event } }
-        events = paint(events); today = paint(today); weekEvents = paint(weekEvents)
+        events = paint(events); today = paint(today); weekEvents = paint(weekEvents); coming = paint(coming)
     }
 
     /// 画面写真・表示の確認用（起動の引数 -demoEvents YES）。実際の予定は読まない

@@ -71,6 +71,7 @@ enum SingleInstance {
     private let tasks = TaskStore()
     private let inbox = TaskStore(inbox: true)
     private let milestones = MilestoneStore()
+    private lazy var reminder = ReminderCenter(calendar: calendar)
     let launcher = AppLauncherHotkey()
     let controlTap = ControlTapMonitor()
     private var strip: StripController!
@@ -136,6 +137,9 @@ enum SingleInstance {
         layoutBottom()
         tasks.start()
         strip.start()
+        calendar.onCheck = { [weak self] in self?.reminder.check() }
+        CaptureWatch.start { [weak self] in self?.reminder.check() }
+        NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.reminder.layout() } }
         calendar.start(); weather.start()
         if !login && !StartupWindow.suppressInitialWindow { strip.open(takingKey: true) }   // 自分で開いたときは、すぐ N・P・Esc が効くように
     }
@@ -153,7 +157,7 @@ enum SingleInstance {
         strip.makeWay()
         if settings == nil {
             settings = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 720, height: 680), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-            let hosting = NSHostingView(rootView: SettingsView(weather: weather, calendar: calendar, tasks: tasks, milestones: milestones, launcher: launcher, controlTap: controlTap)); hosting.sizingOptions = [.minSize]
+            let hosting = NSHostingView(rootView: SettingsView(weather: weather, calendar: calendar, tasks: tasks, milestones: milestones, reminder: reminder, launcher: launcher, controlTap: controlTap)); hosting.sizingOptions = [.minSize]
             settings!.title = L("settingsWindow"); settings!.contentView = hosting; settings!.contentMinSize = NSSize(width: 700, height: 460); settings!.isReleasedWhenClosed = false; settings!.center()
         }
         if settings!.isMiniaturized { settings!.deminiaturize(nil) }

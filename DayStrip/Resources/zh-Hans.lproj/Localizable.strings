@@ -121,6 +121,15 @@
 "delete.confirm" = "删除";
 "delete.done" = "已删除“%@”";
 "delete.failed" = "无法删除日程。";
+"reminder.title" = "日程提醒";
+"reminder.enable" = "日程开始前全屏提醒";
+"reminder.minutes" = "提前几分钟";
+"reminder.before" = "分钟前";
+"reminder.try" = "试用";
+"reminder.hint" = "适用于所显示日历中的非全天日程。按 Esc 或点按“关闭”即可关闭。如果已打开“录屏和截屏时不包含顶部显示”，录屏或共享屏幕期间不会提醒，结束后若日程尚未开始则会显示。";
+"reminder.in" = "%d 分钟后开始";
+"reminder.started" = "已开始";
+"reminder.sample" = "日程标题";
 "join.button" = "加入";
 "join.meeting" = "加入线上会议";
 "tasks.complete" = "标记为完成";
@@ -186,7 +195,7 @@
 "week.endHour" = "一天结束时间";
 "week.settingsHint" = "每周开始日用于月历和“本周日程”。“系统设置”遵循 macOS 的“语言与地区”。时间为“本周日程”中显示的范围，范围以外的日程显示在日期下方。";
 "sync.note" = "导出并同步“显示”设置和讲座出演安排。";
-"sync.perMac" = "启动与后台、快捷键、天气地点、要显示的日历和颜色、周与时间的设置以及栏目宽度按每台 Mac 保存。";
+"sync.perMac" = "启动与后台、快捷键、天气地点、日程提醒、要显示的日历和颜色、周与时间的设置以及栏目宽度按每台 Mac 保存。";
 "aboutDetail" = "在屏幕顶部显示天气、日历和今日日程。天气：Open-Meteo.com（CC BY 4.0）";
 "openMainWindow" = "打开主窗口";
 "settings" = "设置…";

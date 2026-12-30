@@ -121,6 +121,15 @@
 "delete.confirm" = "Delete";
 "delete.done" = "Deleted “%@”";
 "delete.failed" = "The event could not be deleted.";
+"reminder.title" = "Event Reminders";
+"reminder.enable" = "Show a full-screen reminder before events";
+"reminder.minutes" = "Minutes before the event";
+"reminder.before" = "minutes before";
+"reminder.try" = "Try It";
+"reminder.hint" = "Covers events that aren’t all-day in the calendars you show. Press Esc or click Close to dismiss. If the menu bar display is left out of recordings, reminders wait while you record or share your screen, and appear afterward if the event hasn’t started.";
+"reminder.in" = "Starts in %d min";
+"reminder.started" = "Started";
+"reminder.sample" = "Event title";
 "join.button" = "Join";
 "join.meeting" = "Join Online Meeting";
 "tasks.complete" = "Mark as Complete";
@@ -186,7 +195,7 @@
 "week.endHour" = "Day ends at";
 "week.settingsHint" = "The first day applies to the month calendar and This Week. “System setting” follows Language & Region in macOS. The times set the range shown in This Week. Events outside it appear under the date.";
 "sync.note" = "Exports and syncs the Display settings and upcoming talks.";
-"sync.perMac" = "Startup, shortcuts, the weather location, the calendars to show and their colors, the week and hours settings, and the list widths stay on each Mac.";
+"sync.perMac" = "Startup, shortcuts, the weather location, event reminders, the calendars to show and their colors, the week and hours settings, and the list widths stay on each Mac.";
 "aboutDetail" = "Shows the weather, a calendar and today’s events at the top of the screen. Weather data by Open-Meteo.com (CC BY 4.0)";
 "openMainWindow" = "Open Main Window";
 "settings" = "Settings…";

@@ -75,6 +75,15 @@ let reminders = TodayTask.reminders([
 check(reminders.map(\.id) == ["old", "morning", "evening", "allday2", "allday"], "リマインダー：過ぎたもの・時刻順・時刻なし、明日は除く")
 check(reminders.map(\.due) == [at(2026, 12, 28), nil, nil, nil, nil] && reminders.map(\.time) == [nil, at(2026, 12, 30, 9), at(2026, 12, 30, 18), nil, nil], "リマインダー：日付は過ぎたものだけ、時刻は今日のものだけ")
 check(WeekLayout.height(choice: nil, available: 700) == 505 && WeekLayout.height(choice: nil, available: 420) == 420 && WeekLayout.height(choice: 640, available: 700) == 640, "週の表の高さ：初期値・小さい画面・選んだ高さ")
+do {
+    let now = Date(timeIntervalSince1970: 1_800_000_000)
+    func at(_ minutes: Double, _ title: String, allDay: Bool = false, id: String? = nil) -> DayEvent { DayEvent(id: id ?? title, title: title, start: now.addingTimeInterval(minutes * 60), end: now.addingTimeInterval(minutes * 60 + 3600), isAllDay: allDay) }
+    let list = [at(5, "ちょうど"), at(5.1, "まだ"), at(2, "過ぎた"), at(0, "開始"), at(-3, "開始後"), at(3, "終日", allDay: true), at(5, "ちょうど", id: "写し")]
+    check(Reminder.due(list, at: now, minutes: 5, done: []).map(\.id) == ["ちょうど", "過ぎた"], "リマインド：〓分前から開始まで・終日と重複を除く")
+    check(Reminder.due(list, at: now, minutes: 5, done: ["ちょうど", "過ぎた"]).isEmpty, "リマインド：一度だけ")
+    check(Reminder.minutes(nil) == 5 && Reminder.minutes(0) == 1 && Reminder.minutes(999) == 120 && Reminder.minutes(30) == 30, "リマインド：分の範囲")
+    check(Reminder.minutesLeft(until: now.addingTimeInterval(298), at: now) == 5 && Reminder.minutesLeft(until: now.addingTimeInterval(-1), at: now) == 0, "リマインド：残りの分")
+}
 let bottom = BottomLayout.widths(nil, count: 3, total: 988)
 check(bottom.map { ($0 * 7 / 972).rounded() } == [2, 2, 3] && abs(bottom.reduce(0, +) - 972) < 0.01 && BottomLayout.widths(nil, count: 2, total: 988) == [490, 490] && BottomLayout.widths([1], count: 1, total: 988) == [988], "下の段の幅：2:2:3、2つなら半分ずつ")
 let widened = BottomLayout.moved(bottom, edge: 1, by: 60)

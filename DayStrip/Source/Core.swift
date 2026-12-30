@@ -86,6 +86,21 @@ enum Agenda {
     }
 }
 
+/// 予定の〓分前のお知らせ
+enum Reminder {
+    static let range = 1...120, defaultMinutes = 5
+    /// 始まってから、表示を残す時間
+    static let stays = 300.0
+    static func minutes(_ saved: Int?) -> Int { min(range.upperBound, max(range.lowerBound, saved ?? defaultMinutes)) }
+    /// いま知らせる予定。スリープや直前の追加で〓分前を過ぎていても、始まる前なら知らせる。終日は除き、別のカレンダーにある同じ予定は1つにする
+    static func due(_ events: [DayEvent], at now: Date, minutes: Int, done: Set<String>) -> [DayEvent] {
+        func key(_ event: DayEvent) -> String { "\(event.start.timeIntervalSince1970) \(event.title)" }
+        var seen = Set(events.filter { done.contains($0.id) }.map(key))
+        return events.filter { !$0.isAllDay && $0.start > now && $0.start.addingTimeInterval(-Double(minutes) * 60) <= now && seen.insert(key($0)).inserted }
+    }
+    static func minutesLeft(until start: Date, at now: Date) -> Int { max(0, Int((start.timeIntervalSince(now) / 60).rounded(.up))) }
+}
+
 // MARK: - 週の表
 
 /// 下の段（今日のタスク・インボックス・セミナー出演予定）の幅
