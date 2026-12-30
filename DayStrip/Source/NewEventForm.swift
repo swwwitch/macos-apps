@@ -35,6 +35,9 @@ struct NewEventForm: View {
                 if let edit = draft.edit {
                     if !edit.canMove { Text(LF("edit.calendar", edit.calendarName)).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)).lineLimit(1) }
                     if let place = store.editing?.location, !place.isEmpty { Text(LF("edit.place", place)).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)).lineLimit(2) }
+                    if let event = store.editing, event.meeting != nil {
+                        Button { store.join(event) } label: { Label(L("join.meeting"), systemImage: "video.fill") }.help(event.meeting?.host ?? "")
+                    }
                     if edit.lock == .readOnly { note(L("edit.readOnly")) } else if edit.lock == .invited { note(L("edit.invited")) }
                     else {
                         if edit.isRecurring { note(L("edit.recurring")) }
@@ -51,14 +54,27 @@ struct NewEventForm: View {
                 if let error = store.saveError {
                     Label(error, systemImage: "exclamationmark.triangle.fill").font(.system(size: 11)).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
                 }
+                if store.confirmsDelete {
+                    VStack(alignment: .leading, spacing: 9) {
+                        Text(L(draft.edit?.isRecurring == true ? "delete.askOnce" : "delete.ask")).font(.system(size: 12, weight: .semibold))
+                        Text(L(draft.edit?.hasGuests == true ? "delete.guests" : "delete.note")).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.8)).fixedSize(horizontal: false, vertical: true)
+                        HStack(spacing: 10) {
+                            Spacer()
+                            Button(L("delete.back")) { store.confirmsDelete = false }
+                            Button(role: .destructive) { store.deleteEditing() } label: { Text(L("delete.confirm")).foregroundStyle(softRed) }
+                        }
+                    }.padding(12).background(softRed.opacity(0.14), in: RoundedRectangle(cornerRadius: 9)).overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(softRed.opacity(0.6), lineWidth: 1))
+                } else {
                 HStack(spacing: 10) {
                     if draft.edit != nil { Button(L("edit.openApp")) { store.openEditing() } }
+                    if draft.edit != nil, !isLocked { Button { store.confirmsDelete = true } label: { Text(L("delete.button")).foregroundStyle(softRed) } }
                     Spacer()
                     Button(L(isLocked ? "edit.close" : "new.cancel")) { store.cancelDraft() }
                     if !isLocked { Button(L(draft.edit == nil ? "new.add" : "edit.save")) { store.saveDraft() }.keyboardShortcut(.defaultAction).disabled(!draft.canSubmit) }
                 }.controlSize(.regular).padding(.top, 2)
+                }
             }
-            .padding(16).frame(width: 390)
+            .padding(16).frame(width: 420)
             .background { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(formFill).shadow(color: .black.opacity(0.4), radius: 14) }   // 影は地だけに付ける（中のボタンに付けない）
             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.ink.opacity(0.25), lineWidth: 1))
             .contentShape(Rectangle())

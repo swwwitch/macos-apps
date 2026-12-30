@@ -104,4 +104,27 @@ func drag(_ a: CGFloat, _ b: CGFloat) -> [Int] { let r = EventDraft.minutes(from
 check(drag(0, 0) == [480, 540] && drag(37, 38) == [570, 630], "クリックは30分刻みで1時間")
 check(drag(24, 70) == [540, 660] && drag(70, 24) == [540, 660], "ドラッグは上下どちらからでも")
 check(drag(359, 359) == [1350, 1410] && drag(-50, 900) == [480, 1380], "表の端に収める")
+// 予定のドラッグ
+func clock(_ d: Date) -> String { let c = calendar.dateComponents([.day, .hour, .minute], from: d); return "\(c.day!) \(c.hour!):\(c.minute!)" }
+func move(_ e: DayEvent, _ minutes: Double, _ days: Int = 0) -> [String] { EventMove.moved(e, minutes: minutes, days: days, hours: 8..<23, calendar).map { [clock($0.start), clock($0.end)] } ?? [] }
+func size(_ e: DayEvent, _ minutes: Double) -> [String] { EventMove.resized(e, minutes: minutes, hours: 8..<23, calendar).map { [clock($0.start), clock($0.end)] } ?? [] }
+let lesson = event("x", at(2026, 12, 30, 10, 10), at(2026, 12, 30, 11, 10)), allNight = event("y", at(2026, 12, 30, 21), at(2026, 12, 31, 5))
+check(move(lesson, 22) == ["30 10:30", "30 11:30"] && move(lesson, -30) == ["30 9:45", "30 10:45"], "ドラッグ：15分刻み")
+check(move(lesson, 5, 2) == ["1 10:10", "1 11:10"] && move(lesson, 5) == ["30 10:10", "30 11:10"], "ドラッグ：横だけなら時刻を保つ（年またぎ）")
+check(move(lesson, -900) == ["30 8:0", "30 9:0"] && move(lesson, 9000) == ["30 22:45", "30 23:45"], "ドラッグ：表の外へ出さない")
+check(move(allNight, 60) == ["30 22:0", "31 6:0"], "ドラッグ：日をまたぐ長さを保つ")
+check(move(event("z", at(2026, 12, 30, 7), at(2026, 12, 30, 9)), -60) == ["30 7:0", "30 9:0"], "ドラッグ：もとから早い予定")
+check(size(lesson, 20) == ["30 10:10", "30 11:30"] && size(lesson, -300) == ["30 10:10", "30 10:25"] && size(lesson, 9000) == ["30 10:10", "30 23:0"], "下端：長さ、最短15分、表の終わりまで")
+check(size(allNight, 30).isEmpty && !EventMove.canResize(event("m", at(2026, 12, 30, 9), at(2026, 12, 30, 9)), hours: 8..<23, calendar), "下端：日をまたぐ予定・長さ0の予定は対象外")
+var finished = TodayTask(id: "b", name: "b"); finished.isDone = true
+let rest = ["a", "c"].map { TodayTask(id: $0, name: $0) }
+check(TodayTask.merge(rest, done: [(1, finished)]).map(\.id) == ["a", "b", "c"] && TodayTask.merge([], done: [(1, finished)]).map(\.id) == ["b"], "完了：元の位置に残す")
+check(TodayTask.merge([TodayTask(id: "b", name: "b")], done: [(0, finished)]).count == 1, "完了：二重に出さない")
+// オンライン会議
+func meeting(_ texts: String?...) -> String? { MeetingLink.find(in: texts)?.absoluteString }
+check(meeting(nil, "会議室", "参加：https://us02web.zoom.us/j/123?pwd=a.1）です") == "https://us02web.zoom.us/j/123?pwd=a.1", "会議：Zoom、日本語の文の中")
+check(meeting(#"<a href="https://example.com/">x</a> <a href="https://teams.microsoft.com/l/meetup-join/19%3a/0?a=1&amp;b=2">"#) == "https://teams.microsoft.com/l/meetup-join/19%3a/0?a=1&b=2", "会議：HTML のメモ、ほかのリンクは飛ばす")
+check(meeting("https://meet.google.com/abc-defg-hij.") == "https://meet.google.com/abc-defg-hij" && meeting("https://company.webex.com/meet/taro") != nil && meeting("https://facetime.apple.com/join#v=1") != nil, "会議：Meet・Webex・FaceTime")
+check(meeting("https://zoom.us.example.com/j/1", "https://evilzoom.us/j/1", "https://zoom.us@example.com/j/1", "http://zoom.us/j/1", "https://zoom.us/pricing", "https://meet.google.com/", nil) == nil, "会議：似た別のサイト・会議でないページは出さない")
+check(weather.day(at(2026, 12, 31, 23), calendar)?.sky == .rain && weather.day(at(2026, 12, 29), calendar) == nil && weather.day(at(2027, 1, 1), calendar) == nil, "日付から天気を探す")
 print("PASS: \(count) checks")

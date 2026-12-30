@@ -1,7 +1,7 @@
 import AppKit
 import EventKit
 
-/// macOS のカレンダーに登録されている予定を読み、追加・編集する（削除はしない）
+/// macOS のカレンダーに登録されている予定を読み、追加・編集・削除する
 @MainActor final class CalendarStore: ObservableObject {
     enum Access { case unknown, granted, denied }
     struct Source: Identifiable, Equatable { let id: String; let title: String; let account: String; let color: UInt32; var isWritable = false }
@@ -23,6 +23,9 @@ import EventKit
     @Published private(set) var saveError: String?
     private var before: EventDraft?   // 編集を始めたときの内容
     private var edited: [String: DayEvent] = [:]   // 見本モードで編集したもの
+    private var removed = Set<String>()             // 見本モードで削除したもの
+    /// 削除してよいかを確かめている間
+    @Published var confirmsDelete = false
     var onEdit: (() -> Void)?
     var commitText: (() -> Void)?
     private var added: [DayEvent] = []   // 見本モードで追加したもの
@@ -81,7 +84,7 @@ import EventKit
     func reload() {
         loading?.cancel()
         guard access == .granted else { events = []; today = []; weekEvents = []; sources = []; return }
-        guard !Self.demo else { sources = Self.demoSources; events = (demoEvents() + added).map { edited[$0.id] ?? $0 }; today = events; weekEvents = events; return }
+        guard !Self.demo else { sources = Self.demoSources; events = (demoEvents() + added).filter { !removed.contains($0.id) }.map { edited[$0.id] ?? $0 }; today = events; weekEvents = events; return }
         let grid = days, calendar = calendar, store = store, hidden = hidden, start = calendar.startOfDay(for: Date())
         let week = self.week
         guard let monday = week.first, let sunday = week.last, let weekEnd = calendar.date(byAdding: .day, value: 1, to: sunday) else { return }
@@ -112,7 +115,8 @@ import EventKit
             let start = base.addingTimeInterval(Double(day) * 86400 + from * 3600)
             return DayEvent(id: "\(day)-\(from)-\(title)", title: title, start: start, end: start.addingTimeInterval(hours * 3600), isAllDay: hours == 24, location: place, color: color,
                             calendarID: [0x4A90D9: "a", 0xE0A81C: "b", 0xC65BC0: "c", 0x63B35C: "d", 0x9A7FC0: "e"][color],
-                            edit: EditTarget(eventID: title, start: start, calendarName: "見本", lock: title == "歯科" ? .readOnly : title == "取材" ? .invited : nil, isRecurring: title == "定例ミーティング", hasGuests: title == "電話会議"))
+                            edit: EditTarget(eventID: title, start: start, calendarName: "見本", lock: title == "歯科" ? .readOnly : title == "取材" ? .invited : nil, isRecurring: title == "定例ミーティング", hasGuests: title == "電話会議"),
+                            meeting: ["オンライン", "東銀座ルーム"].contains(place) ? URL(string: "https://meet.google.com/abc-defg-hij") : nil)
         }
         let now = (Date().timeIntervalSince(base) / 1800).rounded(.down) / 2
         return [make(0, 0, 24, "大掃除", 0x63B35C), make(0, now - 2, 1, "原稿の確認", 0x4A90D9), make(0, now, 1, "定例ミーティング", 0xE0A81C, "オンライン"),
@@ -130,7 +134,7 @@ import EventKit
         return DayEvent(id: "\(event.calendarItemIdentifier)-\(start.timeIntervalSince1970)", title: event.title?.isEmpty == false ? event.title : L("event.untitled"),
                         start: start, end: end, isAllDay: event.isAllDay, location: event.location?.components(separatedBy: .newlines).first,
                         color: rgb(event.calendar?.cgColor), isHoliday: event.isAllDay && ["祝日", "Holidays", "节假日", "공휴일"].contains { title.localizedCaseInsensitiveContains($0) },
-                        link: URL(string: "ical://ekevent/\(stamp.string(from: start))/\(event.calendarItemIdentifier)?method=show&options=more"), calendarID: event.calendar?.calendarIdentifier, edit: target(event, start))
+                        link: URL(string: "ical://ekevent/\(stamp.string(from: start))/\(event.calendarItemIdentifier)?method=show&options=more"), calendarID: event.calendar?.calendarIdentifier, edit: target(event, start), meeting: MeetingLink.find(in: [event.url?.absoluteString, event.location, event.notes]))
     }
     nonisolated private static func target(_ event: EKEvent, _ start: Date) -> EditTarget? {
         guard let id = event.eventIdentifier else { return nil }
@@ -187,6 +191,7 @@ import EventKit
         if draft?.edit == next.edit { return }
         guard leaveDraft() else { return }
         next.edit?.start = event.start
+        confirmsDelete = false
         before = next; editing = event; draft = next
         onEdit?()
     }
@@ -203,7 +208,7 @@ import EventKit
         guard let time = draft.interval(calendar), let id = draft.calendarID else { return }
         if Self.demo, let event = editing {
             edited[event.id] = DayEvent(id: event.id, title: draft.title.isEmpty ? L("event.untitled") : draft.title, start: time.start, end: draft.isAllDay ? time.end.addingTimeInterval(86399) : time.end, isAllDay: draft.isAllDay, location: event.location,
-                                        color: sources.first { $0.id == id }?.color ?? event.color, calendarID: id, edit: event.edit)
+                                        color: sources.first { $0.id == id }?.color ?? event.color, calendarID: id, edit: event.edit, meeting: event.meeting)
         } else {
             guard let event = Self.find(target, in: store) else { saveError = L("edit.missing"); return }
             do {
@@ -235,9 +240,110 @@ import EventKit
             event.calendar = target
         }
     }
+    /// 編集中の予定を削除する。繰り返しは、この回だけ
+    func deleteEditing() {
+        guard let target = draft?.edit, target.lock == nil, let event = editing else { return }
+        if Self.demo { removed.insert(event.id) } else {
+            guard let found = Self.find(target, in: store) else { confirmsDelete = false; saveError = L("edit.missing"); return }
+            do { try store.remove(found, span: .thisEvent, commit: true) } catch {
+                store.reset(); confirmsDelete = false
+                saveError = L("delete.failed") + "\n" + error.localizedDescription
+                return
+            }
+        }
+        undoStack.removeAll { $0.moved.edit?.eventID == target.eventID && $0.moved.start == target.start }
+        cancelDraft()
+        weekEvents.removeAll { $0.id == event.id }; events.removeAll { $0.id == event.id }; today.removeAll { $0.id == event.id }
+        show(Notice(text: LF("delete.done", event.title)))
+        reload()
+    }
+
+    // MARK: オンライン会議
+
+    var openLink: (URL) -> Void = { NSWorkspace.shared.open($0) }   // 試験で差し替える
+    var onJoin: (() -> Void)?
+    func join(_ event: DayEvent) {
+        guard let url = event.meeting else { return }
+        openLink(url)
+        if leaveDraft() { onJoin?() }   // 入力中の内容があれば、パネルを閉じずに残す
+    }
+
+    // MARK: 予定のドラッグ
+
+    /// ドラッグ中の予定と、放したときの時刻
+    @Published private(set) var moving: DayEvent?
+    private var movingFrom: DayEvent?
+    @Published private(set) var notice: Notice?
+    struct Notice: Equatable { let id = UUID(); let text: String; var canUndo = false }
+    private var undoStack: [(moved: DayEvent, back: DayEvent)] = []
+
+    func canDrag(_ event: DayEvent) -> Bool { draft == nil && event.edit != nil }
+    /// 動かせない予定なら、理由を出して false
+    func beginMove(_ event: DayEvent) -> Bool {
+        guard canDrag(event), let edit = event.edit else { return false }
+        if let lock = edit.lock { show(Notice(text: L(lock == .readOnly ? "edit.readOnly" : "edit.invited"))); return false }
+        movingFrom = event; moving = event; notice = nil
+        return true
+    }
+    func updateMove(_ time: (start: Date, end: Date)) {
+        guard var event = movingFrom, moving != nil else { return }
+        event.start = time.start; event.end = time.end
+        if event != moving { moving = event }
+    }
+    func cancelMove() { moving = nil; movingFrom = nil }
+    func endMove() {
+        guard let to = moving, let from = movingFrom else { return }
+        cancelMove()
+        guard to.start != from.start || to.end != from.end else { return }
+        // 参加者に知らせが届くことがあるので、編集欄で確かめてから保存する
+        if from.edit?.hasGuests == true {
+            beginEdit(from)
+            if let edit = draft?.edit, var next = EventDraft(editing: to, untitled: L("event.untitled"), calendar) { next.edit = edit; draft = next }
+            return
+        }
+        guard let moved = reschedule(from, to.start, to.end) else { return }
+        undoStack.append((moved, from))
+        show(Notice(text: LF("move.done", from.title, Self.text(moved, calendar)), canUndo: true))
+    }
+    /// 取り消すものがなければ false
+    func undoMove() -> Bool {
+        guard draft == nil, moving == nil, let last = undoStack.popLast() else { return false }
+        guard let back = reschedule(last.moved, last.back.start, last.back.end) else { return true }
+        // 同じ予定を続けて動かしていたら、手前の控えも今の ID に合わせる
+        for index in undoStack.indices where undoStack[index].moved.start == back.start && undoStack[index].moved.title == back.title { undoStack[index].moved = back }
+        show(Notice(text: LF("move.undone", back.title, Self.text(back, calendar))))
+        return true
+    }
+    func forgetMoves() { cancelMove(); undoStack = []; notice = nil }
+    private func reschedule(_ event: DayEvent, _ start: Date, _ end: Date) -> DayEvent? {
+        guard let target = event.edit else { return nil }
+        var moved = event
+        moved.start = start; moved.end = end; moved.edit?.start = start
+        if Self.demo { edited[event.id] = moved } else {
+            guard let found = Self.find(target, in: store) else { show(Notice(text: L("edit.missing"))); return nil }
+            found.startDate = start; found.endDate = end
+            do { try store.save(found, span: .thisEvent, commit: true) } catch {
+                found.rollback()
+                show(Notice(text: L("edit.failed") + " " + error.localizedDescription)); return nil
+            }
+            moved.edit?.eventID = found.eventIdentifier ?? target.eventID   // 繰り返しの1回だけを変えると、変わることがある
+        }
+        // 読み直しを待たずに、放した位置に出す
+        for path in [\CalendarStore.weekEvents, \CalendarStore.events, \CalendarStore.today] { if let index = self[keyPath: path].firstIndex(where: { $0.id == event.id }) { self[keyPath: path][index] = moved } }
+        reload()
+        return moved
+    }
+    private func show(_ next: Notice) {
+        notice = next
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in MainActor.assumeIsolated { if self?.notice?.id == next.id { self?.notice = nil } } }
+    }
+    private static func text(_ event: DayEvent, _ calendar: Calendar) -> String {
+        event.start.formatted(.dateTime.month(.defaultDigits).day().weekday(.abbreviated)) + " " + event.start.formatted(date: .omitted, time: .shortened) + "–" + event.end.formatted(date: .omitted, time: .shortened)
+    }
+
     func openEditing() { if let event = editing { cancelDraft(); open(event) } }
 
-    func cancelDraft() { if draft != nil { commitText?() }; draft = nil; saveError = nil; before = nil; editing = nil }
+    func cancelDraft() { if draft != nil { commitText?() }; draft = nil; saveError = nil; before = nil; editing = nil; confirmsDelete = false }
     func saveDraft() {
         commitText?()   // 変換中の文字を確定する
         DispatchQueue.main.async { [weak self] in MainActor.assumeIsolated { self?.save() } }

@@ -20,7 +20,8 @@ struct StripView: View {
     let milestones: MilestoneStore
     let actions: Actions
     let toggle: () -> Void
-    let measured: (CGFloat) -> Void
+    /// 閉じているときの表示の幅と、そのうちノッチの左側の幅
+    let measured: (_ width: CGFloat?, _ left: CGFloat?) -> Void
     let resize: ResizeActions
     @Environment(\.colorScheme) private var scheme
 
@@ -30,10 +31,10 @@ struct StripView: View {
         ZStack(alignment: .top) {
             UnevenRoundedRectangle(bottomLeadingRadius: state.isOpen ? 24 : 10, bottomTrailingRadius: state.isOpen ? 24 : 10, style: .continuous).fill(state.isOpen ? panelFill : .black)
             open.frame(width: state.openSize.width, height: state.openSize.height).opacity(state.isOpen ? 1 : 0).allowsHitTesting(state.isOpen).accessibilityHidden(!state.isOpen)
-            CompactView(state: state, weather: weather, calendar: calendar, open: toggle)
+            CompactView(state: state, weather: weather, calendar: calendar, open: toggle, left: { measured(nil, $0) })
                 .foregroundStyle(.white).environment(\.colorScheme, .dark)   // 地がいつも黒
                 .fixedSize()
-                .background(GeometryReader { proxy in Color.clear.onAppear { measured(proxy.size.width) }.onChange(of: proxy.size.width) { _, width in measured(width) } })
+                .background(GeometryReader { proxy in Color.clear.onAppear { measured(proxy.size.width, nil) }.onChange(of: proxy.size.width) { _, width in measured(width, nil) } })
                 .opacity(state.isOpen ? 0 : 1).allowsHitTesting(!state.isOpen).accessibilityHidden(state.isOpen)
         }
         .frame(width: size.width, height: size.height, alignment: .top)
@@ -43,6 +44,7 @@ struct StripView: View {
             UnevenRoundedRectangle(bottomLeadingRadius: 24, bottomTrailingRadius: 24, style: .continuous).strokeBorder(panelEdge, lineWidth: 1).padding(.top, -2)
                 .opacity(state.isOpen ? 1 : 0).allowsHitTesting(false).accessibilityHidden(true)
         }
+        .offset(x: state.isOpen ? 0 : state.compactShift)   // 左右の幅が違っても、間をノッチに合わせる
         .contextMenu {
             Button(L("settings"), action: actions.settings)
             Button(L("help"), action: actions.help)
@@ -69,7 +71,7 @@ struct StripView: View {
                 EventsCard(store: calendar, isOpen: state.isOpen)
             }
             .frame(width: StripState.cards.width, height: StripState.cards.height)
-            if state.showsWeek { WeekCard(store: calendar).frame(width: StripState.cards.width, height: state.weekHeight)
+            if state.showsWeek { WeekCard(store: calendar, weather: weather).frame(width: StripState.cards.width, height: state.weekHeight)
                 // 表の下の余白に置く。下の段がないときは、パネルの下端のものだけにする
                 .overlay(alignment: .bottom) { if state.showsTasks || state.showsMilestones { ResizeHandle(actions: resize) } }.padding(.top, 8) }
             if state.showsTasks || state.showsMilestones {
@@ -126,6 +128,7 @@ private struct CompactView: View {
     @ObservedObject var weather: WeatherStore
     @ObservedObject var calendar: CalendarStore
     let open: () -> Void
+    let left: (CGFloat) -> Void
     @AppStorage("compactTitle") private var showsTitle = false
 
     var body: some View {
@@ -137,8 +140,9 @@ private struct CompactView: View {
                         Text(Weather.degrees(now.temperature)).monospacedDigit()
                     } else { Image(systemName: "cloud").opacity(0.6) }
                 }
+                .background(GeometryReader { proxy in Color.clear.onAppear { left(proxy.size.width) }.onChange(of: proxy.size.width) { _, width in left(width) } })
                 // ノッチのある画面では、ノッチの左右に分ける
-                if state.notchWidth > 0 { Color.clear.frame(width: state.notchWidth + 12, height: 1) }
+                if state.notchWidth > 0 { Color.clear.frame(width: state.notchWidth + StripState.notchMargin * 2, height: 1) }
                 else { Rectangle().fill(.ink.opacity(0.25)).frame(width: 1, height: 11).padding(.horizontal, 9) }
                 HStack(spacing: 5) {
                     if let next = calendar.next {
@@ -148,7 +152,7 @@ private struct CompactView: View {
                     } else { Text(calendar.now, format: .dateTime.day().weekday(.abbreviated)) }
                 }
             }
-            .font(.system(size: 12, weight: .medium)).padding(.horizontal, 14).frame(height: state.barHeight).contentShape(Rectangle())
+            .font(.system(size: 12, weight: .medium)).padding(.horizontal, StripState.compactPadding).frame(height: state.barHeight).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(L("strip.open"))
@@ -333,7 +337,7 @@ private struct EventsCard: View {
                     let current = store.isTodaySelected ? events.first { !$0.isAllDay && $0.end > store.now }?.id : nil
                     ScrollViewReader { proxy in
                         ScrollView {
-                            VStack(alignment: .leading, spacing: 3) { ForEach(events) { event in EventRow(event: event, now: store.now) { store.open(event) }.id(event.id) } }
+                            VStack(alignment: .leading, spacing: 3) { ForEach(events) { event in EventRow(event: event, now: store.now, join: { store.join(event) }) { store.open(event) }.id(event.id) } }
                         }
                         .onAppear { if let current { proxy.scrollTo(current, anchor: .top) } }
                         .onChange(of: current) { _, id in if let id { proxy.scrollTo(id, anchor: .top) } }
@@ -356,10 +360,12 @@ private struct EventsCard: View {
 private struct EventRow: View {
     let event: DayEvent
     let now: Date
+    let join: () -> Void
     let open: () -> Void
     @State private var hovering = false
     var body: some View {
         let running = !event.isAllDay && event.start <= now && event.end > now
+        HStack(spacing: 6) {
         Button(action: open) {
             HStack(spacing: 8) {
                 RoundedRectangle(cornerRadius: 1.5).fill(Color(rgb: event.color)).frame(width: 3)
@@ -377,6 +383,20 @@ private struct EventRow: View {
             .padding(.vertical, 3).padding(.horizontal, 4).background(.ink.opacity(hovering ? 0.12 : 0), in: RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
         }
         .buttonStyle(.plain).onHover { hovering = $0 }.opacity(event.end <= now ? 0.5 : 1).help(event.title).accessibilityElement(children: .combine)
+        // 終わった予定には出さない
+        if event.meeting != nil, event.end > now { JoinButton(title: event.title, action: join) }
+        }
+    }
+}
+
+private struct JoinButton: View {
+    let title: String, action: () -> Void
+    @State private var hovering = false
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 4) { Image(systemName: "video.fill").font(.system(size: 9)); Text(L("join.button")) }.font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(.black).padding(.horizontal, 9).padding(.vertical, 4).background(mustard.opacity(hovering ? 1 : 0.85), in: Capsule()).contentShape(Capsule())
+        }.buttonStyle(.plain).onHover { hovering = $0 }.fixedSize().help(L("join.meeting")).accessibilityLabel(L("join.meeting") + ", " + title)
     }
 }
 
@@ -409,7 +429,7 @@ private struct TasksCard: View {
     private var header: some View {
             HStack(spacing: 6) {
                 Text(L("tasks.title"))
-                if store.state == .ready, !store.tasks.isEmpty { Text(store.tasks.count > store.shown.count ? "\(store.shown.count)/\(store.tasks.count)" : "\(store.tasks.count)").foregroundStyle(.ink.opacity(0.6)).monospacedDigit().accessibilityLabel(LF("tasks.count", store.tasks.count)) }
+                if store.state == .ready, !store.tasks.isEmpty { Text(store.tasks.count > store.shown.count ? "\(store.shown.count)/\(store.tasks.count)" : "\(store.openCount)").foregroundStyle(.ink.opacity(0.6)).monospacedDigit().accessibilityLabel(LF("tasks.count", store.tasks.count)) }
                 Spacer()
                 if store.state == .ready {
                     Button { store.beginAdd() } label: { Image(systemName: "plus").font(.system(size: 12, weight: .medium)).frame(width: 24, height: 18).contentShape(Rectangle()) }
@@ -421,12 +441,13 @@ private struct TasksCard: View {
     }
     @ViewBuilder private var content: some View {
             if store.addFailed, store.draft != nil { Text(L(isReminders ? "reminders.addFailed" : "tasks.addFailed")).font(.system(size: 11)).foregroundStyle(.orange).lineLimit(1).padding(.top, 6) }
+            if store.completeFailed, store.draft == nil { Text(L(isReminders ? "reminders.completeFailed" : "tasks.completeFailed")).font(.system(size: 11)).foregroundStyle(.orange).lineLimit(1).padding(.top, 6) }
             switch store.state {
             case .ready:
                 if store.tasks.isEmpty { message(L("tasks.none")) }
                 else {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: columns), alignment: .leading, spacing: 2) {
-                        ForEach(store.shown) { task in TaskRow(task: task) { store.open(task) } }
+                        ForEach(store.shown) { task in TaskRow(task: task, toggle: { store.toggle(task) }) { store.open(task) } }
                     }.padding(.top, 6)
                 }
             case .loading: ProgressView().controlSize(.small).frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -446,13 +467,20 @@ private struct TasksCard: View {
 
 private struct TaskRow: View {
     let task: TodayTask
+    let toggle: () -> Void
     let open: () -> Void
     @State private var hovering = false
+    @State private var overCheck = false
     var body: some View {
+        HStack(spacing: 0) {
+        Button(action: toggle) {
+            Image(systemName: task.isDone ? "checkmark.circle.fill" : overCheck ? "checkmark.circle" : "circle").font(.system(size: 12, weight: .medium)).foregroundStyle(mustardMark)
+                .frame(width: 22, height: 21).contentShape(Rectangle())
+        }.buttonStyle(.plain).onHover { overCheck = $0 }.disabled(task.isDone && task.isRepeating)
+            .help(L(task.isDone ? "tasks.reopen" : "tasks.complete")).accessibilityLabel(L(task.isDone ? "tasks.reopen" : "tasks.complete") + ", " + task.name)
         Button(action: open) {
             HStack(spacing: 7) {
-                Circle().fill(mustardMark).frame(width: 5, height: 5).accessibilityHidden(true)
-                Text(task.name.isEmpty ? L("event.untitled") : task.name).lineLimit(1)
+                Text(task.name.isEmpty ? L("event.untitled") : task.name).lineLimit(1).strikethrough(task.isDone).opacity(task.isDone ? 0.5 : 1)
                 Spacer(minLength: 0)
                 if let time = task.time { Text(time, style: .time).font(.system(size: 10.5)).monospacedDigit().foregroundStyle(time <= Date() ? softRed : .ink.opacity(0.7)).fixedSize() }
                 if let due = task.due {
@@ -465,6 +493,7 @@ private struct TaskRow: View {
             .background(.ink.opacity(hovering ? 0.12 : 0), in: RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
         }
         .buttonStyle(.plain).onHover { hovering = $0 }.help(task.name).accessibilityElement(children: .combine)
+        }
     }
 }
 

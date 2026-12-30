@@ -62,18 +62,22 @@ enum SingleInstance {
         strip = StripController { [unowned self] controller in
             AnyView(StripView(state: controller.state, weather: weather, calendar: calendar, tasks: tasks, milestones: milestones,
                               actions: Actions(settings: { [weak self] in self?.showSettings() }, milestones: { [weak self] in self?.showMilestoneSettings() }, help: { [weak self] in self?.showHelp() }, quit: { NSApp.terminate(nil) }),
-                              toggle: { [weak controller] in controller?.toggle() }, measured: { [weak controller] width in DispatchQueue.main.async { controller?.setCompactWidth(width) } },
+                              toggle: { [weak controller] in controller?.toggle() }, measured: { [weak controller] width, left in DispatchQueue.main.async { controller?.setCompact(width: width, left: left) } },
                               resize: ResizeActions(drag: { [weak controller] in controller?.dragHeight() }, end: { [weak controller] in controller?.endDragHeight() }, reset: { [weak controller] in controller?.resetHeight() }, step: { [weak controller] in controller?.stepHeight($0) })))
         }
-        strip.isEditing = { [weak self] in self?.calendar.draft != nil || self?.tasks.draft != nil }
-        strip.cancelEditing = { [weak self] in self?.calendar.cancelDraft(); self?.tasks.cancelAdd() }
+        strip.isEditing = { [weak self] in self?.calendar.draft != nil || self?.tasks.draft != nil || self?.calendar.moving != nil }
+        strip.onUndo = { [weak self] in self?.calendar.undoMove() ?? false }
+        strip.cancelEditing = { [weak self] in
+            if self?.calendar.confirmsDelete == true { self?.calendar.confirmsDelete = false; return }   // 確認だけをやめて、編集欄に戻る
+            self?.calendar.cancelMove(); self?.calendar.cancelDraft(); self?.tasks.cancelAdd() }
         calendar.onEdit = { [weak self] in self?.tasks.cancelAdd(); self?.strip.takeKey() }
         tasks.onEdit = { [weak self] in self?.calendar.cancelDraft(); self?.strip.takeKey() }
         calendar.commitText = { [weak self] in self?.strip.commitText() }
         tasks.commitText = { [weak self] in self?.strip.commitText() }
+        calendar.onJoin = { [weak self] in if let strip = self?.strip, !strip.state.pinned { strip.close() } }
         strip.onMoveWeek = { [weak self] in self?.calendar.moveWeek($0) }
         strip.onOpen = { [weak self] in self?.weather.refreshIfStale(); self?.calendar.checkAccess(); self?.tasks.opened(); self?.layoutBottom() }
-        strip.onClose = { [weak self] in self?.calendar.cancelDraft(); self?.calendar.showToday(); self?.tasks.cancelAdd(); self?.tasks.closed() }   // 次に開いたときは今日から
+        strip.onClose = { [weak self] in self?.calendar.forgetMoves(); self?.calendar.cancelDraft(); self?.calendar.showToday(); self?.tasks.cancelAdd(); self?.tasks.closed() }   // 次に開いたときは今日から
         launcher.keys.action = { [weak self] _ in self?.strip.toggle() }
         launcher.register()
         MenuBarPresence.shared.install(name: "DayStrip", symbol: "calendar.day.timeline.left", show: { [weak self] in self?.show() }, settings: { [weak self] in self?.showSettings() }, help: { [weak self] in self?.showHelp() })

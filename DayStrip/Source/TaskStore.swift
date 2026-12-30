@@ -4,7 +4,7 @@ import Carbon
 /// 今日のタスクの読み込み元
 enum TaskSource: String { case things, reminders, none }
 
-/// 今日のタスクを、Things（AppleScript・JXA）か標準のリマインダー（RemindersSource）から読み、新しいタスクを追加する。すでにあるタスクの完了・変更はしない
+/// 今日のタスクを、Things（AppleScript・JXA）か標準のリマインダー（RemindersSource）から読み、追加・完了する。ほかの変更はしない
 @MainActor final class TaskStore: ObservableObject {
     enum State: Equatable { case notRunning, unlinked, loading, ready, denied, failed }
     nonisolated static let bundleID = "com.culturedcode.ThingsMac"
@@ -27,7 +27,7 @@ enum TaskSource: String { case things, reminders, none }
             UserDefaults.standard.set(source.rawValue, forKey: "taskSource")
             // 前の読み込み元の一覧や、途中の読み込みの結果を残さない
             generation += 1; busy = false
-            cancelAdd(); added = []; tasks = []; state = .loading
+            cancelAdd(); added = []; done = []; completeFailed = false; tasks = []; state = .loading
             refresh(); onLayout?()
         }
     }
@@ -64,6 +64,48 @@ enum TaskSource: String { case things, reminders, none }
     end run
     """
 
+    /// 読み書きの両方を確かめるため、書いたあとの状態を返す
+    nonisolated private static let statusScript = """
+    function run(argv) { const t = Application("\(bundleID)").toDos.byId(argv[0]); t.status = argv[1]; return t.status() }
+    """
+    private var done: [(index: Int, task: TodayTask)] = []
+    @Published private(set) var completeFailed = false
+    var openCount: Int { tasks.filter { !$0.isDone }.count }
+
+    /// 完了にする。パネルを閉じるまでは一覧に残り、もう一度押すと未完了に戻る
+    func toggle(_ task: TodayTask) {
+        guard let index = tasks.firstIndex(where: { $0.id == task.id }), !(tasks[index].isDone && tasks[index].isRepeating) else { return }
+        let finished = !tasks[index].isDone
+        completeFailed = false
+        mark(task.id, finished, at: index)
+        // 途中の読み込みは、押す前の一覧かもしれないので使わない
+        generation += 1; busy = false
+        if demo { return }
+        if source == .reminders {
+            if !reminders.setCompleted(finished, id: task.id) { undoMark(task.id, finished) }
+            refresh(); return
+        }
+        let id = task.id, current = generation
+        writing += 1
+        Task {
+            let wanted = finished ? "completed" : "open"
+            let reply = await Task.detached(priority: .userInitiated) { Self.blocked(asking: false) == nil ? Self.run(["-l", "JavaScript", "-e", Self.statusScript, "--", id, wanted]) : nil }.value
+            writing -= 1
+            if reply.flatMap({ String(data: $0, encoding: .utf8) })?.trimmingCharacters(in: .whitespacesAndNewlines) != wanted, source == .things { undoMark(id, finished) }
+            if current == generation { refresh() }
+        }
+    }
+    private var writing = 0   // 書き終わるまでは読み直さない（押す前の状態が返る）
+    private func mark(_ id: String, _ finished: Bool, at index: Int) {
+        done.removeAll { $0.task.id == id }
+        tasks[index].isDone = finished
+        if finished { done.append((index, tasks[index])) }
+    }
+    private func undoMark(_ id: String, _ finished: Bool) {
+        completeFailed = true
+        if let index = tasks.firstIndex(where: { $0.id == id }) { mark(id, !finished, at: index) }
+    }
+
     func start() {
         checkInstalled()
         let center = NSWorkspace.shared.notificationCenter
@@ -89,16 +131,16 @@ enum TaskSource: String { case things, reminders, none }
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.refresh() } }
     }
-    func closed() { timer?.invalidate(); timer = nil }
+    func closed() { timer?.invalidate(); timer = nil; done = []; completeFailed = false; tasks.removeAll(where: \.isDone) }
 
     /// asking：許可の確認を出してよいのは、ボタンを押したときだけ
     func refresh(asking: Bool = false) {
         if demo {
-            tasks = added + (source == .reminders ? Self.reminderSamples : Self.samples); state = .ready
+            tasks = TodayTask.merge((added + (source == .reminders ? Self.reminderSamples : Self.samples)).filter { task in !done.contains { $0.task.id == task.id } }, done: done); state = .ready
             lists = [.init(id: "a", title: "リマインダー", account: "iCloud"), .init(id: "b", title: "仕事", account: "iCloud")]
             return
         }
-        guard isShown, !busy else { return }
+        guard isShown, !busy, writing == 0 else { return }
         if source == .reminders { refreshReminders(asking: asking); return }
         // Things を勝手に起動しない
         guard !NSRunningApplication.runningApplications(withBundleIdentifier: Self.bundleID).isEmpty else { tasks = []; state = .notRunning; return }
@@ -109,7 +151,7 @@ enum TaskSource: String { case things, reminders, none }
             guard current == generation else { return }
             busy = false
             switch result {
-            case .success(let list): tasks = list; state = .ready
+            case .success(let list): tasks = TodayTask.merge(list, done: done); state = .ready
             case .failure(let reason):
                 // 一時的な失敗では、前に読んだ一覧を残す
                 if reason.state == .failed, !tasks.isEmpty { return }
@@ -135,7 +177,7 @@ enum TaskSource: String { case things, reminders, none }
             let list = await reminders.today()
             guard current == generation else { return }
             busy = false
-            if let list { tasks = list; state = .ready } else if tasks.isEmpty { state = .failed }
+            if let list { tasks = TodayTask.merge(list, done: done); state = .ready } else if tasks.isEmpty { state = .failed }
         }
     }
 

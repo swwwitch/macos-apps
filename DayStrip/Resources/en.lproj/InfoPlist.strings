@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "DayStrip";
-"NSCalendarsFullAccessUsageDescription" = "DayStrip shows, adds and edits your events. It never deletes them.";
+"NSCalendarsFullAccessUsageDescription" = "DayStrip shows your events, and adds, edits or deletes them when you ask.";
 "NSLocationUsageDescription" = "DayStrip shows the weather where you are.";
-"NSAppleEventsUsageDescription" = "DayStrip shows your Today list from Things and adds to-dos to it. It never changes existing to-dos.";
-"NSRemindersFullAccessUsageDescription" = "DayStrip shows your reminders for today and adds new ones. It never changes existing reminders.";
+"NSAppleEventsUsageDescription" = "DayStrip shows your Today list from Things, adds to-dos to it and marks them complete.";
+"NSRemindersFullAccessUsageDescription" = "DayStrip shows your reminders for today, adds new ones and marks them complete.";
 "NSLocationWhenInUseUsageDescription" = "DayStrip shows the weather where you are.";

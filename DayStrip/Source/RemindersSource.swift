@@ -1,7 +1,7 @@
 import AppKit
 import EventKit
 
-/// 標準の「リマインダー」から、今日が期限のもの（過ぎたものを含む）を読み、新しいものを追加する。すでにある項目の完了・変更はしない
+/// 標準の「リマインダー」から、今日が期限のもの（過ぎたものを含む）を読み、追加・完了する。ほかの変更はしない
 @MainActor final class RemindersSource {
     struct List: Identifiable, Equatable { let id: String; let title: String; let account: String }
     private let store = EKEventStore()
@@ -26,7 +26,7 @@ import EventKit
             store.fetchReminders(matching: predicate) { found in
                 let items = found?.compactMap { reminder -> TodayTask? in
                     guard let parts = reminder.dueDateComponents, let due = calendar.date(from: parts) else { return nil }
-                    return TodayTask(id: reminder.calendarItemExternalIdentifier ?? reminder.calendarItemIdentifier, name: reminder.title ?? "", due: due, hasTime: parts.hour != nil)
+                    return TodayTask(id: reminder.calendarItemExternalIdentifier ?? reminder.calendarItemIdentifier, name: reminder.title ?? "", due: due, hasTime: parts.hour != nil, isRepeating: reminder.hasRecurrenceRules)
                 }
                 continuation.resume(returning: items.map { TodayTask.reminders($0, now: now, calendar) })
             }
@@ -43,6 +43,11 @@ import EventKit
         let reminder = EKReminder(eventStore: store)
         reminder.title = name; reminder.calendar = target
         reminder.dueDateComponents = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: Date())   // 時刻なしの「今日」
+        do { try store.save(reminder, commit: true); return true } catch { store.reset(); return false }
+    }
+    func setCompleted(_ completed: Bool, id: String) -> Bool {
+        guard let reminder = store.calendarItems(withExternalIdentifier: id).compactMap({ $0 as? EKReminder }).first ?? store.calendarItem(withIdentifier: id) as? EKReminder, reminder.calendar?.allowsContentModifications == true else { return false }
+        reminder.isCompleted = completed
         do { try store.save(reminder, commit: true); return true } catch { store.reset(); return false }
     }
     static func open(_ task: TodayTask?) {

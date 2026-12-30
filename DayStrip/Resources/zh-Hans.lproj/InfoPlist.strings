@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "DayStrip";
-"NSCalendarsFullAccessUsageDescription" = "DayStrip 用于显示、添加和编辑日程，不会删除日程。";
+"NSCalendarsFullAccessUsageDescription" = "DayStrip 用于显示、添加、编辑和删除日程。";
 "NSLocationUsageDescription" = "DayStrip 用于显示当前位置的天气。";
-"NSAppleEventsUsageDescription" = "DayStrip 用于显示 Things 的“今天”列表并添加待办事项，不会更改已有事项。";
-"NSRemindersFullAccessUsageDescription" = "DayStrip 用于显示今天的提醒事项并添加新事项，不会更改已有事项。";
+"NSAppleEventsUsageDescription" = "DayStrip 用于显示 Things 的“今天”列表、添加待办事项并标记完成。";
+"NSRemindersFullAccessUsageDescription" = "DayStrip 用于显示今天的提醒事项、添加新事项并标记完成。";
 "NSLocationWhenInUseUsageDescription" = "DayStrip 用于显示当前位置的天气。";

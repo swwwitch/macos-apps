@@ -108,6 +108,24 @@ edit.recurring|繰り返しの予定です。この回だけを変えます。|T
 edit.guests|参加者がいる予定です。変更が参加者に通知されることがあります。|This event has guests. They may be notified of changes.|此日程有参与者，更改可能会通知参与者。|참석자가 있는 일정입니다. 변경 내용이 참석자에게 알려질 수 있습니다.
 edit.unsaved|入力中の内容があります。保存するか、キャンセルしてください。|You have unsaved changes. Save or cancel them first.|有未保存的内容，请先保存或取消。|저장하지 않은 내용이 있습니다. 저장하거나 취소하세요.
 edit.failed|予定を保存できませんでした。|The event could not be saved.|无法保存日程。|일정을 저장할 수 없습니다.
+move.done|「%1$@」を%2$@に変更しました|Moved “%1$@” to %2$@|已将“%1$@”改为 %2$@|'%1$@'을(를) %2$@(으)로 변경했습니다
+move.undo|取り消す|Undo|撤销|실행 취소
+move.undone|「%1$@」を%2$@に戻しました|Moved “%1$@” back to %2$@|已将“%1$@”恢复为 %2$@|'%1$@'을(를) %2$@(으)로 되돌렸습니다
+delete.button|削除…|Delete…|删除…|삭제…
+delete.ask|この予定を削除しますか？|Delete this event?|要删除此日程吗？|이 일정을 삭제할까요?
+delete.askOnce|この回だけを削除しますか？|Delete only this occurrence?|仅删除本次日程吗？|이번 일정만 삭제할까요?
+delete.note|削除すると、元に戻せません。|This cannot be undone.|删除后无法恢复。|삭제하면 되돌릴 수 없습니다.
+delete.guests|参加者に、中止が通知されることがあります。削除すると、元に戻せません。|Guests may be notified. This cannot be undone.|可能会通知参与者。删除后无法恢复。|참석자에게 취소가 알려질 수 있습니다. 삭제하면 되돌릴 수 없습니다.
+delete.back|やめる|Keep|不删除|취소
+delete.confirm|削除する|Delete|删除|삭제
+delete.done|「%@」を削除しました|Deleted “%@”|已删除“%@”|'%@'을(를) 삭제했습니다
+delete.failed|予定を削除できませんでした。|The event could not be deleted.|无法删除日程。|일정을 삭제할 수 없습니다.
+join.button|参加|Join|加入|참가
+join.meeting|オンライン会議に参加|Join Online Meeting|加入线上会议|온라인 회의 참가
+tasks.complete|完了にする|Mark as Complete|标记为完成|완료로 표시
+tasks.reopen|未完了に戻す|Mark as Incomplete|标记为未完成|미완료로 되돌리기
+tasks.completeFailed|完了を確認できませんでした。Thingsをご確認ください。|Could not confirm the change. Check Things.|无法确认更改，请查看 Things。|변경되었는지 확인할 수 없습니다. Things를 확인하세요.
+reminders.completeFailed|リマインダーを更新できませんでした。|The reminder could not be updated.|无法更新提醒事项。|미리 알림을 업데이트할 수 없습니다.
 edit.missing|予定が見つかりません。ほかの場所で変更・削除された可能性があります。|The event was not found. It may have been changed or deleted elsewhere.|找不到此日程，可能已在其他位置更改或删除。|일정을 찾을 수 없습니다. 다른 곳에서 변경되거나 삭제되었을 수 있습니다.
 milestones.title|セミナー出演予定（カウントダウン）|Upcoming Talks (Countdown)|讲座出演安排（倒计时）|세미나 출연 예정(카운트다운)
 milestones.tab|セミナー出演予定|Talks|讲座出演|세미나 출연
@@ -124,14 +142,14 @@ milestones.hint|近い順に5件までパネルに表示します。日付を過
 source.reminders|リマインダー|Reminders|提醒事项|미리 알림
 source.none|表示しない|Hide|不显示|표시 안 함
 reminders.list|追加先のリスト|Add to List|添加到列表|추가할 목록
-display.remindersHint|今日が期限のものと、期限を過ぎたものを表示します。パネルから追加したものは、今日が期限になります。すでにある項目の完了や変更はしません。|Shows reminders due today and overdue ones. Those you add from the panel are due today. Existing reminders are never completed or changed.|显示今天到期和已过期的提醒事项。从面板添加的提醒事项以今天为到期日。不会完成或更改已有提醒事项。|오늘 마감인 항목과 기한이 지난 항목을 표시합니다. 패널에서 추가한 항목은 오늘이 마감일입니다. 기존 항목은 완료하거나 변경하지 않습니다.
+display.remindersHint|今日が期限のものと、期限を過ぎたものを表示します。パネルから追加したものは、今日が期限になります。○を押すと完了にできます。|Shows reminders due today and overdue ones. Those you add from the panel are due today. Click a circle to complete one.|显示今天到期和已过期的提醒事项。从面板添加的提醒事项以今天为到期日。点按圆圈即可标记为完成。|오늘 마감인 항목과 기한이 지난 항목을 표시합니다. 패널에서 추가한 항목은 오늘이 마감일입니다. 동그라미를 누르면 완료됩니다.
 reminders.addFailed|リマインダーに追加できませんでした。追加先のリストをご確認ください。|Could not add it to Reminders. Check the list in Settings.|无法添加到“提醒事项”，请检查目标列表。|미리 알림에 추가할 수 없습니다. 추가할 목록을 확인하세요.
 reminders.show|リマインダーを開く|Open Reminders|打开“提醒事项”|미리 알림 열기
 reminders.ask|リマインダーの今日のタスクを表示できます。次の確認で許可してください。|Show today’s reminders. Allow access when asked.|可显示今天的提醒事项。请在随后的提示中允许。|오늘의 미리 알림을 표시할 수 있습니다. 다음 확인 창에서 허용하세요.
 reminders.link|アクセスを許可…|Allow Access…|允许访问…|접근 허용…
 reminders.denied|リマインダーへのアクセスが許可されていません。システム設定の「リマインダー」でDayStripをオンにしてください。|Access to Reminders is off. Turn on DayStrip under Reminders in System Settings.|未允许访问提醒事项。请在系统设置的“提醒事项”中打开 DayStrip。|미리 알림 접근이 허용되지 않았습니다. 시스템 설정의 '미리 알림'에서 DayStrip을 켜세요.
 reminders.failed|リマインダーを読み込めませんでした。|Could not load reminders.|无法读取提醒事项。|미리 알림을 불러올 수 없습니다.
-display.thingsHint|パネルから「今日」に追加できます。すでにあるタスクの完了や変更はしません。|You can add to Today from the panel. Existing to-dos are never completed or changed.|可从面板添加到“今天”。不会完成或更改已有待办事项。|패널에서 '오늘'에 추가할 수 있습니다. 기존 할 일은 완료하거나 변경하지 않습니다.
+display.thingsHint|パネルから「今日」に追加できます。○を押すと完了にできます。|You can add to Today from the panel. Click a circle to complete a to-do.|可从面板添加到“今天”。点按圆圈即可标记为完成。|패널에서 '오늘'에 추가할 수 있습니다. 동그라미를 누르면 완료됩니다.
 display.thingsMissing|Thingsがインストールされていません。|Things is not installed.|未安装 Things。|Things가 설치되어 있지 않습니다.
 display.hover|カーソルを合わせると開く|Open when the pointer is over it|指针悬停时打开|포인터를 올리면 열기
 display.hoverHint|オフにすると、クリックかホットキーで開きます。|When off, click it or use the shortcut to open.|关闭后，点按或使用快捷键打开。|끄면 클릭하거나 단축키로 엽니다.
@@ -195,11 +213,11 @@ assert len({r[0] for r in table}) == len(table), 'duplicate key'
 from help_text import HELP
 # Shown by macOS when it asks for access to calendars and location.
 USAGE = {
-    'CalendarsFullAccess': ['予定の表示・追加・編集に使います。予定の削除はしません。', 'DayStrip shows, adds and edits your events. It never deletes them.', 'DayStrip 用于显示、添加和编辑日程，不会删除日程。', '일정을 표시하고 추가하고 편집하는 데 사용합니다. 일정은 삭제하지 않습니다.'],
+    'CalendarsFullAccess': ['予定の表示・追加・編集・削除に使います。', 'DayStrip shows your events, and adds, edits or deletes them when you ask.', 'DayStrip 用于显示、添加、编辑和删除日程。', '일정을 표시, 추가, 편집, 삭제하는 데 사용합니다.'],
     'Location': ['現在地の天気を表示するために使います。', 'DayStrip shows the weather where you are.', 'DayStrip 用于显示当前位置的天气。', '현재 위치의 날씨를 표시하는 데 사용합니다.'],
 }
-USAGE['AppleEvents'] = ['Thingsの「今日」のタスクの表示と追加に使います。すでにあるタスクの変更はしません。', 'DayStrip shows your Today list from Things and adds to-dos to it. It never changes existing to-dos.', 'DayStrip 用于显示 Things 的“今天”列表并添加待办事项，不会更改已有事项。', "Things의 '오늘' 할 일을 표시하고 추가하는 데 사용합니다. 기존 할 일은 변경하지 않습니다."]
-USAGE['RemindersFullAccess'] = ['リマインダーの今日のタスクの表示と追加に使います。すでにある項目の変更はしません。', 'DayStrip shows your reminders for today and adds new ones. It never changes existing reminders.', 'DayStrip 用于显示今天的提醒事项并添加新事项，不会更改已有事项。', '오늘의 미리 알림을 표시하고 추가하는 데 사용합니다. 기존 항목은 변경하지 않습니다.']
+USAGE['AppleEvents'] = ['Thingsの「今日」のタスクの表示・追加・完了に使います。', 'DayStrip shows your Today list from Things, adds to-dos to it and marks them complete.', 'DayStrip 用于显示 Things 的“今天”列表、添加待办事项并标记完成。', "Things의 '오늘' 할 일을 표시, 추가, 완료하는 데 사용합니다."]
+USAGE['RemindersFullAccess'] = ['リマインダーの今日のタスクの表示・追加・完了に使います。', 'DayStrip shows your reminders for today, adds new ones and marks them complete.', 'DayStrip 用于显示今天的提醒事项、添加新事项并标记完成。', '오늘의 미리 알림을 표시, 추가, 완료하는 데 사용합니다.']
 USAGE['LocationWhenInUse'] = USAGE['Location']
 # Only touch files that change, so a build and a test can run at the same time.
 def write(path, text):

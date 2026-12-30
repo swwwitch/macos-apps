@@ -4,6 +4,7 @@ import SwiftUI
 /// 週の予定。横に7日、縦に時刻
 struct WeekCard: View {
     @ObservedObject var store: CalendarStore
+    @ObservedObject var weather: WeatherStore
     @State private var drag: (day: Date, from: CGFloat, to: CGFloat)?
     private let gutter: CGFloat = 38, hours = WeekLayout.hours
 
@@ -15,6 +16,12 @@ struct WeekCard: View {
             HStack {
                 Text(title(days, calendar)).font(.system(size: 13, weight: .semibold))
                 Spacer()
+                if let notice = store.notice {
+                    HStack(spacing: 8) {
+                        Text(notice.text).lineLimit(1).truncationMode(.middle).foregroundStyle(.ink.opacity(0.85))
+                        if notice.canUndo, store.draft == nil { Button(L("move.undo")) { _ = store.undoMove() }.buttonStyle(.plain).fontWeight(.semibold).foregroundStyle(mustardText).fixedSize() }
+                    }.font(.system(size: 11)).padding(.trailing, 6)
+                }
                 if !store.writableAccounts.isEmpty {
                     Button { store.beginDraft() } label: { Image(systemName: "plus").font(.system(size: 12, weight: .medium)).frame(width: 24, height: 18).contentShape(Rectangle()) }
                         .buttonStyle(.plain).foregroundStyle(.ink.opacity(0.8)).help(L("new.title")).accessibilityLabel(L("new.title"))
@@ -57,6 +64,8 @@ struct WeekCard: View {
         return LF("week.other", first.formatted(.dateTime.month().day()), last.formatted(.dateTime.month().day()))
     }
     private func header(_ day: Date, _ calendar: Calendar) -> some View {
+        // 天気は、今日を含む週だけに付ける。過ぎた日は予報がないので付かない
+        let forecast = store.week.contains { calendar.isDate($0, inSameDayAs: store.now) } ? weather.weather?.day(day, calendar) : nil
         let isToday = calendar.isDate(day, inSameDayAs: store.now), isSelected = calendar.isDate(day, inSameDayAs: store.selected)
         let holiday = store.weekEvents.contains { $0.isHoliday && $0.covers(day, calendar) }
         return Button { store.select(day) } label: {
@@ -66,8 +75,9 @@ struct WeekCard: View {
                     .frame(width: 28, height: 21)
                     .background { if isToday { Capsule().fill(mustard) } else if isSelected { Capsule().strokeBorder(.ink.opacity(0.7), lineWidth: 1) } }
                 Text(day, format: .dateTime.weekday(.abbreviated)).font(.system(size: 10.5)).foregroundStyle(dayTint(calendar.component(.weekday, from: day), holiday).opacity(0.85))
+                if let forecast { SkyIcon(sky: forecast.sky).font(.system(size: 12)).help(forecast.sky.name + " " + Weather.degrees(forecast.high) + " / " + Weather.degrees(forecast.low)) }
             }.frame(maxWidth: .infinity).contentShape(Rectangle())
-        }.buttonStyle(.plain).accessibilityLabel(day.formatted(.dateTime.month(.wide).day().weekday(.wide)))
+        }.buttonStyle(.plain).accessibilityLabel(day.formatted(.dateTime.month(.wide).day().weekday(.wide)) + (forecast.map { ", " + $0.sky.name } ?? ""))
     }
 
     private func chipCell(_ events: [DayEvent]) -> some View {
@@ -123,9 +133,26 @@ struct WeekCard: View {
                 ForEach(blocks) { block in
                     let slot = width / CGFloat(block.columns)
                     let height = max(13, CGFloat(block.end - block.start) * hourHeight - 1.5)
-                    WeekBlock(block: block, height: height, isPast: block.event.end <= store.now) { store.beginEdit(block.event) }
+                    WeekBlock(block: block, height: height, isPast: block.event.end <= store.now, isMoving: store.moving?.id == block.event.id, canResize: EventMove.canResize(block.event, hours: hours, calendar),
+                              begin: { store.beginMove(block.event) },
+                              drag: { offset, resizing in
+                                  let minutes = Double(offset.height / hourHeight * 60), days = store.week, index = days.firstIndex(of: day) ?? 0
+                                  let shift = min(days.count - 1, max(0, index + Int((offset.width / proxy.size.width).rounded()))) - index
+                                  if let time = resizing ? EventMove.resized(block.event, minutes: minutes, hours: hours, calendar) : EventMove.moved(block.event, minutes: minutes, days: shift, hours: hours, calendar) { store.updateMove(time) }
+                              },
+                              end: { store.endMove() }) { store.beginEdit(block.event) }
                         .frame(width: slot - 1, height: height)
                         .offset(x: 2 + slot * CGFloat(block.column), y: (CGFloat(block.start) - CGFloat(hours.lowerBound)) * hourHeight + 1)
+                }
+                if let moving = store.moving {
+                    ForEach(WeekLayout.blocks(on: day, from: [moving], calendar)) { block in
+                        let height = max(15, CGFloat(block.end - block.start) * hourHeight - 1.5)
+                        Text(moving.start.formatted(date: .omitted, time: .shortened) + "–" + moving.end.formatted(date: .omitted, time: .shortened)).font(.system(size: 10, weight: .semibold)).monospacedDigit().lineLimit(1).padding(.horizontal, 5).padding(.top, 1)
+                            .frame(width: width - 1, height: height, alignment: .topLeading)
+                            .background { RoundedRectangle(cornerRadius: 5).fill(blockBase).overlay(RoundedRectangle(cornerRadius: 5).fill(Color(rgb: moving.color).opacity(0.6))) }
+                            .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(mustardMark, lineWidth: 1.5))
+                            .offset(x: 2, y: (CGFloat(block.start) - CGFloat(hours.lowerBound)) * hourHeight + 1).allowsHitTesting(false).accessibilityHidden(true)
+                    }
                 }
                 if let range = pending(day, hourHeight, calendar) {
                     RoundedRectangle(cornerRadius: 5).fill(mustard.opacity(0.35)).overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(mustardMark, lineWidth: 1.5))
@@ -137,11 +164,36 @@ struct WeekCard: View {
     }
 }
 
+/// 日ごとの天気の印。ライトの明るい地では、白い雲が見えないので色を付ける
+private struct SkyIcon: View {
+    let sky: Sky
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        let image = Image(systemName: sky.symbol(day: true))
+        if sky == .clear { image.symbolRenderingMode(.monochrome).foregroundStyle(scheme == .dark ? Color(rgb: 0xFFD23C) : Color(rgb: 0xE08A00)) }
+        else if scheme == .dark { image.symbolRenderingMode(.multicolor) }
+        else {
+            let cloud = Color(rgb: 0x7C8794), sun = Color(rgb: 0xE08A00), water = Color(rgb: 0x2F7FD0)
+            switch sky {
+            case .partly, .thunder: image.symbolRenderingMode(.palette).foregroundStyle(cloud, sun, water)
+            case .cloudy: image.symbolRenderingMode(.monochrome).foregroundStyle(cloud)
+            default: image.symbolRenderingMode(.palette).foregroundStyle(cloud, water)
+            }
+        }
+    }
+}
+
 private struct WeekBlock: View {
     let block: WeekLayout.Block
     let height: CGFloat
     let isPast: Bool
+    let isMoving: Bool, canResize: Bool
+    let begin: () -> Bool, drag: (CGSize, Bool) -> Void, end: () -> Void
     let open: () -> Void
+    @State private var grabbed: Grab?
+    private enum Grab { case moving, resizing, refused }
+    /// 下端の、長さを変える範囲
+    private var edge: CGFloat { canResize ? min(7, height / 3) : 0 }
     @Environment(\.colorScheme) private var scheme
     @State private var hovering = false
     var body: some View {
@@ -158,7 +210,17 @@ private struct WeekBlock: View {
             .background { RoundedRectangle(cornerRadius: 5).fill(blockBase).overlay(RoundedRectangle(cornerRadius: 5).fill(Color(rgb: event.color).opacity((hovering ? 0.75 : 0.55) - (scheme == .light ? 0.12 : 0)))) }
             .clipShape(RoundedRectangle(cornerRadius: 5)).contentShape(Rectangle())
         }
-        .onTapGesture(count: 2, perform: open).onHover { hovering = $0 }.opacity(isPast && !hovering ? 0.6 : 1).background(blockUnder, in: RoundedRectangle(cornerRadius: 5))
+        .onTapGesture(count: 2, perform: open)
+        .simultaneousGesture(DragGesture(minimumDistance: 4)
+            .onChanged { value in
+                if grabbed == nil { grabbed = begin() ? (value.startLocation.y >= height - edge ? .resizing : .moving) : .refused }
+                if let grabbed, grabbed != .refused { drag(value.translation, grabbed == .resizing) }
+            }
+            .onEnded { _ in if grabbed != .refused { end() }; grabbed = nil })
+        .onContinuousHover { phase in
+            if case .active(let point) = phase { hovering = true; (point.y >= height - edge && edge > 0 ? NSCursor.resizeUpDown : .arrow).set() } else { hovering = false; NSCursor.arrow.set() }
+        }
+        .opacity(isMoving ? 0.3 : isPast && !hovering ? 0.6 : 1).background(blockUnder, in: RoundedRectangle(cornerRadius: 5))
         .help([event.title, time, event.location ?? ""].filter { !$0.isEmpty }.joined(separator: "\n"))
         .accessibilityElement(children: .ignore).accessibilityLabel("\(event.title), \(time)").accessibilityAddTraits(.isButton).accessibilityAction(.default, open)
     }

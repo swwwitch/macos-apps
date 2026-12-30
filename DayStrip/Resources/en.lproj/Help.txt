@@ -13,12 +13,16 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - Click a date to see its events. Click Today to return.
 - This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
 - Drag the short line below This Week, or at the bottom edge of the panel, up or down to change the height of each hour. The height is remembered. Double-click the line to reset it. To always use the whole height of the screen, turn on Open at full screen height in Settings > Display.
+- In the week that includes today, each date also shows that day's weather. Past days have none.
 - Days with a dot have events. Holidays are red when you subscribe to a holiday calendar.
 - Click an event in the list for the day to open it in Calendar.
+- When the URL, location or notes of an event contain an online meeting link (Zoom, Google Meet, Teams, Webex, FaceTime or Slack), Join appears in the list for the day and in the edit form. Click it to open the meeting. For past events it appears only in the form.
 - Double-click an event in This Week to edit its title, date, time and calendar right there. For a repeating event, only that occurrence changes. Events in read-only calendars, and those organized by someone else, are shown but cannot be edited.
+- Drag an event in This Week to change its date and time in 15-minute steps, or drag its bottom edge to change its length. Press Esc while dragging to cancel. Afterwards, click Undo or press ⌘Z until you close the panel. For events with guests, you confirm in the edit form before saving. All-day events and those outside 8:00–23:00 can be changed with a double-click.
+- To delete an event, click Delete… in the edit form, then Delete. For a repeating event, only that occurrence is deleted. This cannot be undone.
 - To add an event, click an empty time in This Week, or drag to set its length. You can also click +. Enter a title, choose the account and calendar, then click Add. Your last choice is selected next time.
 - An end time earlier than the start time means the next day.
-- You can choose any calendar that is shown and can be written to. Delete events in Calendar.
+- You can choose any calendar that is shown and can be written to.
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
 ## To-dos for today
 In Settings > Display, choose Things, Reminders or Hide.
@@ -27,7 +31,8 @@ The rest of this section is about Things.
 Its Today list appears at the bottom of the panel. The first time, click Connect to Things… and allow access.
 - The first 10 are shown. Click the button at the top right to see the rest in Things.
 - Click +, type a title and press Return to add it to Today in Things. Keep typing to add more, or press Esc to close.
-- Click a to-do to open it in its app. DayStrip cannot complete or change it. The same goes for Reminders.
+- Click the circle to complete a to-do. It stays in the list until you close the panel, and another click marks it incomplete (repeating reminders cannot be undone). Reminders work the same way.
+- Click a to-do to open it in its app, where you can change its title or date.
 - To-dos are read only while Things is running, and every minute while the panel is open.
 ## Upcoming Talks (Countdown)
 Counts the days to your talks at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
@@ -35,8 +40,8 @@ Counts the days to your talks at the bottom right of the panel, up to 5, nearest
 Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
 The menu bar display is left out of recordings and screenshots. While you record or share the screen it also disappears from your screen, so open the panel with its shortcut. The open panel is captured. To include the display, change this in Settings > Display.
 ## Privacy
-- Calendars: used to show, add and edit events. Events are never deleted. Events you add or edit are saved to, and synced with, the account you choose.
-- Reminders: used only if you choose Reminders, to show and add tasks for today. Existing reminders are never changed.
+- Calendars: used to show, add, edit and delete events. Changes are saved to, and synced with, the account of that calendar. Meeting links are found on this Mac only.
+- Reminders: used only if you choose Reminders, to show, add and complete tasks for today.
 - Location: used only when you turn on “Use my current location”.
 - The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service.
 - Weather data by Open-Meteo.com (CC BY 4.0)

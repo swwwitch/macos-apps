@@ -8,6 +8,17 @@ import SwiftUI
     @Published var barHeight: CGFloat = 24
     @Published var notchWidth: CGFloat = 0
     @Published var compactWidth: CGFloat = 200
+    /// ノッチの左側の中身の幅
+    @Published var compactLeft: CGFloat = 0
+    static let compactPadding: CGFloat = 14, notchMargin: CGFloat = 6
+    /// 閉じているときの表示を、画面の中央からずらす幅。左右の中身の幅が違っても、間がノッチに重なるように
+    var compactShift: CGFloat {
+        guard notchWidth > 0 else { return 0 }
+        let left = Self.compactPadding + compactLeft, right = compactWidth - left - notchWidth - Self.notchMargin * 2
+        return (right - left) / 2
+    }
+    /// ウインドウは、いつも画面の中央に置く。ずらした表示が入る幅にする
+    var compactWindow: CGFloat { ceil(compactWidth + abs(compactShift) * 2) }
     @Published var showsWeek = false
     @Published var weekHeight = CGFloat(WeekLayout.defaultHeight)
     @Published var showsTasks = false
@@ -19,11 +30,14 @@ import SwiftUI
 
 private final class StripHost: NSHostingView<AnyView> {
     var hover: ((Bool) -> Void)?
+    /// 閉じているときの、表示のない側の幅。カーソルを合わせても開かない
+    var blank: (left: CGFloat, right: CGFloat) = (0, 0) { didSet { if blank != oldValue { updateTrackingAreas() } } }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
         for area in trackingAreas where area.owner === self && area.userInfo?["strip"] != nil { removeTrackingArea(area) }
-        addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self, userInfo: ["strip": true]))
+        let rect = NSRect(x: blank.left, y: 0, width: max(0, bounds.width - blank.left - blank.right), height: bounds.height)
+        addTrackingArea(NSTrackingArea(rect: rect, options: [.mouseEnteredAndExited, .activeAlways], owner: self, userInfo: ["strip": true]))
     }
     override func mouseEntered(with event: NSEvent) { super.mouseEntered(with: event); hover?(true) }
     override func mouseExited(with event: NSEvent) { super.mouseExited(with: event); hover?(false) }
@@ -34,9 +48,12 @@ private final class StripWindow: NSPanel {
     var moveWeek: ((Int) -> Void)?
     var isEditing: (() -> Bool)?
     var setBackdrop: ((BackdropStyle) -> Void)?
+    var undo: (() -> Bool)?
     override var canBecomeKey: Bool { true }
     override func performKeyEquivalent(with event: NSEvent) -> Bool {
         if let setBackdrop, let style = BackdropStyle.shortcut(event) { setBackdrop(style); return true }
+        // ⌘Z：予定のドラッグを取り消す。入力中は、文字の取り消しに使う
+        if event.type == .keyDown, isEditing?() != true, event.modifierFlags.intersection([.command, .shift, .option, .control]) == .command, event.charactersIgnoringModifiers?.lowercased() == "z", undo?() == true { return true }
         return super.performKeyEquivalent(with: event)
     }
     override var canBecomeMain: Bool { false }
@@ -78,10 +95,17 @@ private final class StripWindow: NSPanel {
     /// 「画面の高さいっぱいで開く」のとき、開いている間だけ使う、ドラッグで変えた高さ
     private var heightWhileOpen: CGFloat?
     private var opensFullHeight: Bool { UserDefaults.standard.bool(forKey: "opensFullHeight") }
+    /// 上端の高さとノッチの幅。ノッチがなければ0（試験で差し替える）
+    var notch: (NSScreen) -> (height: CGFloat, width: CGFloat) = { screen in
+        guard screen.safeAreaInsets.top > 0 else { return (0, 0) }
+        guard let left = screen.auxiliaryTopLeftArea, let right = screen.auxiliaryTopRightArea else { return (screen.safeAreaInsets.top, 200) }
+        return (screen.safeAreaInsets.top, max(0, right.minX - left.maxX))
+    }
     var mouseY: () -> CGFloat = { NSEvent.mouseLocation.y }   // 試験で差し替える
     /// 予定を入力中か。入力中は、カーソルが外れても閉じず、キーも返さない
     var isEditing: () -> Bool = { false }
     var cancelEditing: (() -> Void)?
+    var onUndo: (() -> Bool)?
     var onOpen: (() -> Void)?
     var onClose: (() -> Void)?
 
@@ -114,6 +138,7 @@ private final class StripWindow: NSPanel {
             UserDefaults.standard.set(style.rawValue, forKey: BackdropStyle.key)
             self.updateBackdrop()
         }
+        panel.undo = { [weak self] in self?.onUndo?() ?? false }
         panel.moveWeek = { [weak self] in self?.onMoveWeek?($0) }
     }
 
@@ -173,10 +198,10 @@ private final class StripWindow: NSPanel {
 
     func layout() {
         guard let screen else { return }
-        let notch = screen.safeAreaInsets.top
+        let notch = notch(screen)
         // メニューバーを自動で隠す設定では、visibleFrame との差が0になる
-        state.barHeight = max(24, notch, screen.frame.maxY - screen.visibleFrame.maxY - 1)
-        state.notchWidth = notch > 0 ? max(0, screen.frame.width - (screen.auxiliaryTopLeftArea?.width ?? 0) - (screen.auxiliaryTopRightArea?.width ?? 0)) : 0
+        state.barHeight = max(24, notch.height, screen.frame.maxY - screen.visibleFrame.maxY - 1)
+        state.notchWidth = notch.width
         fitWeek()
         place()
         backdrop.rebuild(below: panel)
@@ -211,9 +236,10 @@ private final class StripWindow: NSPanel {
     }
     func resetHeight() { resize = nil; heightWhileOpen = nil; UserDefaults.standard.removeObject(forKey: "weekHeight"); fitWeek(); place() }
 
-    func setCompactWidth(_ width: CGFloat) {
-        guard abs(width - state.compactWidth) > 0.5 else { return }
-        state.compactWidth = width
+    func setCompact(width: CGFloat?, left: CGFloat?) {
+        let width = width ?? state.compactWidth, left = left ?? state.compactLeft
+        guard abs(width - state.compactWidth) > 0.5 || abs(left - state.compactLeft) > 0.5 else { return }
+        state.compactWidth = width; state.compactLeft = left
         if !state.isOpen, shrink == nil { place() }
     }
     func setWeek(shown: Bool) {
@@ -230,9 +256,14 @@ private final class StripWindow: NSPanel {
     }
     private func place() {
         guard let screen else { return }
-        let size = state.isOpen ? state.openSize : CGSize(width: ceil(state.compactWidth), height: state.barHeight)
+        let size = state.isOpen ? state.openSize : CGSize(width: state.compactWindow, height: state.barHeight)
         let width = min(size.width, screen.frame.width)
         panel.setFrame(NSRect(x: (screen.frame.midX - width / 2).rounded(), y: screen.frame.maxY - size.height, width: width, height: size.height), display: true)
+        updateBlank()
+    }
+    private func updateBlank() {
+        let shift = state.isOpen || shrink != nil ? 0 : state.compactShift
+        (panel.contentView as? StripHost)?.blank = (max(0, shift * 2), max(0, -shift * 2))
     }
 
     // MARK: 開閉
@@ -263,7 +294,11 @@ private final class StripWindow: NSPanel {
         pending = item
         DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: item)
     }
-    private var mouseInside: Bool { panel.frame.insetBy(dx: -2, dy: -2).contains(NSEvent.mouseLocation) }
+    private var mouseInside: Bool {
+        var frame = panel.frame
+        if let blank = (panel.contentView as? StripHost)?.blank { frame.origin.x += blank.left; frame.size.width -= blank.left + blank.right }
+        return frame.insetBy(dx: -2, dy: -2).contains(NSEvent.mouseLocation)
+    }
 
     /// 変換中の文字を確定し、日本語入力の側にも残さない（残すと次の入力に混ざる）
     func commitText() {
@@ -284,6 +319,7 @@ private final class StripWindow: NSPanel {
             let size = state.openSize
             if let screen { let width = min(size.width, screen.frame.width); panel.setFrame(NSRect(x: (screen.frame.midX - width / 2).rounded(), y: screen.frame.maxY - size.height, width: width, height: size.height), display: true) }
             withAnimation(Self.animation) { state.isOpen = true }
+            updateBlank()
             updateCapture()
             updateBackdrop()
             // ほかの場所をクリックしたら閉じる（マウスの監視に権限は要らない）

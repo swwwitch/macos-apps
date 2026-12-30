@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "DayStrip";
-"NSCalendarsFullAccessUsageDescription" = "予定の表示・追加・編集に使います。予定の削除はしません。";
+"NSCalendarsFullAccessUsageDescription" = "予定の表示・追加・編集・削除に使います。";
 "NSLocationUsageDescription" = "現在地の天気を表示するために使います。";
-"NSAppleEventsUsageDescription" = "Thingsの「今日」のタスクの表示と追加に使います。すでにあるタスクの変更はしません。";
-"NSRemindersFullAccessUsageDescription" = "リマインダーの今日のタスクの表示と追加に使います。すでにある項目の変更はしません。";
+"NSAppleEventsUsageDescription" = "Thingsの「今日」のタスクの表示・追加・完了に使います。";
+"NSRemindersFullAccessUsageDescription" = "リマインダーの今日のタスクの表示・追加・完了に使います。";
 "NSLocationWhenInUseUsageDescription" = "現在地の天気を表示するために使います。";
