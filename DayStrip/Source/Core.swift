@@ -378,6 +378,8 @@ struct Weather: Equatable {
     let rainChance: Int?
     let hours: [Hour]
     let days: [Day]
+    /// 過ぎた7日間の実績
+    var past: [Day] = []
     var fetched = Date()
     /// その日の予報。なければ nil（過ぎた日と、7日より先）
     func day(_ date: Date, _ calendar: Calendar) -> Day? {
@@ -389,12 +391,12 @@ struct Weather: Equatable {
     static func url(latitude: Double, longitude: Double) -> URL {
         // 約1km単位に丸めて送る
         let position = String(format: "latitude=%.2f&longitude=%.2f", locale: Locale(identifier: "en_US_POSIX"), latitude, longitude)
-        return URL(string: "https://api.open-meteo.com/v1/forecast?\(position)&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7&forecast_hours=13")!
+        return URL(string: "https://api.open-meteo.com/v1/forecast?\(position)&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7&past_days=7&forecast_hours=13")!
     }
 
     static func parse(_ data: Data) throws -> Weather {
         struct Reply: Decodable {
-            struct Current: Decodable { let temperature_2m: Double; let weather_code: Int; let is_day: Int }
+            struct Current: Decodable { let time: String; let temperature_2m: Double; let weather_code: Int; let is_day: Int }
             struct Hourly: Decodable { let time: [String]; let temperature_2m: [Double?]; let weather_code: [Int?]; let is_day: [Int?] }
             struct Daily: Decodable { let time: [String]; let weather_code: [Int?]; let temperature_2m_max: [Double?]; let temperature_2m_min: [Double?]; let precipitation_probability_max: [Int?]? }
             let current: Current; let hourly: Hourly; let daily: Daily
@@ -408,18 +410,44 @@ struct Weather: Equatable {
             return Hour(id: index, label: "\(hour)", temperature: temperature, sky: Sky(code: code), isDay: reply.hourly.is_day[index] != 0)
         }
         let daily = reply.daily
-        let days: [Day] = daily.time.indices.prefix(7).compactMap { index in
+        // 先頭に過ぎた日が付くので、今日の位置を日付で探す
+        let today = daily.time.firstIndex(of: String(now.time.prefix(10))) ?? 0
+        let all: [Day] = daily.time.indices.compactMap { index in
             let parts = daily.time[index].split(separator: "-").compactMap { Int($0) }
             func value<T>(_ list: [T?]?) -> T? { list.flatMap { $0.indices.contains(index) ? $0[index] : nil } }
             guard parts.count == 3, let date = dayCalendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])),
                   let code = value(daily.weather_code), let high = value(daily.temperature_2m_max), let low = value(daily.temperature_2m_min) else { return nil }
-            return Day(id: index, date: date, sky: Sky(code: code), high: high, low: low, rainChance: value(daily.precipitation_probability_max))
+            return Day(id: index - today, date: date, sky: Sky(code: code), high: high, low: low, rainChance: value(daily.precipitation_probability_max))
         }
+        func first<T>(_ list: [T?]?) -> T? { list.flatMap { $0.indices.contains(today) ? $0[today] : nil } }
         return Weather(temperature: now.temperature_2m, sky: Sky(code: now.weather_code), isDay: now.is_day != 0,
-                       high: (reply.daily.temperature_2m_max.first ?? nil) ?? now.temperature_2m,
-                       low: (reply.daily.temperature_2m_min.first ?? nil) ?? now.temperature_2m,
-                       rainChance: reply.daily.precipitation_probability_max?.first ?? nil, hours: hours, days: days)
+                       high: first(daily.temperature_2m_max) ?? now.temperature_2m,
+                       low: first(daily.temperature_2m_min) ?? now.temperature_2m,
+                       rainChance: first(daily.precipitation_probability_max), hours: hours, days: all.filter { (0..<7).contains($0.id) }, past: all.filter { $0.id < 0 })
     }
     /// −0° と表示しない
     static func degrees(_ value: Double) -> String { "\(Int(value.rounded()))°" }
+}
+
+// MARK: - 天気の記録
+
+/// その日の天気の控え。日付（2026-12-30 の形）ごとに1つ
+struct WeatherRecord: Codable, Equatable {
+    var sky: String, high: Double, low: Double
+    var place: String, latitude: Double, longitude: Double
+}
+enum WeatherLog {
+    static let first = "2026-12-30"   // 記録を始めた日
+    /// 今日の分は取得のたびに新しくし、過ぎた日は実績で確定する。
+    /// 場所を変えたあとに、前の場所で記録した日を書き換えない
+    static func merged(_ log: [String: WeatherRecord], _ weather: Weather, place: String, latitude: Double, longitude: Double) -> [String: WeatherRecord] {
+        var log = log
+        for day in weather.past + weather.days.filter({ $0.id == 0 }) {
+            let key = Milestone.text(day.date, TimeZone(identifier: "UTC")!)
+            guard key >= first else { continue }
+            if day.id < 0, let old = log[key], abs(old.latitude - latitude) > 0.01 || abs(old.longitude - longitude) > 0.01 { continue }
+            log[key] = WeatherRecord(sky: day.sky.rawValue, high: day.high, low: day.low, place: place, latitude: (latitude * 100).rounded() / 100, longitude: (longitude * 100).rounded() / 100)
+        }
+        return log
+    }
 }

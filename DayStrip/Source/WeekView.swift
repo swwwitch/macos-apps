@@ -64,8 +64,7 @@ struct WeekCard: View {
         return LF("week.other", first.formatted(.dateTime.month().day()), last.formatted(.dateTime.month().day()))
     }
     private func header(_ day: Date, _ calendar: Calendar) -> some View {
-        // 天気は、今日を含む週だけに付ける。過ぎた日は予報がないので付かない
-        let forecast = store.week.contains { calendar.isDate($0, inSameDayAs: store.now) } ? weather.weather?.day(day, calendar) : nil
+        let forecast = weather.sky(on: day, now: store.now, isThisWeek: store.week.contains { calendar.isDate($0, inSameDayAs: store.now) }, calendar)
         let isToday = calendar.isDate(day, inSameDayAs: store.now), isSelected = calendar.isDate(day, inSameDayAs: store.selected)
         let holiday = store.weekEvents.contains { $0.isHoliday && $0.covers(day, calendar) }
         return Button { store.select(day) } label: {

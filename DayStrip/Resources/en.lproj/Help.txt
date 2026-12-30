@@ -13,7 +13,7 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - Click a date to see its events. Click Today to return.
 - This Week shows the week from 8:00 to 23:00. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
 - Drag the short line below This Week, or at the bottom edge of the panel, up or down to change the height of each hour. The height is remembered. Double-click the line to reset it. To always use the whole height of the screen, turn on Open at full screen height in Settings > Display.
-- In the week that includes today, each date also shows that day's weather. Past days have none.
+- In the week that includes today, each date also shows that day's weather. Weather is recorded daily from December 30, 2026, so past days, including earlier weeks, show what it actually was. Point at the symbol for the high and low. Days when the Mac was off are filled in if you open DayStrip within 7 days.
 - Holidays are red when you subscribe to a holiday calendar.
 - Click an event in the list for the day to open it in Calendar.
 - When the URL, location or notes of an event contain an online meeting link (Zoom, Google Meet, Teams, Webex, FaceTime or Slack), Join appears in the list for the day and in the edit form. Click it to open the meeting. For past events it appears only in the form.
@@ -44,6 +44,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - Reminders: used only if you choose Reminders, to show, add and complete tasks for today.
 - Location: used only when you turn on “Use my current location”.
 - The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service.
+- Weather log: the weather, temperatures and place for each day are kept on this Mac only.
 - Weather data by Open-Meteo.com (CC BY 4.0)
 ## Troubleshooting
 - No events: give DayStrip Full Access in System Settings > Privacy & Security > Calendars.

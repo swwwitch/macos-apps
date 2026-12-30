@@ -6,6 +6,8 @@ import CoreLocation
     enum PlaceState: Equatable { case idle, searching, notFound, failed, denied, locating }
     @Published private(set) var weather: Weather?
     @Published private(set) var failed = false
+    /// 過ぎた日の天気。日付ごと
+    @Published private(set) var log: [String: WeatherRecord] = [:]
     @Published private(set) var placeName: String
     @Published private(set) var usesCurrentLocation: Bool
     @Published private(set) var placeState = PlaceState.idle
@@ -26,6 +28,7 @@ import CoreLocation
         placeName = defaults.string(forKey: "placeName") ?? L("weather.tokyo")
         usesCurrentLocation = defaults.bool(forKey: "usesCurrentLocation")
         super.init()
+        loadLog()
     }
 
     func start() {
@@ -56,6 +59,7 @@ import CoreLocation
                 let result = try Weather.parse(data)
                 guard !Task.isCancelled else { return }
                 weather = result; failed = false
+                record(result)
                 schedule(Self.interval)
             } catch {
                 guard !Task.isCancelled else { return }
@@ -70,6 +74,34 @@ import CoreLocation
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { [weak self] _ in MainActor.assumeIsolated { self?.refresh() } }
         timer?.tolerance = delay / 10
+    }
+
+    // MARK: 記録
+
+    /// 見本モードでは、読み書きしない
+    var logFile: URL? = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)["demoEvents"] != nil ? nil
+        : FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("DayStrip/weather-log.json")
+    func loadLog() {
+        guard let logFile, let data = try? Data(contentsOf: logFile) else { return }
+        if let saved = try? JSONDecoder().decode([String: WeatherRecord].self, from: data) { log = saved; return }
+        // 読めないファイルを上書きして消さないよう、別の名前で残す
+        try? FileManager.default.moveItem(at: logFile, to: logFile.deletingPathExtension().appendingPathExtension("broken-\(Int(Date().timeIntervalSince1970)).json"))
+    }
+    func record(_ weather: Weather) {
+        let next = WeatherLog.merged(log, weather, place: placeName, latitude: latitude, longitude: longitude)
+        guard next != log else { return }
+        log = next
+        guard let logFile else { return }
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        try? FileManager.default.createDirectory(at: logFile.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? encoder.encode(next).write(to: logFile, options: .atomic)
+    }
+    /// 週の見出しに出す天気。過ぎた日は記録、今日から先は予報（今日を含む週だけ）
+    func sky(on day: Date, now: Date, isThisWeek: Bool, _ calendar: Calendar) -> (sky: Sky, high: Double, low: Double)? {
+        if calendar.startOfDay(for: day) < calendar.startOfDay(for: now) {
+            return log[Milestone.text(day, calendar.timeZone)].flatMap { record in Sky(rawValue: record.sky).map { ($0, record.high, record.low) } }
+        }
+        return isThisWeek ? weather?.day(day, calendar).map { ($0.sky, $0.high, $0.low) } : nil
     }
 
     // MARK: 場所

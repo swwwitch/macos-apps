@@ -127,4 +127,17 @@ check(meeting(#"<a href="https://example.com/">x</a> <a href="https://teams.micr
 check(meeting("https://meet.google.com/abc-defg-hij.") == "https://meet.google.com/abc-defg-hij" && meeting("https://company.webex.com/meet/taro") != nil && meeting("https://facetime.apple.com/join#v=1") != nil, "会議：Meet・Webex・FaceTime")
 check(meeting("https://zoom.us.example.com/j/1", "https://evilzoom.us/j/1", "https://zoom.us@example.com/j/1", "http://zoom.us/j/1", "https://zoom.us/pricing", "https://meet.google.com/", nil) == nil, "会議：似た別のサイト・会議でないページは出さない")
 check(weather.day(at(2026, 12, 31, 23), calendar)?.sky == .rain && weather.day(at(2026, 12, 29), calendar) == nil && weather.day(at(2027, 1, 1), calendar) == nil, "日付から天気を探す")
+// 天気の記録
+func reply(_ today: String, _ codes: [Int], _ days: [String]) -> Weather { try! Weather.parse(Data("""
+{"current":{"time":"\(today)T10:30","temperature_2m":5,"weather_code":0,"is_day":1},"hourly":{"time":[],"temperature_2m":[],"weather_code":[],"is_day":[]},
+"daily":{"time":\(days),"weather_code":\(codes),"temperature_2m_max":\(codes),"temperature_2m_min":\(codes),"precipitation_probability_max":\(codes)}}
+""".utf8)) }
+let first = reply("2026-12-30", [61, 2, 63], ["2026-12-29", "2026-12-30", "2026-12-31"])
+check(first.days.map(\.id) == [0, 1] && first.past.count == 1 && first.high == 2 && first.rainChance == 2 && first.day(at(2026, 12, 30), calendar)?.sky == .partly, "過ぎた日が付いても、今日は今日のまま")
+let log1 = WeatherLog.merged([:], first, place: "東京", latitude: 35.69, longitude: 139.69)
+check(log1.keys.sorted() == ["2026-12-30"] && log1["2026-12-30"]?.sky == "partly", "記録：始めた日より前と、先の予報は残さない")
+let second = reply("2027-01-01", [61, 71, 0], ["2026-12-30", "2026-12-31", "2027-01-01"])
+let log2 = WeatherLog.merged(log1, second, place: "東京", latitude: 35.69, longitude: 139.69), log3 = WeatherLog.merged(log1, second, place: "大阪", latitude: 34.69, longitude: 135.5)
+check(log2.mapValues(\.sky) == ["2026-12-30": "rain", "2026-12-31": "snow", "2027-01-01": "clear"], "記録：過ぎた日は実績で確定、使わなかった日も補う")
+check(log3["2026-12-30"] == log1["2026-12-30"] && log3["2027-01-01"]?.place == "大阪", "記録：場所を変えても、前の場所の日は変えない")
 print("PASS: \(count) checks")
