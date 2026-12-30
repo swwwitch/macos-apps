@@ -40,6 +40,8 @@
 "events.denied" = "未允许完全访问日历。请在系统设置中允许 DayStrip 完全访问。";
 "events.openSettings" = "打开系统设置";
 "strip.resize" = "周视图高度";
+"strip.width" = "两侧栏目的宽度";
+"strip.widthHint" = "拖移可更改两侧栏目的宽度，连按两次可还原。";
 "strip.resizeHint" = "拖移可更改周视图高度，连按两次可还原。";
 "tasks.title" = "今日待办";
 "tasks.add" = "添加今日待办";
@@ -184,7 +186,7 @@
 "week.endHour" = "一天结束时间";
 "week.settingsHint" = "每周开始日用于月历和“本周日程”。“系统设置”遵循 macOS 的“语言与地区”。时间为“本周日程”中显示的范围，范围以外的日程显示在日期下方。";
 "sync.note" = "导出并同步“显示”设置和讲座出演安排。";
-"sync.perMac" = "启动与后台、快捷键、天气地点、要显示的日历和颜色、周与时间的设置按每台 Mac 保存。";
+"sync.perMac" = "启动与后台、快捷键、天气地点、要显示的日历和颜色、周与时间的设置以及栏目宽度按每台 Mac 保存。";
 "aboutDetail" = "在屏幕顶部显示天气、日历和今日日程。天气：Open-Meteo.com（CC BY 4.0）";
 "openMainWindow" = "打开主窗口";
 "settings" = "设置…";

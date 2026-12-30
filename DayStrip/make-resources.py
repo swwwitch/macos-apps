@@ -47,6 +47,8 @@ events.allow|アクセスを許可…|Allow Access…|允许访问…|접근 허
 events.denied|カレンダーへのフルアクセスが許可されていません。システム設定でDayStripをフルアクセスにしてください。|Full access to calendars is off. Give DayStrip full access in System Settings.|未允许完全访问日历。请在系统设置中允许 DayStrip 完全访问。|캘린더 전체 접근이 허용되지 않았습니다. 시스템 설정에서 DayStrip에 전체 접근을 허용하세요.
 events.openSettings|システム設定を開く|Open System Settings|打开系统设置|시스템 설정 열기
 strip.resize|週の表の高さ|Height of the week view|周视图高度|주간 보기 높이
+strip.width|両側の欄の幅|Width of the lists on either side|两侧栏目的宽度|양쪽 목록의 너비
+strip.widthHint|ドラッグで両側の欄の幅を変更、ダブルクリックで元に戻す|Drag to change the width of the lists on either side. Double-click to reset.|拖移可更改两侧栏目的宽度，连按两次可还原。|드래그하여 양쪽 목록의 너비를 변경하고, 이중 클릭하면 원래대로 돌아갑니다.
 strip.resizeHint|ドラッグで週の表の高さを変更、ダブルクリックで元に戻す|Drag to change the height of the week view. Double-click to reset.|拖移可更改周视图高度，连按两次可还原。|드래그하여 주간 보기 높이를 변경하고, 이중 클릭하면 원래대로 돌아갑니다.
 tasks.title|今日のタスク|Today’s To-Dos|今日待办|오늘 할 일
 tasks.add|今日のタスクを追加|Add a to-do for today|添加今日待办|오늘 할 일 추가
@@ -191,7 +193,7 @@ week.startHour|1日の開始時刻|Day starts at|一天开始时间|하루 시�
 week.endHour|1日の終了時刻|Day ends at|一天结束时间|하루 종료 시간
 week.settingsHint|週の始まりは、月のカレンダーと「今週の予定」に使います。「システム設定」は、macOSの「言語と地域」に従います。時刻は「今週の予定」の表に出す範囲で、外の予定は日付の下に出ます。|The first day applies to the month calendar and This Week. “System setting” follows Language & Region in macOS. The times set the range shown in This Week. Events outside it appear under the date.|每周开始日用于月历和“本周日程”。“系统设置”遵循 macOS 的“语言与地区”。时间为“本周日程”中显示的范围，范围以外的日程显示在日期下方。|한 주의 시작은 월 캘린더와 '이번 주 일정'에 적용됩니다. '시스템 설정'은 macOS의 '언어 및 지역'을 따릅니다. 시간은 '이번 주 일정'에 표시할 범위이며, 범위 밖의 일정은 날짜 아래에 표시됩니다.
 sync.note|「表示」の設定とセミナー出演予定を書き出し・同期します。|Exports and syncs the Display settings and upcoming talks.|导出并同步“显示”设置和讲座出演安排。|'표시' 설정과 세미나 출연 예정을 내보내고 동기화합니다.
-sync.perMac|起動・常駐、ホットキー、天気の場所、表示するカレンダーと色、週の始まりと時間帯はMacごとです。|Startup, shortcuts, the weather location, the calendars to show and their colors, and the week and hours settings stay on each Mac.|启动与后台、快捷键、天气地点、要显示的日历和颜色、周与时间的设置按每台 Mac 保存。|시작 및 백그라운드, 단축키, 날씨 위치, 표시할 캘린더와 색상, 주와 시간 설정은 Mac마다 따로 저장됩니다.
+sync.perMac|起動・常駐、ホットキー、天気の場所、表示するカレンダーと色、週の始まりと時間帯、欄の幅はMacごとです。|Startup, shortcuts, the weather location, the calendars to show and their colors, the week and hours settings, and the list widths stay on each Mac.|启动与后台、快捷键、天气地点、要显示的日历和颜色、周与时间的设置以及栏目宽度按每台 Mac 保存。|시작 및 백그라운드, 단축키, 날씨 위치, 표시할 캘린더와 색상, 주와 시간 설정, 목록 너비는 Mac마다 따로 저장됩니다.
 aboutDetail|天気・カレンダー・今日の予定を画面の上端に表示します。天気：Open-Meteo.com（CC BY 4.0）|Shows the weather, a calendar and today’s events at the top of the screen. Weather data by Open-Meteo.com (CC BY 4.0)|在屏幕顶部显示天气、日历和今日日程。天气：Open-Meteo.com（CC BY 4.0）|화면 위쪽에 날씨, 캘린더, 오늘 일정을 표시합니다. 날씨: Open-Meteo.com(CC BY 4.0)
 openMainWindow|メインウインドウを開く|Open Main Window|打开主窗口|메인 윈도우 열기
 settings|設定…|Settings…|设置…|설정…

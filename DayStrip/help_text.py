@@ -7,7 +7,7 @@ HELP = {
 - カーソルを外すか、ほかの場所をクリックすると閉じます。Escでも閉じます。
 - 開いている間は、パネル以外の画面をぼかします。設定の「表示」で、黒を重ねる表示（不透明度を0〜100%で指定）や、そのままの表示に切り替えられます。パネルを開いているときは、⌘Bでぼかす、⌘Dで黒を重ねる、⌘Tでそのままに切り替わります。
 - パネルの外観は、設定の「表示」でダーク・ライト・システムに合わせる から選べます。閉じているときの表示は、いつも黒です。
-- ピンのボタンを押すと、開いたままになります。ほかの作業ができるように、ぼかしや黒は消えます。
+- ピンのボタンを押すと、開いたままになります。ほかの作業ができるように、ぼかしや黒は消えます。設定やヘルプを開いている間は、クリックした方が手前に出ます。
 - 閉じているときの「8°（9-4）」は、いまの気温と、今日の最高・最低気温です。氷点下になる日は「8°（3/-2）」のように表示します。
 - 設定の「表示」で「閉じているときに、次の予定の時刻と件名を表示」をオンにすると、日付の代わりに次の予定が出ます。今日の残りの予定がないときは、日付を表示します。
 - フルスクリーンのアプリの上には表示しません。複数のディスプレイでは、メニューバーのある主ディスプレイに表示します。
@@ -18,6 +18,7 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 日付をクリックすると、その日の予定に切り替わります。［今日］で戻ります。
 - 「今週の予定」には、1週間の予定を表で表示します。表の時間帯は、初期値が8:00〜23:00で、設定の「カレンダー」の「1日の開始時刻」「1日の終了時刻」で変えられます。それより早い・遅い予定は、終日の予定と一緒に日付の下に出ます。週の始まりの曜日も、同じ欄で選べます。パネルの上にカーソルがあるときに、Nキーで翌週、Pキーで前の週に切り替わります。別の週の日付をクリックしても切り替わります。［今日］で戻ります。設定の「表示」でオフにできます。
 - 「今週の予定」の下かパネルの下端の短い線を上下にドラッグすると、「今週の予定」の1時間の幅が変わります。高さは次に開いたときも残り、ダブルクリックで元に戻ります。いつも画面の高さいっぱいで開くには、設定の「表示」で「画面の高さいっぱいで開く」をオンにします。
+- 「今日のタスク」「インボックス」「セミナー出演予定」の間の短い線を左右にドラッグすると、両側の欄の幅が変わります。幅は次に開いたときも残り、ダブルクリックで元に戻ります。
 - 今日を含む週には、日付と曜日の横にその日の天気を表示します。2026年12月30日からの天気は毎日記録し、過ぎた日にはその日の実際の天気を表示します（前の週に戻っても見られます）。天気の印にカーソルを合わせると、最高・最低気温が出ます。Macを使わなかった日の分は、7日以内に開けば補います。
 - 祝日のカレンダーを登録していると、祝日を赤で表示します。
 - 「今日の予定」の予定をクリックすると、カレンダーAppで開きます。
@@ -66,7 +67,7 @@ A small display at the top center of the screen shows the weather and today's da
 - Move the pointer away or click elsewhere to close it. Esc also closes it.
 - Everything else on screen is blurred while the panel is open. In Settings > Display you can switch to a black overlay (opacity 0–100%) or no change. While the panel is open, press ⌘B for blur, ⌘D for the black overlay or ⌘T for no change.
 - Choose Dark, Light or Match System for the panel in Settings > Display. The small display stays black.
-- Click the pin to keep it open. The blur or overlay goes away so you can keep working.
+- Click the pin to keep it open. The blur or overlay goes away so you can keep working. While Settings or Help is open, whichever you click comes to the front.
 - When closed, “8° (9-4)” means the current temperature and today’s high and low. On days below zero it looks like “8° (3/-2)”.
 - Turn on Show the next event’s time and title when closed in Settings > Display to see your next event instead of the date. When nothing is left today, the date is shown.
 - It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
@@ -77,6 +78,7 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - Click a date to see its events. Click Today to return.
 - This Week shows your week as a table, from 8:00 to 23:00 by default. Change the day’s start and end times and the first day of the week in Settings > Calendar. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one, or click a date in another week. Click Today to return. You can turn it off in Settings > Display.
 - Drag the short line below This Week, or at the bottom edge of the panel, up or down to change the height of each hour. The height is remembered. Double-click the line to reset it. To always use the whole height of the screen, turn on Open at full screen height in Settings > Display.
+- Drag the short line between Today’s To-Dos, Inbox and Upcoming Talks left or right to change the widths of the lists on either side. The widths are remembered. Double-click the line to reset them.
 - In the week that includes today, each date also shows that day's weather. Weather is recorded daily from December 30, 2026, so past days, including earlier weeks, show what it actually was. Point at the symbol for the high and low. Days when the Mac was off are filled in if you open DayStrip within 7 days.
 - Holidays are red when you subscribe to a holiday calendar.
 - Click an event in the list for the day to open it in Calendar.
@@ -125,7 +127,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 移开指针或点按其他位置即可关闭。也可按 Esc 关闭。
 - 打开期间，面板以外的画面会变模糊。可在设置的“显示”中改为叠加黑色（不透明度 0–100%）或保持不变。面板打开时，按 ⌘B 模糊，按 ⌘D 叠加黑色，按 ⌘T 保持不变。
 - 可在设置的“显示”中为面板选择深色、浅色或跟随系统。关闭时的顶部显示始终为黑色。
-- 点按图钉按钮可保持打开。此时不再模糊或变暗，方便继续其他工作。
+- 点按图钉按钮可保持打开。此时不再模糊或变暗，方便继续其他工作。打开设置或帮助时，点按哪一个，哪一个就显示在前面。
 - 关闭时显示的“8°（9-4）”是当前气温和今日最高、最低气温。零下的日子显示为“8°（3/-2）”。
 - 在设置的“显示”中打开“收起时显示下一日程的时间和标题”，即可显示下一日程而不是日期。今天没有剩余日程时显示日期。
 - 不会显示在全屏应用上方。使用多台显示器时，显示在带菜单栏的主显示器上。
@@ -136,6 +138,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 点按日期可查看当天日程。点按“今天”返回。
 - “本周日程”以表格显示一周的日程。默认时间范围为 8:00 至 23:00，可在设置的“日历”中更改一天的开始和结束时间，也可选择每周开始日。更早或更晚的日程与全天日程一起显示在日期下方。指针位于面板上时，按 N 键切换到下一周，按 P 键切换到上一周，也可点按其他周的日期。点按“今天”返回。可在设置的“显示”中关闭。
 - 上下拖移“本周日程”下方或面板底边的短线，可更改每小时的高度。高度会保留，连按两次短线可还原。要始终以屏幕全高打开，请在设置的“显示”中打开“以屏幕全高打开”。
+- 左右拖动“今日待办”“收件箱”“讲座出演安排”之间的短线，可更改两侧栏目的宽度。宽度会保留，连按两次可还原。
 - 在包含今天的一周中，日期旁会显示当天的天气。自 2026 年 12 月 30 日起每天记录天气，已过去的日期（包括之前的周）会显示当天的实际天气。将指针移到图标上可查看最高和最低气温。未使用 Mac 的日期，在 7 天内打开即可补全。
 - 如已订阅节假日日历，节假日以红色显示。
 - 点按当天日程列表中的日程，可在“日历”中打开。
@@ -184,7 +187,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 포인터를 치우거나 다른 곳을 클릭하면 닫힙니다. Esc로도 닫을 수 있습니다.
 - 열려 있는 동안 패널 이외의 화면을 흐리게 표시합니다. 설정의 '표시'에서 검은색 겹치기(불투명도 0~100%)나 그대로 표시로 바꿀 수 있습니다. 패널이 열려 있을 때 ⌘B는 흐리게, ⌘D는 검은색 겹치기, ⌘T는 그대로로 바꿉니다.
 - 설정의 '표시'에서 패널을 다크, 라이트, 시스템에 맞춤 중에서 선택할 수 있습니다. 닫혀 있을 때의 표시는 항상 검은색입니다.
-- 핀 버튼을 누르면 열린 상태로 유지됩니다. 다른 작업을 할 수 있도록 흐림 효과나 검은색은 사라집니다.
+- 핀 버튼을 누르면 열린 상태로 유지됩니다. 다른 작업을 할 수 있도록 흐림 효과나 검은색은 사라집니다. 설정이나 도움말이 열려 있는 동안에는 클릭한 쪽이 앞에 표시됩니다.
 - 닫혀 있을 때의 ‘8° (9-4)’는 현재 기온과 오늘의 최고·최저 기온입니다. 영하인 날에는 ‘8° (3/-2)’처럼 표시합니다.
 - 설정의 '표시'에서 '닫혀 있을 때 다음 일정의 시간과 제목 표시'를 켜면 날짜 대신 다음 일정을 표시합니다. 오늘 남은 일정이 없으면 날짜를 표시합니다.
 - 전체 화면 앱 위에는 표시하지 않습니다. 디스플레이가 여러 개이면 메뉴 막대가 있는 주 디스플레이에 표시합니다.
@@ -195,6 +198,7 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - 날짜를 클릭하면 그날의 일정을 표시합니다. '오늘'로 돌아옵니다.
 - '이번 주 일정'은 한 주의 일정을 표로 표시합니다. 기본 시간 범위는 8:00~23:00이며, 설정의 '캘린더'에서 하루 시작 시간과 종료 시간, 한 주의 시작 요일을 바꿀 수 있습니다. 더 이르거나 늦은 일정은 종일 일정과 함께 날짜 아래에 표시합니다. 포인터가 패널 위에 있을 때 N 키를 누르면 다음 주, P 키를 누르면 이전 주로 바뀝니다. 다른 주의 날짜를 클릭해도 됩니다. '오늘'로 돌아옵니다. 설정의 '표시'에서 끌 수 있습니다.
 - '이번 주 일정' 아래나 패널 아래쪽 가장자리의 짧은 선을 위아래로 드래그하면 한 시간 높이가 바뀝니다. 높이는 유지되며 이중 클릭하면 원래대로 돌아갑니다. 항상 화면 높이에 맞춰 열려면 설정의 '표시'에서 '화면 높이에 맞춰 열기'를 켜세요.
+- ‘오늘의 할 일’, ‘수신함’, ‘세미나 출연 예정’ 사이의 짧은 선을 좌우로 드래그하면 양쪽 목록의 너비가 바뀝니다. 너비는 유지되며 이중 클릭하면 원래대로 돌아갑니다.
 - 오늘이 포함된 주에는 날짜 옆에 그날의 날씨를 표시합니다. 2026년 12월 30일부터 날씨를 매일 기록하며, 지난 날짜(이전 주 포함)에는 그날의 실제 날씨를 표시합니다. 기호에 포인터를 올리면 최고·최저 기온이 나옵니다. Mac을 사용하지 않은 날은 7일 안에 열면 채워집니다.
 - 공휴일 캘린더를 구독하면 공휴일을 빨간색으로 표시합니다.
 - 그날의 일정 목록에서 일정을 클릭하면 캘린더 앱에서 엽니다.

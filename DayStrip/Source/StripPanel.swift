@@ -25,8 +25,14 @@ import SwiftUI
     @Published var showsMilestones = false
     @Published var tasksHeight: CGFloat = 96
     @Published var showsInbox = false
-    /// タスク1枚の列の数。並ぶ欄が増えるほど減らす
-    static func taskColumns(inbox: Bool, milestones: Bool) -> Int { inbox ? (milestones ? 1 : 2) : (milestones ? 2 : 3) }
+    /// ドラッグ中の、下の段の欄の幅
+    @Published var movingWidths: [Double]?
+    /// 欄の幅の比は、並ぶ欄の組み合わせごとに残す
+    static func widthsKey(tasks: Bool, inbox: Bool, milestones: Bool) -> String { "bottomWidths." + (tasks ? "t" : "") + (inbox ? "i" : "") + (milestones ? "m" : "") }
+    static func savedWidths(tasks: Bool, inbox: Bool, milestones: Bool) -> [Double] {
+        BottomLayout.widths(UserDefaults.standard.array(forKey: widthsKey(tasks: tasks, inbox: inbox, milestones: milestones)) as? [Double], count: [tasks, inbox, milestones].filter { $0 }.count, total: Double(cards.width))
+    }
+    var bottomWidths: [Double] { movingWidths ?? Self.savedWidths(tasks: showsTasks, inbox: showsInbox, milestones: showsMilestones) }
     static let cards = CGSize(width: 988, height: 196)
     var openSize: CGSize { CGSize(width: Self.cards.width + 24, height: barHeight + Self.cards.height + 12 + (showsWeek ? weekHeight + 8 : 0) + (showsTasks || showsMilestones ? tasksHeight + 8 : 0)) }
 }
@@ -98,6 +104,10 @@ private final class StripWindow: NSPanel {
     var onMoveWeek: ((Int) -> Void)?
     /// 高さを変えるドラッグの始まり
     private var resize: (mouse: CGFloat, height: CGFloat)?
+    /// 下の段の境目のドラッグを始めたときの幅
+    private var widthsAtStart: [Double]?
+    /// 欄の幅が変わると、タスクの列の数と段の高さも変わる
+    var onWidths: (() -> Void)?
     /// 「画面の高さいっぱいで開く」のとき、開いている間だけ使う、ドラッグで変えた高さ
     private var heightWhileOpen: CGFloat?
     private var opensFullHeight: Bool { UserDefaults.standard.bool(forKey: "opensFullHeight") }
@@ -266,6 +276,22 @@ private final class StripWindow: NSPanel {
         fitWeek(state.weekHeight + delta); place()
         keepHeight()
     }
+    /// 下の段の境目のドラッグで、両側の欄の幅を変える
+    func dragWidth(_ edge: Int, by delta: CGFloat) {
+        if widthsAtStart == nil { widthsAtStart = state.bottomWidths }
+        state.movingWidths = BottomLayout.moved(widthsAtStart!, edge: edge, by: Double(delta))
+    }
+    func endDragWidth() {
+        guard let start = widthsAtStart else { return }
+        widthsAtStart = nil
+        if let widths = state.movingWidths, widths != start { UserDefaults.standard.set(widths, forKey: widthsKey) }   // 押しただけなら残さない
+        state.movingWidths = nil
+        onWidths?()
+        if !mouseInside { hover(false) }
+    }
+    func stepWidth(_ edge: Int, by delta: CGFloat) { UserDefaults.standard.set(BottomLayout.moved(state.bottomWidths, edge: edge, by: Double(delta)), forKey: widthsKey); state.objectWillChange.send(); onWidths?() }
+    func resetWidths() { widthsAtStart = nil; UserDefaults.standard.removeObject(forKey: widthsKey); state.movingWidths = nil; state.objectWillChange.send(); onWidths?() }
+    private var widthsKey: String { StripState.widthsKey(tasks: state.showsTasks, inbox: state.showsInbox, milestones: state.showsMilestones) }
     func resetHeight() { resize = nil; heightWhileOpen = nil; UserDefaults.standard.removeObject(forKey: "weekHeight"); fitWeek(); place() }
 
     func setCompact(width: CGFloat?, left: CGFloat?) {
@@ -304,7 +330,7 @@ private final class StripWindow: NSPanel {
     private func hover(_ inside: Bool) {
         pending?.cancel(); pending = nil
         if !inside, !mouseInside { staysInside = false }
-        guard resize == nil, !isBehind else { return }   // 高さを変えている間は、カーソルが外れても閉じない。設定・ヘルプを出している間は、キーを取らない
+        guard resize == nil, widthsAtStart == nil, !isBehind else { return }   // 高さや幅を変えている間は、カーソルが外れても閉じない。設定・ヘルプを出している間は、キーを取らない
         if inside, !state.isOpen {
             guard UserDefaults.standard.bool(forKey: "hoverOpens"), !staysInside else { return }
             // 通り過ぎただけでは開かない
@@ -319,7 +345,7 @@ private final class StripWindow: NSPanel {
     private func closeSoon() {
         guard !state.pinned else { return }
         later(0.35) { [weak self] in
-            guard let self, self.state.isOpen, !self.state.pinned, !self.mouseInside, !self.isEditing(), self.resize == nil else { return }
+            guard let self, self.state.isOpen, !self.state.pinned, !self.mouseInside, !self.isEditing(), self.resize == nil, self.widthsAtStart == nil else { return }
             self.close()
         }
     }
@@ -370,7 +396,7 @@ private final class StripWindow: NSPanel {
     func close() {
         pending?.cancel(); pending = nil
         guard state.isOpen else { return }
-        endDragHeight()
+        endDragHeight(); widthsAtStart = nil; state.movingWidths = nil
         if let outside { NSEvent.removeMonitor(outside) }; outside = nil
         withAnimation(Self.animation) { state.isOpen = false }
         state.pinned = false   // 閉じてから外す（先に外すと、一瞬背景が覆われる）

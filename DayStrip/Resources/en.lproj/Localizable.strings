@@ -40,6 +40,8 @@
 "events.denied" = "Full access to calendars is off. Give DayStrip full access in System Settings.";
 "events.openSettings" = "Open System Settings";
 "strip.resize" = "Height of the week view";
+"strip.width" = "Width of the lists on either side";
+"strip.widthHint" = "Drag to change the width of the lists on either side. Double-click to reset.";
 "strip.resizeHint" = "Drag to change the height of the week view. Double-click to reset.";
 "tasks.title" = "Today’s To-Dos";
 "tasks.add" = "Add a to-do for today";
@@ -184,7 +186,7 @@
 "week.endHour" = "Day ends at";
 "week.settingsHint" = "The first day applies to the month calendar and This Week. “System setting” follows Language & Region in macOS. The times set the range shown in This Week. Events outside it appear under the date.";
 "sync.note" = "Exports and syncs the Display settings and upcoming talks.";
-"sync.perMac" = "Startup, shortcuts, the weather location, the calendars to show and their colors, and the week and hours settings stay on each Mac.";
+"sync.perMac" = "Startup, shortcuts, the weather location, the calendars to show and their colors, the week and hours settings, and the list widths stay on each Mac.";
 "aboutDetail" = "Shows the weather, a calendar and today’s events at the top of the screen. Weather data by Open-Meteo.com (CC BY 4.0)";
 "openMainWindow" = "Open Main Window";
 "settings" = "Settings…";

@@ -88,6 +88,34 @@ enum Agenda {
 
 // MARK: - 週の表
 
+/// 下の段（今日のタスク・インボックス・セミナー出演予定）の幅
+enum BottomLayout {
+    static let gap = 8.0, minWidth = 170.0
+    /// 3つ並ぶときは 2:2:3、2つのときは半分ずつ
+    static func defaults(_ count: Int) -> [Double] { count == 3 ? [2, 2, 3] : Array(repeating: 1, count: count) }
+    /// 比から幅を出す。保存した比が使えないときは初期値
+    static func widths(_ saved: [Double]?, count: Int, total: Double) -> [Double] {
+        guard count > 0 else { return [] }
+        let room = total - gap * Double(count - 1)
+        func split(_ parts: [Double]) -> [Double] { let sum = parts.reduce(0, +); return parts.map { room * $0 / sum } }
+        if let saved, saved.count == count, saved.allSatisfy({ $0.isFinite && $0 > 0 }) {
+            let widths = split(saved)
+            if widths.allSatisfy({ $0 >= minWidth - 0.5 }) { return widths }
+        }
+        return split(defaults(count))
+    }
+    /// 境目（index とその右の間）を動かす。ほかの欄の幅は変えない
+    static func moved(_ widths: [Double], edge index: Int, by delta: Double) -> [Double] {
+        guard widths.indices.contains(index), widths.indices.contains(index + 1) else { return widths }
+        let delta = max(minWidth - widths[index], min(widths[index + 1] - minWidth, delta))
+        var result = widths
+        result[index] += delta; result[index + 1] -= delta
+        return result
+    }
+    /// 幅に入るタスクの列の数
+    static func columns(_ width: Double) -> Int { min(3, max(1, Int(width / 240))) }
+}
+
 enum WeekLayout {
     struct Block: Identifiable, Equatable {
         let event: DayEvent

@@ -24,6 +24,7 @@ struct StripView: View {
     /// 閉じているときの表示の幅と、そのうちノッチの左側の幅
     let measured: (_ width: CGFloat?, _ left: CGFloat?) -> Void
     let resize: ResizeActions
+    let widths: WidthActions
     @Environment(\.colorScheme) private var scheme
 
     private var size: CGSize { state.isOpen ? state.openSize : CGSize(width: state.compactWidth, height: state.barHeight) }
@@ -56,6 +57,22 @@ struct StripView: View {
         .foregroundStyle(.ink)
     }
 
+    /// 今日のタスク、インボックス、セミナー出演予定
+    private var bottom: some View {
+        let all = state.bottomWidths, inbox = state.showsTasks ? 1 : 0, last = all.count - 1
+        return HStack(spacing: 0) {
+            if state.showsTasks { TasksCard(store: tasks, columns: BottomLayout.columns(all[0])).frame(width: all[0]) }
+            if state.showsInbox {
+                if inbox > 0 { WidthHandle(edge: inbox - 1, actions: widths) }
+                TasksCard(store: self.inbox, columns: BottomLayout.columns(all[inbox])).frame(width: all[inbox])
+            }
+            if state.showsMilestones {
+                if last > 0 { WidthHandle(edge: last - 1, actions: widths) }
+                MilestonesCard(store: milestones, calendar: calendar, edit: actions.milestones).frame(width: all[last])
+            }
+        }
+    }
+
     private var open: some View {
         VStack(spacing: 0) {
             HStack(spacing: 4) {
@@ -76,16 +93,34 @@ struct StripView: View {
                 // 表の下の余白に置く。下の段がないときは、パネルの下端のものだけにする
                 .overlay(alignment: .bottom) { if state.showsTasks || state.showsMilestones { ResizeHandle(actions: resize) } }.padding(.top, 8) }
             if state.showsTasks || state.showsMilestones {
-                HStack(spacing: 8) {
-                    let columns = StripState.taskColumns(inbox: state.showsInbox, milestones: state.showsMilestones)
-                    if state.showsTasks { TasksCard(store: tasks, columns: columns) }
-                    if state.showsInbox { TasksCard(store: inbox, columns: columns) }
-                    if state.showsMilestones { MilestonesCard(store: milestones, calendar: calendar, edit: actions.milestones) }
-                }.frame(width: StripState.cards.width, height: state.tasksHeight).padding(.top, 8)
+                bottom.frame(width: StripState.cards.width, height: state.tasksHeight).padding(.top, 8)
             }
             Spacer(minLength: 0)
         }
         .overlay(alignment: .bottom) { if state.showsWeek { ResizeHandle(actions: resize) } }
+    }
+}
+
+struct WidthActions { let drag: (Int, CGFloat) -> Void, end: () -> Void, reset: () -> Void, step: (Int, CGFloat) -> Void }
+
+/// 下の段の欄の間に置く。左右のドラッグで両側の幅を変え、ダブルクリックで元に戻す
+private struct WidthHandle: View {
+    let edge: Int
+    let actions: WidthActions
+    @State private var hovering = false
+    @State private var dragging = false
+    var body: some View {
+        Capsule().fill(.ink.opacity(hovering || dragging ? 0.9 : 0.35)).frame(width: 4, height: 32)
+            .frame(width: BottomLayout.gap).frame(maxHeight: .infinity).contentShape(Rectangle())
+            .onContinuousHover { phase in
+                if case .active = phase { hovering = true; NSCursor.resizeLeftRight.set() } else { hovering = false; if !dragging { NSCursor.arrow.set() } }
+            }
+            .gesture(TapGesture(count: 2).onEnded { actions.reset() })
+            .simultaneousGesture(DragGesture(minimumDistance: 1, coordinateSpace: .global)   // 境目も一緒に動くので、画面の位置で測る
+                .onChanged { dragging = true; NSCursor.resizeLeftRight.set(); actions.drag(edge, $0.translation.width) }
+                .onEnded { _ in dragging = false; NSCursor.arrow.set(); actions.end() })
+            .help(L("strip.widthHint")).accessibilityElement().accessibilityLabel(L("strip.width"))
+            .accessibilityAdjustableAction { actions.step(edge, $0 == .increment ? 30 : -30) }
     }
 }
 

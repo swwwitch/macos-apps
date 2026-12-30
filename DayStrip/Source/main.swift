@@ -96,10 +96,12 @@ enum SingleInstance {
             AnyView(StripView(state: controller.state, weather: weather, calendar: calendar, tasks: tasks, inbox: inbox, milestones: milestones,
                               actions: Actions(settings: { [weak self] in self?.showSettings() }, milestones: { [weak self] in self?.showMilestoneSettings() }, help: { [weak self] in self?.showHelp() }, quit: { NSApp.terminate(nil) }),
                               toggle: { [weak controller] in controller?.toggle() }, measured: { [weak controller] width, left in DispatchQueue.main.async { controller?.setCompact(width: width, left: left) } },
-                              resize: ResizeActions(drag: { [weak controller] in controller?.dragHeight() }, end: { [weak controller] in controller?.endDragHeight() }, reset: { [weak controller] in controller?.resetHeight() }, step: { [weak controller] in controller?.stepHeight($0) })))
+                              resize: ResizeActions(drag: { [weak controller] in controller?.dragHeight() }, end: { [weak controller] in controller?.endDragHeight() }, reset: { [weak controller] in controller?.resetHeight() }, step: { [weak controller] in controller?.stepHeight($0) }),
+                              widths: WidthActions(drag: { [weak controller] in controller?.dragWidth($0, by: $1) }, end: { [weak controller] in controller?.endDragWidth() }, reset: { [weak controller] in controller?.resetWidths() }, step: { [weak controller] in controller?.stepWidth($0, by: $1) })))
         }
         strip.isEditing = { [weak self] in self?.calendar.draft != nil || self?.tasks.draft != nil || self?.inbox.draft != nil || self?.calendar.moving != nil }
         strip.onSettings = { [weak self] in self?.showSettings() }
+        strip.onWidths = { [weak self] in self?.layoutBottom() }
         strip.windows = { [weak self] in self?.auxiliaryWindows ?? [] }
         strip.onUndo = { [weak self] in self?.calendar.undoMove() ?? false }
         strip.cancelEditing = { [weak self] in
@@ -161,10 +163,10 @@ enum SingleInstance {
     }
     /// 下の段：今日のタスク、Things のインボックス、マイルストーン
     private func layoutBottom() {
-        let columns = StripState.taskColumns(inbox: tasks.showsInbox, milestones: milestones.enabled)
+        let widths = StripState.savedWidths(tasks: tasks.isShown, inbox: tasks.showsInbox, milestones: milestones.enabled)
         if inbox.isActive != tasks.showsInbox { inbox.isActive = tasks.showsInbox; if !inbox.isActive { inbox.cancelAdd() } }
         strip.setBottom(tasks: tasks.isShown, inbox: tasks.showsInbox, milestones: milestones.enabled,
-                        rows: max(tasks.isShown ? tasks.rows(columns: columns) : 0, tasks.showsInbox ? inbox.rows(columns: columns) : 0, milestones.enabled ? milestones.upcoming(Date()).count : 0))
+                        rows: max(tasks.isShown ? tasks.rows(columns: BottomLayout.columns(widths[0])) : 0, tasks.showsInbox ? inbox.rows(columns: BottomLayout.columns(widths[tasks.isShown ? 1 : 0])) : 0, milestones.enabled ? milestones.upcoming(Date()).count : 0))
     }
     private func showMilestoneSettings() {
         showSettings()

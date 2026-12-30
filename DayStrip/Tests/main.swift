@@ -75,6 +75,13 @@ let reminders = TodayTask.reminders([
 check(reminders.map(\.id) == ["old", "morning", "evening", "allday2", "allday"], "リマインダー：過ぎたもの・時刻順・時刻なし、明日は除く")
 check(reminders.map(\.due) == [at(2026, 12, 28), nil, nil, nil, nil] && reminders.map(\.time) == [nil, at(2026, 12, 30, 9), at(2026, 12, 30, 18), nil, nil], "リマインダー：日付は過ぎたものだけ、時刻は今日のものだけ")
 check(WeekLayout.height(choice: nil, available: 700) == 505 && WeekLayout.height(choice: nil, available: 420) == 420 && WeekLayout.height(choice: 640, available: 700) == 640, "週の表の高さ：初期値・小さい画面・選んだ高さ")
+let bottom = BottomLayout.widths(nil, count: 3, total: 988)
+check(bottom.map { ($0 * 7 / 972).rounded() } == [2, 2, 3] && abs(bottom.reduce(0, +) - 972) < 0.01 && BottomLayout.widths(nil, count: 2, total: 988) == [490, 490] && BottomLayout.widths([1], count: 1, total: 988) == [988], "下の段の幅：2:2:3、2つなら半分ずつ")
+let widened = BottomLayout.moved(bottom, edge: 1, by: 60)
+check(widened[0] == bottom[0] && abs(widened[1] - bottom[1] - 60) < 0.01 && abs(widened.reduce(0, +) - 972) < 0.01 && zip(BottomLayout.widths(widened, count: 3, total: 988), widened).allSatisfy { abs($0 - $1) < 0.01 }, "下の段の幅：境目を動かす・保存した幅に戻る")
+check(abs(BottomLayout.moved(bottom, edge: 0, by: -999)[0] - 170) < 0.01 && abs(BottomLayout.moved(bottom, edge: 1, by: 999)[2] - 170) < 0.01 && BottomLayout.moved(bottom, edge: 2, by: 50) == bottom, "下の段の幅：最小の幅")
+check(BottomLayout.widths([1, 1], count: 3, total: 988) == bottom && BottomLayout.widths([0, 1, 1], count: 3, total: 988) == bottom && BottomLayout.widths([1, 50, 50], count: 3, total: 988) == bottom, "下の段の幅：使えない値は初期値")
+check(BottomLayout.columns(988) == 3 && BottomLayout.columns(490) == 2 && BottomLayout.columns(277) == 1 && BottomLayout.columns(170) == 1, "タスクの列の数")
 check(WeekLayout.height(choice: 900, available: 700) == 700 && WeekLayout.height(choice: 10, available: 700) == 300 && WeekLayout.height(choice: 900, available: 200) == 300, "週の表の高さ：画面と最小の範囲に収める")
 var jst = Calendar(identifier: .gregorian); jst.timeZone = TimeZone(identifier: "Asia/Tokyo")!
 let draftDay = jst.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 15))!
