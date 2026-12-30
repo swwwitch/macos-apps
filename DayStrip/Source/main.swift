@@ -57,7 +57,7 @@ enum SingleInstance {
         StartupWindow.captureLaunch()
         guard !isDuplicate else { return }
         // 上端の表示がいつも出ているので、メニューバーに追加するかどうかは起動時に聞かない
-        UserDefaults.standard.register(defaults: ["hoverOpens": true, "compactTitle": false, "hidesFromCapture": true, MenuBarPresence.choiceKey: true])
+        UserDefaults.standard.register(defaults: ["hoverOpens": true, "compactTitle": false, "hidesFromCapture": true, BackdropStyle.key: BackdropStyle.blur.rawValue, BackdropStyle.opacityKey: BackdropStyle.defaultOpacity, MenuBarPresence.choiceKey: true])
         buildMenus()
         strip = StripController { [unowned self] controller in
             AnyView(StripView(state: controller.state, weather: weather, calendar: calendar, things: things, milestones: milestones,
@@ -78,7 +78,7 @@ enum SingleInstance {
         MenuBarPresence.shared.install(name: "DayStrip", symbol: "calendar.day.timeline.left", show: { [weak self] in self?.show() }, settings: { [weak self] in self?.showSettings() }, help: { [weak self] in self?.showHelp() })
         WindowActivationPolicy.install()
         SettingsSync.shared.onImport = { [weak self] in self?.milestones.reload() }
-        SettingsSync.shared.start(.init(keys: ["hoverOpens", "compactTitle", "hidesFromCapture", "showsMilestones", MilestoneStore.key], prefixes: [], note: L("sync.note"), perMac: L("sync.perMac")))
+        SettingsSync.shared.start(.init(keys: ["hoverOpens", "compactTitle", "hidesFromCapture", BackdropStyle.key, BackdropStyle.opacityKey, "showsMilestones", MilestoneStore.key], prefixes: [], note: L("sync.note"), perMac: L("sync.perMac")))
         let login = LaunchPolicy.isLoginLaunch(NSAppleEventManager.shared().currentAppleEvent)
         calendar.onLayout = { [weak self] in guard let self else { return }; self.strip.setWeek(shown: self.calendar.isWeekShown) }
         things.onLayout = { [weak self] in self?.layoutBottom() }

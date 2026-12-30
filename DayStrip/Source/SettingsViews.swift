@@ -40,6 +40,8 @@ private struct DisplaySettings: View {
     @ObservedObject var things: ThingsStore
     @AppStorage("hoverOpens") private var hoverOpens = true
     @AppStorage("compactTitle") private var compactTitle = false
+    @AppStorage(BackdropStyle.key) private var backdrop = BackdropStyle.blur
+    @AppStorage(BackdropStyle.opacityKey) private var opacity = BackdropStyle.defaultOpacity
     @AppStorage("hidesFromCapture") private var hidesFromCapture = true
     var body: some View {
         SettingsSection(SettingsUI.displayTitle) {
@@ -47,6 +49,21 @@ private struct DisplaySettings: View {
             Explanation(L("display.hoverHint"))
             Toggle(L("display.title"), isOn: $compactTitle).padding(.top, 4)
             Explanation(L("display.titleHint"))
+            Text(L("backdrop.title")).padding(.top, 4)
+            Picker(L("backdrop.title"), selection: $backdrop) {
+                Text(L("backdrop.blur")).tag(BackdropStyle.blur)
+                Text(L("backdrop.black")).tag(BackdropStyle.black)
+                Text(L("backdrop.none")).tag(BackdropStyle.none)
+            }.pickerStyle(.segmented).labelsHidden().fixedSize()
+            if backdrop == .black {
+                HStack(spacing: 8) {
+                    Text(L("backdrop.opacity"))
+                    Slider(value: $opacity, in: 0...100).frame(width: 200).accessibilityLabel(L("backdrop.opacity"))
+                    Stepper(value: $opacity, in: 0...100, step: 1) { Text("\(Int(opacity.rounded()))%").monospacedDigit().frame(width: 40, alignment: .trailing) }
+                }
+                .onChange(of: opacity) { _, value in if value != value.rounded() { opacity = value.rounded() } }
+            }
+            Explanation(L("backdrop.hint"))
             Toggle(L("display.capture"), isOn: $hidesFromCapture).padding(.top, 4)
             Explanation(L("display.captureHint"))
             Toggle(L("display.week"), isOn: $calendar.showsWeek).padding(.top, 4)

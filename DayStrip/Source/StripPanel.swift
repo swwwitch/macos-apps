@@ -64,6 +64,9 @@ private final class StripWindow: NSPanel {
     private var outside: Any?
     private var hiddenFromCapture = false
     private var started = false
+    private let backdrop = Backdrop()
+    /// 開いている間にほかのアプリへ移ったら、次に開くまで背景を覆わない
+    private var leftForOtherApp = false
     var onMoveWeek: ((Int) -> Void)?
     /// 予定を入力中か。入力中は、カーソルが外れても閉じず、キーも返さない
     var isEditing: () -> Bool = { false }
@@ -77,6 +80,11 @@ private final class StripWindow: NSPanel {
         host.sizingOptions = []
         host.hover = { [weak self] in self?.hover($0) }
         panel.contentView = host
+        backdrop.clicked = { [weak self] in guard let self, !self.state.pinned, !self.isEditing() else { return }; self.close() }
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { [weak self] note in
+            let other = (note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.processIdentifier != ProcessInfo.processInfo.processIdentifier
+            MainActor.assumeIsolated { guard let self, other, self.state.isOpen else { return }; self.leftForOtherApp = true; self.updateBackdrop() }
+        }
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.layout() } }
     }
 
@@ -98,8 +106,15 @@ private final class StripWindow: NSPanel {
         started = true
         updateCapture()
         CaptureWatch.start { [weak self] in self?.updateCapture() }
-        NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.updateCapture() } }
+        NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.updateCapture(); self?.updateBackdrop() } }   // ピンの切り替えもここに届く
         if state.isOpen { onOpen?() }
+    }
+
+    /// ピンで開いたままのときは、ほかの作業ができるように、ぼかしも黒も出さない
+    private func updateBackdrop() {
+        guard started else { return }
+        let shown = state.isOpen && !state.pinned && !leftForOtherApp && BackdropStyle.current != .none
+        shown ? backdrop.show(below: panel) : backdrop.hide()
     }
 
     /// 閉じているときの上端の表示を、録画・スクリーンショットに写さない。開いたパネルは写す。
@@ -138,6 +153,7 @@ private final class StripWindow: NSPanel {
         // 小さい画面では、タスクの段まで入るように週の表を縮める
         state.weekHeight = min(505, max(300, screen.frame.height - state.barHeight - StripState.cards.height - 12 - 8 - 173 - 24))
         place()
+        backdrop.rebuild(below: panel)
     }
     func setCompactWidth(_ width: CGFloat) {
         guard abs(width - state.compactWidth) > 0.5 else { return }
@@ -203,12 +219,14 @@ private final class StripWindow: NSPanel {
     func open(takingKey: Bool = false) {
         pending?.cancel(); shrink?.cancel(); shrink = nil
         if !state.isOpen {
+            leftForOtherApp = false
             onOpen?()
             // 先にウインドウを広げ、中身だけを動かす
             let size = state.openSize
             if let screen { let width = min(size.width, screen.frame.width); panel.setFrame(NSRect(x: (screen.frame.midX - width / 2).rounded(), y: screen.frame.maxY - size.height, width: width, height: size.height), display: true) }
             withAnimation(Self.animation) { state.isOpen = true }
             updateCapture()
+            updateBackdrop()
             // ほかの場所をクリックしたら閉じる（マウスの監視に権限は要らない）
             if outside == nil {
                 outside = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
@@ -222,9 +240,10 @@ private final class StripWindow: NSPanel {
     func close() {
         pending?.cancel(); pending = nil
         guard state.isOpen else { return }
-        state.pinned = false
         if let outside { NSEvent.removeMonitor(outside) }; outside = nil
         withAnimation(Self.animation) { state.isOpen = false }
+        state.pinned = false   // 閉じてから外す（先に外すと、一瞬背景が覆われる）
+        updateBackdrop()
         releaseKey()
         let item = DispatchWorkItem { [weak self] in MainActor.assumeIsolated { self?.shrink = nil; self?.place(); self?.updateCapture(); self?.onClose?() } }
         shrink = item

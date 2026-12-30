@@ -52,6 +52,12 @@
 "tasks.denied" = "Thingsの読み取りが許可されていません。システム設定の「オートメーション」でDayStripのThingsをオンにしてください。";
 "tasks.failed" = "Thingsのタスクを読み込めませんでした。";
 "tasks.due" = "期限 %@";
+"backdrop.title" = "パネルを開いているときの、パネル以外の画面";
+"backdrop.blur" = "ぼかす";
+"backdrop.black" = "黒を重ねる";
+"backdrop.none" = "そのまま";
+"backdrop.opacity" = "不透明度";
+"backdrop.hint" = "ピンで開いたままにしているときは、そのまま表示します。";
 "display.capture" = "録画・スクリーンショットに上端の表示を含めない";
 "display.captureHint" = "録画・画面共有の間は、画面からも消えます。開いたパネルは写ります。";
 "display.week" = "今週の予定を表示";

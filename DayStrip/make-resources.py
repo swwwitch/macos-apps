@@ -59,6 +59,12 @@ tasks.link|Thingsと連携…|Connect to Things…|连接 Things…|Things 연�
 tasks.denied|Thingsの読み取りが許可されていません。システム設定の「オートメーション」でDayStripのThingsをオンにしてください。|Access to Things is off. Turn on Things under DayStrip in Automation in System Settings.|未允许访问 Things。请在系统设置的“自动化”中打开 DayStrip 下的 Things。|Things 접근이 허용되지 않았습니다. 시스템 설정의 '자동화'에서 DayStrip의 Things를 켜세요.
 tasks.failed|Thingsのタスクを読み込めませんでした。|Could not load to-dos from Things.|无法读取 Things 中的待办事项。|Things의 할 일을 불러올 수 없습니다.
 tasks.due|期限 %@|Deadline: %@|截止日期 %@|마감일 %@
+backdrop.title|パネルを開いているときの、パネル以外の画面|Rest of the screen while the panel is open|面板打开时的其余画面|패널이 열려 있을 때 나머지 화면
+backdrop.blur|ぼかす|Blur|模糊|흐리게
+backdrop.black|黒を重ねる|Black Overlay|叠加黑色|검은색 겹치기
+backdrop.none|そのまま|No Change|保持不变|그대로
+backdrop.opacity|不透明度|Opacity|不透明度|불투명도
+backdrop.hint|ピンで開いたままにしているときは、そのまま表示します。|The rest of the screen is unchanged while the panel is pinned open.|用图钉保持打开时，其余画面保持不变。|핀으로 열어 둔 상태에서는 나머지 화면을 그대로 표시합니다.
 display.capture|録画・スクリーンショットに上端の表示を含めない|Leave the menu bar display out of recordings and screenshots|录屏和截屏时不包含顶部显示|화면 기록과 스크린샷에 위쪽 표시를 포함하지 않음
 display.captureHint|録画・画面共有の間は、画面からも消えます。開いたパネルは写ります。|It also disappears from your screen while recording or sharing. The open panel is still captured.|录屏或共享屏幕期间，屏幕上也不显示。打开的面板会被拍到。|화면을 기록하거나 공유하는 동안에는 화면에서도 사라집니다. 열린 패널은 찍힙니다.
 display.week|今週の予定を表示|Show this week’s events|显示本周日程|이번 주 일정 표시

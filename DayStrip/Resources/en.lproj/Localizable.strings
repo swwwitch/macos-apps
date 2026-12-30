@@ -52,6 +52,12 @@
 "tasks.denied" = "Access to Things is off. Turn on Things under DayStrip in Automation in System Settings.";
 "tasks.failed" = "Could not load to-dos from Things.";
 "tasks.due" = "Deadline: %@";
+"backdrop.title" = "Rest of the screen while the panel is open";
+"backdrop.blur" = "Blur";
+"backdrop.black" = "Black Overlay";
+"backdrop.none" = "No Change";
+"backdrop.opacity" = "Opacity";
+"backdrop.hint" = "The rest of the screen is unchanged while the panel is pinned open.";
 "display.capture" = "Leave the menu bar display out of recordings and screenshots";
 "display.captureHint" = "It also disappears from your screen while recording or sharing. The open panel is still captured.";
 "display.week" = "Show this week’s events";

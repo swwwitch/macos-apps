@@ -1,7 +1,8 @@
 ## Basics
 A small display at the top center of the screen shows the weather and the time of your next event. Point at it or click it to open the weather, calendar and today's events.
 - Move the pointer away or click elsewhere to close it. Esc also closes it.
-- Click the pin to keep it open.
+- Everything else on screen is blurred while the panel is open. In Settings > Display you can switch to a black overlay (opacity 0–100%) or no change.
+- Click the pin to keep it open. The blur or overlay goes away so you can keep working.
 - When nothing is left today, the date is shown instead of a time.
 - It does not cover full-screen apps. With several displays, it appears on the main display with the menu bar.
 ## Weather

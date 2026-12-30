@@ -52,6 +52,12 @@
 "tasks.denied" = "未允许访问 Things。请在系统设置的“自动化”中打开 DayStrip 下的 Things。";
 "tasks.failed" = "无法读取 Things 中的待办事项。";
 "tasks.due" = "截止日期 %@";
+"backdrop.title" = "面板打开时的其余画面";
+"backdrop.blur" = "模糊";
+"backdrop.black" = "叠加黑色";
+"backdrop.none" = "保持不变";
+"backdrop.opacity" = "不透明度";
+"backdrop.hint" = "用图钉保持打开时，其余画面保持不变。";
 "display.capture" = "录屏和截屏时不包含顶部显示";
 "display.captureHint" = "录屏或共享屏幕期间，屏幕上也不显示。打开的面板会被拍到。";
 "display.week" = "显示本周日程";
