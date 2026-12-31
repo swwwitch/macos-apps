@@ -16,7 +16,7 @@
 - 今日のタスクを下の段に表示。読み込み元は、設定で Things・リマインダー・表示しない から選ぶ（taskSource。初期値は Things があれば Things、なければリマインダー）。すべて並べ、5行を超えたらスクロール。
 - Things のときは、右に「インボックス」も出す（TaskStore(inbox: true)、showsThingsInbox、既定はオン）。「今日」を読めたときだけ読み込む。
 - リマインダー：EventKit で、今日が期限のものと過ぎたものを読む。追加は今日が期限・時刻なしで、追加先のリストは設定で選ぶ（reminderList）。完了にでき、ほかの変更はしない。項目を開く x-apple-reminderkit は非公開の URL。
-- Things：「今日」のタスクを表示（JXA で読む。追加は AppleScript、日時つきの追加は URL スキーム things:///add（ThingsLink。時刻は AppleScript で渡せない。Things URL の有効化が必要、認証トークンは不要。結果は返らないので、同じ件名の新しいタスクを JXA で探して確かめる）、完了は JXA の status。ほかの変更はしない。オートメーションの許可が必要）。Things が起動していないときは読まない。
+- Things：「今日」のタスクを表示（JXA で読む。追加は AppleScript、日時つきの追加は URL スキーム things:///add（ThingsLink。時刻は AppleScript で渡せない。Things URL の有効化が必要、認証トークンは不要。結果は返らないので、同じ件名の新しいタスクを JXA で探して確かめる）、完了は JXA の status。ほかの変更はしない。オートメーションの許可が必要）。Things が起動していないときは読まない。設定 launchesThings（既定はオフ、Macごと）がオンなら、DayStrip の起動時とパネルを開いたときに、隠したまま起動する。
 - 閉じているときの上端の表示は、録画・スクリーンショットに写さない（スクリーンショットは NSWindow.sharingType、録画中は CaptureWatch で検知して表示を消す。設定 hidesFromCapture、既定はオン）。CaptureWatch は非公開の SkyLight を使うので、App Store 版を作るときは外す。
 - 開いたパネルの外観は、ダーク（既定）・ライト・システムに合わせる（Theme.swift、panelTheme）。閉じているときの表示は背景を透過し、文字は macOS の外観がライトなら黒、ダークなら白（ClearStrip・SystemLook。clearInLight・clearInDark、どちらも既定はオン。オフなら黒い背景に白い文字）。天気の欄は、背景の色が濃いのでどちらでも白い文字。
 - 開いている間は、パネル以外の画面（全ディスプレイ）をぼかすか、黒を重ねる（Backdrop。設定 backdropStyle：blur・black・none、既定は blur。黒の不透明度は backdropOpacity、既定は30。パネルを開いているときは ⌘B・⌘D・⌘T でも切り替える）。ピンで開いたままのときと、ほかのアプリへ移ったあとは、そのまま表示する。覆った部分のクリックは、下の画面に渡さず閉じるだけ。ぼかしは「透明度を下げる」がオンでも効くように、非公開の CGSSetWindowBackgroundBlurRadius を使うので、App Store 版を作るときは NSVisualEffectView だけにする。

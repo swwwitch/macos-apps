@@ -110,6 +110,10 @@ private struct DisplaySettings: View {
                 }.fixedSize()
             }
             if tasks.source == .things { Toggle(L("inbox.setting"), isOn: $tasks.wantsInbox) }
+            if tasks.source == .things {
+                Toggle(L("things.autoLaunch"), isOn: $tasks.launchesThings).disabled(!tasks.isInstalled)
+                Explanation(L("things.autoLaunchHint")).padding(.leading, 20)
+            }
             if tasks.source == .things, !tasks.isInstalled { warning(L("display.thingsMissing")) }
             if tasks.source != .none { Explanation(L(tasks.source == .reminders ? "display.remindersHint" : "display.thingsHint")) }
         }

@@ -46,7 +46,7 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 時計のボタンを押すと、日付と時刻を指定して追加できます。Thingsでは、その時刻のリマインダーが付きます。今日のものは「今日」、明日以降のものは「予定」に入ります（インボックスから追加したときも同じです）。追加すると、日時の指定は外れます。使うには、Thingsの設定の「詳細」でThings URLを有効にしてください。認証トークンは不要です。リマインダーを選んでいるときは、日時を指定できません。
 - タスクの左の○を押すと、完了になります。パネルを閉じるまでは一覧に残り、もう一度押すと未完了に戻ります（繰り返しのリマインダーは戻せません）。リマインダーも同じです。
 - タスクをクリックすると、元のアプリで開きます。件名や期限の変更は、元のアプリで行ってください。
-- Thingsが起動しているときだけ読み込み、パネルが開いている間は1分ごとに更新します。
+- Thingsが起動しているときだけ読み込み、パネルが開いている間は1分ごとに更新します。設定の「表示」で「Thingsが起動していなければ、自動で起動」をオンにすると、DayStripの起動時とパネルを開いたときに、Thingsを手前に出さずに起動します（初めはオフ）。
 ## セミナー出演予定（カウントダウン）
 セミナーに出演する日までの日数を、パネルの右下に近い順で5件まで表示します。［＋］を押すと設定が開き、日付とタイトルを追加・変更・削除できます。日付を過ぎたものは表示しません。
 ## 設定とホットキー
@@ -111,7 +111,7 @@ Its Today list appears at the bottom of the panel. The first time, click Connect
 - Click the clock button to add a to-do with a date and time. Things sets a reminder for that time. It goes to Today, or to Upcoming if it is for a later day, even when added from Inbox. The date and time are cleared after each one. Enable Things URLs in the Things settings first; no authorization token is needed. This is not available with Reminders.
 - Click the circle to complete a to-do. It stays in the list until you close the panel, and another click marks it incomplete (repeating reminders cannot be undone). Reminders work the same way.
 - Click a to-do to open it in its app, where you can change its title or date.
-- To-dos are read only while Things is running, and every minute while the panel is open.
+- To-dos are read only while Things is running, and every minute while the panel is open. To start Things in the background when DayStrip starts or the panel opens, turn on “Start Things automatically if it is not running” in Settings > Display (off at first).
 ## Upcoming Talks (Countdown)
 Counts the days to your talks at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
 ## Settings and shortcuts
@@ -176,7 +176,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 点按时钟按钮，可指定日期和时间后添加，Things 会在该时间提醒。今天的事项进入“今天”，之后的进入“计划”（从收件箱添加时也一样）。每次添加后会清除日期和时间。请先在 Things 的设置中启用 Things URL，无需授权令牌。选择提醒事项时无法使用。
 - 点按左侧的圆圈即可标记为完成。关闭面板前会保留在列表中，再次点按可恢复为未完成（重复的提醒事项无法恢复）。提醒事项也是如此。
 - 点按待办事项可在原应用中打开，标题和日期请在原应用中更改。
-- 仅在 Things 运行时读取，面板打开期间每分钟更新一次。
+- 仅在 Things 运行时读取，面板打开期间每分钟更新一次。在设置的“显示”中打开“Things 未运行时自动启动”后，DayStrip 启动时和打开面板时会在后台启动 Things（默认关闭）。
 ## 讲座出演安排（倒计时）
 在面板右下方按由近及远的顺序显示距讲座出演日的天数，最多 5 项。点按“+”可在设置中添加、更改或删除日期和标题。已过日期的不显示。
 ## 设置与快捷键
@@ -241,7 +241,7 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - 시계 버튼을 누르면 날짜와 시간을 지정해 추가할 수 있으며, Things에서 그 시간에 알림이 설정됩니다. 오늘 항목은 '오늘'에, 내일 이후 항목은 '예정'에 들어갑니다(수신함에서 추가해도 같습니다). 추가하면 날짜와 시간 지정은 해제됩니다. 먼저 Things 설정에서 Things URL을 켜세요. 인증 토큰은 필요 없습니다. 미리 알림을 선택한 경우에는 사용할 수 없습니다.
 - 왼쪽 동그라미를 누르면 완료됩니다. 패널을 닫을 때까지 목록에 남으며, 다시 누르면 미완료로 돌아갑니다(반복 미리 알림은 되돌릴 수 없습니다). 미리 알림도 같습니다.
 - 할 일을 클릭하면 원래 앱에서 엽니다. 제목과 날짜는 원래 앱에서 변경하세요.
-- Things가 실행 중일 때만 읽으며, 패널이 열려 있는 동안 1분마다 업데이트합니다.
+- Things가 실행 중일 때만 읽으며, 패널이 열려 있는 동안 1분마다 업데이트합니다. 설정의 '표시'에서 'Things가 실행 중이 아니면 자동으로 실행'을 켜면 DayStrip을 시작할 때와 패널을 열 때 Things를 백그라운드에서 실행합니다(처음에는 꺼짐).
 ## 세미나 출연 예정(카운트다운)
 세미나에 출연하는 날까지 남은 일수를 패널 오른쪽 아래에 가까운 순서로 5개까지 표시합니다. +를 누르면 설정에서 날짜와 제목을 추가, 변경, 삭제할 수 있습니다. 지난 항목은 표시하지 않습니다.
 ## 설정과 단축키

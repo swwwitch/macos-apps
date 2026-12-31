@@ -43,7 +43,7 @@ Its Today list appears at the bottom of the panel. The first time, click Connect
 - Click the clock button to add a to-do with a date and time. Things sets a reminder for that time. It goes to Today, or to Upcoming if it is for a later day, even when added from Inbox. The date and time are cleared after each one. Enable Things URLs in the Things settings first; no authorization token is needed. This is not available with Reminders.
 - Click the circle to complete a to-do. It stays in the list until you close the panel, and another click marks it incomplete (repeating reminders cannot be undone). Reminders work the same way.
 - Click a to-do to open it in its app, where you can change its title or date.
-- To-dos are read only while Things is running, and every minute while the panel is open.
+- To-dos are read only while Things is running, and every minute while the panel is open. To start Things in the background when DayStrip starts or the panel opens, turn on “Start Things automatically if it is not running” in Settings > Display (off at first).
 ## Upcoming Talks (Countdown)
 Counts the days to your talks at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
 ## Settings and shortcuts

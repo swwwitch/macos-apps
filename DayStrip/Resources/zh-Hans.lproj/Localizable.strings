@@ -64,6 +64,8 @@
 "inbox.add" = "添加到收件箱";
 "inbox.show" = "在 Things 中打开“收件箱”";
 "inbox.none" = "收件箱为空";
+"things.autoLaunch" = "Things 未运行时自动启动";
+"things.autoLaunchHint" = "DayStrip 启动时和打开面板时，会在后台启动 Things。同步由 Things 完成，因此最新的待办事项可能需要稍等才会显示。退出 Things 后，下次打开面板时会再次启动。此设置仅保存在这台 Mac 上。";
 "inbox.setting" = "同时显示 Things 的“收件箱”";
 "tasks.notRunning" = "Things 未运行。";
 "tasks.launch" = "启动 Things";

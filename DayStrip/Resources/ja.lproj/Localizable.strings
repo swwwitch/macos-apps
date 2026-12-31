@@ -64,6 +64,8 @@
 "inbox.add" = "インボックスに追加";
 "inbox.show" = "Thingsで「インボックス」を開く";
 "inbox.none" = "インボックスは空です";
+"things.autoLaunch" = "Thingsが起動していなければ、自動で起動";
+"things.autoLaunchHint" = "DayStripの起動時とパネルを開いたときに、Thingsを手前に出さずに起動します。同期はThingsが行うので、最新のタスクが表示されるまで少し時間がかかることがあります。Thingsを終了しても、次にパネルを開くと起動します。この設定はこのMacだけに保存します。";
 "inbox.setting" = "Thingsの「インボックス」も表示";
 "tasks.notRunning" = "Thingsが起動していません。";
 "tasks.launch" = "Thingsを起動";

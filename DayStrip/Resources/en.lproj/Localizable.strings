@@ -64,6 +64,8 @@
 "inbox.add" = "Add to Inbox";
 "inbox.show" = "Open Inbox in Things";
 "inbox.none" = "Inbox is empty";
+"things.autoLaunch" = "Start Things automatically if it is not running";
+"things.autoLaunchHint" = "When DayStrip starts or the panel opens, Things starts in the background. Things does the syncing, so the latest to-dos may take a moment to appear. If you quit Things, it starts again the next time you open the panel. This setting stays on this Mac.";
 "inbox.setting" = "Also show the Things Inbox";
 "tasks.notRunning" = "Things is not running.";
 "tasks.launch" = "Start Things";

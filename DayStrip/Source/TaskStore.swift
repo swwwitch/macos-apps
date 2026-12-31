@@ -14,6 +14,8 @@ enum TaskSource: String { case things, reminders, none }
     var isActive = false { didSet { if isActive, !oldValue { refresh() } } }
     /// 「今日」の右にインボックスを出すか（設定）
     @Published var wantsInbox = UserDefaults.standard.object(forKey: "showsThingsInbox") as? Bool ?? true { didSet { UserDefaults.standard.set(wantsInbox, forKey: "showsThingsInbox"); onLayout?() } }
+    /// Things が起動していなければ、手前に出さずに起動する（設定、既定はオフ、Macごと）。DayStrip の起動時とパネルを開いたときだけ
+    @Published var launchesThings = UserDefaults.standard.bool(forKey: "launchesThings") { didSet { UserDefaults.standard.set(launchesThings, forKey: "launchesThings"); launchIfNeeded() } }
     var showsInbox: Bool { !isInbox && wantsInbox && source == .things && isInstalled && state == .ready }
     init(inbox: Bool = false) {
         isInbox = inbox
@@ -132,13 +134,14 @@ enum TaskSource: String { case things, reminders, none }
             center.addObserver(forName: name, object: nil, queue: .main) { [weak self] note in
                 guard (note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.bundleIdentifier == Self.bundleID else { return }
                 // 起動の直後は、まだ返事ができないことがある
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2) { MainActor.assumeIsolated { self?.refresh() } }
+                // 15秒後にもう一度読むのは、Things Cloud からの同期を待つため
+                for delay in name == NSWorkspace.didLaunchApplicationNotification ? [2.0, 15] : [2] { DispatchQueue.main.asyncAfter(deadline: .now() + delay) { MainActor.assumeIsolated { self?.refresh() } } }
             }
         }
         reminders.watch { [weak self] in if self?.source == .reminders { self?.refresh() } }
         // 設定で許可して戻ってきたとき
         NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { if self?.source == .reminders { self?.refresh() } } }
-        refresh()
+        refresh(); launchIfNeeded()
     }
     private func checkInstalled() {
         let found = demo || NSWorkspace.shared.urlForApplication(withBundleIdentifier: Self.bundleID) != nil
@@ -146,7 +149,7 @@ enum TaskSource: String { case things, reminders, none }
     }
     /// パネルが開いている間だけ、1分ごとに読み直す
     func opened() {
-        checkInstalled(); refresh()
+        checkInstalled(); refresh(); launchIfNeeded()
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.refresh() } }
     }
@@ -315,9 +318,13 @@ enum TaskSource: String { case things, reminders, none }
     private var added: [TodayTask] = []   // 見本モードで追加したもの
 
     func link() { refresh(asking: true) }
-    func launch() {
+    private func launchIfNeeded() {
+        guard launchesThings, !isInbox, !demo, source == .things, isInstalled, NSRunningApplication.runningApplications(withBundleIdentifier: Self.bundleID).isEmpty else { return }
+        launch(hidden: true)
+    }
+    func launch(hidden: Bool = false) {
         guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: Self.bundleID) else { return }
-        let configuration = NSWorkspace.OpenConfiguration(); configuration.activates = false
+        let configuration = NSWorkspace.OpenConfiguration(); configuration.activates = false; configuration.hides = hidden
         state = .loading
         NSWorkspace.shared.openApplication(at: url, configuration: configuration)
     }

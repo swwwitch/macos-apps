@@ -71,6 +71,8 @@ inbox.title|インボックス|Inbox|收件箱|수신함
 inbox.add|インボックスに追加|Add to Inbox|添加到收件箱|수신함에 추가
 inbox.show|Thingsで「インボックス」を開く|Open Inbox in Things|在 Things 中打开“收件箱”|Things에서 '수신함' 열기
 inbox.none|インボックスは空です|Inbox is empty|收件箱为空|수신함이 비어 있음
+things.autoLaunch|Thingsが起動していなければ、自動で起動|Start Things automatically if it is not running|Things 未运行时自动启动|Things가 실행 중이 아니면 자동으로 실행
+things.autoLaunchHint|DayStripの起動時とパネルを開いたときに、Thingsを手前に出さずに起動します。同期はThingsが行うので、最新のタスクが表示されるまで少し時間がかかることがあります。Thingsを終了しても、次にパネルを開くと起動します。この設定はこのMacだけに保存します。|When DayStrip starts or the panel opens, Things starts in the background. Things does the syncing, so the latest to-dos may take a moment to appear. If you quit Things, it starts again the next time you open the panel. This setting stays on this Mac.|DayStrip 启动时和打开面板时，会在后台启动 Things。同步由 Things 完成，因此最新的待办事项可能需要稍等才会显示。退出 Things 后，下次打开面板时会再次启动。此设置仅保存在这台 Mac 上。|DayStrip을 시작할 때와 패널을 열 때 Things를 백그라운드에서 실행합니다. 동기화는 Things가 하므로 최신 할 일이 표시되기까지 시간이 조금 걸릴 수 있습니다. Things를 종료해도 다음에 패널을 열면 다시 실행됩니다. 이 설정은 이 Mac에만 저장됩니다.
 inbox.setting|Thingsの「インボックス」も表示|Also show the Things Inbox|同时显示 Things 的“收件箱”|Things의 '수신함'도 표시
 tasks.notRunning|Thingsが起動していません。|Things is not running.|Things 未运行。|Things가 실행 중이 아닙니다.
 tasks.launch|Thingsを起動|Start Things|启动 Things|Things 실행
