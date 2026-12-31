@@ -1,13 +1,34 @@
 import AppKit
 import SwiftUI
 
-/// 開いたパネルの外観。閉じているときの表示は、ノッチになじむようにいつも黒
+/// 開いたパネルの外観。閉じているときの表示は ClearStrip を参照
 enum PanelTheme: String {
     case dark, light, system
     static let key = "panelTheme"
     static var current: Self { UserDefaults.standard.string(forKey: key).flatMap(Self.init) ?? .dark }
     /// nil はシステムに合わせる
     var appearance: NSAppearance? { self == .system ? nil : NSAppearance(named: self == .dark ? .darkAqua : .aqua) }
+}
+
+/// 閉じているときの表示の地を透過するか。macOS の外観（パネルの外観の設定とは別）ごとに選ぶ。透過しないときは黒
+enum ClearStrip {
+    static let lightKey = "clearInLight", darkKey = "clearInDark"
+    /// 完全な透明ではクリックを受け取れない
+    static let fill = Color.black.opacity(0.01)
+}
+
+/// macOS の外観。切り替えにすぐ追従する
+@MainActor final class SystemLook: ObservableObject {
+    @Published private(set) var isDark = true
+    private var observer: NSKeyValueObservation?
+    init() {
+        observer = NSApp.observe(\.effectiveAppearance, options: [.initial, .new]) { [weak self] app, _ in
+            MainActor.assumeIsolated {
+                let dark = app.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+                if let self, self.isDark != dark { self.isDark = dark }
+            }
+        }
+    }
 }
 
 private func themed(_ dark: NSColor, _ light: NSColor) -> Color {

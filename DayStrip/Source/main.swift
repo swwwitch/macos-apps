@@ -91,7 +91,7 @@ enum SingleInstance {
         StartupWindow.captureLaunch()
         guard !isDuplicate else { return }
         // 上端の表示がいつも出ているので、メニューバーに追加するかどうかは起動時に聞かない
-        UserDefaults.standard.register(defaults: ["hoverOpens": true, "hidesFromCapture": true, BackdropStyle.key: BackdropStyle.blur.rawValue, BackdropStyle.opacityKey: BackdropStyle.defaultOpacity, MenuBarClock.key: true, MenuBarPresence.choiceKey: true])
+        UserDefaults.standard.register(defaults: ["hoverOpens": true, "hidesFromCapture": true, BackdropStyle.key: BackdropStyle.blur.rawValue, BackdropStyle.opacityKey: BackdropStyle.defaultOpacity, MenuBarClock.key: true, ClearStrip.lightKey: true, ClearStrip.darkKey: true, MenuBarPresence.choiceKey: true])
         // 1.20 までの「次の予定の時刻と件名を表示」を引き継ぐ
         if UserDefaults.standard.object(forKey: CompactMode.key) == nil, UserDefaults.standard.bool(forKey: "compactTitle") { UserDefaults.standard.set(CompactMode.title.rawValue, forKey: CompactMode.key) }
         buildMenus()
@@ -130,7 +130,7 @@ enum SingleInstance {
         AppSwitcherWindowReveal.install { [weak self] in if let self, self.auxiliaryWindows.isEmpty { self.show() } }
         WindowActivationPolicy.install()
         SettingsSync.shared.onImport = { [weak self] in self?.milestones.reload() }
-        SettingsSync.shared.start(.init(keys: ["hoverOpens", CompactMode.key, MenuBarClock.key, "hidesFromCapture", PanelTheme.key, "opensFullHeight", BackdropStyle.key, BackdropStyle.opacityKey, "showsMilestones", MilestoneStore.key], prefixes: [], note: L("sync.note"), perMac: L("sync.perMac")))
+        SettingsSync.shared.start(.init(keys: ["hoverOpens", CompactMode.key, MenuBarClock.key, "hidesFromCapture", PanelTheme.key, ClearStrip.lightKey, ClearStrip.darkKey, "opensFullHeight", BackdropStyle.key, BackdropStyle.opacityKey, "showsMilestones", MilestoneStore.key], prefixes: [], note: L("sync.note"), perMac: L("sync.perMac")))
         let login = LaunchPolicy.isLoginLaunch(NSAppleEventManager.shared().currentAppleEvent)
         calendar.onLayout = { [weak self] in guard let self else { return }; self.strip.setWeek(shown: self.calendar.isWeekShown) }
         tasks.onLayout = { [weak self] in self?.layoutBottom() }

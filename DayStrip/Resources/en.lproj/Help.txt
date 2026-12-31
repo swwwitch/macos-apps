@@ -3,7 +3,7 @@ A small display at the top center of the screen shows the weather and today's da
 - You can also press Control twice quickly to open or close it. Turn this off in the startup tab of Settings. It does not close while you are entering an event or to-do.
 - Move the pointer away or click elsewhere to close it. Esc also closes it.
 - Everything else on screen is blurred while the panel is open. In Settings > Display you can switch to a black overlay (opacity 0–100%, previewed on screen while you drag) or no change. While the panel is open, press ⌘B for blur, ⌘D for the black overlay or ⌘T for no change.
-- Choose Dark, Light or Match System for the panel in Settings > Display. The small display stays black.
+- Choose Dark, Light or Match System for the panel in Settings > Display. While closed, the small display has a transparent background that blends into the menu bar, with black text when macOS is in light mode and white text in dark mode. In Settings > Display you can switch either one to a black background.
 - While the panel is open, the current date and time appear at the top center (to the left of the notch, if there is one).
 - Click the pin to keep it open. The blur or overlay goes away so you can keep working. While Settings or Help is open, whichever you click comes to the front.
 - When closed, “8° (9-4)” means the current temperature and today’s high and low. On days below zero it looks like “8° (3/-2)”.

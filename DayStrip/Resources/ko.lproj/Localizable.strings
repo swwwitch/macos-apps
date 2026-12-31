@@ -68,7 +68,10 @@
 "theme.dark" = "다크";
 "theme.light" = "라이트";
 "theme.system" = "시스템에 맞춤";
-"theme.hint" = "패널이 닫혀 있을 때 위쪽 표시는 항상 검은색입니다.";
+"clear.title" = "닫혀 있을 때 표시의 배경을 투명하게";
+"clear.light" = "macOS가 라이트 모드일 때";
+"clear.dark" = "macOS가 다크 모드일 때";
+"clear.hint" = "끄면 배경이 검은색이 됩니다.";
 "backdrop.title" = "패널이 열려 있을 때 나머지 화면";
 "backdrop.blur" = "흐리게";
 "backdrop.black" = "검은색 겹치기";

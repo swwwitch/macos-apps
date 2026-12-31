@@ -75,7 +75,10 @@ theme.title|パネルの外観|Panel Appearance|面板外观|패널 모양
 theme.dark|ダーク|Dark|深色|다크
 theme.light|ライト|Light|浅色|라이트
 theme.system|システムに合わせる|Match System|跟随系统|시스템에 맞춤
-theme.hint|閉じているときの上端の表示は、いつも黒です。|The small display is always black while the panel is closed.|面板关闭时，顶部显示始终为黑色。|패널이 닫혀 있을 때 위쪽 표시는 항상 검은색입니다.
+clear.title|閉じているときの表示の背景を透過|Transparent background while closed|关闭时的显示使用透明背景|닫혀 있을 때 표시의 배경을 투명하게
+clear.light|macOSの外観がライトのとき|When macOS is in light mode|macOS 为浅色外观时|macOS가 라이트 모드일 때
+clear.dark|macOSの外観がダークのとき|When macOS is in dark mode|macOS 为深色外观时|macOS가 다크 모드일 때
+clear.hint|オフにすると、背景が黒になります。|When off, the background is black.|关闭后，背景为黑色。|끄면 배경이 검은색이 됩니다.
 backdrop.title|パネルを開いているときの、パネル以外の画面|Rest of the screen while the panel is open|面板打开时的其余画面|패널이 열려 있을 때 나머지 화면
 backdrop.blur|ぼかす|Blur|模糊|흐리게
 backdrop.black|黒を重ねる|Black Overlay|叠加黑色|검은색 겹치기

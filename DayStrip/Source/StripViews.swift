@@ -26,15 +26,21 @@ struct StripView: View {
     let resize: ResizeActions
     let widths: WidthActions
     @Environment(\.colorScheme) private var scheme
+    @StateObject private var look = SystemLook()
+    @AppStorage(ClearStrip.lightKey) private var clearInLight = true
+    @AppStorage(ClearStrip.darkKey) private var clearInDark = true
+    private var isClear: Bool { look.isDark ? clearInDark : clearInLight }
+    /// 閉じているときの文字の色。黒い地と、ダークのメニューバーでは白
+    private var compactScheme: ColorScheme { isClear && !look.isDark ? .light : .dark }
 
     private var size: CGSize { state.isOpen ? state.openSize : CGSize(width: state.compactWidth, height: state.barHeight) }
 
     var body: some View {
         ZStack(alignment: .top) {
-            UnevenRoundedRectangle(bottomLeadingRadius: state.isOpen ? 24 : 10, bottomTrailingRadius: state.isOpen ? 24 : 10, style: .continuous).fill(state.isOpen ? panelFill : .black)
+            UnevenRoundedRectangle(bottomLeadingRadius: state.isOpen ? 24 : 10, bottomTrailingRadius: state.isOpen ? 24 : 10, style: .continuous).fill(state.isOpen ? panelFill : isClear ? ClearStrip.fill : .black)
             open.frame(width: state.openSize.width, height: state.openSize.height).opacity(state.isOpen ? 1 : 0).allowsHitTesting(state.isOpen).accessibilityHidden(!state.isOpen)
             CompactView(state: state, weather: weather, calendar: calendar, open: toggle, left: { measured(nil, $0) })
-                .foregroundStyle(.white).environment(\.colorScheme, .dark)   // 地がいつも黒
+                .foregroundStyle(compactScheme == .dark ? .white : .black).environment(\.colorScheme, compactScheme)
                 .fixedSize()
                 .background(GeometryReader { proxy in Color.clear.onAppear { measured(proxy.size.width, nil) }.onChange(of: proxy.size.width) { _, width in measured(width, nil) } })
                 .opacity(state.isOpen ? 0 : 1).allowsHitTesting(!state.isOpen).accessibilityHidden(state.isOpen)
@@ -186,6 +192,7 @@ private struct CompactView: View {
     @ObservedObject var calendar: CalendarStore
     let open: () -> Void
     let left: (CGFloat) -> Void
+    @Environment(\.colorScheme) private var scheme
     @AppStorage(CompactMode.key) private var mode = CompactMode.range
     private var date: String { LF("compact.date", "\(calendar.calendar.component(.day, from: calendar.now))", calendar.now.formatted(.dateTime.weekday(.abbreviated))) }
     /// 「次の予定まで〓分」。今日の残りの予定がなければ nil
@@ -207,7 +214,7 @@ private struct CompactView: View {
             HStack(spacing: 0) {
                 HStack(spacing: 5) {
                     if let now = weather.weather {
-                        Image(systemName: now.sky.symbol(day: now.isDay)).symbolRenderingMode(.multicolor)
+                        Image(systemName: now.sky.symbol(day: now.isDay)).symbolRenderingMode(scheme == .dark ? .multicolor : .monochrome)   // カラーの雲は白く、明るい地では見えない
                         Text(mode == .range || mode == .title ? LF("weather.compact", Weather.degrees(now.temperature), now.compactRange) : Weather.degrees(now.temperature)).monospacedDigit().fixedSize()
                     } else { Image(systemName: "cloud").opacity(0.6) }
                 }

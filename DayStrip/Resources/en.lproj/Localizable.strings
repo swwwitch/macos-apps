@@ -68,7 +68,10 @@
 "theme.dark" = "Dark";
 "theme.light" = "Light";
 "theme.system" = "Match System";
-"theme.hint" = "The small display is always black while the panel is closed.";
+"clear.title" = "Transparent background while closed";
+"clear.light" = "When macOS is in light mode";
+"clear.dark" = "When macOS is in dark mode";
+"clear.hint" = "When off, the background is black.";
 "backdrop.title" = "Rest of the screen while the panel is open";
 "backdrop.blur" = "Blur";
 "backdrop.black" = "Black Overlay";

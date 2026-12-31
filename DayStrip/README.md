@@ -18,7 +18,7 @@
 - リマインダー：EventKit で、今日が期限のものと過ぎたものを読む。追加は今日が期限・時刻なしで、追加先のリストは設定で選ぶ（reminderList）。完了にでき、ほかの変更はしない。項目を開く x-apple-reminderkit は非公開の URL。
 - Things：「今日」のタスクを表示（JXA で読む。追加は AppleScript、完了は JXA の status。ほかの変更はしない。オートメーションの許可が必要）。Things が起動していないときは読まない。
 - 閉じているときの上端の表示は、録画・スクリーンショットに写さない（スクリーンショットは NSWindow.sharingType、録画中は CaptureWatch で検知して表示を消す。設定 hidesFromCapture、既定はオン）。CaptureWatch は非公開の SkyLight を使うので、App Store 版を作るときは外す。
-- 開いたパネルの外観は、ダーク（既定）・ライト・システムに合わせる（Theme.swift、panelTheme）。閉じているときの表示は、ノッチになじむようにいつも黒。天気の欄は、背景の色が濃いのでどちらでも白い文字。
+- 開いたパネルの外観は、ダーク（既定）・ライト・システムに合わせる（Theme.swift、panelTheme）。閉じているときの表示は背景を透過し、文字は macOS の外観がライトなら黒、ダークなら白（ClearStrip・SystemLook。clearInLight・clearInDark、どちらも既定はオン。オフなら黒い背景に白い文字）。天気の欄は、背景の色が濃いのでどちらでも白い文字。
 - 開いている間は、パネル以外の画面（全ディスプレイ）をぼかすか、黒を重ねる（Backdrop。設定 backdropStyle：blur・black・none、既定は blur。黒の不透明度は backdropOpacity、既定は30。パネルを開いているときは ⌘B・⌘D・⌘T でも切り替える）。ピンで開いたままのときと、ほかのアプリへ移ったあとは、そのまま表示する。覆った部分のクリックは、下の画面に渡さず閉じるだけ。ぼかしは「透明度を下げる」がオンでも効くように、非公開の CGSSetWindowBackgroundBlurRadius を使うので、App Store 版を作るときは NSVisualEffectView だけにする。
 - 予定のリマインド（ReminderCenter、初期値オフ）：〓分前（1〜120、初期値5）に全ディスプレイへ重ねる。分の変わり目・予定の読み直し・復帰で確かめ、始まる前なら遅れても出す。知らせるのは1回だけで、時刻が変わればもう一度。録画・スクリーンショットにはいつも写る（hidesFromCapture は、閉じているときの表示だけが対象）。開始の5分後に自動で消える。Esc は、表示中だけ Carbon のホットキーでも受ける。予定ごとの分は編集欄に数字で入力し（Reminder.typed。空欄は設定どおり、0はなし）、eventReminders に保存（キーは calendarItemExternalIdentifier、0 はなし。Macごと。カレンダーには書かない）。
 - 下の段の幅は、3つ並ぶときは 2:2:3、2つのときは半分ずつ（BottomLayout）。間のハンドルのドラッグで変え、ダブルクリックで元に戻す。並ぶ欄の組み合わせごとに bottomWidths.* に保存（Macごと）。タスクの列の数は幅で決まる。

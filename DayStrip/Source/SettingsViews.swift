@@ -47,6 +47,8 @@ private struct DisplaySettings: View {
     @AppStorage(MenuBarClock.key) private var hidesClockDate = true
     @AppStorage("opensFullHeight") private var opensFullHeight = false
     @AppStorage(PanelTheme.key) private var theme = PanelTheme.dark
+    @AppStorage(ClearStrip.lightKey) private var clearInLight = true
+    @AppStorage(ClearStrip.darkKey) private var clearInDark = true
     @AppStorage(BackdropStyle.key) private var backdrop = BackdropStyle.blur
     @AppStorage(BackdropStyle.opacityKey) private var opacity = BackdropStyle.defaultOpacity
     @AppStorage("hidesFromCapture") private var hidesFromCapture = true
@@ -61,6 +63,10 @@ private struct DisplaySettings: View {
                 Text(L("compact.modeTitle")).tag(CompactMode.title)
             }.fixedSize().padding(.top, 4)
             Explanation(L("display.titleHint"))
+            Text(L("clear.title")).padding(.top, 4)
+            Toggle(L("clear.light"), isOn: $clearInLight).padding(.leading, 20)
+            Toggle(L("clear.dark"), isOn: $clearInDark).padding(.leading, 20)
+            Explanation(L("clear.hint"))
             Toggle(L("display.clock"), isOn: $hidesClockDate).padding(.top, 4)
             Explanation(L("display.clockHint"))
             Text(L("theme.title")).padding(.top, 4)
@@ -69,7 +75,6 @@ private struct DisplaySettings: View {
                 Text(L("theme.light")).tag(PanelTheme.light)
                 Text(L("theme.system")).tag(PanelTheme.system)
             }.pickerStyle(.segmented).labelsHidden().fixedSize()
-            Explanation(L("theme.hint"))
             Text(L("backdrop.title")).padding(.top, 4)
             Picker(L("backdrop.title"), selection: $backdrop) {
                 Text(L("backdrop.blur")).tag(BackdropStyle.blur)

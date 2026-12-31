@@ -68,7 +68,10 @@
 "theme.dark" = "ダーク";
 "theme.light" = "ライト";
 "theme.system" = "システムに合わせる";
-"theme.hint" = "閉じているときの上端の表示は、いつも黒です。";
+"clear.title" = "閉じているときの表示の背景を透過";
+"clear.light" = "macOSの外観がライトのとき";
+"clear.dark" = "macOSの外観がダークのとき";
+"clear.hint" = "オフにすると、背景が黒になります。";
 "backdrop.title" = "パネルを開いているときの、パネル以外の画面";
 "backdrop.blur" = "ぼかす";
 "backdrop.black" = "黒を重ねる";
