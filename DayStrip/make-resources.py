@@ -56,6 +56,14 @@ tasks.title|今日のタスク|Today’s To-Dos|今日待办|오늘 할 일
 tasks.add|今日のタスクを追加|Add a to-do for today|添加今日待办|오늘 할 일 추가
 tasks.addFailed|追加を確認できませんでした。Thingsをご確認ください。|Could not confirm it was added. Check Things.|无法确认是否已添加，请查看 Things。|추가되었는지 확인할 수 없습니다. Things를 확인하세요.
 tasks.close|入力を閉じる|Close|关闭输入|입력 닫기
+tasks.schedule|日時を指定|Set Date and Time|指定日期和时间|날짜 및 시간 지정
+tasks.unschedule|日時の指定をやめる|Remove Date and Time|取消日期和时间|날짜 및 시간 지정 취소
+tasks.time|時刻|Time|时间|시간
+tasks.today|今日|Today|今天|오늘
+tasks.tomorrow|明日|Tomorrow|明天|내일
+tasks.past|過ぎた日時です。これからの日時を指定してください。|That time has passed. Choose a later time.|该时间已过，请选择之后的时间。|이미 지난 시간입니다. 이후의 시간을 지정하세요.
+tasks.linkFailed|追加を確認できませんでした。Thingsの設定の「詳細」で、Things URLが有効かご確認ください。|Could not confirm it was added. Check that Things URLs are enabled in the Things settings.|无法确认是否已添加。请在 Things 的设置中检查是否已启用 Things URL。|추가되었는지 확인할 수 없습니다. Things 설정에서 Things URL이 켜져 있는지 확인하세요.
+tasks.added|%@に追加しました|Added for %@|已添加：%@|%@에 추가했습니다
 tasks.count|%d件|%d to-dos|%d 项|%d개
 tasks.show|Thingsで「今日」を開く|Open Today in Things|在 Things 中打开“今天”|Things에서 '오늘' 열기
 tasks.none|今日のタスクはありません|No To-Dos|没有待办事项|할 일 없음

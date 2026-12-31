@@ -517,6 +517,26 @@ struct TodayTask: Identifiable, Equatable {
     }
 }
 
+/// Things の URL スキームで、日時（リマインダー）つきで追加する。AppleScript では時刻を渡せない
+enum ThingsLink {
+    /// 初めに入れる日時：次の正時。23時台は翌日の0時になる
+    static func firstTime(after now: Date, _ calendar: Calendar) -> Date {
+        calendar.nextDate(after: now, matching: DateComponents(minute: 0, second: 0), matchingPolicy: .nextTime) ?? now.addingTimeInterval(3600)
+    }
+    /// 時刻はそのままで、日付だけを変える
+    static func moved(_ time: Date, to day: Date, _ calendar: Calendar) -> Date {
+        calendar.date(bySettingHour: calendar.component(.hour, from: time), minute: calendar.component(.minute, from: time), second: 0, of: day) ?? time
+    }
+    /// 日付は、和暦などの設定によらず西暦で書く
+    static func add(_ name: String, at time: Date, _ zone: TimeZone = .current) -> URL? {
+        var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
+        let c = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: time)
+        // 「+」「&」なども文字のまま届くように、英数字以外はすべて変換する
+        guard let title = name.addingPercentEncoding(withAllowedCharacters: CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~")) else { return nil }
+        return URL(string: "things:///add?title=\(title)&when=" + String(format: "%04d-%02d-%02d@%02d:%02d", c.year!, c.month!, c.day!, c.hour!, c.minute!) + "&reveal=false")
+    }
+}
+
 // MARK: - 月の表
 
 enum MonthGrid {

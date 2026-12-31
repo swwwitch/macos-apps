@@ -49,6 +49,14 @@
 "tasks.add" = "今日のタスクを追加";
 "tasks.addFailed" = "追加を確認できませんでした。Thingsをご確認ください。";
 "tasks.close" = "入力を閉じる";
+"tasks.schedule" = "日時を指定";
+"tasks.unschedule" = "日時の指定をやめる";
+"tasks.time" = "時刻";
+"tasks.today" = "今日";
+"tasks.tomorrow" = "明日";
+"tasks.past" = "過ぎた日時です。これからの日時を指定してください。";
+"tasks.linkFailed" = "追加を確認できませんでした。Thingsの設定の「詳細」で、Things URLが有効かご確認ください。";
+"tasks.added" = "%@に追加しました";
 "tasks.count" = "%d件";
 "tasks.show" = "Thingsで「今日」を開く";
 "tasks.none" = "今日のタスクはありません";

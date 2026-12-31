@@ -40,6 +40,7 @@ Its Today list appears at the bottom of the panel. The first time, click Connect
 - Scroll to see the rest when they don’t all fit. Click the button at the top right to open Today in Things.
 - Inbox appears on the right. You can add, complete and open to-dos there just like in Today. Turn it off in Settings > Display.
 - Click +, type a title and press Return to add it to Today in Things. Keep typing to add more, or press Esc to close.
+- Click the clock button to add a to-do with a date and time. Things sets a reminder for that time. It goes to Today, or to Upcoming if it is for a later day, even when added from Inbox. The date and time are cleared after each one. Enable Things URLs in the Things settings first; no authorization token is needed. This is not available with Reminders.
 - Click the circle to complete a to-do. It stays in the list until you close the panel, and another click marks it incomplete (repeating reminders cannot be undone). Reminders work the same way.
 - Click a to-do to open it in its app, where you can change its title or date.
 - To-dos are read only while Things is running, and every minute while the panel is open.

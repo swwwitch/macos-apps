@@ -488,7 +488,7 @@ private struct TasksCard: View {
     private var showTitle: String { store.isInbox ? L("inbox.show") : L(isReminders ? "reminders.show" : "tasks.show") }
     var body: some View {
         Card {
-            if store.draft != nil { input } else { header }
+            if store.draft != nil { input; if store.canSchedule, store.schedule != nil { schedule } } else { header }
             content
         }
     }
@@ -498,12 +498,32 @@ private struct TasksCard: View {
             TextField(addTitle, text: Binding(get: { store.draft ?? "" }, set: { if store.draft != nil { store.draft = $0 } })).textFieldStyle(.plain).font(.system(size: 12.5)).focused($focused)
                 .onSubmit { store.add(); focused = true }.accessibilityLabel(addTitle)
                 .padding(.horizontal, 7).frame(height: 22).background(.ink.opacity(0.14), in: RoundedRectangle(cornerRadius: 6))
-            if store.addFailed { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange).help(L(isReminders ? "reminders.addFailed" : "tasks.addFailed")).accessibilityLabel(L(isReminders ? "reminders.addFailed" : "tasks.addFailed")) }
+            if store.addFailed, store.addProblem == nil { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange).help(L(isReminders ? "reminders.addFailed" : "tasks.addFailed")).accessibilityLabel(L(isReminders ? "reminders.addFailed" : "tasks.addFailed")) }
             if store.isAdding { ProgressView().controlSize(.small) }
+            if store.canSchedule {
+                Button { store.toggleSchedule() } label: { Image(systemName: store.schedule == nil ? "clock" : "clock.fill").font(.system(size: 12, weight: .medium)).frame(width: 20, height: 18).contentShape(Rectangle()) }
+                    .buttonStyle(.plain).foregroundStyle(store.schedule == nil ? .ink.opacity(0.8) : mustardText).disabled(store.isAdding)
+                    .help(L(store.schedule == nil ? "tasks.schedule" : "tasks.unschedule")).accessibilityLabel(L("tasks.schedule")).accessibilityAddTraits(store.schedule == nil ? [] : .isSelected)
+            }
             Button(L("new.add")) { store.add() }.controlSize(.small).disabled(store.isAdding)
             Button { store.cancelAdd() } label: { Image(systemName: "xmark").font(.system(size: 10, weight: .semibold)).frame(width: 20, height: 18).contentShape(Rectangle()) }
                 .buttonStyle(.plain).foregroundStyle(.ink.opacity(0.8)).help(L("tasks.close")).accessibilityLabel(L("tasks.close"))
         }.frame(height: 18).onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { focused = true } }   // もう一方の入力欄が消えてから
+    }
+    /// 日時（リマインダー）。幅が狭いときは折り返す
+    private var schedule: some View {
+        let time = Binding(get: { store.schedule ?? Date() }, set: { if store.schedule != nil { store.schedule = $0 } }), calendar = Calendar.autoupdatingCurrent
+        return TagFlow {
+            DatePicker(L("new.date"), selection: time, displayedComponents: .date).labelsHidden().datePickerStyle(.field).fixedSize().accessibilityLabel(L("new.date"))
+            DatePicker(L("tasks.time"), selection: time, displayedComponents: .hourAndMinute).labelsHidden().datePickerStyle(.field).fixedSize().accessibilityLabel(L("tasks.time"))
+            ForEach([0, 1], id: \.self) { offset in
+                let day = calendar.date(byAdding: .day, value: offset, to: Date()) ?? Date(), chosen = calendar.isDate(time.wrappedValue, inSameDayAs: day)
+                Button { store.schedule = ThingsLink.moved(time.wrappedValue, to: day, calendar) } label: {
+                    Text(L(offset == 0 ? "tasks.today" : "tasks.tomorrow")).font(.system(size: 11, weight: chosen ? .semibold : .regular)).padding(.horizontal, 8).frame(height: 22)
+                        .background(chosen ? mustard.opacity(0.4) : .ink.opacity(0.08), in: Capsule()).overlay(Capsule().strokeBorder(.ink.opacity(chosen ? 0.8 : 0.25), lineWidth: 1)).contentShape(Capsule())
+                }.buttonStyle(.plain).accessibilityAddTraits(chosen ? .isSelected : [])
+            }
+        }.disabled(store.isAdding).padding(.top, 8)
     }
     private var header: some View {
             HStack(spacing: 6) {
@@ -519,7 +539,8 @@ private struct TasksCard: View {
             }.font(.system(size: 13, weight: .semibold)).frame(height: 18)
     }
     @ViewBuilder private var content: some View {
-            if store.addFailed, store.draft != nil { Text(L(isReminders ? "reminders.addFailed" : "tasks.addFailed")).font(.system(size: 11)).foregroundStyle(.orange).lineLimit(1).padding(.top, 6) }
+            if store.addFailed, store.draft != nil { Text(store.addProblem ?? L(isReminders ? "reminders.addFailed" : "tasks.addFailed")).font(.system(size: 11)).foregroundStyle(.orange).lineLimit(store.addProblem == nil ? 1 : 3).fixedSize(horizontal: false, vertical: true).padding(.top, 6) }
+            if let notice = store.notice { Text(notice).font(.system(size: 11)).foregroundStyle(mustardText).lineLimit(2).fixedSize(horizontal: false, vertical: true).padding(.top, 6) }
             if store.completeFailed, store.draft == nil { Text(L(isReminders ? "reminders.completeFailed" : "tasks.completeFailed")).font(.system(size: 11)).foregroundStyle(.orange).lineLimit(1).padding(.top, 6) }
             switch store.state {
             case .ready:

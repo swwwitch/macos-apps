@@ -112,6 +112,7 @@ enum SingleInstance {
             self?.calendar.cancelMove(); self?.calendar.cancelDraft(); self?.tasks.cancelAdd(); self?.inbox.cancelAdd() }
         calendar.onEdit = { [weak self] in self?.tasks.cancelAdd(); self?.inbox.cancelAdd(); self?.strip.takeKey() }
         tasks.onEdit = { [weak self] in self?.calendar.cancelDraft(); self?.inbox.cancelAdd(); self?.strip.takeKey() }
+        inbox.onScheduled = { [weak self] in self?.tasks.refresh() }
         inbox.onEdit = { [weak self] in self?.calendar.cancelDraft(); self?.tasks.cancelAdd(); self?.strip.takeKey() }
         calendar.commitText = { [weak self] in self?.strip.commitText() }
         tasks.commitText = { [weak self] in self?.strip.commitText() }
@@ -186,7 +187,8 @@ enum SingleInstance {
         let widths = StripState.savedWidths(tasks: tasks.isShown, inbox: tasks.showsInbox, milestones: milestones.enabled)
         if inbox.isActive != tasks.showsInbox { inbox.isActive = tasks.showsInbox; if !inbox.isActive { inbox.cancelAdd() } }
         strip.setBottom(tasks: tasks.isShown, inbox: tasks.showsInbox, milestones: milestones.enabled,
-                        rows: max(tasks.isShown ? tasks.rows(columns: BottomLayout.columns(widths[0])) : 0, tasks.showsInbox ? inbox.rows(columns: BottomLayout.columns(widths[tasks.isShown ? 1 : 0])) : 0, milestones.enabled ? milestones.upcoming(Date()).count : 0))
+                        rows: max(tasks.schedule != nil || inbox.schedule != nil ? 4 : 0,   // 日時の欄と知らせが収まる高さ
+                                  tasks.isShown ? tasks.rows(columns: BottomLayout.columns(widths[0])) : 0, tasks.showsInbox ? inbox.rows(columns: BottomLayout.columns(widths[tasks.isShown ? 1 : 0])) : 0, milestones.enabled ? milestones.upcoming(Date()).count : 0))
     }
     private func showMilestoneSettings() {
         showSettings()

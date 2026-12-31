@@ -182,6 +182,15 @@ check(!taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.2, 5), (.none, 0.3,
 check(!taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.6, 5), (.none, 0.7, 5)]).contains(true) && !taps([(.control, 0, 5), (.none, 0.6, 5), (.control, 0.7, 5), (.none, 0.8, 5)]).contains(true), "2度押し：間があく・長く押すときは数えない")
 check(!taps([(.control, 0, 5), (.other, 0.05, 5), (.control, 0.1, 5), (.none, 0.15, 5), (.control, 0.2, 5), (.none, 0.3, 5)]).contains(true), "2度押し：ほかの修飾キーが混ざったら数えない")
 check(taps([(.control, 0, 5), (.none, 0.1, 5), (.control, 0.2, 5), (.none, 0.3, 5), (.control, 0.4, 5), (.none, 0.5, 5)]).filter { $0 }.count == 1, "2度押し：3回押しても1回だけ")
+// Things の日時つきの追加
+do {
+    var tokyo = Calendar(identifier: .gregorian); tokyo.timeZone = TimeZone(identifier: "Asia/Tokyo")!
+    func at(_ text: String) -> Date { ISO8601DateFormatter().date(from: text + "+09:00")! }
+    check(ThingsLink.add("A&B+C #1 請求", at: at("2027-01-05T18:00:00"), tokyo.timeZone)?.absoluteString == "things:///add?title=A%26B%2BC%20%231%20%E8%AB%8B%E6%B1%82&when=2027-01-05@18:00&reveal=false", "Things：日時つきのURL")
+    check(ThingsLink.add("x", at: at("2027-01-05T09:05:00"), tokyo.timeZone)?.absoluteString.contains("when=2027-01-05@09:05") == true, "Things：時刻は2桁")
+    check(ThingsLink.firstTime(after: at("2027-01-01T14:20:00"), tokyo) == at("2027-01-01T15:00:00") && ThingsLink.firstTime(after: at("2027-12-31T23:30:00"), tokyo) == at("2028-01-01T00:00:00"), "Things：初めは次の正時")
+    check(ThingsLink.moved(at("2027-01-05T18:30:00"), to: at("2027-01-02T09:00:00"), tokyo) == at("2027-01-02T18:30:00"), "Things：日付だけを変える")
+}
 // 移動
 check(Travel.best(["押上(スカイツリー前)駅", "上野駅"], for: "東京駅", stations: true) == nil && Travel.best(["高座渋谷駅", "渋谷駅"], for: "渋谷", stations: true) == 1 && Travel.best(["押上(スカイツリー前)駅"], for: "押上", stations: true) == 0 && Travel.best(["渋谷区役所 - 1番のりば"], for: "渋谷区役所", stations: true) == nil, "移動：駅は名前の一致")
 check(Travel.best(["NTT幕張ビル2階"], for: "渋谷で打ち合わせ", stations: false) == nil && Travel.best(["宇田川町1-1"], for: "東京都渋谷区宇田川町１-１", stations: false) == 0 && Travel.best(["XYZ"], for: "存在しない場所の名前xyz", stations: false) == nil && Travel.best(["渋谷ヒカリエ"], for: "渋谷ヒカリエ 8階", stations: false) == 0 && Travel.best(["駅"], for: "東京駅", stations: false) == nil, "移動：場所は関係のないものを使わない")

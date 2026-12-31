@@ -49,6 +49,14 @@
 "tasks.add" = "添加今日待办";
 "tasks.addFailed" = "无法确认是否已添加，请查看 Things。";
 "tasks.close" = "关闭输入";
+"tasks.schedule" = "指定日期和时间";
+"tasks.unschedule" = "取消日期和时间";
+"tasks.time" = "时间";
+"tasks.today" = "今天";
+"tasks.tomorrow" = "明天";
+"tasks.past" = "该时间已过，请选择之后的时间。";
+"tasks.linkFailed" = "无法确认是否已添加。请在 Things 的设置中检查是否已启用 Things URL。";
+"tasks.added" = "已添加：%@";
 "tasks.count" = "%d 项";
 "tasks.show" = "在 Things 中打开“今天”";
 "tasks.none" = "没有待办事项";

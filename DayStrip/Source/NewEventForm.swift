@@ -194,7 +194,7 @@ private struct ReminderField: View {
 }
 
 /// 幅に入るだけ横に並べ、入らなければ折り返す
-private struct TagFlow: Layout {
+struct TagFlow: Layout {
     var gap: CGFloat = 6
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? .infinity, frames = place(width, subviews)

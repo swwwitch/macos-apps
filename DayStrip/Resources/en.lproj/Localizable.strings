@@ -49,6 +49,14 @@
 "tasks.add" = "Add a to-do for today";
 "tasks.addFailed" = "Could not confirm it was added. Check Things.";
 "tasks.close" = "Close";
+"tasks.schedule" = "Set Date and Time";
+"tasks.unschedule" = "Remove Date and Time";
+"tasks.time" = "Time";
+"tasks.today" = "Today";
+"tasks.tomorrow" = "Tomorrow";
+"tasks.past" = "That time has passed. Choose a later time.";
+"tasks.linkFailed" = "Could not confirm it was added. Check that Things URLs are enabled in the Things settings.";
+"tasks.added" = "Added for %@";
 "tasks.count" = "%d to-dos";
 "tasks.show" = "Open Today in Things";
 "tasks.none" = "No To-Dos";

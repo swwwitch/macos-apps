@@ -55,6 +55,15 @@ enum TaskSource: String { case things, reminders, none }
     @Published var draft: String?
     @Published private(set) var isAdding = false
     @Published private(set) var addFailed = false
+    /// 追加できなかった理由。nil なら、ふつうの失敗
+    @Published private(set) var addProblem: String?
+    /// 新しいタスクの日時（リマインダー）。nil なら日時なし。Things だけ
+    @Published var schedule: Date? { didSet { if (schedule == nil) != (oldValue == nil) { onLayout?() } } }
+    var canSchedule: Bool { source == .things }
+    /// 日時つきで追加したことのお知らせ。先の日付のものは一覧に出ないので、数秒だけ出す
+    @Published private(set) var notice: String?
+    /// 日時つきで追加したあと（もう一方の一覧も読み直す）
+    var onScheduled: (() -> Void)?
     var onEdit: (() -> Void)?
     var commitText: (() -> Void)?
     private let demo = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)["demoEvents"] != nil
@@ -141,7 +150,7 @@ enum TaskSource: String { case things, reminders, none }
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.refresh() } }
     }
-    func closed() { timer?.invalidate(); timer = nil; done = []; completeFailed = false; tasks.removeAll(where: \.isDone) }
+    func closed() { timer?.invalidate(); timer = nil; done = []; completeFailed = false; notice = nil; tasks.removeAll(where: \.isDone) }
 
     /// asking：許可の確認を出してよいのは、ボタンを押したときだけ
     func refresh(asking: Bool = false) {
@@ -224,15 +233,18 @@ enum TaskSource: String { case things, reminders, none }
 
     // MARK: 追加
 
-    func beginAdd() { addFailed = false; if draft == nil { draft = "" }; onEdit?() }
-    func cancelAdd() { guard draft != nil else { return }; commitText?(); draft = nil; addFailed = false }
+    func toggleSchedule() { clearFailure(); schedule = schedule == nil ? ThingsLink.firstTime(after: Date(), .autoupdatingCurrent) : nil }
+    private func clearFailure() { addFailed = false; addProblem = nil }
+    func beginAdd() { clearFailure(); notice = nil; if draft == nil { draft = "" }; onEdit?() }
+    func cancelAdd() { guard draft != nil else { return }; commitText?(); draft = nil; schedule = nil; clearFailure() }
     func add() {
         commitText?()   // 変換中の文字を確定する
         DispatchQueue.main.async { [weak self] in MainActor.assumeIsolated { self?.save() } }
     }
     private func save() {
         guard !isAdding, let name = draft?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty else { return }
-        addFailed = false
+        clearFailure()
+        if canSchedule, let time = schedule { save(name, at: time); return }
         if demo { added.insert(TodayTask(id: UUID().uuidString, name: name, due: nil), at: 0); draft = ""; refresh(); return }
         if source == .reminders {
             guard reminders.access == .fullAccess, reminders.add(name, to: targetList) else { addFailed = true; return }
@@ -249,6 +261,56 @@ enum TaskSource: String { case things, reminders, none }
             if draft != nil { draft = "" }   // 続けて入力できるように、欄は開いたまま
             refresh()
         }
+    }
+    /// 日時つきの追加。URL スキームは結果を返さないので、Things を読んで確かめる
+    private func save(_ name: String, at time: Date) {
+        guard time > Date() else { addProblem = L("tasks.past"); addFailed = true; return }
+        guard let link = ThingsLink.add(name, at: time) else { addFailed = true; return }
+        if demo {
+            if Calendar.current.isDateInToday(time) { added.insert(TodayTask(id: UUID().uuidString, name: name, due: nil), at: 0) }
+            finish(name, at: time); return
+        }
+        isAdding = true
+        Task {
+            // Things を勝手に起動しない。確かめられないときも送らない
+            let ready = await Task.detached(priority: .userInitiated) { Self.blocked(asking: false) == nil }.value
+            let began = Date()
+            var done = false
+            if ready, await Self.send(link) { done = await Task.detached(priority: .userInitiated) { await Self.confirm(name, since: began) }.value }
+            isAdding = false
+            guard done else {
+                if ready { addProblem = L("tasks.linkFailed") }
+                addFailed = true; return   // 入力は残す
+            }
+            finish(name, at: time)
+        }
+    }
+    private func finish(_ name: String, at time: Date) {
+        // 確かめている間に書き換えた入力は消さない
+        if draft?.trimmingCharacters(in: .whitespacesAndNewlines) == name { draft = ""; schedule = nil }
+        let text = LF("tasks.added", time.formatted(.dateTime.month(.defaultDigits).day().weekday(.abbreviated).hour().minute()))
+        notice = text
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in MainActor.assumeIsolated { if self?.notice == text { self?.notice = nil } } }
+        refresh(); onScheduled?()
+    }
+    /// Things を前に出さずに URL を渡す
+    private static func send(_ link: URL) async -> Bool {
+        guard let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) else { return false }
+        let configuration = NSWorkspace.OpenConfiguration(); configuration.activates = false
+        return (try? await NSWorkspace.shared.open([link], withApplicationAt: app, configuration: configuration)) != nil
+    }
+    /// 送ったあとに作られた、同じ件名のタスクがあるか
+    nonisolated private static let findScript = """
+    function run(argv) { const t = Application("\(bundleID)").toDos.whose({name: argv[0]}); return t.creationDate().some(d => d.getTime() / 1000 >= Number(argv[1])) ? "found" : "none" }
+    """
+    nonisolated private static func confirm(_ name: String, since: Date) async -> Bool {
+        // 作成日時は秒より細かく残らないことがある
+        let start = String(Int(since.timeIntervalSince1970) - 1)
+        for _ in 0..<8 {
+            try? await Task.sleep(nanoseconds: 500_000_000)
+            if run(["-l", "JavaScript", "-e", findScript, "--", name, start]).flatMap({ String(data: $0, encoding: .utf8) })?.contains("found") == true { return true }
+        }
+        return false
     }
     private var added: [TodayTask] = []   // 見本モードで追加したもの
 
