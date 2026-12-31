@@ -340,12 +340,78 @@ import EventKit
                 return
             }
         }
-        if !target.isRecurring { setReminder(nil, keys: event.reminderKeys) }
+        if !target.isRecurring { setReminder(nil, keys: event.reminderKeys); onDelete?(target.eventID) }
         undoStack.removeAll { $0.moved.edit?.eventID == target.eventID && $0.moved.start == target.start }
         cancelDraft()
         weekEvents.removeAll { $0.id == event.id }; events.removeAll { $0.id == event.id }; today.removeAll { $0.id == event.id }
         show(Notice(text: LF("delete.done", event.title)))
         reload()
+    }
+
+    // MARK: Things のタスクと同時に作る予定
+
+    /// この中で予定を削除したとき（予定の ID）
+    var onDelete: ((String) -> Void)?
+    /// Things と同時に作る予定の保存先（設定）。選んでいなければ、前回の保存先 → デフォルトのカレンダー → 先頭
+    @Published var linkCalendarID = UserDefaults.standard.string(forKey: "linkCalendar") { didSet { UserDefaults.standard.set(linkCalendarID, forKey: "linkCalendar") } }
+    var linkCalendar: Source? {
+        guard access == .granted else { return nil }
+        let all = writableAccounts.flatMap(\.calendars)
+        return [linkCalendarID, UserDefaults.standard.string(forKey: "newEventCalendar"), Self.demo ? nil : store.defaultCalendarForNewEvents?.calendarIdentifier].compactMap { $0 }.lazy.compactMap { id in all.first { $0.id == id } }.first ?? all.first
+    }
+    /// 予定を作り、組の記録を返す。作れなければ nil
+    func addLinked(_ title: String, at start: Date, taskID: String) -> LinkedTask? {
+        guard let source = linkCalendar else { return nil }
+        let end = start.addingTimeInterval(Double(LinkedTask.minutes) * 60)
+        if Self.demo {
+            added.append(DayEvent(id: taskID, title: title, start: start, end: end, isAllDay: false, color: source.color, calendarID: source.id, reminderKeys: [title])); reload()
+            return LinkedTask(taskID: taskID, eventID: taskID, externalID: "", calendarID: source.id, title: title, start: start)
+        }
+        guard let target = store.calendar(withIdentifier: source.id), target.allowsContentModifications else { return nil }
+        let event = EKEvent(eventStore: store)
+        event.calendar = target; event.title = title; event.startDate = start; event.endDate = end
+        event.url = LinkedTask.link(taskID)   // カレンダーからタスクを開ける。ID が変わったときの目印にもなる
+        do { try store.save(event, span: .thisEvent, commit: true) } catch { event.rollback(); return nil }
+        reload()
+        return Self.linked(event, taskID: taskID)
+    }
+    private static func linked(_ event: EKEvent, taskID: String) -> LinkedTask? {
+        guard let id = event.eventIdentifier, let calendar = event.calendar, let start = event.startDate else { return nil }
+        return LinkedTask(taskID: taskID, eventID: id, externalID: event.calendarItemExternalIdentifier ?? "", calendarID: calendar.calendarIdentifier, title: event.title ?? "", start: start)
+    }
+    enum Look { case found(LinkedTask), gone(isEmpty: Bool), unknown }
+    /// 組の予定を探す。日時・件名・カレンダーを変えても追いかける
+    func look(for pair: LinkedTask) -> Look {
+        guard access == .granted, !Self.demo else { return .unknown }
+        if let event = findLinked(pair) {
+            guard var next = Self.linked(event, taskID: pair.taskID) else { return .unknown }
+            next.taskDone = pair.taskDone
+            return .found(next)
+        }
+        // アカウントをオフにしたときなど、カレンダーごと見えないなら判断しない
+        guard let home = store.calendar(withIdentifier: pair.calendarID) else { return .unknown }
+        let around = store.predicateForEvents(withStart: pair.start.addingTimeInterval(-180 * 86400), end: pair.start.addingTimeInterval(180 * 86400), calendars: [home])
+        return .gone(isEmpty: store.events(matching: around).isEmpty)
+    }
+    private func findLinked(_ pair: LinkedTask) -> EKEvent? {
+        if let event = store.event(withIdentifier: pair.eventID) { return event }
+        if !pair.externalID.isEmpty, let event = store.calendarItems(withExternalIdentifier: pair.externalID).lazy.compactMap({ $0 as? EKEvent }).first { return event }
+        // 別のカレンダーに移すと、どちらの ID も変わることがある
+        let link = LinkedTask.link(pair.taskID)
+        let range = store.predicateForEvents(withStart: pair.start.addingTimeInterval(-60 * 86400), end: pair.start.addingTimeInterval(365 * 86400), calendars: nil)
+        return store.events(matching: range).first { $0.url == link || $0.title == pair.title && $0.startDate == pair.start }
+    }
+    /// タスクを完了したので、予定を削除する。組を終えてよければ true
+    func removeLinked(_ pair: LinkedTask) -> Bool {
+        guard access == .granted, !Self.demo, let event = findLinked(pair) else { return false }
+        // 繰り返しや参加者を後から付けた予定は、ほかの回や相手に影響するので残す
+        guard !event.hasRecurrenceRules, !event.hasAttendees else { return true }
+        let id = event.eventIdentifier, keys = Self.reminderKeys(event)
+        do { try store.remove(event, span: .thisEvent, commit: true) } catch { store.reset(); return false }
+        setReminder(nil, keys: keys)
+        undoStack.removeAll { $0.moved.edit?.eventID == id }
+        reload()
+        return true
     }
 
     // MARK: オンライン会議

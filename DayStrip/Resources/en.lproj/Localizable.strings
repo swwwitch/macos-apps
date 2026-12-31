@@ -57,6 +57,12 @@
 "tasks.past" = "That time has passed. Choose a later time.";
 "tasks.linkFailed" = "Could not confirm it was added. Check that Things URLs are enabled in the Things settings.";
 "tasks.added" = "Added for %@";
+"tasks.addedBoth" = "Added to Things and Calendar for %@";
+"tasks.alsoCalendar" = "Also Add to Calendar";
+"tasks.alsoCalendarHelp" = "Creates a 30-minute event in “%@”. Completing the to-do deletes the event, and deleting the event moves the to-do to the Trash.";
+"tasks.calendarFailed" = "Added to Things, but not to the calendar.";
+"things.calendar" = "Calendar for events created with to-dos";
+"things.calendarHint" = "When you add a to-do to Things with a date and time and choose “Also Add to Calendar”, a 30-minute event is created here. Completing the to-do deletes the event, and deleting the event moves the to-do to the Trash in Things. Only pairs created together are linked. The link is kept on this Mac and works while DayStrip is running.";
 "tasks.count" = "%d to-dos";
 "tasks.show" = "Open Today in Things";
 "tasks.none" = "No To-Dos";

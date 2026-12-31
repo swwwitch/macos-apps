@@ -114,6 +114,12 @@ private struct DisplaySettings: View {
                 Toggle(L("things.autoLaunch"), isOn: $tasks.launchesThings).disabled(!tasks.isInstalled)
                 Explanation(L("things.autoLaunchHint")).padding(.leading, 20)
             }
+            if tasks.source == .things, let target = calendar.linkCalendar {
+                Picker(L("things.calendar"), selection: Binding(get: { target.id }, set: { calendar.linkCalendarID = $0 })) {
+                    ForEach(calendar.writableAccounts.flatMap(\.calendars)) { source in Text("\(source.title)（\(source.account)）").tag(source.id) }
+                }.frame(maxWidth: 420, alignment: .leading)   // 長い名前のカレンダーで、設定の幅を広げない
+                Explanation(L("things.calendarHint"))
+            }
             if tasks.source == .things, !tasks.isInstalled { warning(L("display.thingsMissing")) }
             if tasks.source != .none { Explanation(L(tasks.source == .reminders ? "display.remindersHint" : "display.thingsHint")) }
         }

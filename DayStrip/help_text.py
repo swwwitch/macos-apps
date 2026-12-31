@@ -44,6 +44,7 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 右には「インボックス」を表示します。「今日」と同じように、追加・完了・Thingsで開く操作ができます。設定の「表示」でオフにできます。
 - ［＋］を押して件名を入力し、Returnを押すと、Thingsの「今日」に追加します。続けて入力でき、Escで閉じます。
 - 時計のボタンを押すと、日付と時刻を指定して追加できます。Thingsでは、その時刻のリマインダーが付きます。今日のものは「今日」、明日以降のものは「予定」に入ります（インボックスから追加したときも同じです）。追加すると、日時の指定は外れます。使うには、Thingsの設定の「詳細」でThings URLを有効にしてください。認証トークンは不要です。リマインダーを選んでいるときは、日時を指定できません。
+- 日時を指定するときに「カレンダーにも入れる」を選ぶと、同じ件名の30分の予定も作ります（選択は次回も残ります）。Thingsでタスクを完了すると、約1分後に予定を削除します。カレンダーで予定を削除すると、数分後にタスクをThingsのゴミ箱に入れます（DayStripの中で削除したときは、すぐに入れます）。連動するのは同時に作ったものだけで、日時や件名の変更は連動しません。記録は作ったMacだけに残り、DayStripとThingsが起動している間に働きます。予定の日時から90日たつと連動を終えます。繰り返しや参加者をあとから付けた予定は、タスクを完了しても削除しません。保存先のカレンダーは、設定の「表示」で選びます。
 - タスクの左の○を押すと、完了になります。パネルを閉じるまでは一覧に残り、もう一度押すと未完了に戻ります（繰り返しのリマインダーは戻せません）。リマインダーも同じです。
 - タスクをクリックすると、元のアプリで開きます。件名や期限の変更は、元のアプリで行ってください。
 - Thingsが起動しているときだけ読み込み、パネルが開いている間は1分ごとに更新します。設定の「表示」で「Thingsが起動していなければ、自動で起動」をオンにすると、DayStripの起動時とパネルを開いたときに、Thingsを手前に出さずに起動します（初めはオフ）。
@@ -109,6 +110,7 @@ Its Today list appears at the bottom of the panel. The first time, click Connect
 - Inbox appears on the right. You can add, complete and open to-dos there just like in Today. Turn it off in Settings > Display.
 - Click +, type a title and press Return to add it to Today in Things. Keep typing to add more, or press Esc to close.
 - Click the clock button to add a to-do with a date and time. Things sets a reminder for that time. It goes to Today, or to Upcoming if it is for a later day, even when added from Inbox. The date and time are cleared after each one. Enable Things URLs in the Things settings first; no authorization token is needed. This is not available with Reminders.
+- Choose Also Add to Calendar when setting a date and time to create a 30-minute event with the same title (your choice is remembered). Completing the to-do in Things deletes the event after about a minute. Deleting the event moves the to-do to the Trash in Things within a few minutes, or right away if you delete it in DayStrip. Only pairs created together are linked, and changes to the date or title are not carried over. The link is kept on the Mac that created it, works while DayStrip and Things are running, and ends 90 days after the event. Events you later made recurring or added guests to are not deleted. Choose the calendar in Settings > Display.
 - Click the circle to complete a to-do. It stays in the list until you close the panel, and another click marks it incomplete (repeating reminders cannot be undone). Reminders work the same way.
 - Click a to-do to open it in its app, where you can change its title or date.
 - To-dos are read only while Things is running, and every minute while the panel is open. To start Things in the background when DayStrip starts or the panel opens, turn on “Start Things automatically if it is not running” in Settings > Display (off at first).
@@ -174,6 +176,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 右侧显示“收件箱”，可像“今天”一样添加、完成或在 Things 中打开。可在设置的“显示”中关闭。
 - 点按“+”，输入标题并按回车键，即可添加到 Things 的“今天”。可连续输入，按 Esc 关闭。
 - 点按时钟按钮，可指定日期和时间后添加，Things 会在该时间提醒。今天的事项进入“今天”，之后的进入“计划”（从收件箱添加时也一样）。每次添加后会清除日期和时间。请先在 Things 的设置中启用 Things URL，无需授权令牌。选择提醒事项时无法使用。
+- 指定日期和时间时选择“同时添加到日历”，会创建同名的 30 分钟日程（会记住您的选择）。在 Things 中完成待办事项后，约 1 分钟后会删除日程。在日历中删除日程后，几分钟内会将待办事项移到 Things 的废纸篓（在 DayStrip 中删除时立即移动）。仅同时创建的项目会联动，日期和标题的更改不会联动。记录仅保存在创建时所用的 Mac 上，在 DayStrip 和 Things 运行期间生效，日程时间过后 90 天结束联动。之后设为重复或添加了参与者的日程不会被删除。日历可在设置的“显示”中选择。
 - 点按左侧的圆圈即可标记为完成。关闭面板前会保留在列表中，再次点按可恢复为未完成（重复的提醒事项无法恢复）。提醒事项也是如此。
 - 点按待办事项可在原应用中打开，标题和日期请在原应用中更改。
 - 仅在 Things 运行时读取，面板打开期间每分钟更新一次。在设置的“显示”中打开“Things 未运行时自动启动”后，DayStrip 启动时和打开面板时会在后台启动 Things（默认关闭）。
@@ -239,6 +242,7 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - 오른쪽에는 '수신함'이 표시됩니다. '오늘'과 마찬가지로 추가, 완료, Things에서 열기를 할 수 있습니다. 설정의 '표시'에서 끌 수 있습니다.
 - +를 누르고 제목을 입력한 뒤 Return을 누르면 Things의 '오늘'에 추가됩니다. 계속 입력할 수 있고 Esc로 닫습니다.
 - 시계 버튼을 누르면 날짜와 시간을 지정해 추가할 수 있으며, Things에서 그 시간에 알림이 설정됩니다. 오늘 항목은 '오늘'에, 내일 이후 항목은 '예정'에 들어갑니다(수신함에서 추가해도 같습니다). 추가하면 날짜와 시간 지정은 해제됩니다. 먼저 Things 설정에서 Things URL을 켜세요. 인증 토큰은 필요 없습니다. 미리 알림을 선택한 경우에는 사용할 수 없습니다.
+- 날짜와 시간을 지정할 때 '캘린더에도 추가'를 선택하면 같은 제목의 30분 일정도 만듭니다(선택은 다음에도 유지됩니다). Things에서 할 일을 완료하면 약 1분 뒤 일정이 삭제됩니다. 캘린더에서 일정을 삭제하면 몇 분 안에 할 일이 Things의 휴지통으로 이동합니다(DayStrip에서 삭제하면 바로 이동합니다). 함께 만든 항목만 연동되며 날짜나 제목 변경은 연동되지 않습니다. 기록은 만든 Mac에만 남고 DayStrip과 Things가 실행 중일 때 작동하며, 일정 시간에서 90일이 지나면 연동이 끝납니다. 나중에 반복이나 참석자를 추가한 일정은 삭제하지 않습니다. 캘린더는 설정의 '표시'에서 선택합니다.
 - 왼쪽 동그라미를 누르면 완료됩니다. 패널을 닫을 때까지 목록에 남으며, 다시 누르면 미완료로 돌아갑니다(반복 미리 알림은 되돌릴 수 없습니다). 미리 알림도 같습니다.
 - 할 일을 클릭하면 원래 앱에서 엽니다. 제목과 날짜는 원래 앱에서 변경하세요.
 - Things가 실행 중일 때만 읽으며, 패널이 열려 있는 동안 1분마다 업데이트합니다. 설정의 '표시'에서 'Things가 실행 중이 아니면 자동으로 실행'을 켜면 DayStrip을 시작할 때와 패널을 열 때 Things를 백그라운드에서 실행합니다(처음에는 꺼짐).

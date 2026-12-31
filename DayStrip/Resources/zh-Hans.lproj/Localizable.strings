@@ -57,6 +57,12 @@
 "tasks.past" = "该时间已过，请选择之后的时间。";
 "tasks.linkFailed" = "无法确认是否已添加。请在 Things 的设置中检查是否已启用 Things URL。";
 "tasks.added" = "已添加：%@";
+"tasks.addedBoth" = "已添加到 Things 和日历：%@";
+"tasks.alsoCalendar" = "同时添加到日历";
+"tasks.alsoCalendarHelp" = "在“%@”中创建 30 分钟的日程。完成待办事项会删除日程，删除日程会将待办事项移到废纸篓。";
+"tasks.calendarFailed" = "已添加到 Things，但未能添加到日历。";
+"things.calendar" = "与待办事项同时创建的日程所用日历";
+"things.calendarHint" = "指定日期和时间添加到 Things 时，若选择“同时添加到日历”，会在此日历中创建 30 分钟的日程。完成待办事项会删除日程，删除日程会将待办事项移到 Things 的废纸篓。仅同时创建的项目会联动。联动记录仅保存在此 Mac 上，并在 DayStrip 运行期间生效。";
 "tasks.count" = "%d 项";
 "tasks.show" = "在 Things 中打开“今天”";
 "tasks.none" = "没有待办事项";

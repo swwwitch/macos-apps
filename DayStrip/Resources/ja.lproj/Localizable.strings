@@ -57,6 +57,12 @@
 "tasks.past" = "過ぎた日時です。これからの日時を指定してください。";
 "tasks.linkFailed" = "追加を確認できませんでした。Thingsの設定の「詳細」で、Things URLが有効かご確認ください。";
 "tasks.added" = "%@に追加しました";
+"tasks.addedBoth" = "%@に、Thingsとカレンダーへ追加しました";
+"tasks.alsoCalendar" = "カレンダーにも入れる";
+"tasks.alsoCalendarHelp" = "「%@」に30分の予定を作ります。タスクを完了すると予定を削除し、予定を削除するとタスクをゴミ箱に入れます。";
+"tasks.calendarFailed" = "Thingsには追加しましたが、カレンダーには入れられませんでした。";
+"things.calendar" = "タスクと同時に作る予定の保存先";
+"things.calendarHint" = "日時を指定してThingsに追加するとき、「カレンダーにも入れる」を選ぶと、ここに30分の予定を作ります。タスクを完了すると予定を削除し、予定を削除するとタスクをThingsのゴミ箱に入れます。連動するのは、同時に作ったものだけです。連動の記録はこのMacだけに保存し、DayStripが起動している間に働きます。";
 "tasks.count" = "%d件";
 "tasks.show" = "Thingsで「今日」を開く";
 "tasks.none" = "今日のタスクはありません";

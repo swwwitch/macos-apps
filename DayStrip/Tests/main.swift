@@ -225,6 +225,19 @@ do {
     check(Travel.transitLink(from: "東京駅", to: "渋谷駅", arrive: target)?.query(percentEncoded: false) == "from=東京&to=渋谷&y=2026&m=12&d=31&hh=17&m1=2&m2=5&type=4", "移動：乗換案内のリンク")
     check(Travel.isPlausible(departure: target - 1800, arrival: target - 120, target: target) && !Travel.isPlausible(departure: target - 60000, arrival: target - 50000, target: target) && !Travel.isPlausible(departure: target - 600, arrival: target + 600, target: target), "移動：頼んだ時刻に合う結果だけ")
 }
+do {
+    let now = Date(timeIntervalSince1970: 1_800_000_000)
+    var pair = LinkedTask(taskID: "T1", eventID: "E1", externalID: "", calendarID: "C1", title: "x", start: now)
+    check(!pair.noteTask(isDone: true, now) && !pair.noteTask(isDone: true, now + 30) && pair.noteTask(isDone: true, now + 60), "組：完了のまま約1分で予定を削除")
+    check(!pair.noteTask(isDone: false, now + 61) && !pair.noteTask(isDone: true, now + 62), "組：未完了に戻したら、待ち直す")
+    check(!pair.isEventGone(now), "組：予定があるうちは消さない")
+    pair.noteGone(now, isEmpty: false); pair.noteGone(now + 60, isEmpty: false)
+    check(!pair.isEventGone(now + 60) && pair.isEventGone(now + 120), "組：約2分続けて見つからなければ、削除とみなす")
+    pair.noteGone(now + 60, isEmpty: true)
+    check(!pair.isEventGone(now + 120) && pair.isEventGone(now + 3600), "組：カレンダーが空なら1時間待つ")
+    check(!pair.isOld(now + 89 * 86400) && pair.isOld(now + 91 * 86400), "組：見張るのは90日まで")
+    check((try? JSONDecoder().decode(LinkedTask.self, from: JSONEncoder().encode(pair))) == pair && LinkedTask.link("T1")?.absoluteString == "things:///show?id=T1", "組：記録と目印")
+}
 // 標準の時計の日付。本物の設定ではなく、試験用の保存先で確かめる
 check(CompactMode.date.showsDate(hasNext: true) && CompactMode.range.showsDate(hasNext: true) && !CompactMode.until.showsDate(hasNext: true) && !CompactMode.title.showsDate(hasNext: true) && CompactMode.until.showsDate(hasNext: false), "時計：日付が出ている表示")
 do {

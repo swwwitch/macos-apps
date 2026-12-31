@@ -64,6 +64,12 @@ tasks.tomorrow|明日|Tomorrow|明天|내일
 tasks.past|過ぎた日時です。これからの日時を指定してください。|That time has passed. Choose a later time.|该时间已过，请选择之后的时间。|이미 지난 시간입니다. 이후의 시간을 지정하세요.
 tasks.linkFailed|追加を確認できませんでした。Thingsの設定の「詳細」で、Things URLが有効かご確認ください。|Could not confirm it was added. Check that Things URLs are enabled in the Things settings.|无法确认是否已添加。请在 Things 的设置中检查是否已启用 Things URL。|추가되었는지 확인할 수 없습니다. Things 설정에서 Things URL이 켜져 있는지 확인하세요.
 tasks.added|%@に追加しました|Added for %@|已添加：%@|%@에 추가했습니다
+tasks.addedBoth|%@に、Thingsとカレンダーへ追加しました|Added to Things and Calendar for %@|已添加到 Things 和日历：%@|%@에 Things와 캘린더에 추가했습니다
+tasks.alsoCalendar|カレンダーにも入れる|Also Add to Calendar|同时添加到日历|캘린더에도 추가
+tasks.alsoCalendarHelp|「%@」に30分の予定を作ります。タスクを完了すると予定を削除し、予定を削除するとタスクをゴミ箱に入れます。|Creates a 30-minute event in “%@”. Completing the to-do deletes the event, and deleting the event moves the to-do to the Trash.|在“%@”中创建 30 分钟的日程。完成待办事项会删除日程，删除日程会将待办事项移到废纸篓。|'%@'에 30분 일정을 만듭니다. 할 일을 완료하면 일정이 삭제되고, 일정을 삭제하면 할 일이 휴지통으로 이동합니다.
+tasks.calendarFailed|Thingsには追加しましたが、カレンダーには入れられませんでした。|Added to Things, but not to the calendar.|已添加到 Things，但未能添加到日历。|Things에는 추가했지만 캘린더에는 추가하지 못했습니다.
+things.calendar|タスクと同時に作る予定の保存先|Calendar for events created with to-dos|与待办事项同时创建的日程所用日历|할 일과 함께 만드는 일정의 캘린더
+things.calendarHint|日時を指定してThingsに追加するとき、「カレンダーにも入れる」を選ぶと、ここに30分の予定を作ります。タスクを完了すると予定を削除し、予定を削除するとタスクをThingsのゴミ箱に入れます。連動するのは、同時に作ったものだけです。連動の記録はこのMacだけに保存し、DayStripが起動している間に働きます。|When you add a to-do to Things with a date and time and choose “Also Add to Calendar”, a 30-minute event is created here. Completing the to-do deletes the event, and deleting the event moves the to-do to the Trash in Things. Only pairs created together are linked. The link is kept on this Mac and works while DayStrip is running.|指定日期和时间添加到 Things 时，若选择“同时添加到日历”，会在此日历中创建 30 分钟的日程。完成待办事项会删除日程，删除日程会将待办事项移到 Things 的废纸篓。仅同时创建的项目会联动。联动记录仅保存在此 Mac 上，并在 DayStrip 运行期间生效。|날짜와 시간을 지정해 Things에 추가할 때 '캘린더에도 추가'를 선택하면 이 캘린더에 30분 일정을 만듭니다. 할 일을 완료하면 일정이 삭제되고, 일정을 삭제하면 할 일이 Things의 휴지통으로 이동합니다. 함께 만든 항목만 연동됩니다. 연동 기록은 이 Mac에만 저장되며 DayStrip이 실행 중일 때 작동합니다.
 tasks.count|%d件|%d to-dos|%d 项|%d개
 tasks.show|Thingsで「今日」を開く|Open Today in Things|在 Things 中打开“今天”|Things에서 '오늘' 열기
 tasks.none|今日のタスクはありません|No To-Dos|没有待办事项|할 일 없음

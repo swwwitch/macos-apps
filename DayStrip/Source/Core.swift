@@ -537,6 +537,38 @@ enum ThingsLink {
     }
 }
 
+/// 同時に作った、カレンダーの予定と Things のタスクの組
+struct LinkedTask: Codable, Equatable {
+    let taskID: String
+    var eventID: String
+    var externalID: String
+    var calendarID: String
+    var title: String
+    var start: Date
+    /// 完了・予定がないことに気づいた時刻。元に戻れば nil
+    var taskDone: Date?
+    var eventGone: Date?
+    /// カレンダーに予定が1つも見えない。読み込みの途中かもしれないので、長く待つ
+    var isCalendarEmpty = false
+
+    static let minutes = 30
+    static func link(_ taskID: String) -> URL? { URL(string: "things:///show?id=" + taskID) }
+    /// 見張るのは、予定の日時から90日まで
+    func isOld(_ now: Date) -> Bool { now.timeIntervalSince(start) > 90 * 86400 }
+    /// 完了になってから約1分、そのままなら true
+    mutating func noteTask(isDone: Bool, _ now: Date) -> Bool {
+        guard isDone else { taskDone = nil; return false }
+        guard let since = taskDone else { taskDone = now; return false }
+        return now.timeIntervalSince(since) >= 50
+    }
+    mutating func noteGone(_ now: Date, isEmpty: Bool) {
+        if eventGone == nil { eventGone = now }
+        isCalendarEmpty = isEmpty
+    }
+    /// 約2分続けて見つからなければ、削除されたとみなす。カレンダーが空なら1時間
+    func isEventGone(_ now: Date) -> Bool { eventGone.map { now.timeIntervalSince($0) >= (isCalendarEmpty ? 3600 : 110) } ?? false }
+}
+
 // MARK: - 月の表
 
 enum MonthGrid {
