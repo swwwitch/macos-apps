@@ -89,6 +89,11 @@ seminar.online|オンライン|Online|线上|온라인
 seminar.real|リアル|In Person|线下|오프라인
 seminar.region|地域|Region|地区|지역
 seminar.link|告知URL|Event URL|宣传 URL|안내 URL
+seminar.links|URL|URL|URL|URL
+seminar.archive|アーカイブURL|Archive URL|存档 URL|아카이브 URL
+seminar.followUp|フォローアップURL|Follow-Up URL|后续跟进 URL|팔로업 URL
+seminar.openArchive|アーカイブのページを開く|Open archive page|打开存档页面|아카이브 페이지 열기
+seminar.openFollowUp|フォローアップのページを開く|Open follow-up page|打开后续跟进页面|팔로업 페이지 열기
 seminar.travel|出張旅費対象|Travel Paid|差旅费对象|출장비 대상
 seminar.count|旅費カウント|Travel Count|差旅费计数|출장비 횟수
 seminar.open|告知ページを開く|Open event page|打开宣传页面|안내 페이지 열기
@@ -102,7 +107,7 @@ seminar.summary|%1$d件　出張旅費の対象：%2$d件　旅費カウント�
 seminar.openList|一覧を開く|Open List|打开列表|목록 열기
 seminar.menu|セミナー出演予定を開く|Open Talks|打开讲座出演安排|세미나 출연 예정 열기
 seminar.manage|一覧を開いて管理…|Manage Talks…|打开列表进行管理…|목록을 열어 관리…
-seminar.manageHint|開始・終了の時刻、本編の時間、形式、地域、告知URL、出張旅費の対象と数を、1件ずつ記録できます。過ぎたものも残ります。|Record the start and end times, length, format, region, event URL, and travel expenses for each talk. Past talks are kept.|可逐项记录开始和结束时间、正式内容时长、形式、地区、宣传 URL、差旅费对象及计数。过去的项目也会保留。|시작·종료 시간, 본편 길이, 형식, 지역, 안내 URL, 출장비 대상과 횟수를 항목별로 기록할 수 있습니다. 지난 항목도 남습니다.
+seminar.manageHint|開始・終了の時刻、本編の時間、形式、地域、告知URL、アーカイブURL、フォローアップURL、出張旅費の対象と数を、1件ずつ記録できます。過ぎたものも残ります。|Record the start and end times, length, format, region, event, archive, and follow-up URLs, and travel expenses for each talk. Past talks are kept.|可逐项记录开始和结束时间、正式内容时长、形式、地区、宣传 URL、存档 URL、后续跟进 URL、差旅费对象及计数。过去的项目也会保留。|시작·종료 시간, 본편 길이, 형식, 지역, 안내 URL, 아카이브 URL, 팔로업 URL, 출장비 대상과 횟수를 항목별로 기록할 수 있습니다. 지난 항목도 남습니다.
 goto.title|日付を指定して移動|Go to Date|前往指定日期|날짜로 이동
 goto.hint|例：15、1/15、2027/1/15|e.g. 15, 1/15, 2027/1/15|例如：15、1/15、2027/1/15|예: 15, 1/15, 2027/1/15
 goto.invalid|日付として読み取れません|Not a valid date|无法识别为日期|날짜로 인식할 수 없습니다

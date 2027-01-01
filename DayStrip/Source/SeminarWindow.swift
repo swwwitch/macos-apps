@@ -51,7 +51,7 @@ struct SeminarView: View {
             Text(LF("seminar.summary", items.count, targets.count, targets.reduce(0) { $0 + $1.travelTotal })).font(.system(size: 12)).monospacedDigit().foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 8)
         }
-        .frame(minWidth: 1210, minHeight: 440)
+        .frame(minWidth: 1228, minHeight: 440)
         .onChange(of: period) { _, _ in kept = nil }.onChange(of: year) { _, _ in kept = nil }
         // パネルから開いた項目が、絞り込みで隠れないようにする
         .onChange(of: store.revealed) { _, _ in reveal() }.onAppear(perform: reveal)
@@ -73,15 +73,31 @@ struct SeminarView: View {
             TableColumn(L("milestones.name"), value: \.title) { Text($0.shownTitle).foregroundStyle($0.title.isEmpty ? .secondary : .primary).lineLimit(1).help($0.title) }.width(min: 130, ideal: 150)
             TableColumn(L("seminar.format"), value: \.format.rawValue) { Text($0.format.name).lineLimit(1) }.width(min: 56, ideal: 66)
             TableColumn(L("seminar.region"), value: \.region) { Text($0.region).lineLimit(1) }.width(min: 50, ideal: 76)
-            TableColumn(L("seminar.link"), value: \.link) { item in
-                if let url = item.url { Link(destination: url) { Image(systemName: "link") }.help(item.link).accessibilityLabel(L("seminar.open") + ", " + item.shownTitle) }
-            }.width(56)
+            TableColumn(L("seminar.links"), value: \.link) { item in
+                // ないものの場所も空けて、行ごとに位置をそろえる
+                HStack(spacing: 8) { ForEach(SeminarPage.allCases, id: \.self) { page in
+                    ZStack {
+                        Color.clear
+                        if let url = Milestone.url(item[keyPath: page.path]) { Link(destination: url) { Image(systemName: page.symbol) }.help(page.name + "\n" + item[keyPath: page.path]).accessibilityLabel(page.openLabel + ", " + item.shownTitle) }
+                    }.frame(width: 18)
+                } }
+            }.width(74)
             TableColumn(L("seminar.travel"), value: \.travelOrder) { item in
                 if item.isTravel { Image(systemName: "checkmark").accessibilityLabel(L("seminar.travel")) }
             }.width(70)
             TableColumn(L("seminar.count"), value: \.travelTotal) { Text($0.isTravel ? "\($0.travelTotal)" : "").monospacedDigit() }.width(70)
         }.background(TableHeaderTint())
     }
+}
+
+/// 予定ごとに記録できるページ
+private enum SeminarPage: CaseIterable {
+    case event, archive, followUp
+    var path: WritableKeyPath<Milestone, String> { switch self { case .event: \.link; case .archive: \.archive; case .followUp: \.followUp } }
+    var key: String { switch self { case .event: "seminar.link"; case .archive: "seminar.archive"; case .followUp: "seminar.followUp" } }
+    var name: String { switch self { case .event: L("seminar.link"); case .archive: L("seminar.archive"); case .followUp: L("seminar.followUp") } }
+    var openLabel: String { switch self { case .event: L("seminar.open"); case .archive: L("seminar.openArchive"); case .followUp: L("seminar.openFollowUp") } }
+    var symbol: String { switch self { case .event: "megaphone"; case .archive: "play.rectangle"; case .followUp: "doc.text" } }
 }
 
 private struct SeminarForm: View {
@@ -108,10 +124,13 @@ private struct SeminarForm: View {
                     }.pickerStyle(.radioGroup).horizontalRadioGroupLayout().labelsHidden()
                 }
                 labeled("seminar.region") { TextField(L("seminar.region"), text: text(\.region)) }
-                labeled("seminar.link") {
-                    TextField(L("seminar.link"), text: text(\.link), prompt: Text(verbatim: "https://"))
-                    if let url = item.url { Link(destination: url) { Label(L("seminar.open"), systemImage: "arrow.up.forward.square") }.font(.system(size: 12)) }
-                    else if !item.link.isEmpty { Text(L("seminar.badLink")).font(.system(size: 11)).foregroundStyle(.orange) }
+                ForEach(SeminarPage.allCases, id: \.self) { page in
+                    let value = item[keyPath: page.path]
+                    labeled(page.key) {
+                        TextField(page.name, text: text(page.path), prompt: Text(verbatim: "https://"))
+                        if let url = Milestone.url(value) { Link(destination: url) { Label(page.openLabel, systemImage: page.symbol) }.font(.system(size: 12)) }
+                        else if !value.isEmpty { Text(L("seminar.badLink")).font(.system(size: 11)).foregroundStyle(.orange) }
+                    }
                 }
                 Toggle(L("seminar.travel"), isOn: Binding(get: { item.isTravel }, set: { on in store.update(item.id) { $0.isTravel = on; if on, $0.travelCount.isEmpty { $0.travelCount = "1" } } })).padding(.top, 4)
                 if item.isTravel { labeled("seminar.count") { ParsedField(label: L("seminar.count"), prompt: "1", value: text(\.travelCount), parse: Milestone.number).frame(width: 70) } }

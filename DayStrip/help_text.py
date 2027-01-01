@@ -50,8 +50,9 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - Thingsが起動しているときだけ読み込み、パネルが開いている間は1分ごとに更新します。設定の「表示」で「Thingsが起動していなければ、自動で起動」をオンにすると、DayStripの起動時とパネルを開いたときに、Thingsを手前に出さずに起動します（初めはオフ）。
 ## セミナー出演予定（カウントダウン）
 セミナーに出演する日までの日数を、パネルの右下に近い順で5件まで表示します。表のボタンか項目をクリックすると、一覧のウインドウが開きます（ファイルメニューの「セミナー出演予定を開く」、設定の「セミナー出演予定」からも開けます）。
-- 一覧では、日付・開始時刻・終了時刻・本編の時間（分）・タイトル・形式（オンライン／リアル）・地域・告知URL・出張旅費対象・旅費カウントを、1件ずつ記録できます。［追加］か⌘Nで追加し、選ぶと右の欄で編集できます。変更はすぐに保存します。
+- 一覧では、日付・開始時刻・終了時刻・本編の時間（分）・タイトル・形式（オンライン／リアル）・地域・告知URL・アーカイブURL・フォローアップURL・出張旅費対象・旅費カウントを、1件ずつ記録できます。［追加］か⌘Nで追加し、選ぶと右の欄で編集できます。変更はすぐに保存します。
 - 開始と終了を入れると本編の時間を、開始と本編を入れると終了時刻を、自動で計算します。計算するのは空欄のときだけで、入力した値は変えません。自動で入れた値は、もとの値をすぐに直すと計算し直します。
+- 表のURLの列のアイコンは、左から告知・アーカイブ・フォローアップです。クリックするとページを開きます。
 - 見出しをクリックすると並べ替え、「今後・過去・すべて」と年で絞り込めます。下に、表示している分の件数と、旅費カウントの合計が出ます。
 - 日付を過ぎたものは、パネルには表示せず、一覧に残ります。
 ## キーボードショートカット
@@ -130,8 +131,9 @@ Its Today list appears at the bottom of the panel. The first time, click Connect
 - To-dos are read only while Things is running, and every minute while the panel is open. To start Things in the background when DayStrip starts or the panel opens, turn on “Start Things automatically if it is not running” in Settings > Display (off at first).
 ## Upcoming Talks (Countdown)
 The next five talks appear at the bottom right of the panel with the days left. Click the table button or a talk to open the list (also in the File menu and in Settings > Talks).
-- For each talk you can record the date, start and end times, length of the main part in minutes, title, format (online or in person), region, event URL, whether travel is paid, and the travel count. Click Add or press ⌘N, then edit on the right. Changes are saved right away.
+- For each talk you can record the date, start and end times, length of the main part in minutes, title, format (online or in person), region, event, archive, and follow-up URLs, whether travel is paid, and the travel count. Click Add or press ⌘N, then edit on the right. Changes are saved right away.
 - Enter a start and end to fill in the main part, or a start and main part to fill in the end. Only blank fields are filled; values you typed are never changed. A filled value is recalculated if you then correct the values it came from.
+- The icons in the URL column are, from left, the event, archive, and follow-up pages. Click one to open it.
 - Click a heading to sort, and filter by Upcoming, Past or All and by year. The number of talks shown and the total travel count appear at the bottom.
 - Past talks leave the panel but stay in the list.
 ## Keyboard shortcuts
@@ -210,8 +212,9 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 仅在 Things 运行时读取，面板打开期间每分钟更新一次。在设置的“显示”中打开“Things 未运行时自动启动”后，DayStrip 启动时和打开面板时会在后台启动 Things（默认关闭）。
 ## 讲座出演安排（倒计时）
 面板右下方按日期由近及远最多显示 5 项，并显示剩余天数。点按表格按钮或项目可打开列表窗口（也可从“文件”菜单或设置的“讲座出演”打开）。
-- 可逐项记录日期、开始和结束时间、正式内容时长（分钟）、标题、形式（线上／线下）、地区、宣传 URL、差旅费对象和差旅费计数。点按“添加”或按 ⌘N 添加，选择后在右侧编辑。更改会立即保存。
+- 可逐项记录日期、开始和结束时间、正式内容时长（分钟）、标题、形式（线上／线下）、地区、宣传 URL、存档 URL、后续跟进 URL、差旅费对象和差旅费计数。点按“添加”或按 ⌘N 添加，选择后在右侧编辑。更改会立即保存。
 - 输入开始和结束时间后会自动计算正式内容时长，输入开始时间和正式内容时长后会自动计算结束时间。仅填写空白栏，不会更改您输入的值。随后修改原来的值时，会重新计算自动填写的值。
+- URL 列中的图标从左到右依次为宣传、存档和后续跟进页面，点按即可打开。
 - 点按标题栏可排序，并可按今后、过去、全部以及年份筛选。底部显示当前项目数和差旅费计数合计。
 - 已过日期的项目不在面板中显示，但会保留在列表中。
 ## 键盘快捷键
@@ -290,8 +293,9 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - Things가 실행 중일 때만 읽으며, 패널이 열려 있는 동안 1분마다 업데이트합니다. 설정의 '표시'에서 'Things가 실행 중이 아니면 자동으로 실행'을 켜면 DayStrip을 시작할 때와 패널을 열 때 Things를 백그라운드에서 실행합니다(처음에는 꺼짐).
 ## 세미나 출연 예정(카운트다운)
 패널 오른쪽 아래에 가까운 순서로 5개까지 남은 일수를 표시합니다. 표 버튼이나 항목을 클릭하면 목록 윈도우가 열립니다(파일 메뉴와 설정의 '세미나 출연'에서도 열 수 있습니다).
-- 날짜, 시작·종료 시간, 본편 길이(분), 제목, 형식(온라인/오프라인), 지역, 안내 URL, 출장비 대상, 출장비 횟수를 항목별로 기록할 수 있습니다. '추가'나 ⌘N으로 추가하고, 선택하면 오른쪽에서 편집할 수 있습니다. 변경 내용은 바로 저장됩니다.
+- 날짜, 시작·종료 시간, 본편 길이(분), 제목, 형식(온라인/오프라인), 지역, 안내 URL, 아카이브 URL, 팔로업 URL, 출장비 대상, 출장비 횟수를 항목별로 기록할 수 있습니다. '추가'나 ⌘N으로 추가하고, 선택하면 오른쪽에서 편집할 수 있습니다. 변경 내용은 바로 저장됩니다.
 - 시작과 종료를 입력하면 본편 길이를, 시작과 본편을 입력하면 종료 시간을 자동으로 계산합니다. 빈 칸만 채우며 입력한 값은 바꾸지 않습니다. 이어서 원래 값을 고치면 자동으로 채운 값을 다시 계산합니다.
+- URL 열의 아이콘은 왼쪽부터 안내, 아카이브, 팔로업 페이지이며 클릭하면 열립니다.
 - 제목 줄을 클릭하면 정렬되고, 예정·지난 항목·전체와 연도로 걸러 볼 수 있습니다. 아래에 표시 중인 개수와 출장비 횟수 합계가 나옵니다.
 - 날짜가 지난 항목은 패널에는 표시하지 않고 목록에 남습니다.
 ## 키보드 단축키

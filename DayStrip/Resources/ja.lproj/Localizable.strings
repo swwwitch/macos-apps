@@ -82,6 +82,11 @@
 "seminar.real" = "リアル";
 "seminar.region" = "地域";
 "seminar.link" = "告知URL";
+"seminar.links" = "URL";
+"seminar.archive" = "アーカイブURL";
+"seminar.followUp" = "フォローアップURL";
+"seminar.openArchive" = "アーカイブのページを開く";
+"seminar.openFollowUp" = "フォローアップのページを開く";
 "seminar.travel" = "出張旅費対象";
 "seminar.count" = "旅費カウント";
 "seminar.open" = "告知ページを開く";
@@ -95,7 +100,7 @@
 "seminar.openList" = "一覧を開く";
 "seminar.menu" = "セミナー出演予定を開く";
 "seminar.manage" = "一覧を開いて管理…";
-"seminar.manageHint" = "開始・終了の時刻、本編の時間、形式、地域、告知URL、出張旅費の対象と数を、1件ずつ記録できます。過ぎたものも残ります。";
+"seminar.manageHint" = "開始・終了の時刻、本編の時間、形式、地域、告知URL、アーカイブURL、フォローアップURL、出張旅費の対象と数を、1件ずつ記録できます。過ぎたものも残ります。";
 "goto.title" = "日付を指定して移動";
 "goto.hint" = "例：15、1/15、2027/1/15";
 "goto.invalid" = "日付として読み取れません";

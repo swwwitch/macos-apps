@@ -244,6 +244,8 @@ do {
     item.start = "13:00"; item.end = "17:00"; item.minutes = "90"; item.format = .online; item.region = "大阪"; item.link = "https://example.com/a"; item.isTravel = true; item.travelCount = "2"
     check(Milestone(item.dictionary) == item && item.travelTotal == 2 && item.mainMinutes == 90 && item.year == 2027, "セミナー：保存と読み込み")
     check(item.dictionary["format"] == "online" && Milestone(["id": "a", "day": "2027-01-05", "title": "x"])?.format == Milestone.Format.none, "セミナー：形式の保存と、未選択")
+    item.archive = "https://example.com/b"; item.followUp = "https://example.com/c"
+    check(item.dictionary["archive"] == "https://example.com/b" && item.dictionary["followUp"] == "https://example.com/c" && item.dictionary["url"] == "https://example.com/a" && Milestone(item.dictionary) == item, "セミナー：アーカイブとフォローアップのURL")
     item.isTravel = false; check(item.travelTotal == 0 && Milestone(item.dictionary)?.travelCount == "2", "セミナー：対象から外すと数えない")
     check(Milestone(["id": "a", "day": "2027-01-05", "title": "x", "later": "y"])?.dictionary["later"] == "y", "セミナー：知らない項目を消さない")
     check(["13:00", "1300", "13", "９時３０分", "930", "25:30", ""].map { Milestone.time($0) } == ["13:00", "13:00", "13:00", "09:30", "09:30", "25:30", ""] && Milestone.time("30:00") == nil && Milestone.time("12:60") == nil && Milestone.time("午後") == nil && Milestone.time("1:2:3") == nil, "セミナー：時刻の入力")
@@ -259,7 +261,7 @@ do {
     check(fill("13:00", "17:00", "", .minutes) == ["17:00", "", "-"] && fill("13:00", "", "90", .end) == ["", "90", "-"], "計算：空にした欄は埋め戻さない")
     check(fill("13:00", "16:00", "240", .end, .minutes) == ["16:00", "180", "minutes"] && fill("14:00", "14:30", "90", .start, .end) == ["15:30", "90", "end"] && fill("13:00", "15:00", "60", .minutes, .minutes) == ["15:00", "60", "-"], "計算：自動で入れた欄は、もとの値に合わせて直す")
     check(fill("13:00", "12:00", "", .end) == ["12:00", "", "-"] && fill("13:00", "13:00", "", .end) == ["13:00", "", "-"] && fill("29:00", "", "60", .minutes) == ["", "60", "-"] && fill("13:00", "", "0", .minutes) == ["", "0", "-"] && fill("", "17:00", "", .end) == ["17:00", "", "-"] && fill("13:00", "", "240", .end, .minutes) == ["", "", "-"], "計算：計算できないときは空欄")
-    func url(_ text: String) -> String? { var m = stone("x"); m.link = text; return m.url?.absoluteString }
+    func url(_ text: String) -> String? { var m = stone("x"); m.link = text; return Milestone.url(m.link)?.absoluteString }
     check(url("example.com/a") == "https://example.com/a" && url("http://a.jp") == "http://a.jp" && url("file:///etc") == nil && url("javascript://a.b") == nil && url("") == nil, "セミナー：開けるのは http と https だけ")
 }
 check(CalendarNames.match(["仕事", "リマインダー", "移動・宿泊"], CalendarNames.travel) == 2 && CalendarNames.match(["仕事", "リマインダー "], CalendarNames.tasks) == 1 && CalendarNames.match(["移動", "移動・宿泊"], CalendarNames.travel) == 1, "保存先：名前で選ぶ")

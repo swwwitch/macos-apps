@@ -443,7 +443,9 @@ struct Milestone: Identifiable, Equatable {
     /// 開催の形式。未選択は空
     enum Format: String, CaseIterable { case none = "", online, real }
     var format = Format.none
-    var region = "", link = ""
+    var region = ""
+    /// 告知、アーカイブ、フォローアップのページ
+    var link = "", archive = "", followUp = ""
     /// 出張旅費の対象か、その数
     var isTravel = false
     var travelCount = ""
@@ -456,14 +458,14 @@ struct Milestone: Identifiable, Equatable {
         self.init(id: id, day: day, title: title)
         start = values["start"] ?? ""; end = values["end"] ?? ""; minutes = values["minutes"] ?? ""
         format = Format(rawValue: values["format"] ?? "") ?? .none
-        region = values["region"] ?? ""; link = values["url"] ?? ""
+        region = values["region"] ?? ""; link = values["url"] ?? ""; archive = values["archive"] ?? ""; followUp = values["followUp"] ?? ""
         isTravel = values["travel"] == "1"; travelCount = values["travelCount"] ?? ""
         others = values.filter { !Self.keys.contains($0.key) }
     }
-    private static let keys: Set = ["id", "day", "title", "start", "end", "minutes", "format", "region", "url", "travel", "travelCount"]
+    private static let keys: Set = ["id", "day", "title", "start", "end", "minutes", "format", "region", "url", "archive", "followUp", "travel", "travelCount"]
     /// 1.37 までと同じ形に、入力した項目だけを足す
     var dictionary: [String: String] {
-        let extra = ["start": start, "end": end, "minutes": minutes, "format": format.rawValue, "region": region, "url": link, "travel": isTravel ? "1" : "", "travelCount": travelCount].filter { !$0.value.isEmpty }
+        let extra = ["start": start, "end": end, "minutes": minutes, "format": format.rawValue, "region": region, "url": link, "archive": archive, "followUp": followUp, "travel": isTravel ? "1" : "", "travelCount": travelCount].filter { !$0.value.isEmpty }
         return others.merging(extra) { $1 }.merging(["id": id, "day": day, "title": title]) { $1 }
     }
 
@@ -473,8 +475,8 @@ struct Milestone: Identifiable, Equatable {
     var travelTotal: Int { isTravel ? Int(travelCount) ?? 0 : 0 }
     var travelOrder: Int { isTravel ? 1 : 0 }
     /// 開いてよいのは http と https だけ
-    var url: URL? {
-        let text = link.trimmingCharacters(in: .whitespacesAndNewlines)
+    static func url(_ text: String) -> URL? {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let parts = URLComponents(string: text.contains("://") ? text : "https://" + text), ["http", "https"].contains(parts.scheme?.lowercased()), parts.host?.contains(".") == true else { return nil }
         return parts.url
     }

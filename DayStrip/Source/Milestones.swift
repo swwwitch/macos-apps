@@ -19,7 +19,7 @@ import SwiftUI
         if demo {
             items = [(0, "原稿の締め切り"), (6, "サロンイベントに出演"), (17, "新しい講座の告知を開始"), (45, "とても長い名前のセミナーが入ったときに末尾が省略されるかの確認用"), (100, "確定申告"), (120, "6件目"), (-3, "終わったもの")]
                 .map { Milestone(id: "\($0.0)", day: Milestone.text(Calendar.current.date(byAdding: .day, value: $0.0, to: Date())!), title: $0.1) }
-            for (index, region) in [(1, "大阪"), (3, "札幌")] { items[index].start = "13:00"; items[index].end = "17:00"; items[index].minutes = "90"; items[index].region = region; items[index].format = .real; items[index].link = "https://example.com/event"; items[index].isTravel = true; items[index].travelCount = "\(index)" }
+            for (index, region) in [(1, "大阪"), (3, "札幌")] { items[index].start = "13:00"; items[index].end = "17:00"; items[index].minutes = "90"; items[index].region = region; items[index].format = .real; items[index].link = "https://example.com/event"; items[index].archive = index == 1 ? "https://example.com/archive" : ""; items[index].followUp = "https://example.com/follow-up"; items[index].isTravel = true; items[index].travelCount = "\(index)" }
         } else { items = (UserDefaults.standard.array(forKey: Self.key) as? [[String: String]] ?? []).compactMap(Milestone.init) }
     }
     /// 設定の読み込み・同期のあと

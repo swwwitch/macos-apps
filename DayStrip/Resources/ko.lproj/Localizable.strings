@@ -82,6 +82,11 @@
 "seminar.real" = "오프라인";
 "seminar.region" = "지역";
 "seminar.link" = "안내 URL";
+"seminar.links" = "URL";
+"seminar.archive" = "아카이브 URL";
+"seminar.followUp" = "팔로업 URL";
+"seminar.openArchive" = "아카이브 페이지 열기";
+"seminar.openFollowUp" = "팔로업 페이지 열기";
 "seminar.travel" = "출장비 대상";
 "seminar.count" = "출장비 횟수";
 "seminar.open" = "안내 페이지 열기";
@@ -95,7 +100,7 @@
 "seminar.openList" = "목록 열기";
 "seminar.menu" = "세미나 출연 예정 열기";
 "seminar.manage" = "목록을 열어 관리…";
-"seminar.manageHint" = "시작·종료 시간, 본편 길이, 형식, 지역, 안내 URL, 출장비 대상과 횟수를 항목별로 기록할 수 있습니다. 지난 항목도 남습니다.";
+"seminar.manageHint" = "시작·종료 시간, 본편 길이, 형식, 지역, 안내 URL, 아카이브 URL, 팔로업 URL, 출장비 대상과 횟수를 항목별로 기록할 수 있습니다. 지난 항목도 남습니다.";
 "goto.title" = "날짜로 이동";
 "goto.hint" = "예: 15, 1/15, 2027/1/15";
 "goto.invalid" = "날짜로 인식할 수 없습니다";
