@@ -86,7 +86,7 @@
 "seminar.count" = "Travel Count";
 "seminar.open" = "Open event page";
 "seminar.badLink" = "Not a valid URL";
-"seminar.blank" = "Everything except the title and date can be left blank. Enter times as 1300 or 13:00.";
+"seminar.blank" = "Everything except the title and date can be left blank. Enter times as 1300 or 13:00. With a start and end, the main part is calculated. With a start and main part, the end is.";
 "seminar.select" = "Select a talk on the left to edit it here.";
 "seminar.delete" = "Delete This Talk…";
 "seminar.deleteAsk" = "Delete “%@”?";

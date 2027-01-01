@@ -93,7 +93,7 @@ seminar.travel|出張旅費対象|Travel Paid|差旅费对象|출장비 대상
 seminar.count|旅費カウント|Travel Count|差旅费计数|출장비 횟수
 seminar.open|告知ページを開く|Open event page|打开宣传页面|안내 페이지 열기
 seminar.badLink|URLとして読み取れません|Not a valid URL|无法识别为 URL|URL로 인식할 수 없습니다
-seminar.blank|タイトルと日付のほかは、空欄でもかまいません。時刻は「1300」「13:00」のどちらでも入力できます。|Everything except the title and date can be left blank. Enter times as 1300 or 13:00.|除标题和日期外均可留空。时间可输入 1300 或 13:00。|제목과 날짜 외에는 비워 두어도 됩니다. 시간은 1300 또는 13:00으로 입력할 수 있습니다.
+seminar.blank|タイトルと日付のほかは、空欄でもかまいません。時刻は「1300」「13:00」のどちらでも入力できます。開始と終了を入れると本編を、開始と本編を入れると終了を計算します。|Everything except the title and date can be left blank. Enter times as 1300 or 13:00. With a start and end, the main part is calculated. With a start and main part, the end is.|除标题和日期外均可留空。时间可输入 1300 或 13:00。输入开始和结束后会计算正式内容时长，输入开始和正式内容时长后会计算结束时间。|제목과 날짜 외에는 비워 두어도 됩니다. 시간은 1300 또는 13:00으로 입력할 수 있습니다. 시작과 종료를 입력하면 본편을, 시작과 본편을 입력하면 종료를 계산합니다.
 seminar.select|左の一覧から選ぶと、ここで編集できます。|Select a talk on the left to edit it here.|在左侧列表中选择后可在此编辑。|왼쪽 목록에서 선택하면 여기에서 편집할 수 있습니다.
 seminar.delete|この予定を削除…|Delete This Talk…|删除此安排…|이 예정 삭제…
 seminar.deleteAsk|「%@」を削除しますか？|Delete “%@”?|要删除“%@”吗？|'%@'을(를) 삭제할까요?

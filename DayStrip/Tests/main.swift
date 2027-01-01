@@ -248,6 +248,17 @@ do {
     check(Milestone(["id": "a", "day": "2027-01-05", "title": "x", "later": "y"])?.dictionary["later"] == "y", "セミナー：知らない項目を消さない")
     check(["13:00", "1300", "13", "９時３０分", "930", "25:30", ""].map { Milestone.time($0) } == ["13:00", "13:00", "13:00", "09:30", "09:30", "25:30", ""] && Milestone.time("30:00") == nil && Milestone.time("12:60") == nil && Milestone.time("午後") == nil && Milestone.time("1:2:3") == nil, "セミナー：時刻の入力")
     check(["90", "９０", "007", ""].map { Milestone.number($0) } == ["90", "90", "7", ""] && Milestone.number("-1") == nil && Milestone.number("12345") == nil, "セミナー：数の入力")
+    func fill(_ start: String, _ end: String, _ minutes: String, _ edited: Milestone.Part, _ filled: Milestone.Part? = nil) -> [String] {
+        var m = stone("x"); m.start = start; m.end = end; m.minutes = minutes
+        let part = m.complete(edited: edited, filled: filled)
+        return [m.end, m.minutes, part.map { "\($0)" } ?? "-"]
+    }
+    check(fill("13:00", "17:30", "", .end) == ["17:30", "270", "minutes"] && fill("21:00", "26:00", "", .start) == ["26:00", "300", "minutes"], "計算：開始と終了から本編")
+    check(fill("13:00", "", "90", .minutes) == ["14:30", "90", "end"] && fill("23:00", "", "120", .start) == ["25:00", "120", "end"], "計算：開始と本編から終了")
+    check(fill("13:45", "17:45", "60", .end) == ["17:45", "60", "-"] && fill("13:45", "17:45", "60", .start) == ["17:45", "60", "-"] && fill("13:45", "17:45", "60", .minutes) == ["17:45", "60", "-"], "計算：手で入れた値は変えない")
+    check(fill("13:00", "17:00", "", .minutes) == ["17:00", "", "-"] && fill("13:00", "", "90", .end) == ["", "90", "-"], "計算：空にした欄は埋め戻さない")
+    check(fill("13:00", "16:00", "240", .end, .minutes) == ["16:00", "180", "minutes"] && fill("14:00", "14:30", "90", .start, .end) == ["15:30", "90", "end"] && fill("13:00", "15:00", "60", .minutes, .minutes) == ["15:00", "60", "-"], "計算：自動で入れた欄は、もとの値に合わせて直す")
+    check(fill("13:00", "12:00", "", .end) == ["12:00", "", "-"] && fill("13:00", "13:00", "", .end) == ["13:00", "", "-"] && fill("29:00", "", "60", .minutes) == ["", "60", "-"] && fill("13:00", "", "0", .minutes) == ["", "0", "-"] && fill("", "17:00", "", .end) == ["17:00", "", "-"] && fill("13:00", "", "240", .end, .minutes) == ["", "", "-"], "計算：計算できないときは空欄")
     func url(_ text: String) -> String? { var m = stone("x"); m.link = text; return m.url?.absoluteString }
     check(url("example.com/a") == "https://example.com/a" && url("http://a.jp") == "http://a.jp" && url("file:///etc") == nil && url("javascript://a.b") == nil && url("") == nil, "セミナー：開けるのは http と https だけ")
 }

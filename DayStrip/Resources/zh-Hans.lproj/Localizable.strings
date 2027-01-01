@@ -86,7 +86,7 @@
 "seminar.count" = "差旅费计数";
 "seminar.open" = "打开宣传页面";
 "seminar.badLink" = "无法识别为 URL";
-"seminar.blank" = "除标题和日期外均可留空。时间可输入 1300 或 13:00。";
+"seminar.blank" = "除标题和日期外均可留空。时间可输入 1300 或 13:00。输入开始和结束后会计算正式内容时长，输入开始和正式内容时长后会计算结束时间。";
 "seminar.select" = "在左侧列表中选择后可在此编辑。";
 "seminar.delete" = "删除此安排…";
 "seminar.deleteAsk" = "要删除“%@”吗？";

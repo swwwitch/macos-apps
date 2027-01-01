@@ -98,9 +98,9 @@ private struct SeminarForm: View {
                     DatePicker(L("milestones.date"), selection: Binding(get: { item.date ?? Date() }, set: { day in store.update(item.id) { $0.day = Milestone.text(day) } }), displayedComponents: .date).labelsHidden().fixedSize()
                 }
                 HStack(alignment: .top, spacing: 12) {
-                    labeled("new.start") { ParsedField(label: L("new.start"), prompt: "13:00", value: text(\.start), parse: Milestone.time) }
-                    labeled("new.end") { ParsedField(label: L("new.end"), prompt: "17:00", value: text(\.end), parse: Milestone.time) }
-                    labeled("seminar.mainMinutes") { ParsedField(label: L("seminar.mainMinutes"), prompt: "90", value: text(\.minutes), parse: Milestone.number) }
+                    labeled("new.start") { ParsedField(label: L("new.start"), prompt: "13:00", value: text(\.start), parse: Milestone.time) { store.complete(item.id, edited: .start) } }
+                    labeled("new.end") { ParsedField(label: L("new.end"), prompt: "17:00", value: text(\.end), parse: Milestone.time) { store.complete(item.id, edited: .end) } }
+                    labeled("seminar.mainMinutes") { ParsedField(label: L("seminar.mainMinutes"), prompt: "90", value: text(\.minutes), parse: Milestone.number) { store.complete(item.id, edited: .minutes) } }
                 }
                 labeled("seminar.format") {
                     Picker(L("seminar.format"), selection: Binding(get: { item.format }, set: { format in store.update(item.id) { $0.format = format } })) {
@@ -134,14 +134,31 @@ private struct ParsedField: View {
     let label: String, prompt: String
     @Binding var value: String
     let parse: (String) -> String?
+    /// 値を変えて、欄を離れたか Return を押したとき。入力の途中では呼ばない
+    var onCommit: () -> Void = {}
     @State private var text = ""
+    @State private var committed = ""
     @FocusState private var focused: Bool
     var body: some View {
         TextField(label, text: Binding(get: { text }, set: { text = $0; if let found = parse($0), found != value { value = found } }), prompt: Text(verbatim: prompt))
             .monospacedDigit().focused($focused).foregroundStyle(parse(text) == nil ? .orange : .primary).accessibilityLabel(label)
-            .onAppear { text = value }
-            .onChange(of: value) { _, new in if !focused { text = new } }
-            .onChange(of: focused) { _, isFocused in if !isFocused { text = value } }
+            .onAppear { text = value; committed = value }
+            // 欄にいるあいだに、ほかの欄から計算した値が入ったときも表示する。自分で入力した値なら書き直さない
+            .onChange(of: value) { _, new in
+                guard !focused || parse(text) != new else { return }
+                text = new; committed = new
+                // 続けて打てば置き換わるように、全体を選んでおく
+                if focused { DispatchQueue.main.async { (NSApp.keyWindow?.firstResponder as? NSText)?.selectAll(nil) } }
+            }
+            .onChange(of: focused) { _, isFocused in if !isFocused { commit(); text = value } }
+            .onSubmit { commit(); text = value }
+            // 欄を離れずに、ほかの予定を選ぶか、ウインドウを閉じたとき
+            .onDisappear(perform: commit)
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)) { _ in commit() }
+    }
+    private func commit() {
+        guard value != committed else { return }
+        committed = value; onCommit()
     }
 }
 

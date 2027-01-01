@@ -31,6 +31,9 @@ import SwiftUI
         items.append(item); selection = item.id; save()
         return item.id
     }
+    /// 自動で入れた欄。開いているあいだだけ覚える
+    private var filled: [String: Milestone.Part] = [:]
+    func complete(_ id: String, edited: Milestone.Part) { update(id) { filled[id] = $0.complete(edited: edited, filled: filled[id]) } }
     func remove(_ id: String) { items.removeAll { $0.id == id }; if selection == id { selection = nil }; save() }
     func update(_ id: String, _ change: (inout Milestone) -> Void) {
         guard let index = items.firstIndex(where: { $0.id == id }) else { return }

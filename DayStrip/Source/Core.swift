@@ -496,6 +496,25 @@ struct Milestone: Identifiable, Equatable {
         return text.count <= 4 && text.allSatisfy { ("0"..."9").contains($0) } ? Int(text).map(String.init) : nil
     }
 
+    enum Part { case start, end, minutes }
+    private static func clock(_ text: String) -> Int? {
+        let parts = text.split(separator: ":").compactMap { Int($0) }
+        return parts.count == 2 ? parts[0] * 60 + parts[1] : nil
+    }
+    /// 開始・終了・本編のうち、edited を直したあとに、空いている1つを計算する。
+    /// filled は前に自動で入れた欄で、もとの値を直すと計算し直す。手で入れた値と、いま空にした欄には入れない。返すのは、自動で入れた欄
+    mutating func complete(edited: Part, filled: Part?) -> Part? {
+        let previous = filled == edited ? nil : filled
+        guard let target = previous ?? (minutes.isEmpty && edited != .minutes ? .minutes : end.isEmpty && edited != .end ? .end : nil) else { return nil }
+        var result = ""
+        if let from = Self.clock(start) {
+            if target == .minutes { if let to = Self.clock(end), to > from { result = "\(to - from)" } }
+            else if let length = Int(minutes), length > 0, from + length < 30 * 60 { result = String(format: "%02d:%02d", (from + length) / 60, (from + length) % 60) }
+        }
+        if target == .minutes { minutes = result } else { end = result }
+        return result.isEmpty ? nil : target
+    }
+
     static func text(_ date: Date, _ zone: TimeZone = .current) -> String {
         var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
