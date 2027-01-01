@@ -226,7 +226,7 @@ enum SingleInstance {
         AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation()
         strip.makeWay()
         if seminars == nil {
-            seminars = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1260, height: 620), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
+            seminars = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1320, height: 620), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
             let hosting = NSHostingView(rootView: SeminarView(store: milestones)); hosting.sizingOptions = [.minSize]
             seminars!.title = L("milestones.tab"); seminars!.contentView = hosting; seminars!.isReleasedWhenClosed = false; seminars!.center()
             seminars!.setFrameAutosaveName("seminars")

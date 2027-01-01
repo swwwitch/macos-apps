@@ -77,6 +77,9 @@
 "seminar.allYears" = "All years";
 "seminar.main" = "Main";
 "seminar.mainMinutes" = "Main part (min)";
+"seminar.format" = "Format";
+"seminar.online" = "Online";
+"seminar.real" = "In Person";
 "seminar.region" = "Region";
 "seminar.link" = "Event URL";
 "seminar.travel" = "Travel Paid";
@@ -92,7 +95,7 @@
 "seminar.openList" = "Open List";
 "seminar.menu" = "Open Talks";
 "seminar.manage" = "Manage Talks…";
-"seminar.manageHint" = "Record the start and end times, length, region, event URL, and travel expenses for each talk. Past talks are kept.";
+"seminar.manageHint" = "Record the start and end times, length, format, region, event URL, and travel expenses for each talk. Past talks are kept.";
 "goto.title" = "Go to Date";
 "goto.hint" = "e.g. 15, 1/15, 2027/1/15";
 "goto.invalid" = "Not a valid date";

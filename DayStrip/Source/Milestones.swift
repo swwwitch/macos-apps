@@ -19,7 +19,7 @@ import SwiftUI
         if demo {
             items = [(0, "原稿の締め切り"), (6, "サロンイベントに出演"), (17, "新しい講座の告知を開始"), (45, "とても長い名前のセミナーが入ったときに末尾が省略されるかの確認用"), (100, "確定申告"), (120, "6件目"), (-3, "終わったもの")]
                 .map { Milestone(id: "\($0.0)", day: Milestone.text(Calendar.current.date(byAdding: .day, value: $0.0, to: Date())!), title: $0.1) }
-            for (index, region) in [(1, "大阪"), (3, "札幌")] { items[index].start = "13:00"; items[index].end = "17:00"; items[index].minutes = "90"; items[index].region = region; items[index].link = "https://example.com/event"; items[index].isTravel = true; items[index].travelCount = "\(index)" }
+            for (index, region) in [(1, "大阪"), (3, "札幌")] { items[index].start = "13:00"; items[index].end = "17:00"; items[index].minutes = "90"; items[index].region = region; items[index].format = .real; items[index].link = "https://example.com/event"; items[index].isTravel = true; items[index].travelCount = "\(index)" }
         } else { items = (UserDefaults.standard.array(forKey: Self.key) as? [[String: String]] ?? []).compactMap(Milestone.init) }
     }
     /// 設定の読み込み・同期のあと
@@ -77,17 +77,24 @@ struct MilestonesCard: View {
             Text(item.date.map { $0.formatted(.dateTime.month(.defaultDigits).day().weekday(.abbreviated)) } ?? "").font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)).frame(width: 62, alignment: .leading)
             Text(item.shownTitle).font(.system(size: 12)).lineLimit(1)
             Spacer(minLength: 0)
-            if !item.region.isEmpty { Text(item.region).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)).frame(maxWidth: 70, alignment: .trailing).fixedSize(horizontal: true, vertical: false) }
+            if !item.place.isEmpty { Text(item.place).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)).frame(maxWidth: 70, alignment: .trailing).fixedSize(horizontal: true, vertical: false) }
             if !item.start.isEmpty { Text(item.start).font(.system(size: 11)).foregroundStyle(.ink.opacity(0.7)).fixedSize() }
         }.contentShape(Rectangle()) }.buttonStyle(.plain)
         .monospacedDigit().lineLimit(1).frame(height: 21).help(item.title)
         .accessibilityElement(children: .ignore)
         .accessibilityAddTraits(.isButton).accessibilityAction { edit(item.id) }
-        .accessibilityLabel([item.title, item.region, item.start, days == 0 ? L("calendar.today") : LF("milestones.left", days), item.date?.formatted(.dateTime.month().day()) ?? ""].filter { !$0.isEmpty }.joined(separator: ", "))
+        .accessibilityLabel([item.title, item.place, item.start, days == 0 ? L("calendar.today") : LF("milestones.left", days), item.date?.formatted(.dateTime.month().day()) ?? ""].filter { !$0.isEmpty }.joined(separator: ", "))
     }
 }
 
-extension Milestone { var shownTitle: String { title.isEmpty ? L("event.untitled") : title } }
+extension Milestone {
+    var shownTitle: String { title.isEmpty ? L("event.untitled") : title }
+    /// パネルに出す場所。地域がなければ「オンライン」
+    var place: String { region.isEmpty && format == .online ? format.name : region }
+}
+extension Milestone.Format {
+    var name: String { self == .online ? L("seminar.online") : self == .real ? L("seminar.real") : "" }
+}
 
 struct MilestoneSettings: View {
     @ObservedObject var store: MilestoneStore

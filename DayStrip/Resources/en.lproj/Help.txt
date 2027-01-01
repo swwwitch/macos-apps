@@ -47,7 +47,7 @@ Its Today list appears at the bottom of the panel. The first time, click Connect
 - To-dos are read only while Things is running, and every minute while the panel is open. To start Things in the background when DayStrip starts or the panel opens, turn on “Start Things automatically if it is not running” in Settings > Display (off at first).
 ## Upcoming Talks (Countdown)
 The next five talks appear at the bottom right of the panel with the days left. Click the table button or a talk to open the list (also in the File menu and in Settings > Talks).
-- For each talk you can record the date, start and end times, length of the main part in minutes, title, region, event URL, whether travel is paid, and the travel count. Click Add or press ⌘N, then edit on the right. Changes are saved right away.
+- For each talk you can record the date, start and end times, length of the main part in minutes, title, format (online or in person), region, event URL, whether travel is paid, and the travel count. Click Add or press ⌘N, then edit on the right. Changes are saved right away.
 - Click a heading to sort, and filter by Upcoming, Past or All and by year. The number of talks shown and the total travel count appear at the bottom.
 - Past talks leave the panel but stay in the list.
 ## Keyboard shortcuts

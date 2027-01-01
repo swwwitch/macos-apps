@@ -77,6 +77,9 @@
 "seminar.allYears" = "所有年份";
 "seminar.main" = "正式内容";
 "seminar.mainMinutes" = "正式内容（分钟）";
+"seminar.format" = "形式";
+"seminar.online" = "线上";
+"seminar.real" = "线下";
 "seminar.region" = "地区";
 "seminar.link" = "宣传 URL";
 "seminar.travel" = "差旅费对象";
@@ -92,7 +95,7 @@
 "seminar.openList" = "打开列表";
 "seminar.menu" = "打开讲座出演安排";
 "seminar.manage" = "打开列表进行管理…";
-"seminar.manageHint" = "可逐项记录开始和结束时间、正式内容时长、地区、宣传 URL、差旅费对象及计数。过去的项目也会保留。";
+"seminar.manageHint" = "可逐项记录开始和结束时间、正式内容时长、形式、地区、宣传 URL、差旅费对象及计数。过去的项目也会保留。";
 "goto.title" = "前往指定日期";
 "goto.hint" = "例如：15、1/15、2027/1/15";
 "goto.invalid" = "无法识别为日期";

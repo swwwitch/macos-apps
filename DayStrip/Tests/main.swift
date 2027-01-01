@@ -241,8 +241,9 @@ do {
 do {
     var item = stone("2027-01-05")
     check(item.dictionary == ["id": "2027-01-05", "day": "2027-01-05", "title": "2027-01-05"], "セミナー：未入力の項目は保存しない")
-    item.start = "13:00"; item.end = "17:00"; item.minutes = "90"; item.region = "大阪"; item.link = "https://example.com/a"; item.isTravel = true; item.travelCount = "2"
+    item.start = "13:00"; item.end = "17:00"; item.minutes = "90"; item.format = .online; item.region = "大阪"; item.link = "https://example.com/a"; item.isTravel = true; item.travelCount = "2"
     check(Milestone(item.dictionary) == item && item.travelTotal == 2 && item.mainMinutes == 90 && item.year == 2027, "セミナー：保存と読み込み")
+    check(item.dictionary["format"] == "online" && Milestone(["id": "a", "day": "2027-01-05", "title": "x"])?.format == Milestone.Format.none, "セミナー：形式の保存と、未選択")
     item.isTravel = false; check(item.travelTotal == 0 && Milestone(item.dictionary)?.travelCount == "2", "セミナー：対象から外すと数えない")
     check(Milestone(["id": "a", "day": "2027-01-05", "title": "x", "later": "y"])?.dictionary["later"] == "y", "セミナー：知らない項目を消さない")
     check(["13:00", "1300", "13", "９時３０分", "930", "25:30", ""].map { Milestone.time($0) } == ["13:00", "13:00", "13:00", "09:30", "09:30", "25:30", ""] && Milestone.time("30:00") == nil && Milestone.time("12:60") == nil && Milestone.time("午後") == nil && Milestone.time("1:2:3") == nil, "セミナー：時刻の入力")

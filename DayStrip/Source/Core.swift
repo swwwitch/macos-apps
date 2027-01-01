@@ -440,6 +440,9 @@ struct Milestone: Identifiable, Equatable {
     var start = "", end = ""
     /// 本編の長さ（分）
     var minutes = ""
+    /// 開催の形式。未選択は空
+    enum Format: String, CaseIterable { case none = "", online, real }
+    var format = Format.none
     var region = "", link = ""
     /// 出張旅費の対象か、その数
     var isTravel = false
@@ -452,14 +455,15 @@ struct Milestone: Identifiable, Equatable {
         guard let id = values["id"], let day = values["day"], let title = values["title"] else { return nil }
         self.init(id: id, day: day, title: title)
         start = values["start"] ?? ""; end = values["end"] ?? ""; minutes = values["minutes"] ?? ""
+        format = Format(rawValue: values["format"] ?? "") ?? .none
         region = values["region"] ?? ""; link = values["url"] ?? ""
         isTravel = values["travel"] == "1"; travelCount = values["travelCount"] ?? ""
         others = values.filter { !Self.keys.contains($0.key) }
     }
-    private static let keys: Set = ["id", "day", "title", "start", "end", "minutes", "region", "url", "travel", "travelCount"]
+    private static let keys: Set = ["id", "day", "title", "start", "end", "minutes", "format", "region", "url", "travel", "travelCount"]
     /// 1.37 までと同じ形に、入力した項目だけを足す
     var dictionary: [String: String] {
-        let extra = ["start": start, "end": end, "minutes": minutes, "region": region, "url": link, "travel": isTravel ? "1" : "", "travelCount": travelCount].filter { !$0.value.isEmpty }
+        let extra = ["start": start, "end": end, "minutes": minutes, "format": format.rawValue, "region": region, "url": link, "travel": isTravel ? "1" : "", "travelCount": travelCount].filter { !$0.value.isEmpty }
         return others.merging(extra) { $1 }.merging(["id": id, "day": day, "title": title]) { $1 }
     }
 

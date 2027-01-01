@@ -51,7 +51,7 @@ struct SeminarView: View {
             Text(LF("seminar.summary", items.count, targets.count, targets.reduce(0) { $0 + $1.travelTotal })).font(.system(size: 12)).monospacedDigit().foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 8)
         }
-        .frame(minWidth: 1130, minHeight: 440)
+        .frame(minWidth: 1210, minHeight: 440)
         .onChange(of: period) { _, _ in kept = nil }.onChange(of: year) { _, _ in kept = nil }
         // パネルから開いた項目が、絞り込みで隠れないようにする
         .onChange(of: store.revealed) { _, _ in reveal() }.onAppear(perform: reveal)
@@ -71,6 +71,7 @@ struct SeminarView: View {
             TableColumn(L("new.end"), value: \.end) { Text($0.end).monospacedDigit() }.width(44)
             TableColumn(L("seminar.main"), value: \.mainMinutes) { Text($0.minutes.isEmpty ? "" : LF("compact.minutes", $0.mainMinutes)).monospacedDigit() }.width(56)
             TableColumn(L("milestones.name"), value: \.title) { Text($0.shownTitle).foregroundStyle($0.title.isEmpty ? .secondary : .primary).lineLimit(1).help($0.title) }.width(min: 130, ideal: 150)
+            TableColumn(L("seminar.format"), value: \.format.rawValue) { Text($0.format.name).lineLimit(1) }.width(min: 56, ideal: 66)
             TableColumn(L("seminar.region"), value: \.region) { Text($0.region).lineLimit(1) }.width(min: 50, ideal: 76)
             TableColumn(L("seminar.link"), value: \.link) { item in
                 if let url = item.url { Link(destination: url) { Image(systemName: "link") }.help(item.link).accessibilityLabel(L("seminar.open") + ", " + item.shownTitle) }
@@ -100,6 +101,11 @@ private struct SeminarForm: View {
                     labeled("new.start") { ParsedField(label: L("new.start"), prompt: "13:00", value: text(\.start), parse: Milestone.time) }
                     labeled("new.end") { ParsedField(label: L("new.end"), prompt: "17:00", value: text(\.end), parse: Milestone.time) }
                     labeled("seminar.mainMinutes") { ParsedField(label: L("seminar.mainMinutes"), prompt: "90", value: text(\.minutes), parse: Milestone.number) }
+                }
+                labeled("seminar.format") {
+                    Picker(L("seminar.format"), selection: Binding(get: { item.format }, set: { format in store.update(item.id) { $0.format = format } })) {
+                        ForEach([Milestone.Format.online, .real], id: \.self) { Text($0.name).tag($0) }
+                    }.pickerStyle(.radioGroup).horizontalRadioGroupLayout().labelsHidden()
                 }
                 labeled("seminar.region") { TextField(L("seminar.region"), text: text(\.region)) }
                 labeled("seminar.link") {
