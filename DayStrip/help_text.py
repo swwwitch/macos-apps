@@ -49,7 +49,10 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - タスクをクリックすると、元のアプリで開きます。件名や期限の変更は、元のアプリで行ってください。
 - Thingsが起動しているときだけ読み込み、パネルが開いている間は1分ごとに更新します。設定の「表示」で「Thingsが起動していなければ、自動で起動」をオンにすると、DayStripの起動時とパネルを開いたときに、Thingsを手前に出さずに起動します（初めはオフ）。
 ## セミナー出演予定（カウントダウン）
-セミナーに出演する日までの日数を、パネルの右下に近い順で5件まで表示します。［＋］を押すと設定が開き、日付とタイトルを追加・変更・削除できます。日付を過ぎたものは表示しません。
+セミナーに出演する日までの日数を、パネルの右下に近い順で5件まで表示します。表のボタンか項目をクリックすると、一覧のウインドウが開きます（ファイルメニューの「セミナー出演予定を開く」、設定の「セミナー出演予定」からも開けます）。
+- 一覧では、日付・開始時刻・終了時刻・本編の時間（分）・タイトル・地域・告知URL・出張旅費対象・旅費カウントを、1件ずつ記録できます。［追加］か⌘Nで追加し、選ぶと右の欄で編集できます。変更はすぐに保存します。
+- 見出しをクリックすると並べ替え、「今後・過去・すべて」と年で絞り込めます。下に、表示している分の件数と、旅費カウントの合計が出ます。
+- 日付を過ぎたものは、パネルには表示せず、一覧に残ります。
 ## キーボードショートカット
 Googleカレンダーと同じキーが使えます。パネルの上にカーソルがあり、入力中でないときに働きます。?で一覧を表示します。
 - NかJ：次の週／PかK：前の週／T：今日に戻る
@@ -125,7 +128,10 @@ Its Today list appears at the bottom of the panel. The first time, click Connect
 - Click a to-do to open it in its app, where you can change its title or date.
 - To-dos are read only while Things is running, and every minute while the panel is open. To start Things in the background when DayStrip starts or the panel opens, turn on “Start Things automatically if it is not running” in Settings > Display (off at first).
 ## Upcoming Talks (Countdown)
-Counts the days to your talks at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
+The next five talks appear at the bottom right of the panel with the days left. Click the table button or a talk to open the list (also in the File menu and in Settings > Talks).
+- For each talk you can record the date, start and end times, length of the main part in minutes, title, region, event URL, whether travel is paid, and the travel count. Click Add or press ⌘N, then edit on the right. Changes are saved right away.
+- Click a heading to sort, and filter by Upcoming, Past or All and by year. The number of talks shown and the total travel count appear at the bottom.
+- Past talks leave the panel but stay in the list.
 ## Keyboard shortcuts
 DayStrip uses the same keys as Google Calendar. They work while the pointer is over the panel and you are not typing. Press ? to see the list.
 - N or J: next week / P or K: previous week / T: back to today
@@ -201,7 +207,10 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 点按待办事项可在原应用中打开，标题和日期请在原应用中更改。
 - 仅在 Things 运行时读取，面板打开期间每分钟更新一次。在设置的“显示”中打开“Things 未运行时自动启动”后，DayStrip 启动时和打开面板时会在后台启动 Things（默认关闭）。
 ## 讲座出演安排（倒计时）
-在面板右下方按由近及远的顺序显示距讲座出演日的天数，最多 5 项。点按“+”可在设置中添加、更改或删除日期和标题。已过日期的不显示。
+面板右下方按日期由近及远最多显示 5 项，并显示剩余天数。点按表格按钮或项目可打开列表窗口（也可从“文件”菜单或设置的“讲座出演”打开）。
+- 可逐项记录日期、开始和结束时间、正式内容时长（分钟）、标题、地区、宣传 URL、差旅费对象和差旅费计数。点按“添加”或按 ⌘N 添加，选择后在右侧编辑。更改会立即保存。
+- 点按标题栏可排序，并可按今后、过去、全部以及年份筛选。底部显示当前项目数和差旅费计数合计。
+- 已过日期的项目不在面板中显示，但会保留在列表中。
 ## 键盘快捷键
 可使用与 Google 日历相同的按键。指针位于面板上且未在输入时有效。按 ? 可显示列表。
 - N 或 J：下一周／P 或 K：上一周／T：返回今天
@@ -277,7 +286,10 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - 할 일을 클릭하면 원래 앱에서 엽니다. 제목과 날짜는 원래 앱에서 변경하세요.
 - Things가 실행 중일 때만 읽으며, 패널이 열려 있는 동안 1분마다 업데이트합니다. 설정의 '표시'에서 'Things가 실행 중이 아니면 자동으로 실행'을 켜면 DayStrip을 시작할 때와 패널을 열 때 Things를 백그라운드에서 실행합니다(처음에는 꺼짐).
 ## 세미나 출연 예정(카운트다운)
-세미나에 출연하는 날까지 남은 일수를 패널 오른쪽 아래에 가까운 순서로 5개까지 표시합니다. +를 누르면 설정에서 날짜와 제목을 추가, 변경, 삭제할 수 있습니다. 지난 항목은 표시하지 않습니다.
+패널 오른쪽 아래에 가까운 순서로 5개까지 남은 일수를 표시합니다. 표 버튼이나 항목을 클릭하면 목록 윈도우가 열립니다(파일 메뉴와 설정의 '세미나 출연'에서도 열 수 있습니다).
+- 날짜, 시작·종료 시간, 본편 길이(분), 제목, 지역, 안내 URL, 출장비 대상, 출장비 횟수를 항목별로 기록할 수 있습니다. '추가'나 ⌘N으로 추가하고, 선택하면 오른쪽에서 편집할 수 있습니다. 변경 내용은 바로 저장됩니다.
+- 제목 줄을 클릭하면 정렬되고, 예정·지난 항목·전체와 연도로 걸러 볼 수 있습니다. 아래에 표시 중인 개수와 출장비 횟수 합계가 나옵니다.
+- 날짜가 지난 항목은 패널에는 표시하지 않고 목록에 남습니다.
 ## 키보드 단축키
 Google 캘린더와 같은 키를 사용할 수 있습니다. 포인터가 패널 위에 있고 입력 중이 아닐 때 작동합니다. ?를 누르면 목록이 표시됩니다.
 - N 또는 J: 다음 주 / P 또는 K: 이전 주 / T: 오늘로 돌아가기

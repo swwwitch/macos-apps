@@ -238,6 +238,18 @@ do {
     check(!pair.isOld(now + 89 * 86400) && pair.isOld(now + 91 * 86400), "組：見張るのは90日まで")
     check((try? JSONDecoder().decode(LinkedTask.self, from: JSONEncoder().encode(pair))) == pair && LinkedTask.link("T1")?.absoluteString == "things:///show?id=T1", "組：記録と目印")
 }
+do {
+    var item = stone("2027-01-05")
+    check(item.dictionary == ["id": "2027-01-05", "day": "2027-01-05", "title": "2027-01-05"], "セミナー：未入力の項目は保存しない")
+    item.start = "13:00"; item.end = "17:00"; item.minutes = "90"; item.region = "大阪"; item.link = "https://example.com/a"; item.isTravel = true; item.travelCount = "2"
+    check(Milestone(item.dictionary) == item && item.travelTotal == 2 && item.mainMinutes == 90 && item.year == 2027, "セミナー：保存と読み込み")
+    item.isTravel = false; check(item.travelTotal == 0 && Milestone(item.dictionary)?.travelCount == "2", "セミナー：対象から外すと数えない")
+    check(Milestone(["id": "a", "day": "2027-01-05", "title": "x", "later": "y"])?.dictionary["later"] == "y", "セミナー：知らない項目を消さない")
+    check(["13:00", "1300", "13", "９時３０分", "930", "25:30", ""].map { Milestone.time($0) } == ["13:00", "13:00", "13:00", "09:30", "09:30", "25:30", ""] && Milestone.time("30:00") == nil && Milestone.time("12:60") == nil && Milestone.time("午後") == nil && Milestone.time("1:2:3") == nil, "セミナー：時刻の入力")
+    check(["90", "９０", "007", ""].map { Milestone.number($0) } == ["90", "90", "7", ""] && Milestone.number("-1") == nil && Milestone.number("12345") == nil, "セミナー：数の入力")
+    func url(_ text: String) -> String? { var m = stone("x"); m.link = text; return m.url?.absoluteString }
+    check(url("example.com/a") == "https://example.com/a" && url("http://a.jp") == "http://a.jp" && url("file:///etc") == nil && url("javascript://a.b") == nil && url("") == nil, "セミナー：開けるのは http と https だけ")
+}
 check(CalendarNames.match(["仕事", "リマインダー", "移動・宿泊"], CalendarNames.travel) == 2 && CalendarNames.match(["仕事", "リマインダー "], CalendarNames.tasks) == 1 && CalendarNames.match(["移動", "移動・宿泊"], CalendarNames.travel) == 1, "保存先：名前で選ぶ")
 check(CalendarNames.match(["仕事", "移動の記録"], CalendarNames.travel) == nil && CalendarNames.match([], CalendarNames.tasks) == nil && CalendarNames.match(["reminders"], CalendarNames.tasks) == 0, "保存先：合うものがなければ選ばない")
 do {

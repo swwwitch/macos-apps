@@ -436,13 +436,61 @@ struct Milestone: Identifiable, Equatable {
     let id: String
     var day: String
     var title: String
+    /// 「13:00」の形。未入力は空（以下、どれも同じ）
+    var start = "", end = ""
+    /// 本編の長さ（分）
+    var minutes = ""
+    var region = "", link = ""
+    /// 出張旅費の対象か、その数
+    var isTravel = false
+    var travelCount = ""
+    /// 新しい版で増えた項目。消さずに書き戻す
+    private var others: [String: String] = [:]
 
     init(id: String, day: String, title: String) { self.id = id; self.day = day; self.title = title }
     init?(_ values: [String: String]) {
         guard let id = values["id"], let day = values["day"], let title = values["title"] else { return nil }
         self.init(id: id, day: day, title: title)
+        start = values["start"] ?? ""; end = values["end"] ?? ""; minutes = values["minutes"] ?? ""
+        region = values["region"] ?? ""; link = values["url"] ?? ""
+        isTravel = values["travel"] == "1"; travelCount = values["travelCount"] ?? ""
+        others = values.filter { !Self.keys.contains($0.key) }
     }
-    var dictionary: [String: String] { ["id": id, "day": day, "title": title] }
+    private static let keys: Set = ["id", "day", "title", "start", "end", "minutes", "region", "url", "travel", "travelCount"]
+    /// 1.37 までと同じ形に、入力した項目だけを足す
+    var dictionary: [String: String] {
+        let extra = ["start": start, "end": end, "minutes": minutes, "region": region, "url": link, "travel": isTravel ? "1" : "", "travelCount": travelCount].filter { !$0.value.isEmpty }
+        return others.merging(extra) { $1 }.merging(["id": id, "day": day, "title": title]) { $1 }
+    }
+
+    var year: Int? { Int(day.prefix(4)) }
+    var mainMinutes: Int { Int(minutes) ?? 0 }
+    /// 対象でなければ0
+    var travelTotal: Int { isTravel ? Int(travelCount) ?? 0 : 0 }
+    var travelOrder: Int { isTravel ? 1 : 0 }
+    /// 開いてよいのは http と https だけ
+    var url: URL? {
+        let text = link.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let parts = URLComponents(string: text.contains("://") ? text : "https://" + text), ["http", "https"].contains(parts.scheme?.lowercased()), parts.host?.contains(".") == true else { return nil }
+        return parts.url
+    }
+    private static func half(_ text: String) -> String { (text.applyingTransform(.fullwidthToHalfwidth, reverse: false) ?? text).trimmingCharacters(in: .whitespacesAndNewlines) }
+    /// 「13:00」「1300」「13」「13時30分」を「13:00」の形に。空は空、読めなければ nil。朝までの回のため、29:59まで
+    static func time(_ text: String) -> String? {
+        let text = half(text)
+        if text.isEmpty { return "" }
+        let parts = text.split { !("0"..."9").contains($0) }.map(String.init)
+        guard let first = parts.first, parts.count <= 2, parts.allSatisfy({ $0.count <= 4 }) else { return nil }
+        let joined = parts.count == 1 && first.count > 2, number = Int(first) ?? 0
+        let hour = joined ? number / 100 : number, minute = joined ? number % 100 : parts.count == 2 ? Int(parts[1]) ?? 0 : 0
+        return hour < 30 && minute < 60 ? String(format: "%02d:%02d", hour, minute) : nil
+    }
+    /// 0〜9999の数。空は空、読めなければ nil
+    static func number(_ text: String) -> String? {
+        let text = half(text)
+        if text.isEmpty { return "" }
+        return text.count <= 4 && text.allSatisfy { ("0"..."9").contains($0) } ? Int(text).map(String.init) : nil
+    }
 
     static func text(_ date: Date, _ zone: TimeZone = .current) -> String {
         var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
@@ -464,7 +512,7 @@ struct Milestone: Identifiable, Equatable {
     }
     /// 近い順。過ぎたものは除く
     static func upcoming(_ items: [Milestone], _ now: Date, _ zone: TimeZone = .current) -> [Milestone] {
-        items.filter { ($0.days(from: now, zone) ?? -1) >= 0 }.sorted { ($0.day, $0.title) < ($1.day, $1.title) }
+        items.filter { ($0.days(from: now, zone) ?? -1) >= 0 }.sorted { ($0.day, $0.start, $0.title) < ($1.day, $1.start, $1.title) }
     }
 }
 

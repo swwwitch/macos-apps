@@ -7,7 +7,7 @@ func dayTint(_ weekday: Int, _ holiday: Bool) -> Color { holiday || weekday == 1
 
 struct Actions {
     let settings: () -> Void
-    let milestones: () -> Void
+    let milestones: (String?) -> Void
     let help: () -> Void
     let quit: () -> Void
 }

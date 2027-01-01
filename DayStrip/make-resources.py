@@ -76,6 +76,30 @@ target.travelHint|［移動を追加…］で作る予定の保存先です。�
 target.auto|自動（%@）|Automatic (%@)|自动（%@）|자동(%@)
 target.sameEvent|元の予定と同じ|Same as event|与原日程相同|원래 일정과 같음
 target.last|前回の保存先|Last used|上次的保存位置|마지막 저장 위치
+seminar.period|期間|Period|期间|기간
+seminar.coming|今後|Upcoming|今后|예정
+seminar.past|過去|Past|过去|지난 항목
+seminar.all|すべて|All|全部|전체
+seminar.year|年|Year|年份|연도
+seminar.allYears|すべての年|All years|所有年份|모든 연도
+seminar.main|本編|Main|正式内容|본편
+seminar.mainMinutes|本編（分）|Main part (min)|正式内容（分钟）|본편(분)
+seminar.region|地域|Region|地区|지역
+seminar.link|告知URL|Event URL|宣传 URL|안내 URL
+seminar.travel|出張旅費対象|Travel Paid|差旅费对象|출장비 대상
+seminar.count|旅費カウント|Travel Count|差旅费计数|출장비 횟수
+seminar.open|告知ページを開く|Open event page|打开宣传页面|안내 페이지 열기
+seminar.badLink|URLとして読み取れません|Not a valid URL|无法识别为 URL|URL로 인식할 수 없습니다
+seminar.blank|タイトルと日付のほかは、空欄でもかまいません。時刻は「1300」「13:00」のどちらでも入力できます。|Everything except the title and date can be left blank. Enter times as 1300 or 13:00.|除标题和日期外均可留空。时间可输入 1300 或 13:00。|제목과 날짜 외에는 비워 두어도 됩니다. 시간은 1300 또는 13:00으로 입력할 수 있습니다.
+seminar.select|左の一覧から選ぶと、ここで編集できます。|Select a talk on the left to edit it here.|在左侧列表中选择后可在此编辑。|왼쪽 목록에서 선택하면 여기에서 편집할 수 있습니다.
+seminar.delete|この予定を削除…|Delete This Talk…|删除此安排…|이 예정 삭제…
+seminar.deleteAsk|「%@」を削除しますか？|Delete “%@”?|要删除“%@”吗？|'%@'을(를) 삭제할까요?
+seminar.deleteNote|削除すると、元に戻せません。|This cannot be undone.|删除后无法恢复。|삭제하면 되돌릴 수 없습니다.
+seminar.summary|%1$d件　出張旅費の対象：%2$d件　旅費カウントの合計：%3$d|%1$d talks   Travel paid: %2$d   Travel count: %3$d|%1$d 项　差旅费对象：%2$d 项　差旅费计数合计：%3$d|%1$d개   출장비 대상: %2$d개   출장비 횟수 합계: %3$d
+seminar.openList|一覧を開く|Open List|打开列表|목록 열기
+seminar.menu|セミナー出演予定を開く|Open Talks|打开讲座出演安排|세미나 출연 예정 열기
+seminar.manage|一覧を開いて管理…|Manage Talks…|打开列表进行管理…|목록을 열어 관리…
+seminar.manageHint|開始・終了の時刻、本編の時間、地域、告知URL、出張旅費の対象と数を、1件ずつ記録できます。過ぎたものも残ります。|Record the start and end times, length, region, event URL, and travel expenses for each talk. Past talks are kept.|可逐项记录开始和结束时间、正式内容时长、地区、宣传 URL、差旅费对象及计数。过去的项目也会保留。|시작·종료 시간, 본편 길이, 지역, 안내 URL, 출장비 대상과 횟수를 항목별로 기록할 수 있습니다. 지난 항목도 남습니다.
 goto.title|日付を指定して移動|Go to Date|前往指定日期|날짜로 이동
 goto.hint|例：15、1/15、2027/1/15|e.g. 15, 1/15, 2027/1/15|例如：15、1/15、2027/1/15|예: 15, 1/15, 2027/1/15
 goto.invalid|日付として読み取れません|Not a valid date|无法识别为日期|날짜로 인식할 수 없습니다
@@ -239,7 +263,7 @@ milestones.days|%d日|%dd|%d天|%d일
 milestones.left|あと%d日|%d days left|还有 %d 天|%d일 남음
 milestones.none|セミナー出演予定はありません|No upcoming talks|没有讲座出演安排|세미나 출연 예정 없음
 milestones.add|追加|Add|添加|추가
-milestones.edit|セミナー出演予定を追加・編集|Add or edit talks|添加或编辑讲座出演安排|세미나 출연 예정 추가 및 편집
+milestones.edit|セミナー出演予定の一覧を開く|Open the list of talks|打开讲座出演安排列表|세미나 출연 예정 목록 열기
 milestones.show|セミナー出演予定を表示|Show upcoming talks|显示讲座出演安排|세미나 출연 예정 표시
 milestones.date|日付|Date|日期|날짜
 milestones.name|タイトル|Title|标题|제목

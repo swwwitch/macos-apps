@@ -12,6 +12,7 @@ struct SettingsView: View {
     let calendar: CalendarStore
     let tasks: TaskStore
     let milestones: MilestoneStore
+    let openMilestones: () -> Void
     let reminder: ReminderCenter
     @ObservedObject var launcher: AppLauncherHotkey
     @ObservedObject var controlTap: ControlTapMonitor
@@ -31,7 +32,7 @@ struct SettingsView: View {
             (SettingsUI.displayTitle, AnyView(DisplaySettings(calendar: calendar, tasks: tasks))),
             (L("tab.weather"), AnyView(WeatherSettings(store: weather))),
             (L("tab.calendar"), AnyView(CalendarSettings(store: calendar, reminder: reminder))),
-            (L("milestones.tab"), AnyView(MilestoneSettings(store: milestones))),
+            (L("milestones.tab"), AnyView(MilestoneSettings(store: milestones, open: openMilestones))),
             (SettingsSync.shared.tabTitle, AnyView(SettingsSharingView())),
             (AboutSection.title, AnyView(AboutView())),
         ])
