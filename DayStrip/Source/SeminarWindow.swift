@@ -79,7 +79,7 @@ struct SeminarView: View {
                 if item.isTravel { Image(systemName: "checkmark").accessibilityLabel(L("seminar.travel")) }
             }.width(70)
             TableColumn(L("seminar.count"), value: \.travelTotal) { Text($0.isTravel ? "\($0.travelTotal)" : "").monospacedDigit() }.width(70)
-        }
+        }.background(TableHeaderTint())
     }
 }
 
@@ -136,5 +136,32 @@ private struct ParsedField: View {
             .onAppear { text = value }
             .onChange(of: value) { _, new in if !focused { text = new } }
             .onChange(of: focused) { _, isFocused in if !isFocused { text = value } }
+    }
+}
+
+/// 表の見出し行の地を少し濃くする。SwiftUI の Table には見出しの色の指定がないので、AppKit の見出しに薄い色を重ねる
+struct TableHeaderTint: NSViewRepresentable {
+    func makeNSView(context: Context) -> Finder { Finder() }
+    func updateNSView(_ view: Finder, context: Context) { view.schedule() }
+
+    final class Finder: NSView {
+        override func viewDidMoveToWindow() { super.viewDidMoveToWindow(); schedule() }
+        func schedule() { DispatchQueue.main.async { [weak self] in self?.apply() } }
+        private func apply() {
+            guard let root = window?.contentView, let header = Self.table(in: root)?.headerView,
+                  !header.subviews.contains(where: { $0 is Tint }) else { return }
+            let tint = Tint(frame: header.bounds); tint.autoresizingMask = [.width, .height]
+            header.addSubview(tint)
+        }
+        private static func table(in view: NSView) -> NSTableView? {
+            if let table = view as? NSTableView, table.headerView != nil { return table }
+            for child in view.subviews { if let found = table(in: child) { return found } }
+            return nil
+        }
+    }
+    final class Tint: NSView {
+        override func draw(_ dirtyRect: NSRect) { NSColor.labelColor.withAlphaComponent(0.09).setFill(); dirtyRect.fill() }
+        /// 並べ替えのクリックと列幅のドラッグは、下の見出しにそのまま渡す
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
     }
 }
