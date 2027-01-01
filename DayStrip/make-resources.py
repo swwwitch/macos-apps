@@ -68,8 +68,32 @@ tasks.addedBoth|%@に、Thingsとカレンダーへ追加しました|Added to T
 tasks.alsoCalendar|カレンダーにも入れる|Also Add to Calendar|同时添加到日历|캘린더에도 추가
 tasks.alsoCalendarHelp|「%@」に30分の予定を作ります。タスクを完了すると予定を削除し、予定を削除するとタスクをゴミ箱に入れます。|Creates a 30-minute event in “%@”. Completing the to-do deletes the event, and deleting the event moves the to-do to the Trash.|在“%@”中创建 30 分钟的日程。完成待办事项会删除日程，删除日程会将待办事项移到废纸篓。|'%@'에 30분 일정을 만듭니다. 할 일을 완료하면 일정이 삭제되고, 일정을 삭제하면 할 일이 휴지통으로 이동합니다.
 tasks.calendarFailed|Thingsには追加しましたが、カレンダーには入れられませんでした。|Added to Things, but not to the calendar.|已添加到 Things，但未能添加到日历。|Things에는 추가했지만 캘린더에는 추가하지 못했습니다.
-things.calendar|タスクと同時に作る予定の保存先|Calendar for events created with to-dos|与待办事项同时创建的日程所用日历|할 일과 함께 만드는 일정의 캘린더
-things.calendarHint|日時を指定してThingsに追加するとき、「カレンダーにも入れる」を選ぶと、ここに30分の予定を作ります。タスクを完了すると予定を削除し、予定を削除するとタスクをThingsのゴミ箱に入れます。連動するのは、同時に作ったものだけです。連動の記録はこのMacだけに保存し、DayStripが起動している間に働きます。|When you add a to-do to Things with a date and time and choose “Also Add to Calendar”, a 30-minute event is created here. Completing the to-do deletes the event, and deleting the event moves the to-do to the Trash in Things. Only pairs created together are linked. The link is kept on this Mac and works while DayStrip is running.|指定日期和时间添加到 Things 时，若选择“同时添加到日历”，会在此日历中创建 30 分钟的日程。完成待办事项会删除日程，删除日程会将待办事项移到 Things 的废纸篓。仅同时创建的项目会联动。联动记录仅保存在此 Mac 上，并在 DayStrip 运行期间生效。|날짜와 시간을 지정해 Things에 추가할 때 '캘린더에도 추가'를 선택하면 이 캘린더에 30분 일정을 만듭니다. 할 일을 완료하면 일정이 삭제되고, 일정을 삭제하면 할 일이 Things의 휴지통으로 이동합니다. 함께 만든 항목만 연동됩니다. 연동 기록은 이 Mac에만 저장되며 DayStrip이 실행 중일 때 작동합니다.
+things.calendar|タスクと同時に作る予定|Events created with to-dos|与待办事项同时创建的日程|할 일과 함께 만드는 일정
+things.calendarHint|「自動」では、「リマインダー」という名前のカレンダーがあればそこに、なければ前回の保存先に入れます。日時を指定してThingsに追加するとき、「カレンダーにも入れる」を選ぶと、ここに30分の予定を作ります。タスクを完了すると予定を削除し、予定を削除するとタスクをThingsのゴミ箱に入れます。連動するのは、同時に作ったものだけです。連動の記録はこのMacだけに保存し、DayStripが起動している間に働きます。|Automatic uses a calendar named “Reminders” if there is one, or the last calendar you used. When you add a to-do to Things with a date and time and choose “Also Add to Calendar”, a 30-minute event is created here. Completing the to-do deletes the event, and deleting the event moves the to-do to the Trash in Things. Only pairs created together are linked. The link is kept on this Mac and works while DayStrip is running.|选择“自动”时，如有名为“提醒事项”的日历则保存到该日历，否则保存到上次使用的日历。指定日期和时间添加到 Things 时，若选择“同时添加到日历”，会在此日历中创建 30 分钟的日程。完成待办事项会删除日程，删除日程会将待办事项移到 Things 的废纸篓。仅同时创建的项目会联动。联动记录仅保存在此 Mac 上，并在 DayStrip 运行期间生效。|'자동'에서는 이름이 '미리 알림'인 캘린더가 있으면 그곳에, 없으면 마지막에 사용한 캘린더에 저장합니다. 날짜와 시간을 지정해 Things에 추가할 때 '캘린더에도 추가'를 선택하면 이 캘린더에 30분 일정을 만듭니다. 할 일을 완료하면 일정이 삭제되고, 일정을 삭제하면 할 일이 Things의 휴지통으로 이동합니다. 함께 만든 항목만 연동됩니다. 연동 기록은 이 Mac에만 저장되며 DayStrip이 실행 중일 때 작동합니다.
+target.section|予定の保存先|Where Events Are Saved|日程保存位置|일정 저장 위치
+target.travel|移動の予定|Travel|行程|이동 일정
+target.travelHint|［移動を追加…］で作る予定の保存先です。「自動」では、「移動・宿泊」か「移動」という名前のカレンダーがあればそこに、なければ元の予定と同じカレンダーに入れます。|Where Add Travel… saves trips. Automatic uses a calendar named “Travel” if there is one, or the calendar of the original event.|“添加行程…”所创建日程的保存位置。选择“自动”时，如有名为“行程”的日历则保存到该日历，否则保存到原日程所在的日历。|'이동 추가…'로 만드는 일정의 저장 위치입니다. '자동'에서는 이름이 '이동'인 캘린더가 있으면 그곳에, 없으면 원래 일정과 같은 캘린더에 저장합니다.
+target.auto|自動（%@）|Automatic (%@)|自动（%@）|자동(%@)
+target.sameEvent|元の予定と同じ|Same as event|与原日程相同|원래 일정과 같음
+target.last|前回の保存先|Last used|上次的保存位置|마지막 저장 위치
+goto.title|日付を指定して移動|Go to Date|前往指定日期|날짜로 이동
+goto.hint|例：15、1/15、2027/1/15|e.g. 15, 1/15, 2027/1/15|例如：15、1/15、2027/1/15|예: 15, 1/15, 2027/1/15
+goto.invalid|日付として読み取れません|Not a valid date|无法识别为日期|날짜로 인식할 수 없습니다
+goto.go|移動|Go|前往|이동
+keys.title|キーボードショートカット|Keyboard Shortcuts|键盘快捷键|키보드 단축키
+keys.next|次の週|Next week|下一周|다음 주
+keys.previous|前の週|Previous week|上一周|이전 주
+keys.today|今日に戻る|Back to today|返回今天|오늘로 돌아가기
+keys.edit|カーソルを重ねた予定を編集|Edit the event under the pointer|编辑指针所在的日程|포인터 아래 일정 편집
+keys.delete|カーソルを重ねた予定を削除|Delete the event under the pointer|删除指针所在的日程|포인터 아래 일정 삭제
+keys.save|編集中の予定を保存|Save the event being edited|保存正在编辑的日程|편집 중인 일정 저장
+keys.undo|予定の移動を取り消す|Undo moving an event|撤销移动日程|일정 이동 취소
+keys.reload|予定とタスクを読み直す|Reload events and to-dos|重新读取日程和待办|일정과 할 일 다시 읽기
+keys.settings|設定を開く|Open Settings|打开设置|설정 열기
+keys.backdrop|背景：ぼかす・黒・そのまま|Background: blur, black, none|背景：模糊、黑色、原样|배경: 흐림, 검정, 그대로
+keys.close|閉じる|Close|关闭|닫기
+keys.noTarget|予定にカーソルを重ねてから押してください|Point to an event first, then press the key|请先将指针移到日程上再按键|일정에 포인터를 올린 뒤 누르세요
+keys.reloaded|予定とタスクを読み直しました|Reloaded events and to-dos|已重新读取日程和待办|일정과 할 일을 다시 읽었습니다
 tasks.count|%d件|%d to-dos|%d 项|%d개
 tasks.show|Thingsで「今日」を開く|Open Today in Things|在 Things 中打开“今天”|Things에서 '오늘' 열기
 tasks.none|今日のタスクはありません|No To-Dos|没有待办事项|할 일 없음

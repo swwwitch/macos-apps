@@ -214,7 +214,7 @@ import EventKit
 
     func select(_ day: Date) {
         let before = week.first
-        selected = day
+        selected = day; hovered = nil
         if !calendar.isDate(day, equalTo: month, toGranularity: .month) { month = day; reload() } else if week.first != before { reload() }
     }
     /// 前後の週の同じ曜日へ
@@ -231,7 +231,7 @@ import EventKit
     }
     func beginDraft(day: Date, start: Int, end: Int) {
         if draft?.edit != nil { guard leaveDraft() else { return } }
-        saveError = nil
+        saveError = nil; jump = nil
         let choices = writableAccounts.flatMap(\.calendars).map(\.id)
         // 前回の保存先 → macOS の「デフォルトのカレンダー」→ 先頭
         let last = UserDefaults.standard.string(forKey: "newEventCalendar"), standard = Self.demo ? nil : store.defaultCalendarForNewEvents?.calendarIdentifier
@@ -254,17 +254,24 @@ import EventKit
         guard leaveDraft() else { return }
         next.edit?.start = event.start
         next.reminder = reminder(for: event)
-        confirmsDelete = false; plansTravel = false
+        confirmsDelete = false; plansTravel = false; jump = nil
         before = next; editing = event; draft = next
         onEdit?()
     }
     private(set) var editing: DayEvent?
     /// 編集欄で、移動の予定を計算しているか
     @Published var plansTravel = false
-    /// 移動の予定の追加先。編集中の予定と同じカレンダー、書き込めなければ前回の保存先か先頭
+    /// 移動の予定の追加先（設定）。nil なら自動
+    @Published var travelCalendarID = UserDefaults.standard.string(forKey: "travelCalendar") { didSet { UserDefaults.standard.set(travelCalendarID, forKey: "travelCalendar") } }
+    /// 設定で選んだもの → 名前が合うもの（「移動・宿泊」など）→ 編集中の予定と同じカレンダー → 前回の保存先 → 先頭
     var travelCalendar: Source? {
         let all = writableAccounts.flatMap(\.calendars)
+        if let chosen = all.first(where: { $0.id == travelCalendarID }) ?? autoCalendar(CalendarNames.travel) { return chosen }
         return [draft?.calendarID, UserDefaults.standard.string(forKey: "newEventCalendar")].compactMap { $0 }.lazy.compactMap { id in all.first { $0.id == id } }.first ?? all.first
+    }
+    func autoCalendar(_ names: [String]) -> Source? {
+        let all = writableAccounts.flatMap(\.calendars)
+        return CalendarNames.match(all.map(\.title), names).map { all[$0] }
     }
     /// 移動を別の予定として追加する。編集中の予定には触れない
     func addTravel(_ trip: TravelPlanner.Trip, eventStart: Date) -> Bool {
@@ -352,12 +359,13 @@ import EventKit
 
     /// この中で予定を削除したとき（予定の ID）
     var onDelete: ((String) -> Void)?
-    /// Things と同時に作る予定の保存先（設定）。選んでいなければ、前回の保存先 → デフォルトのカレンダー → 先頭
+    /// Things と同時に作る予定の保存先（設定）。nil なら自動：名前が合うもの（「リマインダー」など）→ 前回の保存先 → デフォルトのカレンダー → 先頭
     @Published var linkCalendarID = UserDefaults.standard.string(forKey: "linkCalendar") { didSet { UserDefaults.standard.set(linkCalendarID, forKey: "linkCalendar") } }
     var linkCalendar: Source? {
         guard access == .granted else { return nil }
         let all = writableAccounts.flatMap(\.calendars)
-        return [linkCalendarID, UserDefaults.standard.string(forKey: "newEventCalendar"), Self.demo ? nil : store.defaultCalendarForNewEvents?.calendarIdentifier].compactMap { $0 }.lazy.compactMap { id in all.first { $0.id == id } }.first ?? all.first
+        if let chosen = all.first(where: { $0.id == linkCalendarID }) ?? autoCalendar(CalendarNames.tasks) { return chosen }
+        return [UserDefaults.standard.string(forKey: "newEventCalendar"), Self.demo ? nil : store.defaultCalendarForNewEvents?.calendarIdentifier].compactMap { $0 }.lazy.compactMap { id in all.first { $0.id == id } }.first ?? all.first
     }
     /// 予定を作り、組の記録を返す。作れなければ nil
     func addLinked(_ title: String, at start: Date, taskID: String) -> LinkedTask? {
@@ -423,6 +431,46 @@ import EventKit
         openLink(url)
         if leaveDraft() { onJoin?() }   // 入力中の内容があれば、パネルを閉じずに残す
     }
+
+    // MARK: ショートカット
+
+    /// カーソルを重ねている予定。E と Delete の対象
+    private var hovered: DayEvent?
+    func hover(_ event: DayEvent, _ inside: Bool) {
+        if inside { hovered = event } else if hovered?.id == event.id { hovered = nil }
+    }
+    /// いま表示している予定に限る（週を移ったあとの、見えない予定を対象にしない）
+    private var target: DayEvent? { hovered.flatMap { event in (weekEvents + selectedEvents).first { $0.id == event.id } } }
+    /// 編集欄を開く。deleting なら、削除の確認まで進める
+    func editHovered(deleting: Bool = false) {
+        guard let event = target else { show(Notice(text: L("keys.noTarget"))); return }
+        beginEdit(event)
+        if deleting, let edit = draft?.edit, edit.lock == nil, edit.eventID == event.edit?.eventID { confirmsDelete = true }
+    }
+    /// ⌘S。編集中の予定がなければ false
+    func saveByKey() -> Bool {
+        guard let draft else { return false }
+        if !confirmsDelete, draft.edit?.lock == nil || changesOnlyReminder { saveDraft() }
+        return true
+    }
+    func reloadByKey() {
+        if !Self.demo { store.refreshSourcesIfNecessary() }   // Google などの変更も取りにいく。届いたら EKEventStoreChanged で読み直す
+        reload(); show(Notice(text: L("keys.reloaded")))
+    }
+    /// 日付を指定して移動する欄の入力。nil なら欄を出さない
+    @Published var jump: String?
+    func beginJump() { jump = ""; onJump?() }
+    var onJump: (() -> Void)?
+    func cancelJump() { if jump != nil { commitText?(); jump = nil } }
+    func goToEntry() {
+        commitText?()   // 変換中の文字を確定する
+        DispatchQueue.main.async { [weak self] in MainActor.assumeIsolated {
+            guard let self, let text = self.jump, let day = DateEntry.parse(text, near: self.now, month: self.month, self.calendar) else { return }
+            self.jump = nil; self.select(day)
+        } }
+    }
+    /// ショートカットの一覧を出しているか
+    @Published var showsKeys = false
 
     // MARK: 予定のドラッグ
 
@@ -499,7 +547,7 @@ import EventKit
 
     func openEditing() { if let event = editing { cancelDraft(); open(event) } }
 
-    func cancelDraft() { if draft != nil { commitText?() }; draft = nil; saveError = nil; before = nil; editing = nil; confirmsDelete = false; plansTravel = false }
+    func cancelDraft() { if draft != nil || jump != nil { commitText?() }; jump = nil; draft = nil; saveError = nil; before = nil; editing = nil; confirmsDelete = false; plansTravel = false }
     func saveDraft() {
         commitText?()   // 変換中の文字を確定する
         DispatchQueue.main.async { [weak self] in MainActor.assumeIsolated { self?.save() } }
@@ -537,7 +585,7 @@ import EventKit
         guard let first = calendar.dateInterval(of: .month, for: month)?.start, let moved = calendar.date(byAdding: .month, value: delta, to: first) else { return }
         month = moved; reload()
     }
-    func showToday() { now = Date(); month = now; selected = now; reload() }
+    func showToday() { hovered = nil; now = Date(); month = now; selected = now; reload() }
     func setShown(_ id: String, _ shown: Bool) {
         if shown { hidden.remove(id) } else { hidden.insert(id) }
         UserDefaults.standard.set(hidden.sorted(), forKey: "hiddenCalendars")

@@ -238,6 +238,21 @@ do {
     check(!pair.isOld(now + 89 * 86400) && pair.isOld(now + 91 * 86400), "組：見張るのは90日まで")
     check((try? JSONDecoder().decode(LinkedTask.self, from: JSONEncoder().encode(pair))) == pair && LinkedTask.link("T1")?.absoluteString == "things:///show?id=T1", "組：記録と目印")
 }
+check(CalendarNames.match(["仕事", "リマインダー", "移動・宿泊"], CalendarNames.travel) == 2 && CalendarNames.match(["仕事", "リマインダー "], CalendarNames.tasks) == 1 && CalendarNames.match(["移動", "移動・宿泊"], CalendarNames.travel) == 1, "保存先：名前で選ぶ")
+check(CalendarNames.match(["仕事", "移動の記録"], CalendarNames.travel) == nil && CalendarNames.match([], CalendarNames.tasks) == nil && CalendarNames.match(["reminders"], CalendarNames.tasks) == 0, "保存先：合うものがなければ選ばない")
+do {
+    func key(_ text: String, _ code: UInt16 = 999, _ shift: Bool = false) -> PanelKey? { PanelKey.from(characters: text, keyCode: code, shift: shift) }
+    check(["n", "J", "p", "k", "t", "c", "e", "z", "g", "r", "s", "?"].map { key($0) } == [.next, .next, .previous, .previous, .today, .create, .edit, .undo, .goTo, .reload, .settings, .list], "キー：英字")
+    check(key("み", 45) == .next && key("ま", 38) == .next && key("と", 1) == .settings && key("・", 44, true) == .list && key("め", 44) == nil && key("\u{7F}", 51) == .delete && key("\u{F728}", 117) == .delete, "キー：かな入力と削除")
+    check(key("a") == nil && key("1") == nil && key("/", 44) == nil && key("", 45) == nil, "キー：ほかのキーは受けない")
+    var tokyo = Calendar(identifier: .gregorian); tokyo.timeZone = TimeZone(identifier: "Asia/Tokyo")!
+    func at(_ y: Int, _ m: Int, _ d: Int) -> Date { tokyo.date(from: DateComponents(year: y, month: m, day: d))! }
+    let now = at(2027, 1, 1).addingTimeInterval(3600 * 9)
+    func go(_ text: String) -> Date? { DateEntry.parse(text, near: now, month: at(2027, 3, 1), tokyo) }
+    check(go("1/15") == at(2027, 1, 15) && go("12/20") == at(2026, 12, 20) && go("１月５日") == at(2027, 1, 5) && go("1・15") == at(2027, 1, 15) && go("0115") == at(2027, 1, 15), "日付の入力：年を省くと、近い年")
+    check(go("2028/2/29") == at(2028, 2, 29) && go("20270401") == at(2027, 4, 1) && go("4/1/2027") == at(2027, 4, 1) && go("27.4.1") == at(2027, 4, 1) && go("15") == at(2027, 3, 15), "日付の入力：年つき・日だけ")
+    check(go("2/30") == nil && go("13/1") == nil && go("") == nil && go("abc") == nil && go("123") == nil && go("99999999999999999999") == nil, "日付の入力：ない日付")
+}
 // 標準の時計の日付。本物の設定ではなく、試験用の保存先で確かめる
 check(CompactMode.date.showsDate(hasNext: true) && CompactMode.range.showsDate(hasNext: true) && !CompactMode.until.showsDate(hasNext: true) && !CompactMode.title.showsDate(hasNext: true) && CompactMode.until.showsDate(hasNext: false), "時計：日付が出ている表示")
 do {

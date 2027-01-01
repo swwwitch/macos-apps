@@ -54,7 +54,11 @@ private final class StripHost: NSHostingView<AnyView> {
 
 private final class StripWindow: NSPanel {
     var cancel: (() -> Void)?
-    var moveWeek: ((Int) -> Void)?
+    var press: ((PanelKey) -> Void)?
+    /// ショートカットの一覧を出していれば、消して true
+    var dismissList: (() -> Bool)?
+    /// 編集中の予定があれば、保存して true
+    var save: (() -> Bool)?
     var isEditing: (() -> Bool)?
     var setBackdrop: ((BackdropStyle) -> Void)?
     var undo: (() -> Bool)?
@@ -66,28 +70,24 @@ private final class StripWindow: NSPanel {
         if let settings, SettingsShortcut.matches(event) { settings(); return true }
         // ⌘Z：予定のドラッグを取り消す。入力中は、文字の取り消しに使う
         if event.type == .keyDown, isEditing?() != true, event.modifierFlags.intersection([.command, .shift, .option, .control]) == .command, event.charactersIgnoringModifiers?.lowercased() == "z", undo?() == true { return true }
+        // ⌘S：編集中の予定を保存
+        if event.type == .keyDown, event.modifierFlags.intersection([.command, .shift, .option, .control]) == .command, PanelKey.from(characters: event.charactersIgnoringModifiers ?? "", keyCode: event.keyCode, shift: false) == .settings, save?() == true { return true }
         return super.performKeyEquivalent(with: event)
     }
     override var canBecomeMain: Bool { false }
-    /// N：翌週、P：前の週、T：今日に戻る。日本語入力がオンでも効くよう、変換に渡る前に受ける
+    /// 修飾キーなしのショートカット（PanelKey）。日本語入力がオンでも効くよう、変換に渡る前に受ける
     override func sendEvent(_ event: NSEvent) {
         if event.type == .keyDown, event.modifierFlags.intersection([.command, .control, .option]).isEmpty {
+            if dismissList?() == true { return }
             // 日本語入力の変換中の Esc は、変換の取り消しに使う
             let isComposing = (firstResponder as? NSTextView)?.hasMarkedText() == true
             if event.keyCode == 53, !isComposing { cancel?(); return }   // Esc：中身の SwiftUI からは cancelOperation が届かない
-            if isEditing?() != true, let delta = Self.weekDelta(event) { moveWeek?(delta); return }
+            if isEditing?() != true, let key = PanelKey.from(characters: event.charactersIgnoringModifiers ?? "", keyCode: event.keyCode, shift: event.modifierFlags.contains(.shift)) {
+                if !event.isARepeat || key.repeats { press?(key) }
+                return
+            }
         }
         super.sendEvent(event)
-    }
-    /// 0 は、今日に戻る
-    private static func weekDelta(_ event: NSEvent) -> Int? {
-        let key = event.charactersIgnoringModifiers?.lowercased() ?? ""
-        if key == "n" { return 1 }
-        if key == "p" { return -1 }
-        if key == "t" { return 0 }
-        // かな入力などで英字にならないときは、キーの位置で見る
-        guard key.unicodeScalars.first.map({ !$0.isASCII }) ?? true else { return nil }
-        return event.keyCode == 45 ? 1 : event.keyCode == 35 ? -1 : event.keyCode == 17 ? 0 : nil
     }
     override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }   // メニューバーに重ねる
 }
@@ -103,7 +103,9 @@ private final class StripWindow: NSPanel {
     private let backdrop = Backdrop()
     /// 開いている間にほかのアプリへ移ったら、次に開くまで背景を覆わない
     private var leftForOtherApp = false
-    var onMoveWeek: ((Int) -> Void)?
+    var onKey: ((PanelKey) -> Void)?
+    var onDismissList: (() -> Bool)?
+    var onSave: (() -> Bool)?
     /// 高さを変えるドラッグの始まり
     private var resize: (mouse: CGFloat, height: CGFloat)?
     /// 下の段の境目のドラッグを始めたときの幅
@@ -169,7 +171,9 @@ private final class StripWindow: NSPanel {
         }
         panel.settings = { [weak self] in self?.onSettings?() }
         panel.undo = { [weak self] in self?.onUndo?() ?? false }
-        panel.moveWeek = { [weak self] in self?.onMoveWeek?($0) }
+        panel.press = { [weak self] in if let self, self.state.isOpen { self.onKey?($0) } }
+        panel.dismissList = { [weak self] in self?.onDismissList?() ?? false }
+        panel.save = { [weak self] in self?.onSave?() ?? false }
     }
 
     func start() {

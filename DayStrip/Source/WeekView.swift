@@ -90,7 +90,7 @@ struct WeekCard: View {
                         Text(event.title)
                     }.font(.system(size: 10)).lineLimit(1).padding(.horizontal, 5).frame(maxWidth: .infinity, minHeight: 15, alignment: .leading)
                         .background(Color(rgb: event.color).opacity(0.5), in: RoundedRectangle(cornerRadius: 4)).contentShape(Rectangle())
-                }.onTapGesture(count: 2) { store.beginEdit(event) }.help(event.title)
+                }.onTapGesture(count: 2) { store.beginEdit(event) }.onHover { store.hover(event, $0) }.help(event.title)
                     .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton).accessibilityAction { store.beginEdit(event) }
             }
             if events.count > 2 { Text(LF("week.more", events.count - 1)).font(.system(size: 9.5)).foregroundStyle(.ink.opacity(0.7)).help(events.dropFirst().map(\.title).joined(separator: "\n")) }
@@ -140,7 +140,7 @@ struct WeekCard: View {
                                   let shift = min(days.count - 1, max(0, index + Int((offset.width / proxy.size.width).rounded()))) - index
                                   if let time = resizing ? EventMove.resized(block.event, minutes: minutes, hours: hours, calendar) : EventMove.moved(block.event, minutes: minutes, days: shift, hours: hours, calendar) { store.updateMove(time) }
                               },
-                              end: { store.endMove() }) { store.beginEdit(block.event) }
+                              end: { store.endMove() }, hover: { store.hover(block.event, $0) }) { store.beginEdit(block.event) }
                         .frame(width: slot - 1, height: height)
                         .offset(x: 2 + slot * CGFloat(block.column), y: (CGFloat(block.start) - CGFloat(hours.lowerBound)) * hourHeight + 1)
                 }
@@ -188,7 +188,7 @@ private struct WeekBlock: View {
     let height: CGFloat
     let isPast: Bool
     let isMoving: Bool, canResize: Bool
-    let begin: () -> Bool, drag: (CGSize, Bool) -> Void, end: () -> Void
+    let begin: () -> Bool, drag: (CGSize, Bool) -> Void, end: () -> Void, hover: (Bool) -> Void
     let open: () -> Void
     @State private var grabbed: Grab?
     private enum Grab { case moving, resizing, refused }
@@ -218,7 +218,7 @@ private struct WeekBlock: View {
             }
             .onEnded { _ in if grabbed != .refused { end() }; grabbed = nil })
         .onContinuousHover { phase in
-            if case .active(let point) = phase { hovering = true; (point.y >= height - edge && edge > 0 ? NSCursor.resizeUpDown : .arrow).set() } else { hovering = false; NSCursor.arrow.set() }
+            if case .active(let point) = phase { hovering = true; hover(true); (point.y >= height - edge && edge > 0 ? NSCursor.resizeUpDown : .arrow).set() } else { hovering = false; hover(false); NSCursor.arrow.set() }
         }
         .opacity(isMoving ? 0.3 : isPast && !hovering ? 0.6 : 1).background(blockUnder, in: RoundedRectangle(cornerRadius: 5))
         .help([event.title, time, event.location ?? ""].filter { !$0.isEmpty }.joined(separator: "\n"))

@@ -114,12 +114,6 @@ private struct DisplaySettings: View {
                 Toggle(L("things.autoLaunch"), isOn: $tasks.launchesThings).disabled(!tasks.isInstalled)
                 Explanation(L("things.autoLaunchHint")).padding(.leading, 20)
             }
-            if tasks.source == .things, let target = calendar.linkCalendar {
-                Picker(L("things.calendar"), selection: Binding(get: { target.id }, set: { calendar.linkCalendarID = $0 })) {
-                    ForEach(calendar.writableAccounts.flatMap(\.calendars)) { source in Text("\(source.title)（\(source.account)）").tag(source.id) }
-                }.frame(maxWidth: 420, alignment: .leading)   // 長い名前のカレンダーで、設定の幅を広げない
-                Explanation(L("things.calendarHint"))
-            }
             if tasks.source == .things, !tasks.isInstalled { warning(L("display.thingsMissing")) }
             if tasks.source != .none { Explanation(L(tasks.source == .reminders ? "display.remindersHint" : "display.thingsHint")) }
         }
@@ -187,6 +181,14 @@ private struct CalendarSettings: View {
                 }.padding(.top, 4)
                 Explanation(L("travel.colorDetail"))
             }
+            if store.access == .granted, !store.writableAccounts.isEmpty {
+                SettingsSection(L("target.section")) {
+                    target("target.travel", $store.travelCalendarID, auto: store.autoCalendar(CalendarNames.travel)?.title ?? L("target.sameEvent"))
+                    Explanation(L("target.travelHint"))
+                    target("things.calendar", $store.linkCalendarID, auto: store.autoCalendar(CalendarNames.tasks)?.title ?? L("target.last")).padding(.top, 4)
+                    Explanation(L("things.calendarHint"))
+                }
+            }
             SettingsSection(L("week.settings")) {
                 Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 10, verticalSpacing: 8) {
                     row("week.startDay", selection: Binding(get: { store.weekStart }, set: { store.setWeekStart($0) })) {
@@ -230,6 +232,18 @@ private struct CalendarSettings: View {
 }
 
 private extension CalendarSettings {
+    /// 保存先の選択。「自動」には、いま選ばれるものを添える。選んだカレンダーがなくなったら、自動に戻る
+    func target(_ key: String, _ choice: Binding<String?>, auto: String) -> some View {
+        let all = store.writableAccounts.flatMap(\.calendars)
+        return HStack(spacing: 8) {
+            Text(L(key))
+            Picker(L(key), selection: Binding(get: { all.contains { $0.id == choice.wrappedValue } ? choice.wrappedValue : nil }, set: { choice.wrappedValue = $0 })) {
+                Text(LF("target.auto", auto)).tag(String?.none)
+                Divider()
+                ForEach(all) { source in Text("\(source.title)（\(source.account)）").tag(String?.some(source.id)) }
+            }.labelsHidden().frame(maxWidth: 280, alignment: .leading)   // 長い名前のカレンダーで、設定の幅を広げない
+        }
+    }
     func weekday(_ number: Int) -> String { Calendar.autoupdatingCurrent.standaloneWeekdaySymbols[number - 1] }
     func row(_ key: String, selection: Binding<Int>, @ViewBuilder options: () -> some View) -> some View {
         GridRow {

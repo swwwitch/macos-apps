@@ -103,7 +103,7 @@ enum SingleInstance {
                               resize: ResizeActions(drag: { [weak controller] in controller?.dragHeight() }, end: { [weak controller] in controller?.endDragHeight() }, reset: { [weak controller] in controller?.resetHeight() }, step: { [weak controller] in controller?.stepHeight($0) }),
                               widths: WidthActions(drag: { [weak controller] in controller?.dragWidth($0, by: $1) }, end: { [weak controller] in controller?.endDragWidth() }, reset: { [weak controller] in controller?.resetWidths() }, step: { [weak controller] in controller?.stepWidth($0, by: $1) })))
         }
-        strip.isEditing = { [weak self] in self?.calendar.draft != nil || self?.tasks.draft != nil || self?.inbox.draft != nil || self?.calendar.moving != nil }
+        strip.isEditing = { [weak self] in self?.calendar.draft != nil || self?.calendar.jump != nil || self?.tasks.draft != nil || self?.inbox.draft != nil || self?.calendar.moving != nil }
         strip.onSettings = { [weak self] in self?.showSettings() }
         strip.onWidths = { [weak self] in self?.layoutBottom() }
         strip.windows = { [weak self] in self?.auxiliaryWindows ?? [] }
@@ -128,9 +128,12 @@ enum SingleInstance {
         tasks.commitText = { [weak self] in self?.strip.commitText() }
         inbox.commitText = { [weak self] in self?.strip.commitText() }
         calendar.onJoin = { [weak self] in if let strip = self?.strip, !strip.state.pinned { strip.close() } }
-        strip.onMoveWeek = { [weak self] in $0 == 0 ? self?.calendar.showToday() : self?.calendar.moveWeek($0) }
+        strip.onKey = { [weak self] in self?.press($0) }
+        strip.onDismissList = { [weak self] in guard let self, self.calendar.showsKeys else { return false }; self.calendar.showsKeys = false; return true }
+        strip.onSave = { [weak self] in self?.calendar.saveByKey() ?? false }
+        calendar.onJump = { [weak self] in self?.strip.takeKey() }
         strip.onOpen = { [weak self] in self?.weather.refreshIfStale(); self?.calendar.checkAccess(); self?.tasks.opened(); self?.inbox.opened(); self?.layoutBottom() }
-        strip.onClose = { [weak self] in self?.calendar.forgetMoves(); self?.calendar.cancelDraft(); self?.calendar.showToday(); self?.tasks.cancelAdd(); self?.tasks.closed(); self?.inbox.cancelAdd(); self?.inbox.closed() }   // 次に開いたときは今日から
+        strip.onClose = { [weak self] in self?.calendar.forgetMoves(); self?.calendar.cancelDraft(); self?.calendar.showsKeys = false; self?.calendar.showToday(); self?.tasks.cancelAdd(); self?.tasks.closed(); self?.inbox.cancelAdd(); self?.inbox.closed() }   // 次に開いたときは今日から
         launcher.keys.action = { [weak self] _ in self?.strip.toggle() }
         launcher.register()
         // 入力中は、書きかけの予定やタスクを消さないように閉じない
@@ -156,6 +159,23 @@ enum SingleInstance {
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.reminder.layout() } }
         calendar.start(); weather.start(); links.start()
         if !login && !StartupWindow.suppressInitialWindow { strip.open(takingKey: true) }   // 自分で開いたときは、すぐ N・P・Esc が効くように
+    }
+
+    private func press(_ key: PanelKey) {
+        switch key {
+        case .next: calendar.moveWeek(1)
+        case .previous: calendar.moveWeek(-1)
+        case .today: calendar.showToday()
+        // 編集欄は「今週の予定」の中に出るので、表示していなければ何もしない
+        case .create: if calendar.isWeekShown, !calendar.writableAccounts.isEmpty { calendar.beginDraft() }
+        case .edit: if calendar.isWeekShown { calendar.editHovered() }
+        case .delete: if calendar.isWeekShown { calendar.editHovered(deleting: true) }
+        case .undo: _ = calendar.undoMove()
+        case .goTo: calendar.beginJump()
+        case .reload: calendar.reloadByKey(); tasks.refresh(); inbox.refresh()
+        case .settings: showSettings()
+        case .list: calendar.showsKeys = true
+        }
     }
 
     /// 予定を読み終えたか。読む前は「次の予定」の有無がわからない

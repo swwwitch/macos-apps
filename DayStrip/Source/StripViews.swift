@@ -123,6 +123,11 @@ struct StripView: View {
             Spacer(minLength: 0)
         }
         .overlay(alignment: .bottom) { if state.showsWeek { ResizeHandle(actions: resize) } }
+        .overlay(alignment: .top) {
+            Group {
+                if calendar.jump != nil { GoToForm(store: calendar) } else if calendar.showsKeys { ShortcutList { calendar.showsKeys = false } }
+            }.padding(.top, state.barHeight + 6)
+        }
     }
 }
 
@@ -414,7 +419,7 @@ private struct EventsCard: View {
                     let current = store.isTodaySelected ? events.first { !$0.isAllDay && $0.end > store.now }?.id : nil
                     ScrollViewReader { proxy in
                         ScrollView {
-                            VStack(alignment: .leading, spacing: 3) { ForEach(events) { event in EventRow(event: event, now: store.now, join: { store.join(event) }) { store.open(event) }.id(event.id) } }
+                            VStack(alignment: .leading, spacing: 3) { ForEach(events) { event in EventRow(event: event, now: store.now, join: { store.join(event) }) { store.open(event) }.onHover { store.hover(event, $0) }.id(event.id) } }
                         }
                         .onAppear { if let current { proxy.scrollTo(current, anchor: .top) } }
                         .onChange(of: current) { _, id in if let id { proxy.scrollTo(id, anchor: .top) } }

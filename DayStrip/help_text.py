@@ -34,7 +34,7 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 表示するカレンダーは、設定の「カレンダー」で選べます。辞退した予定は表示しません。
 - 同じ欄の右の色をクリックすると、予定の色をカレンダーごとに選べます。［元の色に戻す］で、カレンダーAppの色に戻ります。
 - 予定の前に、画面全体へお知らせを表示できます。設定の「カレンダー」の「予定のリマインド」で「予定の前に、画面全体に表示」をオンにします。初めは「なし」なので、知らせたい予定に分を決めてください。それには、「今週の予定」で予定をダブルクリックし、「リマインド」に1〜120の数字を入力します（追加するときも同じです）。0か［なし］で知らせません。すべての予定に知らせたいときは、設定の「予定ごとに決めていないとき」に1〜120を入れます。そのときは［設定どおり］も選べます。右に、リマインドが出る時刻を表示します。繰り返しの予定は、すべての回に使います。この設定はこのMacだけに残り、カレンダーには書き込みません。Escか［閉じる］で消え、オンライン会議のある予定では、そのまま参加できます。閉じないときは、予定が始まって5分ほどで消えます。
-- 予定に間に合う出発時刻を計算し、移動の予定として追加できます。「今週の予定」で予定をダブルクリックし、［移動を追加…］を押して、出発する駅・行き先・何分前に着くかを入力し、［計算］を押します。時刻を確かめてから［予定に追加］を押すと、同じカレンダーに入ります。追加したあとは、［保存して閉じる］で元の予定の変更も保存、［閉じる］で保存せずに閉じます（追加した移動の予定は残ります）。移動の予定は、カレンダーの色によらず専用の色で表示し、色は設定の「カレンダー」で変えられます（カレンダーAppではカレンダーの色のままです）。［予定のあと］に切り替えると、予定が終わって〓分後に出発する帰りの移動を計算します。前とあとの両方を追加するときは、1つ追加してから切り替えてください。列車の予約（Train to 〓〓）では、〓〓に着いてからの移動になります。エクスプレス予約などから届いた、編集できない予定でも使えます。約1か月より先の予定は、近い週の同じ曜日・時刻で計算します。時刻は目安です。電車と乗り換えは［Yahoo!乗換案内で経路を見る］でご確認ください。設定の「カレンダー」で最寄駅を登録すると、出発する駅に最初から入ります。別の駅に書き換えたあとも、［最寄駅（駅名）から］で戻せます。登録していないときは、前に計算した駅が入ります。どちらもこのMacだけに保存します。
+- 予定に間に合う出発時刻を計算し、移動の予定として追加できます。「今週の予定」で予定をダブルクリックし、［移動を追加…］を押して、出発する駅・行き先・何分前に着くかを入力し、［計算］を押します。時刻を確かめてから［予定に追加］を押すと、設定の「カレンダー」の「予定の保存先」で選んだカレンダーに入ります（初めは自動で、「移動・宿泊」か「移動」という名前のカレンダーがあればそこに、なければ元の予定と同じカレンダーに入ります）。追加したあとは、［保存して閉じる］で元の予定の変更も保存、［閉じる］で保存せずに閉じます（追加した移動の予定は残ります）。移動の予定は、カレンダーの色によらず専用の色で表示し、色は設定の「カレンダー」で変えられます（カレンダーAppではカレンダーの色のままです）。［予定のあと］に切り替えると、予定が終わって〓分後に出発する帰りの移動を計算します。前とあとの両方を追加するときは、1つ追加してから切り替えてください。列車の予約（Train to 〓〓）では、〓〓に着いてからの移動になります。エクスプレス予約などから届いた、編集できない予定でも使えます。約1か月より先の予定は、近い週の同じ曜日・時刻で計算します。時刻は目安です。電車と乗り換えは［Yahoo!乗換案内で経路を見る］でご確認ください。設定の「カレンダー」で最寄駅を登録すると、出発する駅に最初から入ります。別の駅に書き換えたあとも、［最寄駅（駅名）から］で戻せます。登録していないときは、前に計算した駅が入ります。どちらもこのMacだけに保存します。
 ## 今日のタスク
 設定の「表示」で、Things・リマインダー・表示しない から選びます。
 リマインダーを選ぶと、今日が期限のものと、期限を過ぎたものを表示します。［＋］で追加したものは今日が期限になり、設定で選んだリストに入ります。
@@ -44,12 +44,22 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 右には「インボックス」を表示します。「今日」と同じように、追加・完了・Thingsで開く操作ができます。設定の「表示」でオフにできます。
 - ［＋］を押して件名を入力し、Returnを押すと、Thingsの「今日」に追加します。続けて入力でき、Escで閉じます。
 - 時計のボタンを押すと、日付と時刻を指定して追加できます。Thingsでは、その時刻のリマインダーが付きます。今日のものは「今日」、明日以降のものは「予定」に入ります（インボックスから追加したときも同じです）。追加すると、日時の指定は外れます。使うには、Thingsの設定の「詳細」でThings URLを有効にしてください。認証トークンは不要です。リマインダーを選んでいるときは、日時を指定できません。
-- 日時を指定するときに「カレンダーにも入れる」を選ぶと、同じ件名の30分の予定も作ります（選択は次回も残ります）。Thingsでタスクを完了すると、約1分後に予定を削除します。カレンダーで予定を削除すると、数分後にタスクをThingsのゴミ箱に入れます（DayStripの中で削除したときは、すぐに入れます）。連動するのは同時に作ったものだけで、日時や件名の変更は連動しません。記録は作ったMacだけに残り、DayStripとThingsが起動している間に働きます。予定の日時から90日たつと連動を終えます。繰り返しや参加者をあとから付けた予定は、タスクを完了しても削除しません。保存先のカレンダーは、設定の「表示」で選びます。
+- 日時を指定するときに「カレンダーにも入れる」を選ぶと、同じ件名の30分の予定も作ります（選択は次回も残ります）。Thingsでタスクを完了すると、約1分後に予定を削除します。カレンダーで予定を削除すると、数分後にタスクをThingsのゴミ箱に入れます（DayStripの中で削除したときは、すぐに入れます）。連動するのは同時に作ったものだけで、日時や件名の変更は連動しません。記録は作ったMacだけに残り、DayStripとThingsが起動している間に働きます。予定の日時から90日たつと連動を終えます。繰り返しや参加者をあとから付けた予定は、タスクを完了しても削除しません。保存先は、「リマインダー」という名前のカレンダーがあれば自動でそこになり、設定の「カレンダー」の「予定の保存先」で変えられます。
 - タスクの左の○を押すと、完了になります。パネルを閉じるまでは一覧に残り、もう一度押すと未完了に戻ります（繰り返しのリマインダーは戻せません）。リマインダーも同じです。
 - タスクをクリックすると、元のアプリで開きます。件名や期限の変更は、元のアプリで行ってください。
 - Thingsが起動しているときだけ読み込み、パネルが開いている間は1分ごとに更新します。設定の「表示」で「Thingsが起動していなければ、自動で起動」をオンにすると、DayStripの起動時とパネルを開いたときに、Thingsを手前に出さずに起動します（初めはオフ）。
 ## セミナー出演予定（カウントダウン）
 セミナーに出演する日までの日数を、パネルの右下に近い順で5件まで表示します。［＋］を押すと設定が開き、日付とタイトルを追加・変更・削除できます。日付を過ぎたものは表示しません。
+## キーボードショートカット
+Googleカレンダーと同じキーが使えます。パネルの上にカーソルがあり、入力中でないときに働きます。?で一覧を表示します。
+- NかJ：次の週／PかK：前の週／T：今日に戻る
+- G：日付を指定して移動（「15」「1/15」「2027/1/15」のように入力。年を省くと、今日に近い年になります）
+- C：予定を追加
+- E：カーソルを重ねた予定を編集／Delete：カーソルを重ねた予定を削除（確認が出ます）
+- ⌘S：編集中の予定を保存
+- Zか⌘Z：予定の移動を取り消す（削除は戻せません）
+- R：予定とタスクを読み直す／S：設定を開く
+C・E・Deleteは、「今週の予定」を表示しているときだけ使えます。表示の切り替え（1〜5、D・W・M・X・A）と検索（/）は、対応する機能がないので使えません。
 ## 設定とホットキー
 設定は、パネルの歯車のボタンか、上端の表示の右クリックから開きます。「起動・常駐」で、ログイン時の起動、メニューバーのアイコン、パネルを開閉するホットキーを選べます。
 上端の表示は、録画・スクリーンショットに写りません。録画・画面共有の間は画面からも消えるので、パネルはホットキーで開いてください。開いたパネルと、リマインドの全画面表示は写ります。上端の表示も写すときは、設定の「表示」でオフにします。
@@ -100,7 +110,7 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - Choose which calendars to show in Settings > Calendar. Declined events are hidden.
 - Click the color on the right of a calendar there to choose the color of its events. Reset Color returns to the color in the Calendar app.
 - DayStrip can show a full-screen reminder before events. In Settings > Calendar, turn on Show a full-screen reminder before events. The default is none, so set the minutes on the events you want to be reminded of: double-click the event in This Week and enter 1–120 minutes under Reminder; you can also do this when adding an event. Enter 0 or click None for no reminder. To be reminded of every event, enter 1–120 in Settings under For events without their own setting; you can then also click Default. The time the reminder will appear is shown next to it. For repeating events it applies to every occurrence. This choice stays on this Mac and is not written to your calendar. Press Esc or click Close to dismiss it. For online meetings you can join from the reminder. Otherwise it disappears about 5 minutes after the event starts.
-- DayStrip can work out when to leave for an event and add the trip to your calendar. Double-click the event in This Week, click Add Travel…, enter where you start, where you are going and how early to arrive, then click Calculate. Check the times and click Add to Calendar. Then Save and Close also saves any changes to the original event; Close discards them. The added trip stays either way. Trips are shown in their own color, which you can change in Settings > Calendar; the Calendar app still uses the calendar’s color. Switch to After Event to plan the trip back, leaving a set number of minutes after the event ends. To add both, add one and then switch. For train bookings (Train to …), the trip starts from the arrival station. It also works for events you cannot edit, such as train bookings added by other services. For dates more than about a month ahead, the same weekday and time in a nearer week is used. Times are estimates; within Japan, check trains and transfers with See Route in Yahoo! Transit. Set your home station in Settings > Calendar to have it filled in as the starting place; if you type another one, From Home Station puts it back. Without a home station, the last place you used is filled in. Both are saved only on this Mac.
+- DayStrip can work out when to leave for an event and add the trip to your calendar. Double-click the event in This Week, click Add Travel…, enter where you start, where you are going and how early to arrive, then click Calculate. Check the times and click Add to Calendar. Then Save and Close also saves any changes to the original event; Close discards them. The added trip stays either way. It goes to the calendar set under Where Events Are Saved in Settings > Calendar. Trips are shown in their own color, which you can change in Settings > Calendar; the Calendar app still uses the calendar’s color. Switch to After Event to plan the trip back, leaving a set number of minutes after the event ends. To add both, add one and then switch. For train bookings (Train to …), the trip starts from the arrival station. It also works for events you cannot edit, such as train bookings added by other services. For dates more than about a month ahead, the same weekday and time in a nearer week is used. Times are estimates; within Japan, check trains and transfers with See Route in Yahoo! Transit. Set your home station in Settings > Calendar to have it filled in as the starting place; if you type another one, From Home Station puts it back. Without a home station, the last place you used is filled in. Both are saved only on this Mac.
 ## To-dos for today
 In Settings > Display, choose Things, Reminders or Hide.
 With Reminders, you see reminders due today and overdue ones. Those you add with + are due today and go to the list chosen in Settings.
@@ -110,12 +120,22 @@ Its Today list appears at the bottom of the panel. The first time, click Connect
 - Inbox appears on the right. You can add, complete and open to-dos there just like in Today. Turn it off in Settings > Display.
 - Click +, type a title and press Return to add it to Today in Things. Keep typing to add more, or press Esc to close.
 - Click the clock button to add a to-do with a date and time. Things sets a reminder for that time. It goes to Today, or to Upcoming if it is for a later day, even when added from Inbox. The date and time are cleared after each one. Enable Things URLs in the Things settings first; no authorization token is needed. This is not available with Reminders.
-- Choose Also Add to Calendar when setting a date and time to create a 30-minute event with the same title (your choice is remembered). Completing the to-do in Things deletes the event after about a minute. Deleting the event moves the to-do to the Trash in Things within a few minutes, or right away if you delete it in DayStrip. Only pairs created together are linked, and changes to the date or title are not carried over. The link is kept on the Mac that created it, works while DayStrip and Things are running, and ends 90 days after the event. Events you later made recurring or added guests to are not deleted. Choose the calendar in Settings > Display.
+- Choose Also Add to Calendar when setting a date and time to create a 30-minute event with the same title (your choice is remembered). Completing the to-do in Things deletes the event after about a minute. Deleting the event moves the to-do to the Trash in Things within a few minutes, or right away if you delete it in DayStrip. Only pairs created together are linked, and changes to the date or title are not carried over. The link is kept on the Mac that created it, works while DayStrip and Things are running, and ends 90 days after the event. Events you later made recurring or added guests to are not deleted. A calendar named “Reminders” is used automatically if there is one; change it under Where Events Are Saved in Settings > Calendar.
 - Click the circle to complete a to-do. It stays in the list until you close the panel, and another click marks it incomplete (repeating reminders cannot be undone). Reminders work the same way.
 - Click a to-do to open it in its app, where you can change its title or date.
 - To-dos are read only while Things is running, and every minute while the panel is open. To start Things in the background when DayStrip starts or the panel opens, turn on “Start Things automatically if it is not running” in Settings > Display (off at first).
 ## Upcoming Talks (Countdown)
 Counts the days to your talks at the bottom right of the panel, up to 5, nearest first. Click + to add, change or delete dates and titles in Settings. Past ones are hidden.
+## Keyboard shortcuts
+DayStrip uses the same keys as Google Calendar. They work while the pointer is over the panel and you are not typing. Press ? to see the list.
+- N or J: next week / P or K: previous week / T: back to today
+- G: go to a date (type 15, 1/15 or 2027/1/15; without a year, the one closest to today is used)
+- C: add an event
+- E: edit the event under the pointer / Delete: delete the event under the pointer (you are asked to confirm)
+- ⌘S: save the event being edited
+- Z or ⌘Z: undo moving an event (deletions cannot be undone)
+- R: reload events and to-dos / S: open Settings
+C, E and Delete work only while This Week is shown. The view keys (1–5, D, W, M, X, A) and search (/) are not available because DayStrip has no matching features.
 ## Settings and shortcuts
 Open Settings with the gear in the panel, or by right-clicking the display. The startup tab has login launch, the menu bar icon and a shortcut that opens and closes the panel.
 The menu bar display is left out of recordings and screenshots. While you record or share the screen it also disappears from your screen, so open the panel with its shortcut. The open panel and full-screen event reminders are captured. To include the display, change this in Settings > Display.
@@ -166,7 +186,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 可在设置的“日历”中选择要显示的日历。已拒绝的日程不显示。
 - 点按日历右侧的颜色，可为每个日历选择日程的颜色。“恢复原来的颜色”会恢复为“日历”App 中的颜色。
 - 可在日程开始前全屏提醒。在设置的“日历”中打开“日程开始前全屏提醒”。初始为“无”，请为需要提醒的日程设置分钟数：在“本周日程”中连按该日程，在“提醒”中输入 1–120（添加日程时也可输入）。输入 0 或点按“无”则不提醒。如需对所有日程提醒，请在设置的“未单独设置的日程”中输入 1–120，此时也可点按“按设置”。右侧会显示提醒出现的时间。重复日程的每一次都会使用。此设置仅保存在这台 Mac 上，不会写入日历。按 Esc 或点按“关闭”即可关闭；有线上会议的日程可直接加入。未关闭时，会在日程开始约 5 分钟后消失。
-- 可计算赶上日程所需的出发时间，并添加为行程。在“本周日程”中连按日程，点按“添加行程…”，输入出发地、目的地和提前几分钟到达，然后点按“计算”。确认时间后点按“添加到日历”。之后，“保存并关闭”会同时保存原日程的更改，“关闭”则不保存；已添加的行程都会保留。行程以专用颜色显示，可在设置的“日历”中更改；“日历”App 中仍为日历的颜色。切换到“日程之后”，可计算日程结束若干分钟后出发的返程。要两者都添加，请先添加一个再切换。对于列车预订（Train to …），会从到达站出发。对于无法编辑的日程（例如其他服务添加的列车预订）也可使用。约一个月之后的日程，会以较近一周的同一星期和时间计算。时间仅供参考，请在 Yahoo! 换乘中确认车次。在设置的“日历”中登记最近的车站后，会自动填入出发地；改成其他车站后，也可点按“从最近的车站出发”恢复。未登记时填入上次使用的地点。两者都仅保存在这台 Mac 上。
+- 可计算赶上日程所需的出发时间，并添加为行程。在“本周日程”中连按日程，点按“添加行程…”，输入出发地、目的地和提前几分钟到达，然后点按“计算”。确认时间后点按“添加到日历”。之后，“保存并关闭”会同时保存原日程的更改，“关闭”则不保存；已添加的行程都会保留。保存位置可在设置的“日历”的“日程保存位置”中选择。行程以专用颜色显示，可在设置的“日历”中更改；“日历”App 中仍为日历的颜色。切换到“日程之后”，可计算日程结束若干分钟后出发的返程。要两者都添加，请先添加一个再切换。对于列车预订（Train to …），会从到达站出发。对于无法编辑的日程（例如其他服务添加的列车预订）也可使用。约一个月之后的日程，会以较近一周的同一星期和时间计算。时间仅供参考，请在 Yahoo! 换乘中确认车次。在设置的“日历”中登记最近的车站后，会自动填入出发地；改成其他车站后，也可点按“从最近的车站出发”恢复。未登记时填入上次使用的地点。两者都仅保存在这台 Mac 上。
 ## 今日待办
 可在设置的“显示”中选择 Things、提醒事项或不显示。
 选择提醒事项时，显示今天到期和已过期的事项。用“+”添加的事项以今天为到期日，并保存到设置中所选的列表。
@@ -176,12 +196,22 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 右侧显示“收件箱”，可像“今天”一样添加、完成或在 Things 中打开。可在设置的“显示”中关闭。
 - 点按“+”，输入标题并按回车键，即可添加到 Things 的“今天”。可连续输入，按 Esc 关闭。
 - 点按时钟按钮，可指定日期和时间后添加，Things 会在该时间提醒。今天的事项进入“今天”，之后的进入“计划”（从收件箱添加时也一样）。每次添加后会清除日期和时间。请先在 Things 的设置中启用 Things URL，无需授权令牌。选择提醒事项时无法使用。
-- 指定日期和时间时选择“同时添加到日历”，会创建同名的 30 分钟日程（会记住您的选择）。在 Things 中完成待办事项后，约 1 分钟后会删除日程。在日历中删除日程后，几分钟内会将待办事项移到 Things 的废纸篓（在 DayStrip 中删除时立即移动）。仅同时创建的项目会联动，日期和标题的更改不会联动。记录仅保存在创建时所用的 Mac 上，在 DayStrip 和 Things 运行期间生效，日程时间过后 90 天结束联动。之后设为重复或添加了参与者的日程不会被删除。日历可在设置的“显示”中选择。
+- 指定日期和时间时选择“同时添加到日历”，会创建同名的 30 分钟日程（会记住您的选择）。在 Things 中完成待办事项后，约 1 分钟后会删除日程。在日历中删除日程后，几分钟内会将待办事项移到 Things 的废纸篓（在 DayStrip 中删除时立即移动）。仅同时创建的项目会联动，日期和标题的更改不会联动。记录仅保存在创建时所用的 Mac 上，在 DayStrip 和 Things 运行期间生效，日程时间过后 90 天结束联动。之后设为重复或添加了参与者的日程不会被删除。如有名为“提醒事项”的日历会自动使用，可在设置的“日历”的“日程保存位置”中更改。
 - 点按左侧的圆圈即可标记为完成。关闭面板前会保留在列表中，再次点按可恢复为未完成（重复的提醒事项无法恢复）。提醒事项也是如此。
 - 点按待办事项可在原应用中打开，标题和日期请在原应用中更改。
 - 仅在 Things 运行时读取，面板打开期间每分钟更新一次。在设置的“显示”中打开“Things 未运行时自动启动”后，DayStrip 启动时和打开面板时会在后台启动 Things（默认关闭）。
 ## 讲座出演安排（倒计时）
 在面板右下方按由近及远的顺序显示距讲座出演日的天数，最多 5 项。点按“+”可在设置中添加、更改或删除日期和标题。已过日期的不显示。
+## 键盘快捷键
+可使用与 Google 日历相同的按键。指针位于面板上且未在输入时有效。按 ? 可显示列表。
+- N 或 J：下一周／P 或 K：上一周／T：返回今天
+- G：前往指定日期（输入 15、1/15 或 2027/1/15；省略年份时使用最接近今天的年份）
+- C：添加日程
+- E：编辑指针所在的日程／Delete：删除指针所在的日程（会要求确认）
+- ⌘S：保存正在编辑的日程
+- Z 或 ⌘Z：撤销移动日程（删除无法撤销）
+- R：重新读取日程和待办／S：打开设置
+C、E、Delete 仅在显示“本周日程”时可用。由于没有对应功能，无法使用切换视图（1–5、D、W、M、X、A）和搜索（/）的按键。
 ## 设置与快捷键
 点按面板中的齿轮按钮，或右键点按顶部显示区域可打开设置。在启动标签页中，可以选择登录时启动、菜单栏图标以及打开和关闭面板的快捷键。
 顶部显示不会出现在录屏和截屏中。录屏或共享屏幕期间，屏幕上也不显示，请使用快捷键打开面板。打开的面板和全屏日程提醒会被拍到。如需包含，可在设置的“显示”中关闭此选项。
@@ -232,7 +262,7 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - 표시할 캘린더는 설정의 '캘린더'에서 선택합니다. 거절한 일정은 표시하지 않습니다.
 - 캘린더 오른쪽의 색상을 클릭하면 캘린더마다 일정 색상을 선택할 수 있습니다. '원래 색상으로'를 누르면 캘린더 앱의 색상으로 돌아갑니다.
 - 일정 전에 전체 화면으로 알림을 표시할 수 있습니다. 설정의 '캘린더'에서 '일정 전에 전체 화면으로 표시'를 켭니다. 처음에는 ‘없음’이므로 알림이 필요한 일정에 분을 정하세요. ‘이번 주 일정’에서 일정을 이중 클릭하고 ‘알림’에 1~120을 입력합니다(추가할 때도 같습니다). 0을 입력하거나 ‘없음’을 누르면 알리지 않습니다. 모든 일정에 알리려면 설정의 ‘일정마다 정하지 않았을 때’에 1~120을 입력하세요. 그러면 ‘설정대로’도 선택할 수 있습니다. 오른쪽에 알림이 나타날 시간이 표시됩니다. 반복 일정은 모든 회차에 적용됩니다. 이 설정은 이 Mac에만 저장되며 캘린더에는 기록하지 않습니다. Esc 키나 ‘닫기’로 닫고, 온라인 회의가 있는 일정은 바로 참가할 수 있습니다. 닫지 않으면 일정이 시작되고 약 5분 뒤에 사라집니다.
-- 일정에 맞춰 출발할 시간을 계산하고 이동 일정으로 추가할 수 있습니다. ‘이번 주 일정’에서 일정을 이중 클릭하고 ‘이동 추가…’를 누른 뒤 출발지, 도착지, 몇 분 전에 도착할지를 입력하고 ‘계산’을 누릅니다. 시간을 확인하고 ‘일정에 추가’를 누르세요. 그런 다음 ‘저장하고 닫기’는 원래 일정의 변경 내용도 저장하고, ‘닫기’는 저장하지 않고 닫습니다. 추가한 이동 일정은 그대로 남습니다. 이동 일정은 전용 색상으로 표시되며 설정의 ‘캘린더’에서 바꿀 수 있습니다. 캘린더 앱에서는 캘린더 색상 그대로입니다. ‘일정 후’로 바꾸면 일정이 끝나고 몇 분 뒤에 출발하는 이동을 계산합니다. 둘 다 추가하려면 하나를 추가한 뒤 전환하세요. 열차 예약(Train to …)은 도착 역에서 출발합니다. 다른 서비스에서 추가한 열차 예약처럼 편집할 수 없는 일정에도 사용할 수 있습니다. 약 한 달 이후의 일정은 가까운 주의 같은 요일과 시간으로 계산합니다. 시간은 예상치이므로 열차는 Yahoo! 환승 안내에서 확인하세요. 설정의 ‘캘린더’에서 가까운 역을 등록하면 출발지에 미리 입력되며, 다른 역으로 바꾼 뒤에도 ‘가까운 역에서 출발’로 되돌릴 수 있습니다. 등록하지 않으면 지난번 출발지가 입력됩니다. 모두 이 Mac에만 저장됩니다.
+- 일정에 맞춰 출발할 시간을 계산하고 이동 일정으로 추가할 수 있습니다. ‘이번 주 일정’에서 일정을 이중 클릭하고 ‘이동 추가…’를 누른 뒤 출발지, 도착지, 몇 분 전에 도착할지를 입력하고 ‘계산’을 누릅니다. 시간을 확인하고 ‘일정에 추가’를 누르세요. 그런 다음 ‘저장하고 닫기’는 원래 일정의 변경 내용도 저장하고, ‘닫기’는 저장하지 않고 닫습니다. 추가한 이동 일정은 그대로 남습니다. 저장할 캘린더는 설정의 ‘캘린더’에 있는 ‘일정 저장 위치’에서 선택합니다. 이동 일정은 전용 색상으로 표시되며 설정의 ‘캘린더’에서 바꿀 수 있습니다. 캘린더 앱에서는 캘린더 색상 그대로입니다. ‘일정 후’로 바꾸면 일정이 끝나고 몇 분 뒤에 출발하는 이동을 계산합니다. 둘 다 추가하려면 하나를 추가한 뒤 전환하세요. 열차 예약(Train to …)은 도착 역에서 출발합니다. 다른 서비스에서 추가한 열차 예약처럼 편집할 수 없는 일정에도 사용할 수 있습니다. 약 한 달 이후의 일정은 가까운 주의 같은 요일과 시간으로 계산합니다. 시간은 예상치이므로 열차는 Yahoo! 환승 안내에서 확인하세요. 설정의 ‘캘린더’에서 가까운 역을 등록하면 출발지에 미리 입력되며, 다른 역으로 바꾼 뒤에도 ‘가까운 역에서 출발’로 되돌릴 수 있습니다. 등록하지 않으면 지난번 출발지가 입력됩니다. 모두 이 Mac에만 저장됩니다.
 ## 오늘 할 일
 설정의 '표시'에서 Things, 미리 알림, 표시 안 함 중에서 선택합니다.
 미리 알림을 선택하면 오늘 마감인 항목과 기한이 지난 항목을 표시합니다. +로 추가한 항목은 오늘이 마감일이며 설정에서 선택한 목록에 저장됩니다.
@@ -242,12 +272,22 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - 오른쪽에는 '수신함'이 표시됩니다. '오늘'과 마찬가지로 추가, 완료, Things에서 열기를 할 수 있습니다. 설정의 '표시'에서 끌 수 있습니다.
 - +를 누르고 제목을 입력한 뒤 Return을 누르면 Things의 '오늘'에 추가됩니다. 계속 입력할 수 있고 Esc로 닫습니다.
 - 시계 버튼을 누르면 날짜와 시간을 지정해 추가할 수 있으며, Things에서 그 시간에 알림이 설정됩니다. 오늘 항목은 '오늘'에, 내일 이후 항목은 '예정'에 들어갑니다(수신함에서 추가해도 같습니다). 추가하면 날짜와 시간 지정은 해제됩니다. 먼저 Things 설정에서 Things URL을 켜세요. 인증 토큰은 필요 없습니다. 미리 알림을 선택한 경우에는 사용할 수 없습니다.
-- 날짜와 시간을 지정할 때 '캘린더에도 추가'를 선택하면 같은 제목의 30분 일정도 만듭니다(선택은 다음에도 유지됩니다). Things에서 할 일을 완료하면 약 1분 뒤 일정이 삭제됩니다. 캘린더에서 일정을 삭제하면 몇 분 안에 할 일이 Things의 휴지통으로 이동합니다(DayStrip에서 삭제하면 바로 이동합니다). 함께 만든 항목만 연동되며 날짜나 제목 변경은 연동되지 않습니다. 기록은 만든 Mac에만 남고 DayStrip과 Things가 실행 중일 때 작동하며, 일정 시간에서 90일이 지나면 연동이 끝납니다. 나중에 반복이나 참석자를 추가한 일정은 삭제하지 않습니다. 캘린더는 설정의 '표시'에서 선택합니다.
+- 날짜와 시간을 지정할 때 '캘린더에도 추가'를 선택하면 같은 제목의 30분 일정도 만듭니다(선택은 다음에도 유지됩니다). Things에서 할 일을 완료하면 약 1분 뒤 일정이 삭제됩니다. 캘린더에서 일정을 삭제하면 몇 분 안에 할 일이 Things의 휴지통으로 이동합니다(DayStrip에서 삭제하면 바로 이동합니다). 함께 만든 항목만 연동되며 날짜나 제목 변경은 연동되지 않습니다. 기록은 만든 Mac에만 남고 DayStrip과 Things가 실행 중일 때 작동하며, 일정 시간에서 90일이 지나면 연동이 끝납니다. 나중에 반복이나 참석자를 추가한 일정은 삭제하지 않습니다. 이름이 '미리 알림'인 캘린더가 있으면 자동으로 사용하며, 설정의 '캘린더'에 있는 '일정 저장 위치'에서 바꿀 수 있습니다.
 - 왼쪽 동그라미를 누르면 완료됩니다. 패널을 닫을 때까지 목록에 남으며, 다시 누르면 미완료로 돌아갑니다(반복 미리 알림은 되돌릴 수 없습니다). 미리 알림도 같습니다.
 - 할 일을 클릭하면 원래 앱에서 엽니다. 제목과 날짜는 원래 앱에서 변경하세요.
 - Things가 실행 중일 때만 읽으며, 패널이 열려 있는 동안 1분마다 업데이트합니다. 설정의 '표시'에서 'Things가 실행 중이 아니면 자동으로 실행'을 켜면 DayStrip을 시작할 때와 패널을 열 때 Things를 백그라운드에서 실행합니다(처음에는 꺼짐).
 ## 세미나 출연 예정(카운트다운)
 세미나에 출연하는 날까지 남은 일수를 패널 오른쪽 아래에 가까운 순서로 5개까지 표시합니다. +를 누르면 설정에서 날짜와 제목을 추가, 변경, 삭제할 수 있습니다. 지난 항목은 표시하지 않습니다.
+## 키보드 단축키
+Google 캘린더와 같은 키를 사용할 수 있습니다. 포인터가 패널 위에 있고 입력 중이 아닐 때 작동합니다. ?를 누르면 목록이 표시됩니다.
+- N 또는 J: 다음 주 / P 또는 K: 이전 주 / T: 오늘로 돌아가기
+- G: 날짜로 이동(15, 1/15, 2027/1/15처럼 입력. 연도를 생략하면 오늘과 가장 가까운 연도)
+- C: 일정 추가
+- E: 포인터 아래 일정 편집 / Delete: 포인터 아래 일정 삭제(확인 메시지가 표시됨)
+- ⌘S: 편집 중인 일정 저장
+- Z 또는 ⌘Z: 일정 이동 취소(삭제는 되돌릴 수 없음)
+- R: 일정과 할 일 다시 읽기 / S: 설정 열기
+C, E, Delete는 '이번 주 일정'을 표시할 때만 사용할 수 있습니다. 보기 전환(1~5, D, W, M, X, A)과 검색(/)은 해당 기능이 없어 사용할 수 없습니다.
 ## 설정과 단축키
 패널의 톱니바퀴 버튼이나 위쪽 표시의 오른쪽 클릭으로 설정을 엽니다. 시작 탭에서 로그인 시 실행, 메뉴 막대 아이콘, 패널을 여닫는 단축키를 선택할 수 있습니다.
 위쪽 표시는 화면 기록과 스크린샷에 찍히지 않습니다. 화면을 기록하거나 공유하는 동안에는 화면에서도 사라지므로 단축키로 패널을 여세요. 열린 패널과 전체 화면 일정 알림은 찍힙니다. 포함하려면 설정의 '표시'에서 끄세요.

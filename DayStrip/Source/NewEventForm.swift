@@ -89,7 +89,7 @@ struct NewEventForm: View {
             .background { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(formFill).shadow(color: .black.opacity(0.4), radius: 14) }   // 影は地だけに付ける（中のボタンに付けない）
             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.ink.opacity(0.25), lineWidth: 1))
             .contentShape(Rectangle())
-            .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { titleFocused = true } }
+            .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { if !store.confirmsDelete { titleFocused = true } } }   // Delete で開いたときは、件名を書き換えない
             .accessibilityElement(children: .contain).accessibilityLabel(L(draft.edit == nil ? "new.title" : "edit.title"))
             .id(draft.edit)   // 別の予定に移ったら、入力欄を作り直す
         }

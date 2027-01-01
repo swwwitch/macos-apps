@@ -569,6 +569,67 @@ struct LinkedTask: Codable, Equatable {
     func isEventGone(_ now: Date) -> Bool { eventGone.map { now.timeIntervalSince($0) >= (isCalendarEmpty ? 3600 : 110) } ?? false }
 }
 
+// MARK: - 保存先の自動選択
+
+/// 設定で選んでいないとき、名前で保存先を決めるカレンダー
+enum CalendarNames {
+    static let travel = ["移動・宿泊", "移動", "Travel", "行程", "이동"], tasks = ["リマインダー", "Reminders", "提醒事项", "미리 알림"]
+    /// 名前が一致する番号。候補の順を優先し、前後の空白と大文字・小文字、全角・半角の違いは問わない
+    static func match(_ titles: [String], _ names: [String]) -> Int? {
+        func plain(_ text: String) -> String { text.trimmingCharacters(in: .whitespacesAndNewlines).folding(options: [.caseInsensitive, .widthInsensitive], locale: nil) }
+        let titles = titles.map(plain)
+        return names.lazy.compactMap { titles.firstIndex(of: plain($0)) }.first
+    }
+}
+
+// MARK: - ショートカット
+
+/// パネルで使う、修飾キーなしのショートカット（Google カレンダーと同じキー）
+enum PanelKey: Equatable {
+    case next, previous, today, create, edit, delete, undo, goTo, reload, settings, list
+
+    private static let letters: [Character: PanelKey] = ["n": .next, "j": .next, "p": .previous, "k": .previous, "t": .today, "c": .create, "e": .edit, "z": .undo, "g": .goTo, "r": .reload, "s": .settings, "?": .list]
+    private static let positions: [UInt16: PanelKey] = [45: .next, 38: .next, 35: .previous, 40: .previous, 17: .today, 8: .create, 14: .edit, 6: .undo, 5: .goTo, 15: .reload, 1: .settings]
+    /// characters は、shift 以外の修飾キーを除いた文字
+    static func from(characters: String, keyCode: UInt16, shift: Bool) -> PanelKey? {
+        if keyCode == 51 || keyCode == 117 { return .delete }
+        guard let key = characters.lowercased().first else { return nil }
+        if key.isASCII { return letters[key] }
+        // かな入力などで英字にならないときは、キーの位置で見る
+        return keyCode == 44 && shift ? .list : positions[keyCode]
+    }
+    /// 押し続けて繰り返してよいのは、週の移動だけ
+    var repeats: Bool { self == .next || self == .previous }
+}
+
+/// 日付の入力。「15」「1/15」「2027/1/15」「0115」「20270115」。区切りは数字以外なら何でもよい
+enum DateEntry {
+    static func parse(_ text: String, near now: Date, month: Date, _ calendar: Calendar) -> Date? {
+        var gregorian = Calendar(identifier: .gregorian); gregorian.timeZone = calendar.timeZone
+        func date(_ y: Int, _ m: Int, _ d: Int) -> Date? {
+            guard (1900...2200).contains(y), (1...12).contains(m), (1...31).contains(d), let found = gregorian.date(from: DateComponents(year: y, month: m, day: d)) else { return nil }
+            return gregorian.component(.day, from: found) == d ? found : nil   // 2/30 などは、翌月に送らない
+        }
+        /// 年を省いたら、今日にいちばん近い年
+        func nearest(_ m: Int, _ d: Int) -> Date? {
+            let year = gregorian.component(.year, from: now)
+            return (year - 1...year + 1).compactMap { date($0, m, d) }.min { abs($0.timeIntervalSince(now)) < abs($1.timeIntervalSince(now)) }
+        }
+        let half = text.applyingTransform(.fullwidthToHalfwidth, reverse: false) ?? text
+        let parts = half.split { !("0"..."9").contains($0) }.map(String.init), n = parts.compactMap { Int($0) }
+        guard n.count == parts.count else { return nil }
+        switch n.count {
+        case 1:
+            if parts[0].count <= 2 { return date(gregorian.component(.year, from: month), gregorian.component(.month, from: month), n[0]) }
+            if parts[0].count == 4 { return nearest(n[0] / 100, n[0] % 100) }
+            return parts[0].count == 8 ? date(n[0] / 10000, n[0] / 100 % 100, n[0] % 100) : nil
+        case 2: return nearest(n[0], n[1])
+        case 3: return n[2] >= 1000 ? date(n[2], n[0], n[1]) : date(n[0] < 100 ? 2000 + n[0] : n[0], n[1], n[2])
+        default: return nil
+        }
+    }
+}
+
 // MARK: - 月の表
 
 enum MonthGrid {
