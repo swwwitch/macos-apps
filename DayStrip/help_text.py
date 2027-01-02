@@ -66,7 +66,9 @@ eufyの体重計「Smart Scale P2」（T9148）・「P2 Pro」（T9149）で測�
 - 「自動で記録」をオンにし、Bluetoothの使用を許可してから、体重計に乗ってください。eufy Lifeへのログインは不要です。
 - 記録できるのは、DayStripの起動中に、Macの近くで測った分だけです。Macのスリープ中に測った分は、下の欄に日時と体重を入力して追加できます。
 - 前の記録と5kgを超えて異なるときは、ほかの人や荷物の重さが混ざらないよう、記録する前に確認します。
-- 記録するのは体重だけで、体脂肪率などは記録しません。
+- Bluetoothで記録するのは体重だけです。体脂肪率・筋肉量・BMIなどは、［ログイン…］からeufy Lifeにログインすると、30分ごとに取り込みます。過去の記録も入ります。
+- eufy Lifeの記録は、スマートフォンのアプリを開いて同期したあとに届きます。Bluetoothで受けた体重と同じ計測なら、1件にまとめます。
+- この取り込みはeufyが公開している方法ではないため、予告なく使えなくなることや、アカウントが制限されることがあります。GoogleやAppleのアカウントで登録した場合は、先にeufy Lifeでパスワードを設定してください。
 ## キーボードショートカット
 Googleカレンダーと同じキーが使えます。パネルの上にカーソルがあり、入力中でないときに働きます。?で一覧を表示します。
 - NかJ：次の週／PかK：前の週／T：今日に戻る
@@ -87,7 +89,8 @@ C・E・Deleteは、「今週の予定」を表示しているときだけ使え
 - 天気の取得のため、約1km単位に丸めた緯度・経度をOpen-Meteoに送信します。入力した地名と現在地の地名は、Appleのサービスで調べます。移動の［計算］を押すと、入力した場所と到着の時刻をAppleの「マップ」に送ります。乗換案内を開くと、駅名と日時がYahoo!に送られます。
 - 天気の記録：日付ごとの天気・気温・場所を、このMacの中だけに保存します。
 - 服装の記録：服装・会った人・場所や用件を、このMacの中だけに保存します。設定の書き出し・同期には含みません。
-- 体重の記録：体重と測った日時を、このMacの中だけに保存します。設定の書き出し・同期には含みません。
+- 体重の記録：体重・体脂肪率などと測った日時を、このMacの中だけに保存します。設定の書き出し・同期には含みません。
+- eufy Life：ログインしたときだけ、メールアドレスとパスワードをeufy Lifeのサーバーに送ります。ログイン情報はこのMacのキーチェーンだけに保存し、［ログアウト］で削除します。
 - Bluetooth：体重の自動記録をオンにしたときだけ、体重計の知らせを受け取るために使います。
 - 天気の情報：Open-Meteo.com（CC BY 4.0）
 ## 困ったときは
@@ -162,7 +165,9 @@ Records the weight you measure on a eufy Smart Scale P2 (T9148) or P2 Pro (T9149
 - Turn on automatic recording, allow Bluetooth, then step on the scale. No eufy Life sign-in is needed.
 - Only weights measured near the Mac while DayStrip is running are recorded. To add one measured while the Mac was asleep, enter the date and weight at the bottom.
 - If a weight is more than 5 kg from your last entry, you are asked before it is recorded, so other people and luggage stay out.
-- Only weight is recorded, not body fat or other values.
+- Bluetooth provides weight only. To import body fat, muscle, BMI and more every 30 minutes, including past entries, click Sign In and sign in to eufy Life.
+- eufy Life entries arrive after the app on your phone has synced. An entry for the same weigh-in as a Bluetooth reading is combined with it.
+- This import is not an official eufy feature. It may stop working without notice, and your account could be restricted. If you signed up with Google or Apple, set a password in eufy Life first.
 ## Keyboard shortcuts
 DayStrip uses the same keys as Google Calendar. They work while the pointer is over the panel and you are not typing. Press ? to see the list.
 - N or J: next week / P or K: previous week / T: back to today
@@ -183,7 +188,8 @@ The menu bar display is left out of recordings and screenshots. While you record
 - The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service. When you click Calculate under Add Travel, the places and arrival time are sent to Apple Maps. Opening the route planner sends the stations, date and time to Yahoo! Japan.
 - Weather log: the weather, temperatures and place for each day are kept on this Mac only.
 - Outfit log: outfits, people and places are kept on this Mac only, and are not included in settings export or sync.
-- Weight log: weights and times are kept on this Mac only, and are not included in settings export or sync.
+- Weight log: weights, body values and times are kept on this Mac only, and are not included in settings export or sync.
+- eufy Life: your email address and password are sent to eufy Life only if you sign in. They are stored only in the keychain on this Mac, and Sign Out deletes them.
 - Bluetooth: used only when automatic weight recording is on, to receive readings from the scale.
 - Weather data by Open-Meteo.com (CC BY 4.0)
 ## Troubleshooting
@@ -258,7 +264,9 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 打开自动记录并允许使用蓝牙，然后站上体重秤。无需登录 eufy Life。
 - 仅记录 DayStrip 运行期间在 Mac 附近测量的体重。Mac 睡眠时测量的数据，可在下方输入日期和体重进行添加。
 - 与上次记录相差超过 5 kg 时，会先询问再记录，以免混入他人或行李的重量。
-- 仅记录体重，不记录体脂率等数据。
+- 蓝牙仅记录体重。点按“登录…”登录 eufy Life 后，每 30 分钟导入体脂率、肌肉量、BMI 等数据，也包括过去的记录。
+- 手机上的应用同步后，eufy Life 的记录才会到达。与蓝牙接收的体重属于同一次测量时，会合并为一条。
+- 此导入不是 eufy 官方提供的方式，可能会在不另行通知的情况下失效，账户也可能受到限制。如果使用 Google 或 Apple 账户注册，请先在 eufy Life 中设置密码。
 ## 键盘快捷键
 可使用与 Google 日历相同的按键。指针位于面板上且未在输入时有效。按 ? 可显示列表。
 - N 或 J：下一周／P 或 K：上一周／T：返回今天
@@ -279,7 +287,8 @@ C、E、Delete 仅在显示“本周日程”时可用。由于没有对应功�
 - 为获取天气，会将精确到约 1 公里的经纬度发送至 Open-Meteo。地名通过 Apple 的服务查询。在添加行程时点按“计算”，会将地点和到达时间发送给 Apple 地图。打开换乘查询时，车站名和日期时间会发送给 Yahoo! Japan。
 - 天气记录：每天的天气、气温和地点仅保存在本机上。
 - 着装记录：着装、见到的人和地点仅保存在本机上，不包含在设置的导出和同步中。
-- 体重记录：体重和测量时间仅保存在本机上，不包含在设置的导出和同步中。
+- 体重记录：体重、体脂率等数据和测量时间仅保存在本机上，不包含在设置的导出和同步中。
+- eufy Life：仅在登录时，将邮箱地址和密码发送到 eufy Life 服务器。登录信息仅保存在这台 Mac 的钥匙串中，退出登录时删除。
 - 蓝牙：仅在打开体重自动记录时，用于接收体重秤的数据。
 - 天气数据：Open-Meteo.com（CC BY 4.0）
 ## 疑难解答
@@ -354,7 +363,9 @@ eufy 체중계 Smart Scale P2(T9148), P2 Pro(T9149)로 잰 체중을 자동으�
 - 자동 기록을 켜고 블루투스 사용을 허용한 뒤 체중계에 올라가세요. eufy Life 로그인은 필요 없습니다.
 - DayStrip이 실행 중일 때 Mac 근처에서 잰 체중만 기록합니다. Mac이 잠자는 동안 잰 것은 아래에 날짜와 체중을 입력해 추가할 수 있습니다.
 - 이전 기록과 5kg 넘게 차이 나면 다른 사람이나 짐의 무게가 섞이지 않도록 기록하기 전에 확인합니다.
-- 체중만 기록하며 체지방률 등은 기록하지 않습니다.
+- 블루투스로는 체중만 기록합니다. '로그인…'에서 eufy Life에 로그인하면 체지방률, 근육량, BMI 등을 30분마다 가져오며 과거 기록도 포함합니다.
+- eufy Life 기록은 스마트폰 앱을 동기화한 뒤에 도착합니다. 블루투스로 받은 체중과 같은 측정이면 하나로 합칩니다.
+- 이 기능은 eufy가 공식적으로 제공하는 방법이 아니므로 예고 없이 사용할 수 없게 되거나 계정이 제한될 수 있습니다. Google이나 Apple 계정으로 가입했다면 먼저 eufy Life에서 비밀번호를 설정하세요.
 ## 키보드 단축키
 Google 캘린더와 같은 키를 사용할 수 있습니다. 포인터가 패널 위에 있고 입력 중이 아닐 때 작동합니다. ?를 누르면 목록이 표시됩니다.
 - N 또는 J: 다음 주 / P 또는 K: 이전 주 / T: 오늘로 돌아가기
@@ -375,7 +386,8 @@ C, E, Delete는 '이번 주 일정'을 표시할 때만 사용할 수 있습니�
 - 날씨를 가져오기 위해 약 1km 단위로 반올림한 위도와 경도를 Open-Meteo에 전송합니다. 지명은 Apple 서비스로 찾습니다. 이동 추가에서 ‘계산’을 누르면 장소와 도착 시간을 Apple 지도에 보냅니다. 환승 안내를 열면 역 이름과 날짜, 시간이 Yahoo! Japan에 전송됩니다.
 - 날씨 기록: 날짜별 날씨, 기온, 위치를 이 Mac에만 저장합니다.
 - 옷차림 기록: 옷차림, 만난 사람, 장소를 이 Mac에만 저장하며 설정 내보내기와 동기화에는 포함하지 않습니다.
-- 체중 기록: 체중과 측정 시각을 이 Mac에만 저장하며 설정 내보내기와 동기화에는 포함하지 않습니다.
+- 체중 기록: 체중, 체지방률 등과 측정 시각을 이 Mac에만 저장하며 설정 내보내기와 동기화에는 포함하지 않습니다.
+- eufy Life: 로그인한 경우에만 이메일 주소와 비밀번호를 eufy Life 서버로 보냅니다. 로그인 정보는 이 Mac의 키체인에만 저장하고 로그아웃하면 삭제합니다.
 - 블루투스: 체중 자동 기록을 켰을 때만 체중계의 데이터를 받는 데 사용합니다.
 - 날씨 정보: Open-Meteo.com(CC BY 4.0)
 ## 문제 해결

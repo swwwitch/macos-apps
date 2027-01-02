@@ -269,8 +269,8 @@ enum SingleInstance {
         AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation()
         strip.makeWay()
         if weightWindow == nil {
-            weightWindow = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 680, height: 740), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-            let hosting = NSHostingView(rootView: WeightView(store: weights)); hosting.sizingOptions = [.minSize]
+            weightWindow = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 960, height: 820), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
+            let hosting = NSHostingView(rootView: WeightView(store: weights, cloud: weights.cloud)); hosting.sizingOptions = [.minSize]
             weightWindow!.title = L("weight.title"); weightWindow!.contentView = hosting; weightWindow!.isReleasedWhenClosed = false; weightWindow!.center()
             weightWindow!.setFrameAutosaveName("weights")
         }

@@ -208,6 +208,28 @@ do {
     check(WeighIn.isUsual(65, last: old) && !WeighIn.isUsual(66, last: old) && WeighIn.isUsual(90, last: nil), "体重：5kgを超えて異なるものは確かめる")
     check(WeightRecord.parse("６０．５") == 60.5 && WeightRecord.parse("6") == nil && WeightRecord.parse("abc") == nil, "体重：手での入力")
 }
+// eufy Life からの取り込み
+do {
+    let json = """
+    {"res_code":1,"data":[
+      {"customer_id":"me","create_time":1000000,"update_time":1900000,"scale_data":{"weight":605,"body_fat":20.5,"muscle_mass":45.2,"bmi":22,"water":55.3,"bone_mass":2.9,"bmr":1480,"body_age":40,"visceral_fat":8}},
+      {"customer_id":"me","create_time":0,"update_time":2000000,"scale_data":{"weight":610,"body_fat":0}},
+      {"customer_id":"you","create_time":1500000,"scale_data":{"weight":480}},
+      {"customer_id":"me","create_time":3000000,"scale_data":{"weight":0}}, {"customer_id":"me","create_time":3000000}]}
+    """
+    let reply = CloudWeight.parse(Data(json.utf8)), all = reply?.records ?? [], mine = all.filter { $0.customer == "me" }
+    check(reply?.ok == true && all.count == 3 && mine.first?.kg == 60.5 && mine.first?.date == Date(timeIntervalSince1970: 1_000_000) && mine.first?.body == BodyValues(fat: 20.5, muscle: 45.2, bmi: 22, water: 55.3, bone: 2.9, bmr: 1480, age: 40, visceral: 8), "eufy：記録を読む、測った時刻を使う")
+    check(mine.last?.body.isEmpty == true && mine.last?.date == Date(timeIntervalSince1970: 2_000_000), "eufy：0は測れなかったもの、時刻がなければ更新の時刻")
+    check(CloudWeight.parse(Data(#"{"res_code":401}"#.utf8))?.ok == false && CloudWeight.parse(Data("<html>".utf8)) == nil && CloudWeight.parse(Data(#"{"res_code":1,"data":null}"#.utf8))?.records.isEmpty == true, "eufy：無効なトークン、読めない返事、0件")
+    check(EufyProfile.list(all).map(\.id) == ["me", "you"] && EufyProfile.list(all).first?.kg == 61, "eufy：人ごとの最新の記録")
+    let local = WeightRecord(date: Date(timeIntervalSince1970: 1_000_120), kg: 60.45)
+    let once = WeightMerge.merged([local], mine, removed: [])
+    check(once.count == 2 && once[0].id == local.id && once[0].kg == 60.45 && once[0].body?.fat == 20.5 && once[1].body == nil, "eufy：同じ計測は Bluetooth の記録にまとめる")
+    check(WeightMerge.merged(once, mine, removed: []) == once, "eufy：もう一度取り込んでも増えない")
+    check(WeightMerge.merged([WeightRecord(date: local.date, kg: 62)], mine, removed: []).count == 3, "eufy：体重の異なるものは別の計測")
+    check(WeightMerge.merged([once[0]], mine, removed: [RemovedWeight(cloud: once[1].cloud, date: once[1].date, kg: once[1].kg)]).count == 1 && WeightMerge.merged([], mine, removed: [RemovedWeight(cloud: nil, date: local.date, kg: local.kg)]).count == 1, "eufy：削除した記録は戻さない")
+    check((try? JSONDecoder().decode(WeightRecord.self, from: Data(#"{"id":"a","date":0,"kg":60}"#.utf8)))?.body == nil && (try? JSONDecoder().decode(WeightRecord.self, from: JSONEncoder().encode(once[0]))) == once[0], "eufy：前の版の記録も読める")
+}
 // 修飾キーの2度押し。(キー, 時刻, 操作の累計)
 func taps(_ steps: [(ModifierDoubleTap.Keys, Double, UInt32)]) -> [Bool] { var s = ModifierDoubleTap(); return steps.map { s.handle($0.0, time: $0.1, activity: $0.2) } }
 check(taps([(.target, 0, 5), (.none, 0.1, 5), (.target, 0.25, 5), (.none, 0.35, 5)]) == [false, false, false, true], "2度押し：2回目を離したとき")

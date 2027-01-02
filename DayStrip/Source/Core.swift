@@ -873,11 +873,65 @@ struct WeightRecord: Identifiable, Codable, Equatable {
     var id = UUID().uuidString
     let date: Date
     let kg: Double
+    /// eufy Life から取り込んだもの。元の記録の番号と、体脂肪率など
+    var cloud: String? = nil
+    var body: BodyValues? = nil
     static let range = 20.0...250.0
     /// 手で入力した体重。全角の数字も読む
     static func parse(_ text: String) -> Double? {
         let plain = (text.applyingTransform(.fullwidthToHalfwidth, reverse: false) ?? text).trimmingCharacters(in: .whitespaces)
         return Double(plain).flatMap { range.contains($0) ? $0 : nil }
+    }
+}
+/// 体脂肪率など。体重計が測れなかった項目は nil
+struct BodyValues: Codable, Equatable {
+    var fat, muscle, bmi, water, bone, bmr, age, visceral: Double?
+    var isEmpty: Bool { self == BodyValues() }
+}
+/// eufy Life のサーバーにある1回分の記録
+struct CloudWeight: Equatable {
+    let customer: String, date: Date, kg: Double, body: BodyValues
+    var key: String { "\(customer)_\(Int(date.timeIntervalSince1970))" }
+    /// 読めない返事は nil。ok が false ならトークンが無効
+    static func parse(_ data: Data) -> (ok: Bool, records: [CloudWeight])? {
+        guard let reply = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let code = (reply["res_code"] as? NSNumber)?.intValue else { return nil }
+        let list = reply["data"] as? [[String: Any]] ?? []
+        return (code == 1, list.compactMap { item in
+            func number(_ value: Any?) -> Double? { (value as? NSNumber).map(\.doubleValue).flatMap { $0 > 0 ? $0 : nil } }
+            // update_time はサーバーでまとめて書き換わることがあるので、測った時刻の create_time を先に使う
+            guard let customer = item["customer_id"] as? String, !customer.isEmpty, let scale = item["scale_data"] as? [String: Any],
+                  let time = number(item["create_time"]) ?? number(item["update_time"]),
+                  let kg = number(scale["weight"]).map({ $0 / 10 }), WeightRecord.range.contains(kg) else { return nil }
+            func value(_ key: String) -> Double? { number(scale[key]) }
+            return CloudWeight(customer: customer, date: Date(timeIntervalSince1970: time), kg: kg,
+                               body: BodyValues(fat: value("body_fat"), muscle: value("muscle_mass"), bmi: value("bmi"), water: value("water"), bone: value("bone_mass"), bmr: value("bmr"), age: value("body_age"), visceral: value("visceral_fat")))
+        })
+    }
+}
+struct EufyProfile: Equatable, Identifiable {
+    let id: String, date: Date, kg: Double
+    /// 記録にある人と、それぞれの最新の記録。新しい順
+    static func list(_ records: [CloudWeight]) -> [EufyProfile] {
+        Dictionary(grouping: records, by: \.customer).compactMap { id, items in items.max { $0.date < $1.date }.map { EufyProfile(id: id, date: $0.date, kg: $0.kg) } }.sorted { ($0.date, $0.id) > ($1.date, $1.id) }
+    }
+}
+/// 削除した記録の控え。サーバーから取り込み直して、元に戻さないため
+struct RemovedWeight: Codable, Equatable { var cloud: String?; let date: Date; let kg: Double }
+enum WeightMerge {
+    /// Bluetooth で受けた記録と、サーバーの記録が同じ計測か。サーバーの体重は0.1kg単位
+    static func isSame(_ date: Date, _ kg: Double, _ item: CloudWeight) -> Bool { abs(date.timeIntervalSince(item.date)) <= 600 && abs(kg - item.kg) <= 0.15 }
+    static func merged(_ items: [WeightRecord], _ new: [CloudWeight], removed: [RemovedWeight]) -> [WeightRecord] {
+        var items = items
+        var index = Dictionary(items.enumerated().compactMap { i, item in item.cloud.map { ($0, i) } }) { first, _ in first }
+        for item in new.sorted(by: { $0.date < $1.date }) {
+            if removed.contains(where: { $0.cloud == item.key || ($0.cloud == nil && isSame($0.date, $0.kg, item)) }) { continue }
+            let body = item.body.isEmpty ? nil : item.body
+            if let i = index[item.key] { if let body { items[i].body = body } }
+            else if let i = items.indices.filter({ items[$0].cloud == nil && isSame(items[$0].date, items[$0].kg, item) }).min(by: { abs(items[$0].date.timeIntervalSince(item.date)) < abs(items[$1].date.timeIntervalSince(item.date)) }) {
+                items[i].cloud = item.key; items[i].body = body; index[item.key] = i
+            } else { index[item.key] = items.count; items.append(WeightRecord(date: item.date, kg: item.kg, cloud: item.key, body: body)) }
+        }
+        return items.sorted { $0.date < $1.date }
     }
 }
 /// eufy Smart Scale P2（T9148）・P2 Pro（T9149）が周囲に知らせている内容。
