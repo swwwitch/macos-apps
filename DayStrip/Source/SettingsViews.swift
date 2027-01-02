@@ -39,6 +39,7 @@ struct SettingsView: View {
             (SettingsSync.shared.tabTitle, AnyView(SettingsSharingView())),
             (AboutSection.title, AnyView(AboutView())),
         ])
+        .padding(.top, 12)   // タブをタイトルバーの線に付けない
         .frame(minWidth: 700, maxWidth: .infinity, minHeight: 460, maxHeight: .infinity)
     }
 }
