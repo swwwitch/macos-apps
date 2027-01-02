@@ -265,6 +265,25 @@ tasks.reopen|未完了に戻す|Mark as Incomplete|标记为未完成|미완료�
 tasks.completeFailed|完了を確認できませんでした。Thingsをご確認ください。|Could not confirm the change. Check Things.|无法确认更改，请查看 Things。|변경되었는지 확인할 수 없습니다. Things를 확인하세요.
 reminders.completeFailed|リマインダーを更新できませんでした。|The reminder could not be updated.|无法更新提醒事项。|미리 알림을 업데이트할 수 없습니다.
 edit.missing|予定が見つかりません。ほかの場所で変更・削除された可能性があります。|The event was not found. It may have been changed or deleted elsewhere.|找不到此日程，可能已在其他位置更改或删除。|일정을 찾을 수 없습니다. 다른 곳에서 변경되거나 삭제되었을 수 있습니다.
+outfit.title|服装の記録|Outfit Log|着装记录|옷차림 기록
+outfit.open|服装の記録を開く|Open Outfit Log|打开着装记录|옷차림 기록 열기
+outfit.view|並べ方|Arrange by|排列方式|정렬 방식
+outfit.byPerson|人ごと|By Person|按人|사람별
+outfit.byDay|日付順|By Date|按日期|날짜순
+outfit.search|人・服装・場所で検索|Search people, outfits or places|搜索人物、着装或地点|사람, 옷차림, 장소 검색
+outfit.people|会った人|People Met|见到的人|만난 사람
+outfit.noPeople|（なし）|(None)|（无）|(없음)
+outfit.wear|着ていたもの|Outfit|着装|옷차림
+outfit.place|場所・用件|Place or Occasion|地点或事由|장소·용건
+outfit.peopleHint|2人以上のときは「、」で区切ります。|Separate names with commas.|多人时请用逗号分隔。|여러 명이면 쉼표로 구분합니다.
+outfit.addPerson|%@を追加|Add %@|添加%@|%@ 추가
+outfit.privacy|この記録は、このMacの中だけに保存します。|This log is kept on this Mac only.|此记录仅保存在这台 Mac 上。|이 기록은 이 Mac에만 저장합니다.
+outfit.none|［追加］を押して、外出した日の服装と会った人を記録します。|Click Add to record what you wore and who you met.|点按“添加”，记录外出时的着装和见到的人。|'추가'를 눌러 외출한 날의 옷차림과 만난 사람을 기록하세요.
+outfit.noMatch|該当する記録はありません|No matches|没有匹配的记录|해당하는 기록이 없습니다
+outfit.select|左の一覧から選ぶと、ここで編集できます。|Select an entry on the left to edit it here.|在左侧列表中选择后可在此编辑。|왼쪽 목록에서 선택하면 여기에서 편집할 수 있습니다.
+outfit.delete|この記録を削除…|Delete This Entry…|删除此记录…|이 기록 삭제…
+outfit.deleteAsk|この記録を削除しますか？|Delete this entry?|要删除此记录吗？|이 기록을 삭제할까요?
+outfit.saveFailed|保存できませんでした。ディスクの空き容量をご確認ください。|Could not save. Check the free space on your disk.|无法保存，请检查磁盘可用空间。|저장할 수 없습니다. 디스크 여유 공간을 확인하세요.
 milestones.title|セミナー出演予定（カウントダウン）|Upcoming Talks (Countdown)|讲座出演安排（倒计时）|세미나 출연 예정(카운트다운)
 milestones.tab|セミナー出演予定|Talks|讲座出演|세미나 출연
 milestones.days|%d日|%dd|%d天|%d일

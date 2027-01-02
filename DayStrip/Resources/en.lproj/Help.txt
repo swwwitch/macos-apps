@@ -52,6 +52,12 @@ The next five talks appear at the bottom right of the panel with the days left. 
 - The icons in the URL column are, from left, the event, archive, and follow-up pages. Click one to open it.
 - Click a heading to sort, and filter by Upcoming, Past or All and by year. The number of talks shown and the total travel count appear at the bottom.
 - Past talks leave the panel but stay in the list.
+## Outfit Log
+Record what you wore and who you met when you went out, then see what you wore each time you met someone. Open it with the T-shirt button at the top right of the panel, or with Open Outfit Log in the File menu.
+- Click Add or press Command-N to add an entry for today, then fill in the outfit, people and place or occasion on the right. Changes are saved at once.
+- Separate names with commas. Click a name button to add someone you entered before.
+- By Person lists entries by name, newest first. A day with two people appears under each of them. By Date shows one row per outing.
+- Search by person, outfit or place. Search for a name to see only what you wore when you met that person.
 ## Keyboard shortcuts
 DayStrip uses the same keys as Google Calendar. They work while the pointer is over the panel and you are not typing. Press ? to see the list.
 - N or J: next week / P or K: previous week / T: back to today
@@ -71,6 +77,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - Location: used only when you turn on “Use my current location”.
 - The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service. When you click Calculate under Add Travel, the places and arrival time are sent to Apple Maps. Opening the route planner sends the stations, date and time to Yahoo! Japan.
 - Weather log: the weather, temperatures and place for each day are kept on this Mac only.
+- Outfit log: outfits, people and places are kept on this Mac only, and are not included in settings export or sync.
 - Weather data by Open-Meteo.com (CC BY 4.0)
 ## Troubleshooting
 - No events: give DayStrip Full Access in System Settings > Privacy & Security > Calendars.

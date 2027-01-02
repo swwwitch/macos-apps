@@ -174,6 +174,20 @@ let second = reply("2027-01-01", [61, 71, 0], ["2026-12-30", "2026-12-31", "2027
 let log2 = WeatherLog.merged(log1, second, place: "東京", latitude: 35.69, longitude: 139.69), log3 = WeatherLog.merged(log1, second, place: "大阪", latitude: 34.69, longitude: 135.5)
 check(log2.mapValues(\.sky) == ["2026-12-30": "rain", "2026-12-31": "snow", "2027-01-01": "clear"], "記録：過ぎた日は実績で確定、使わなかった日も補う")
 check(log3["2026-12-30"] == log1["2026-12-30"] && log3["2027-01-01"]?.place == "大阪", "記録：場所を変えても、前の場所の日は変えない")
+// 服装の記録
+do {
+    func outfit(_ id: String, _ day: String, _ wear: String, _ people: String) -> Outfit { var o = Outfit(id: id, day: day); o.wear = wear; o.people = people; return o }
+    let list = [outfit("a", "2027-01-02", "紺のジャケット", "B子、A太"), outfit("b", "2026-12-20", "黒のコート", " A太 ,A太"), outfit("c", "2027-01-01", "セーター", "")]
+    func ids(_ byPerson: Bool, _ query: String = "") -> [String] { OutfitRow.rows(list, byPerson: byPerson, query: query, order: OutfitRow.order(byPerson: byPerson)).map { $0.person + ":" + $0.item.id } }
+    check(list[1].names == ["A太"] && outfit("x", "", "", "ジョン・スミス，C\nD").names == ["ジョン・スミス", "C", "D"], "服装：名前の区切り、空白と重複を除く、「・」では分けない")
+    check(ids(true) == ["A太:a", "A太:b", "B子:a", ":c"], "服装：人ごとに新しい順、会った人なしは最後")
+    check(ids(false) == ["B子、A太:a", ":c", "A太:b"], "服装：日付順は1回の外出で1行")
+    check(ids(true, "A太") == ["A太:a", "A太:b"] && ids(true, "セーター") == [":c"], "服装：名前・服装で検索")
+    check(Outfit.known(list) == ["A太", "B子"], "服装：よく会う人から順に")
+    var added = list[0]; added.addPerson("A太"); added.addPerson("C")
+    check(added.names == ["B子", "A太", "C"], "服装：名前のボタンで追加、重複しない")
+    check((try? JSONDecoder().decode([Outfit].self, from: JSONEncoder().encode(list))) == list, "服装：保存して読み直しても同じ")
+}
 // 修飾キーの2度押し。(キー, 時刻, 操作の累計)
 func taps(_ steps: [(ModifierDoubleTap.Keys, Double, UInt32)]) -> [Bool] { var s = ModifierDoubleTap(); return steps.map { s.handle($0.0, time: $0.1, activity: $0.2) } }
 check(taps([(.target, 0, 5), (.none, 0.1, 5), (.target, 0.25, 5), (.none, 0.35, 5)]) == [false, false, false, true], "2度押し：2回目を離したとき")

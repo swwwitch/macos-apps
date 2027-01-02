@@ -77,6 +77,7 @@ enum SingleInstance {
     private let tasks = TaskStore()
     private let inbox = TaskStore(inbox: true)
     private let milestones = MilestoneStore()
+    private lazy var outfits = OutfitStore()
     private lazy var links = TaskLinks(calendar: calendar)
     private lazy var reminder = ReminderCenter(calendar: calendar)
     let launcher = AppLauncherHotkey()
@@ -85,6 +86,7 @@ enum SingleInstance {
     var settings: NSWindow?
     var helpWindow: NSWindow?
     var seminars: NSWindow?
+    var outfitWindow: NSWindow?
     var isDuplicate = false
 
     func applicationWillFinishLaunching(_ notification: Notification) {
@@ -105,7 +107,7 @@ enum SingleInstance {
         buildMenus()
         strip = StripController { [unowned self] controller in
             AnyView(StripView(state: controller.state, weather: weather, calendar: calendar, tasks: tasks, inbox: inbox, milestones: milestones,
-                              actions: Actions(settings: { [weak self] in self?.showSettings() }, milestones: { [weak self] in self?.showSeminars($0) }, help: { [weak self] in self?.showHelp() }, quit: { NSApp.terminate(nil) }),
+                              actions: Actions(settings: { [weak self] in self?.showSettings() }, milestones: { [weak self] in self?.showSeminars($0) }, outfits: { [weak self] in self?.openOutfits() }, help: { [weak self] in self?.showHelp() }, quit: { NSApp.terminate(nil) }),
                               toggle: { [weak controller] in controller?.click() }, measured: { [weak controller] width, left in DispatchQueue.main.async { controller?.setCompact(width: width, left: left) } },
                               resize: ResizeActions(drag: { [weak controller] in controller?.dragHeight() }, end: { [weak controller] in controller?.endDragHeight() }, reset: { [weak controller] in controller?.resetHeight() }, step: { [weak controller] in controller?.stepHeight($0) }),
                               widths: WidthActions(drag: { [weak controller] in controller?.dragWidth($0, by: $1) }, end: { [weak controller] in controller?.endDragWidth() }, reset: { [weak controller] in controller?.resetWidths() }, step: { [weak controller] in controller?.stepWidth($0, by: $1) })))
@@ -199,7 +201,7 @@ enum SingleInstance {
     }
 
     /// 見えている設定・ヘルプ
-    private var auxiliaryWindows: [NSWindow] { [settings, helpWindow, seminars].compactMap { $0 }.filter(\.isVisible) }
+    private var auxiliaryWindows: [NSWindow] { [settings, helpWindow, seminars, outfitWindow].compactMap { $0 }.filter(\.isVisible) }
     /// このアプリのメインウインドウは、上端のパネル
     @objc func show() { strip?.open(takingKey: true) }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool { show(); return false }
@@ -244,6 +246,21 @@ enum SingleInstance {
         strip.updateLevel()
     }
     @objc func openSeminars() { showSeminars(nil) }
+    /// 服装の記録
+    @objc func openOutfits() {
+        AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation()
+        strip.makeWay()
+        if outfitWindow == nil {
+            outfitWindow = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 980, height: 560), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
+            let hosting = NSHostingView(rootView: OutfitView(store: outfits)); hosting.sizingOptions = [.minSize]
+            outfitWindow!.title = L("outfit.title"); outfitWindow!.contentView = hosting; outfitWindow!.isReleasedWhenClosed = false; outfitWindow!.center()
+            outfitWindow!.setFrameAutosaveName("outfits")
+        }
+        if outfitWindow!.isMiniaturized { outfitWindow!.deminiaturize(nil) }
+        outfitWindow!.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
+        outfitWindow!.orderFrontRegardless()
+        strip.updateLevel()
+    }
     @objc func showHelp() {
         AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation()
         strip.makeWay()
@@ -277,7 +294,7 @@ enum SingleInstance {
         app.addItem(withTitle: L("showAll"), action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: "")
         app.addItem(.separator()); add(app, L("quit"), #selector(quit), "q")
         let file = NSMenu(title: L("fileMenu")); let fileItem = NSMenuItem(title: L("fileMenu"), action: nil, keyEquivalent: ""); fileItem.submenu = file; bar.addItem(fileItem)
-        add(file, L("openMainWindow"), #selector(show), "0"); add(file, L("seminar.menu"), #selector(openSeminars), ""); file.addItem(.separator())
+        add(file, L("openMainWindow"), #selector(show), "0"); add(file, L("seminar.menu"), #selector(openSeminars), ""); add(file, L("outfit.open"), #selector(openOutfits), ""); file.addItem(.separator())
         file.addItem(withTitle: L("close"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
         let edit = NSMenu(title: L("editMenu")); let editItem = NSMenuItem(title: L("editMenu"), action: nil, keyEquivalent: ""); editItem.submenu = edit; bar.addItem(editItem)
         for (key, action, shortcut) in [("undo", "undo:", "z"), ("redo", "redo:", "z"), ("cut", "cut:", "x"), ("copy", "copy:", "c"), ("paste", "paste:", "v"), ("selectAll", "selectAll:", "a")] {

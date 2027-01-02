@@ -8,6 +8,7 @@ func dayTint(_ weekday: Int, _ holiday: Bool) -> Color { holiday || weekday == 1
 struct Actions {
     let settings: () -> Void
     let milestones: (String?) -> Void
+    let outfits: () -> Void
     let help: () -> Void
     let quit: () -> Void
 }
@@ -102,6 +103,7 @@ struct StripView: View {
             HStack(spacing: 4) {
                 Spacer()
                 BarButton(symbol: state.pinned ? "pin.fill" : "pin", label: L(state.pinned ? "strip.unpin" : "strip.pin"), active: state.pinned) { state.pinned.toggle() }
+                BarButton(symbol: "tshirt", label: L("outfit.open"), action: actions.outfits)
                 BarButton(symbol: "gearshape", label: L("settings"), action: actions.settings)
             }
             .padding(.horizontal, 14).frame(height: state.barHeight)

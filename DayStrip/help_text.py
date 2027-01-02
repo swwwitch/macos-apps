@@ -55,6 +55,12 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 表のURLの列のアイコンは、左から告知・アーカイブ・フォローアップです。クリックするとページを開きます。
 - 見出しをクリックすると並べ替え、「今後・過去・すべて」と年で絞り込めます。下に、表示している分の件数と、旅費カウントの合計が出ます。
 - 日付を過ぎたものは、パネルには表示せず、一覧に残ります。
+## 服装の記録
+外出した日の服装と、その日に会った人を記録し、「誰と会ったとき、何を着ていたか」を一覧で確認できます。パネル右上の服のボタンか、ファイルメニューの「服装の記録を開く」で開きます。
+- ［追加］か⌘Nで今日の記録を追加し、右の欄に着ていたもの・会った人・場所や用件を入力します。変更はすぐに保存します。
+- 会った人が2人以上のときは「、」で区切ります。前に入力した人は、名前のボタンを押すと追加できます。
+- 「人ごと」では、会った人の名前順に、日付の新しいものから並びます。2人に会った日は、それぞれの行に表示します。「日付順」では、1回の外出を1行で表示します。
+- 人・服装・場所で検索できます。名前で検索すると、その人と会った日の服装だけが並びます。
 ## キーボードショートカット
 Googleカレンダーと同じキーが使えます。パネルの上にカーソルがあり、入力中でないときに働きます。?で一覧を表示します。
 - NかJ：次の週／PかK：前の週／T：今日に戻る
@@ -74,6 +80,7 @@ C・E・Deleteは、「今週の予定」を表示しているときだけ使え
 - 位置情報：「現在地を使う」をオンにしたときだけ使います。
 - 天気の取得のため、約1km単位に丸めた緯度・経度をOpen-Meteoに送信します。入力した地名と現在地の地名は、Appleのサービスで調べます。移動の［計算］を押すと、入力した場所と到着の時刻をAppleの「マップ」に送ります。乗換案内を開くと、駅名と日時がYahoo!に送られます。
 - 天気の記録：日付ごとの天気・気温・場所を、このMacの中だけに保存します。
+- 服装の記録：服装・会った人・場所や用件を、このMacの中だけに保存します。設定の書き出し・同期には含みません。
 - 天気の情報：Open-Meteo.com（CC BY 4.0）
 ## 困ったときは
 - 予定が出ない：システム設定＞プライバシーとセキュリティ＞カレンダーで、DayStripを「フルアクセス」にします。
@@ -136,6 +143,12 @@ The next five talks appear at the bottom right of the panel with the days left. 
 - The icons in the URL column are, from left, the event, archive, and follow-up pages. Click one to open it.
 - Click a heading to sort, and filter by Upcoming, Past or All and by year. The number of talks shown and the total travel count appear at the bottom.
 - Past talks leave the panel but stay in the list.
+## Outfit Log
+Record what you wore and who you met when you went out, then see what you wore each time you met someone. Open it with the T-shirt button at the top right of the panel, or with Open Outfit Log in the File menu.
+- Click Add or press Command-N to add an entry for today, then fill in the outfit, people and place or occasion on the right. Changes are saved at once.
+- Separate names with commas. Click a name button to add someone you entered before.
+- By Person lists entries by name, newest first. A day with two people appears under each of them. By Date shows one row per outing.
+- Search by person, outfit or place. Search for a name to see only what you wore when you met that person.
 ## Keyboard shortcuts
 DayStrip uses the same keys as Google Calendar. They work while the pointer is over the panel and you are not typing. Press ? to see the list.
 - N or J: next week / P or K: previous week / T: back to today
@@ -155,6 +168,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - Location: used only when you turn on “Use my current location”.
 - The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service. When you click Calculate under Add Travel, the places and arrival time are sent to Apple Maps. Opening the route planner sends the stations, date and time to Yahoo! Japan.
 - Weather log: the weather, temperatures and place for each day are kept on this Mac only.
+- Outfit log: outfits, people and places are kept on this Mac only, and are not included in settings export or sync.
 - Weather data by Open-Meteo.com (CC BY 4.0)
 ## Troubleshooting
 - No events: give DayStrip Full Access in System Settings > Privacy & Security > Calendars.
@@ -217,6 +231,12 @@ The menu bar display is left out of recordings and screenshots. While you record
 - URL 列中的图标从左到右依次为宣传、存档和后续跟进页面，点按即可打开。
 - 点按标题栏可排序，并可按今后、过去、全部以及年份筛选。底部显示当前项目数和差旅费计数合计。
 - 已过日期的项目不在面板中显示，但会保留在列表中。
+## 着装记录
+记录外出时的着装和当天见到的人，并可列表查看“见某人时穿了什么”。点按面板右上角的衣服按钮，或选择“文件”菜单中的“打开着装记录”。
+- 点按“添加”或按 ⌘N 添加今天的记录，然后在右侧输入着装、见到的人、地点或事由。更改会立即保存。
+- 多人时请用逗号分隔。点按姓名按钮可添加以前输入过的人。
+- “按人”按姓名排列，日期新的在前。同一天见到两人时，会分别显示在各自的行中。“按日期”每次外出显示一行。
+- 可按人物、着装或地点搜索。搜索姓名时，仅显示与此人见面时的着装。
 ## 键盘快捷键
 可使用与 Google 日历相同的按键。指针位于面板上且未在输入时有效。按 ? 可显示列表。
 - N 或 J：下一周／P 或 K：上一周／T：返回今天
@@ -236,6 +256,7 @@ C、E、Delete 仅在显示“本周日程”时可用。由于没有对应功�
 - 位置：仅在开启“使用当前位置”时使用。
 - 为获取天气，会将精确到约 1 公里的经纬度发送至 Open-Meteo。地名通过 Apple 的服务查询。在添加行程时点按“计算”，会将地点和到达时间发送给 Apple 地图。打开换乘查询时，车站名和日期时间会发送给 Yahoo! Japan。
 - 天气记录：每天的天气、气温和地点仅保存在本机上。
+- 着装记录：着装、见到的人和地点仅保存在本机上，不包含在设置的导出和同步中。
 - 天气数据：Open-Meteo.com（CC BY 4.0）
 ## 疑难解答
 - 不显示日程：请在“系统设置”>“隐私与安全性”>“日历”中将 DayStrip 设为“完全访问”。
@@ -298,6 +319,12 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - URL 열의 아이콘은 왼쪽부터 안내, 아카이브, 팔로업 페이지이며 클릭하면 열립니다.
 - 제목 줄을 클릭하면 정렬되고, 예정·지난 항목·전체와 연도로 걸러 볼 수 있습니다. 아래에 표시 중인 개수와 출장비 횟수 합계가 나옵니다.
 - 날짜가 지난 항목은 패널에는 표시하지 않고 목록에 남습니다.
+## 옷차림 기록
+외출한 날의 옷차림과 만난 사람을 기록하고, 누구를 만났을 때 무엇을 입었는지 목록으로 볼 수 있습니다. 패널 오른쪽 위의 옷 버튼이나 파일 메뉴의 '옷차림 기록 열기'로 엽니다.
+- '추가' 또는 ⌘N으로 오늘 기록을 추가하고, 오른쪽에 옷차림, 만난 사람, 장소나 용건을 입력합니다. 변경 내용은 바로 저장됩니다.
+- 여러 명이면 쉼표로 구분합니다. 전에 입력한 사람은 이름 버튼을 눌러 추가할 수 있습니다.
+- '사람별'에서는 이름순으로, 최근 날짜부터 표시합니다. 두 명을 만난 날은 각각의 행에 표시합니다. '날짜순'에서는 외출 한 번을 한 행으로 표시합니다.
+- 사람, 옷차림, 장소로 검색할 수 있습니다. 이름으로 검색하면 그 사람을 만난 날의 옷차림만 표시합니다.
 ## 키보드 단축키
 Google 캘린더와 같은 키를 사용할 수 있습니다. 포인터가 패널 위에 있고 입력 중이 아닐 때 작동합니다. ?를 누르면 목록이 표시됩니다.
 - N 또는 J: 다음 주 / P 또는 K: 이전 주 / T: 오늘로 돌아가기
@@ -317,6 +344,7 @@ C, E, Delete는 '이번 주 일정'을 표시할 때만 사용할 수 있습니�
 - 위치: '현재 위치 사용'을 켰을 때만 사용합니다.
 - 날씨를 가져오기 위해 약 1km 단위로 반올림한 위도와 경도를 Open-Meteo에 전송합니다. 지명은 Apple 서비스로 찾습니다. 이동 추가에서 ‘계산’을 누르면 장소와 도착 시간을 Apple 지도에 보냅니다. 환승 안내를 열면 역 이름과 날짜, 시간이 Yahoo! Japan에 전송됩니다.
 - 날씨 기록: 날짜별 날씨, 기온, 위치를 이 Mac에만 저장합니다.
+- 옷차림 기록: 옷차림, 만난 사람, 장소를 이 Mac에만 저장하며 설정 내보내기와 동기화에는 포함하지 않습니다.
 - 날씨 정보: Open-Meteo.com(CC BY 4.0)
 ## 문제 해결
 - 일정이 보이지 않음: 시스템 설정 > 개인정보 보호 및 보안 > 캘린더에서 DayStrip을 '전체 접근'으로 설정하세요.

@@ -823,6 +823,50 @@ struct Weather: Equatable {
     }
 }
 
+// MARK: - 服装の記録
+
+/// 外出した日の服装と、その日に会った人。1回の外出で1件
+struct Outfit: Identifiable, Codable, Equatable {
+    let id: String
+    var day: String          // 2027-01-02 の形
+    var wear = ""
+    var people = ""          // 入力したまま。「、」かカンマか改行で区切る
+    var place = ""
+    init(id: String, day: String) { self.id = id; self.day = day }
+
+    /// 「・」は外国の人の名前に使うので、区切りにしない
+    var names: [String] {
+        var seen = Set<String>()
+        return people.components(separatedBy: CharacterSet(charactersIn: "、,，\n")).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty && seen.insert($0).inserted }
+    }
+    mutating func addPerson(_ name: String) { if !names.contains(name) { people = (names + [name]).joined(separator: "、") } }
+    var date: Date? { Milestone(id: id, day: day, title: "").date }
+    /// これまでに入れた人。回数の多い順、同じなら最近の順
+    static func known(_ items: [Outfit]) -> [String] {
+        var count: [String: (Int, String)] = [:]
+        for item in items { for name in item.names { let old = count[name] ?? (0, ""); count[name] = (old.0 + 1, max(old.1, item.day)) } }
+        return count.sorted { ($0.value.0, $0.value.1, $1.key) > ($1.value.0, $1.value.1, $0.key) }.map(\.key)
+    }
+}
+/// 一覧の1行。人ごとの表示では、2人に会った日を2行に分ける
+struct OutfitRow: Identifiable, Equatable {
+    let item: Outfit, person: String
+    var id: String { item.id + "\t" + person }
+    static func order(byPerson: Bool) -> [KeyPathComparator<OutfitRow>] {
+        let day = KeyPathComparator(\OutfitRow.item.day, order: .reverse)
+        return byPerson ? [KeyPathComparator(\OutfitRow.person), day] : [day]
+    }
+    static func rows(_ items: [Outfit], byPerson: Bool, query: String, order: [KeyPathComparator<OutfitRow>]) -> [OutfitRow] {
+        let query = query.trimmingCharacters(in: .whitespaces)
+        let all = items.flatMap { item -> [OutfitRow] in
+            let names = item.names
+            return byPerson && !names.isEmpty ? names.map { OutfitRow(item: item, person: $0) } : [OutfitRow(item: item, person: names.joined(separator: "、"))]
+        }.filter { row in query.isEmpty || [row.person, row.item.wear, row.item.place].contains { $0.localizedStandardContains(query) } }.sorted(using: order)
+        // 人ごとでは、会った人のない記録を後ろにまとめる
+        return byPerson ? all.filter { !$0.person.isEmpty } + all.filter { $0.person.isEmpty } : all
+    }
+}
+
 // MARK: - 天気の記録
 
 /// その日の天気の控え。日付（2026-12-30 の形）ごとに1つ
