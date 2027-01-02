@@ -58,6 +58,12 @@ Record what you wore and who you met when you went out, then see what you wore e
 - Separate names with commas. Click a name button to add someone you entered before.
 - By Person lists entries by name, newest first. A day with two people appears under each of them. By Date shows one row per outing.
 - Search by person, outfit or place. Search for a name to see only what you wore when you met that person.
+## Weight Log
+Records the weight you measure on a eufy Smart Scale P2 (T9148) or P2 Pro (T9149). Open it with the scale button at the top right of the panel, or with Open Weight Log in the File menu.
+- Turn on automatic recording, allow Bluetooth, then step on the scale. No eufy Life sign-in is needed.
+- Only weights measured near the Mac while DayStrip is running are recorded. To add one measured while the Mac was asleep, enter the date and weight at the bottom.
+- If a weight is more than 5 kg from your last entry, you are asked before it is recorded, so other people and luggage stay out.
+- Only weight is recorded, not body fat or other values.
 ## Keyboard shortcuts
 DayStrip uses the same keys as Google Calendar. They work while the pointer is over the panel and you are not typing. Press ? to see the list.
 - N or J: next week / P or K: previous week / T: back to today
@@ -78,6 +84,8 @@ The menu bar display is left out of recordings and screenshots. While you record
 - The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service. When you click Calculate under Add Travel, the places and arrival time are sent to Apple Maps. Opening the route planner sends the stations, date and time to Yahoo! Japan.
 - Weather log: the weather, temperatures and place for each day are kept on this Mac only.
 - Outfit log: outfits, people and places are kept on this Mac only, and are not included in settings export or sync.
+- Weight log: weights and times are kept on this Mac only, and are not included in settings export or sync.
+- Bluetooth: used only when automatic weight recording is on, to receive readings from the scale.
 - Weather data by Open-Meteo.com (CC BY 4.0)
 ## Troubleshooting
 - No events: give DayStrip Full Access in System Settings > Privacy & Security > Calendars.

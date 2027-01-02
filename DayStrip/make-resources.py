@@ -284,6 +284,27 @@ outfit.select|左の一覧から選ぶと、ここで編集できます。|Selec
 outfit.delete|この記録を削除…|Delete This Entry…|删除此记录…|이 기록 삭제…
 outfit.deleteAsk|この記録を削除しますか？|Delete this entry?|要删除此记录吗？|이 기록을 삭제할까요?
 outfit.saveFailed|保存できませんでした。ディスクの空き容量をご確認ください。|Could not save. Check the free space on your disk.|无法保存，请检查磁盘可用空间。|저장할 수 없습니다. 디스크 여유 공간을 확인하세요.
+weight.title|体重の記録|Weight Log|体重记录|체중 기록
+weight.open|体重の記録を開く|Open Weight Log|打开体重记录|체중 기록 열기
+weight.receive|eufyの体重計（Smart Scale P2／P2 Pro）から自動で記録|Record automatically from a eufy scale (Smart Scale P2 / P2 Pro)|从 eufy 体重秤（Smart Scale P2／P2 Pro）自动记录|eufy 체중계(Smart Scale P2 / P2 Pro)에서 자동으로 기록
+weight.receiveHint|DayStripの起動中に、Bluetoothの届く範囲で測った体重を記録します。Macのスリープ中に測った分は記録できません。eufy Lifeへのログインは不要です。|Records weights measured within Bluetooth range while DayStrip is running. Weights measured while the Mac is asleep are not recorded. No eufy Life sign-in is needed.|DayStrip 运行期间，记录在蓝牙范围内测量的体重。Mac 睡眠时测量的数据无法记录。无需登录 eufy Life。|DayStrip이 실행 중일 때 블루투스 범위 안에서 잰 체중을 기록합니다. Mac이 잠자는 동안 잰 것은 기록할 수 없습니다. eufy Life 로그인은 필요 없습니다.
+weight.starting|Bluetoothを準備しています…|Starting Bluetooth…|正在准备蓝牙…|블루투스를 준비하는 중…
+weight.listening|待機中です。体重計に乗ってください。|Ready. Step on the scale.|已就绪，请站上体重秤。|대기 중입니다. 체중계에 올라가세요.
+weight.heard|体重計から受信（%@）|Received from the scale (%@)|已从体重秤接收（%@）|체중계에서 수신(%@)
+weight.off|Bluetoothがオフです。|Bluetooth is off.|蓝牙已关闭。|블루투스가 꺼져 있습니다.
+weight.unsupported|このMacではBluetoothを使えません。|Bluetooth is not available on this Mac.|这台 Mac 无法使用蓝牙。|이 Mac에서는 블루투스를 사용할 수 없습니다.
+weight.denied|Bluetoothの使用が許可されていません。|Bluetooth access is not allowed.|未允许使用蓝牙。|블루투스 사용이 허용되지 않았습니다.
+weight.pending|前の記録と5kgを超えて異なります：%@|More than 5 kg from your last entry: %@|与上次记录相差超过 5 kg：%@|이전 기록과 5kg 넘게 차이 납니다: %@
+weight.accept|記録する|Record|记录|기록
+weight.discard|記録しない|Don’t Record|不记录|기록 안 함
+weight.month|30日|30 Days|30 天|30일
+weight.quarter|90日|90 Days|90 天|90일
+weight.year|1年|1 Year|1 年|1년
+weight.latest|最新：%1$@（%2$@）|Latest: %1$@ (%2$@)|最新：%1$@（%2$@）|최근: %1$@(%2$@)
+weight.kg|体重|Weight|体重|체중
+weight.none|この期間の記録はありません|No entries in this period|此期间没有记录|이 기간의 기록이 없습니다
+weight.delete|選んだ記録を削除…|Delete Selected…|删除所选记录…|선택한 기록 삭제…
+weight.deleteAsk|%d件の記録を削除しますか？|Delete %d entries?|要删除 %d 条记录吗？|기록 %d개를 삭제할까요?
 milestones.title|セミナー出演予定（カウントダウン）|Upcoming Talks (Countdown)|讲座出演安排（倒计时）|세미나 출연 예정(카운트다운)
 milestones.tab|セミナー出演予定|Talks|讲座出演|세미나 출연
 milestones.days|%d日|%dd|%d天|%d일
@@ -402,6 +423,7 @@ USAGE = {
 }
 USAGE['AppleEvents'] = ['Thingsの「今日」のタスクの表示・追加・完了に使います。', 'DayStrip shows your Today list from Things, adds to-dos to it and marks them complete.', 'DayStrip 用于显示 Things 的“今天”列表、添加待办事项并标记完成。', "Things의 '오늘' 할 일을 표시, 추가, 완료하는 데 사용합니다."]
 USAGE['RemindersFullAccess'] = ['リマインダーの今日のタスクの表示・追加・完了に使います。', 'DayStrip shows your reminders for today, adds new ones and marks them complete.', 'DayStrip 用于显示今天的提醒事项、添加新事项并标记完成。', '오늘의 미리 알림을 표시, 추가, 완료하는 데 사용합니다.']
+USAGE['BluetoothAlways'] = ['体重計で測った体重を受け取るために使います。', 'DayStrip receives the weight you measure on your scale.', 'DayStrip 用于接收体重秤测量的体重。', '체중계로 잰 체중을 받는 데 사용합니다.']
 USAGE['LocationWhenInUse'] = USAGE['Location']
 # Only touch files that change, so a build and a test can run at the same time.
 def write(path, text):

@@ -188,6 +188,26 @@ do {
     check(added.names == ["B子", "A太", "C"], "服装：名前のボタンで追加、重複しない")
     check((try? JSONDecoder().decode([Outfit].self, from: JSONEncoder().encode(list))) == list, "服装：保存して読み直しても同じ")
 }
+// 体重の記録
+do {
+    // 会社の番号2＋前置き6＋0xCF から13バイト。60.50kg = 6050 = 0x17A2
+    func raw(_ state: UInt8) -> Data { Data([0xFF, 0xFF, 1, 2, 3, 4, 5, 6, 0xCF, 0, 0, 0xA2, 0x17, 0, 0, 0, 0, state, 0, 0, 0]) }
+    check(ScalePacket(raw(0)) == ScalePacket(kg: 60.5, isFinal: true) && ScalePacket(raw(1)) == ScalePacket(kg: 60.5, isFinal: false), "体重：決まった値と途中の値を読む")
+    check(ScalePacket(raw(0).dropLast()) == nil && ScalePacket(Data(repeating: 0, count: 21)) == nil && ScalePacket(Data()) == nil, "体重：形の異なるものは読まない")
+    check(ScalePacket.isScale("eufy T9148") && !ScalePacket.isScale("eufy T9140") && !ScalePacket.isScale(nil), "体重：機種名")
+    func run(_ steps: [(Double, Bool, Double)], last: Double?) -> [Double] {
+        var w = WeighIn(), last = last, out: [Double] = []
+        for (kg, final, time) in steps { if let v = w.handle(ScalePacket(kg: kg, isFinal: final), at: Date(timeIntervalSince1970: time), last: last) { out.append(v); last = v } }
+        return out
+    }
+    check(run([(30, false, 0), (60.5, false, 1), (60.5, true, 2), (60.5, true, 3), (60.5, true, 9)], last: nil) == [60.5], "体重：1回の計測で1件")
+    check(run([(60.5, false, 1), (60.5, true, 2)], last: 60.5) == [60.5] && run([(60.5, true, 2)], last: 60.5) == [], "体重：測れば前と同じ値でも記録、残りの知らせは記録しない")
+    check(run([(60.5, true, 0), (60.5, true, 100)], last: 61) == [60.5], "体重：途中を受け取れなくても記録、あとの残りは記録しない")
+    check(run([(50, false, 0), (60.5, true, 1), (40, false, 10), (60.3, true, 12)], last: nil) == [60.5, 60.3] && run([(5, false, 0), (5, true, 1)], last: nil) == [], "体重：続けて測った分、軽すぎるもの")
+    let old = WeightRecord(date: Date(), kg: 60)
+    check(WeighIn.isUsual(65, last: old) && !WeighIn.isUsual(66, last: old) && WeighIn.isUsual(90, last: nil), "体重：5kgを超えて異なるものは確かめる")
+    check(WeightRecord.parse("６０．５") == 60.5 && WeightRecord.parse("6") == nil && WeightRecord.parse("abc") == nil, "体重：手での入力")
+}
 // 修飾キーの2度押し。(キー, 時刻, 操作の累計)
 func taps(_ steps: [(ModifierDoubleTap.Keys, Double, UInt32)]) -> [Bool] { var s = ModifierDoubleTap(); return steps.map { s.handle($0.0, time: $0.1, activity: $0.2) } }
 check(taps([(.target, 0, 5), (.none, 0.1, 5), (.target, 0.25, 5), (.none, 0.35, 5)]) == [false, false, false, true], "2度押し：2回目を離したとき")

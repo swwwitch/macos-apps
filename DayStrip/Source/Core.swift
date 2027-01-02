@@ -867,6 +867,51 @@ struct OutfitRow: Identifiable, Equatable {
     }
 }
 
+// MARK: - 体重の記録
+
+struct WeightRecord: Identifiable, Codable, Equatable {
+    var id = UUID().uuidString
+    let date: Date
+    let kg: Double
+    static let range = 20.0...250.0
+    /// 手で入力した体重。全角の数字も読む
+    static func parse(_ text: String) -> Double? {
+        let plain = (text.applyingTransform(.fullwidthToHalfwidth, reverse: false) ?? text).trimmingCharacters(in: .whitespaces)
+        return Double(plain).flatMap { range.contains($0) ? $0 : nil }
+    }
+}
+/// eufy Smart Scale P2（T9148）・P2 Pro（T9149）が周囲に知らせている内容。
+/// 形は MIT ライセンスの eufylife-ble-client（bdr99）による。先頭の2バイトは会社の番号で、CoreBluetooth では付いたまま届く
+struct ScalePacket: Equatable {
+    let kg: Double
+    let isFinal: Bool
+    init(kg: Double, isFinal: Bool) { self.kg = kg; self.isFinal = isFinal }
+    init?(_ data: Data) {
+        let bytes = [UInt8](data)
+        guard bytes.count == 21, bytes[8] == 0xCF else { return nil }
+        kg = Double(Int(bytes[12]) << 8 | Int(bytes[11])) / 100
+        isFinal = bytes[17] == 0
+    }
+    static func isScale(_ name: String?) -> Bool { name.map { $0.hasPrefix("eufy T9148") || $0.hasPrefix("eufy T9149") } ?? false }
+}
+/// 1回の計測につき、決まった体重を1度だけ返す。体重計は、決まったあとも同じ体重を知らせ続ける
+struct WeighIn {
+    static let gap: TimeInterval = 60
+    private var measuring = false, reported = false
+    private var heard: Date?
+    /// last は直前に受け取った体重。途中を受け取れず、同じ値だけが届いたときは、前回の残りとみなす
+    mutating func handle(_ packet: ScalePacket, at now: Date, last: Double?) -> Double? {
+        if let heard, now.timeIntervalSince(heard) > Self.gap { measuring = false; reported = false }
+        heard = now
+        guard packet.isFinal else { if packet.kg > 0 { measuring = true; reported = false }; return nil }
+        guard !reported, WeightRecord.range.contains(packet.kg), measuring || packet.kg != last else { return nil }
+        reported = true; measuring = false
+        return packet.kg
+    }
+    /// 家族や荷物の重さを混ぜないよう、前の記録と5kgを超えて異なるものは確かめる
+    static func isUsual(_ kg: Double, last: WeightRecord?) -> Bool { last.map { abs($0.kg - kg) <= 5 } ?? true }
+}
+
 // MARK: - 天気の記録
 
 /// その日の天気の控え。日付（2026-12-30 の形）ごとに1つ

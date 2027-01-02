@@ -3,4 +3,5 @@
 "NSLocationUsageDescription" = "현재 위치의 날씨를 표시하는 데 사용합니다.";
 "NSAppleEventsUsageDescription" = "Things의 '오늘' 할 일을 표시, 추가, 완료하는 데 사용합니다.";
 "NSRemindersFullAccessUsageDescription" = "오늘의 미리 알림을 표시, 추가, 완료하는 데 사용합니다.";
+"NSBluetoothAlwaysUsageDescription" = "체중계로 잰 체중을 받는 데 사용합니다.";
 "NSLocationWhenInUseUsageDescription" = "현재 위치의 날씨를 표시하는 데 사용합니다.";

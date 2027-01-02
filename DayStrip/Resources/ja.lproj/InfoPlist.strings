@@ -3,4 +3,5 @@
 "NSLocationUsageDescription" = "現在地の天気を表示するために使います。";
 "NSAppleEventsUsageDescription" = "Thingsの「今日」のタスクの表示・追加・完了に使います。";
 "NSRemindersFullAccessUsageDescription" = "リマインダーの今日のタスクの表示・追加・完了に使います。";
+"NSBluetoothAlwaysUsageDescription" = "体重計で測った体重を受け取るために使います。";
 "NSLocationWhenInUseUsageDescription" = "現在地の天気を表示するために使います。";

@@ -9,6 +9,7 @@ struct Actions {
     let settings: () -> Void
     let milestones: (String?) -> Void
     let outfits: () -> Void
+    let weights: () -> Void
     let help: () -> Void
     let quit: () -> Void
 }
@@ -104,6 +105,7 @@ struct StripView: View {
                 Spacer()
                 BarButton(symbol: state.pinned ? "pin.fill" : "pin", label: L(state.pinned ? "strip.unpin" : "strip.pin"), active: state.pinned) { state.pinned.toggle() }
                 BarButton(symbol: "tshirt", label: L("outfit.open"), action: actions.outfits)
+                BarButton(symbol: "scalemass", label: L("weight.open"), action: actions.weights)
                 BarButton(symbol: "gearshape", label: L("settings"), action: actions.settings)
             }
             .padding(.horizontal, 14).frame(height: state.barHeight)

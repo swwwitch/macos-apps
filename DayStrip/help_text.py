@@ -61,6 +61,12 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 会った人が2人以上のときは「、」で区切ります。前に入力した人は、名前のボタンを押すと追加できます。
 - 「人ごと」では、会った人の名前順に、日付の新しいものから並びます。2人に会った日は、それぞれの行に表示します。「日付順」では、1回の外出を1行で表示します。
 - 人・服装・場所で検索できます。名前で検索すると、その人と会った日の服装だけが並びます。
+## 体重の記録
+eufyの体重計「Smart Scale P2」（T9148）・「P2 Pro」（T9149）で測った体重を、自動で記録します。パネル右上の体重計のボタンか、ファイルメニューの「体重の記録を開く」で開きます。
+- 「自動で記録」をオンにし、Bluetoothの使用を許可してから、体重計に乗ってください。eufy Lifeへのログインは不要です。
+- 記録できるのは、DayStripの起動中に、Macの近くで測った分だけです。Macのスリープ中に測った分は、下の欄に日時と体重を入力して追加できます。
+- 前の記録と5kgを超えて異なるときは、ほかの人や荷物の重さが混ざらないよう、記録する前に確認します。
+- 記録するのは体重だけで、体脂肪率などは記録しません。
 ## キーボードショートカット
 Googleカレンダーと同じキーが使えます。パネルの上にカーソルがあり、入力中でないときに働きます。?で一覧を表示します。
 - NかJ：次の週／PかK：前の週／T：今日に戻る
@@ -81,6 +87,8 @@ C・E・Deleteは、「今週の予定」を表示しているときだけ使え
 - 天気の取得のため、約1km単位に丸めた緯度・経度をOpen-Meteoに送信します。入力した地名と現在地の地名は、Appleのサービスで調べます。移動の［計算］を押すと、入力した場所と到着の時刻をAppleの「マップ」に送ります。乗換案内を開くと、駅名と日時がYahoo!に送られます。
 - 天気の記録：日付ごとの天気・気温・場所を、このMacの中だけに保存します。
 - 服装の記録：服装・会った人・場所や用件を、このMacの中だけに保存します。設定の書き出し・同期には含みません。
+- 体重の記録：体重と測った日時を、このMacの中だけに保存します。設定の書き出し・同期には含みません。
+- Bluetooth：体重の自動記録をオンにしたときだけ、体重計の知らせを受け取るために使います。
 - 天気の情報：Open-Meteo.com（CC BY 4.0）
 ## 困ったときは
 - 予定が出ない：システム設定＞プライバシーとセキュリティ＞カレンダーで、DayStripを「フルアクセス」にします。
@@ -149,6 +157,12 @@ Record what you wore and who you met when you went out, then see what you wore e
 - Separate names with commas. Click a name button to add someone you entered before.
 - By Person lists entries by name, newest first. A day with two people appears under each of them. By Date shows one row per outing.
 - Search by person, outfit or place. Search for a name to see only what you wore when you met that person.
+## Weight Log
+Records the weight you measure on a eufy Smart Scale P2 (T9148) or P2 Pro (T9149). Open it with the scale button at the top right of the panel, or with Open Weight Log in the File menu.
+- Turn on automatic recording, allow Bluetooth, then step on the scale. No eufy Life sign-in is needed.
+- Only weights measured near the Mac while DayStrip is running are recorded. To add one measured while the Mac was asleep, enter the date and weight at the bottom.
+- If a weight is more than 5 kg from your last entry, you are asked before it is recorded, so other people and luggage stay out.
+- Only weight is recorded, not body fat or other values.
 ## Keyboard shortcuts
 DayStrip uses the same keys as Google Calendar. They work while the pointer is over the panel and you are not typing. Press ? to see the list.
 - N or J: next week / P or K: previous week / T: back to today
@@ -169,6 +183,8 @@ The menu bar display is left out of recordings and screenshots. While you record
 - The latitude and longitude, rounded to about 1 km, are sent to Open-Meteo to get the weather. Place names are looked up with Apple's service. When you click Calculate under Add Travel, the places and arrival time are sent to Apple Maps. Opening the route planner sends the stations, date and time to Yahoo! Japan.
 - Weather log: the weather, temperatures and place for each day are kept on this Mac only.
 - Outfit log: outfits, people and places are kept on this Mac only, and are not included in settings export or sync.
+- Weight log: weights and times are kept on this Mac only, and are not included in settings export or sync.
+- Bluetooth: used only when automatic weight recording is on, to receive readings from the scale.
 - Weather data by Open-Meteo.com (CC BY 4.0)
 ## Troubleshooting
 - No events: give DayStrip Full Access in System Settings > Privacy & Security > Calendars.
@@ -237,6 +253,12 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 多人时请用逗号分隔。点按姓名按钮可添加以前输入过的人。
 - “按人”按姓名排列，日期新的在前。同一天见到两人时，会分别显示在各自的行中。“按日期”每次外出显示一行。
 - 可按人物、着装或地点搜索。搜索姓名时，仅显示与此人见面时的着装。
+## 体重记录
+自动记录用 eufy 体重秤 Smart Scale P2（T9148）或 P2 Pro（T9149）测量的体重。点按面板右上角的体重秤按钮，或选择“文件”菜单中的“打开体重记录”。
+- 打开自动记录并允许使用蓝牙，然后站上体重秤。无需登录 eufy Life。
+- 仅记录 DayStrip 运行期间在 Mac 附近测量的体重。Mac 睡眠时测量的数据，可在下方输入日期和体重进行添加。
+- 与上次记录相差超过 5 kg 时，会先询问再记录，以免混入他人或行李的重量。
+- 仅记录体重，不记录体脂率等数据。
 ## 键盘快捷键
 可使用与 Google 日历相同的按键。指针位于面板上且未在输入时有效。按 ? 可显示列表。
 - N 或 J：下一周／P 或 K：上一周／T：返回今天
@@ -257,6 +279,8 @@ C、E、Delete 仅在显示“本周日程”时可用。由于没有对应功�
 - 为获取天气，会将精确到约 1 公里的经纬度发送至 Open-Meteo。地名通过 Apple 的服务查询。在添加行程时点按“计算”，会将地点和到达时间发送给 Apple 地图。打开换乘查询时，车站名和日期时间会发送给 Yahoo! Japan。
 - 天气记录：每天的天气、气温和地点仅保存在本机上。
 - 着装记录：着装、见到的人和地点仅保存在本机上，不包含在设置的导出和同步中。
+- 体重记录：体重和测量时间仅保存在本机上，不包含在设置的导出和同步中。
+- 蓝牙：仅在打开体重自动记录时，用于接收体重秤的数据。
 - 天气数据：Open-Meteo.com（CC BY 4.0）
 ## 疑难解答
 - 不显示日程：请在“系统设置”>“隐私与安全性”>“日历”中将 DayStrip 设为“完全访问”。
@@ -325,6 +349,12 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - 여러 명이면 쉼표로 구분합니다. 전에 입력한 사람은 이름 버튼을 눌러 추가할 수 있습니다.
 - '사람별'에서는 이름순으로, 최근 날짜부터 표시합니다. 두 명을 만난 날은 각각의 행에 표시합니다. '날짜순'에서는 외출 한 번을 한 행으로 표시합니다.
 - 사람, 옷차림, 장소로 검색할 수 있습니다. 이름으로 검색하면 그 사람을 만난 날의 옷차림만 표시합니다.
+## 체중 기록
+eufy 체중계 Smart Scale P2(T9148), P2 Pro(T9149)로 잰 체중을 자동으로 기록합니다. 패널 오른쪽 위의 체중계 버튼이나 파일 메뉴의 '체중 기록 열기'로 엽니다.
+- 자동 기록을 켜고 블루투스 사용을 허용한 뒤 체중계에 올라가세요. eufy Life 로그인은 필요 없습니다.
+- DayStrip이 실행 중일 때 Mac 근처에서 잰 체중만 기록합니다. Mac이 잠자는 동안 잰 것은 아래에 날짜와 체중을 입력해 추가할 수 있습니다.
+- 이전 기록과 5kg 넘게 차이 나면 다른 사람이나 짐의 무게가 섞이지 않도록 기록하기 전에 확인합니다.
+- 체중만 기록하며 체지방률 등은 기록하지 않습니다.
 ## 키보드 단축키
 Google 캘린더와 같은 키를 사용할 수 있습니다. 포인터가 패널 위에 있고 입력 중이 아닐 때 작동합니다. ?를 누르면 목록이 표시됩니다.
 - N 또는 J: 다음 주 / P 또는 K: 이전 주 / T: 오늘로 돌아가기
@@ -345,6 +375,8 @@ C, E, Delete는 '이번 주 일정'을 표시할 때만 사용할 수 있습니�
 - 날씨를 가져오기 위해 약 1km 단위로 반올림한 위도와 경도를 Open-Meteo에 전송합니다. 지명은 Apple 서비스로 찾습니다. 이동 추가에서 ‘계산’을 누르면 장소와 도착 시간을 Apple 지도에 보냅니다. 환승 안내를 열면 역 이름과 날짜, 시간이 Yahoo! Japan에 전송됩니다.
 - 날씨 기록: 날짜별 날씨, 기온, 위치를 이 Mac에만 저장합니다.
 - 옷차림 기록: 옷차림, 만난 사람, 장소를 이 Mac에만 저장하며 설정 내보내기와 동기화에는 포함하지 않습니다.
+- 체중 기록: 체중과 측정 시각을 이 Mac에만 저장하며 설정 내보내기와 동기화에는 포함하지 않습니다.
+- 블루투스: 체중 자동 기록을 켰을 때만 체중계의 데이터를 받는 데 사용합니다.
 - 날씨 정보: Open-Meteo.com(CC BY 4.0)
 ## 문제 해결
 - 일정이 보이지 않음: 시스템 설정 > 개인정보 보호 및 보안 > 캘린더에서 DayStrip을 '전체 접근'으로 설정하세요.

@@ -3,4 +3,5 @@
 "NSLocationUsageDescription" = "DayStrip shows the weather where you are.";
 "NSAppleEventsUsageDescription" = "DayStrip shows your Today list from Things, adds to-dos to it and marks them complete.";
 "NSRemindersFullAccessUsageDescription" = "DayStrip shows your reminders for today, adds new ones and marks them complete.";
+"NSBluetoothAlwaysUsageDescription" = "DayStrip receives the weight you measure on your scale.";
 "NSLocationWhenInUseUsageDescription" = "DayStrip shows the weather where you are.";
