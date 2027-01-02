@@ -63,8 +63,9 @@ Records the weight you measure on a eufy Smart Scale P2 (T9148) or P2 Pro (T9149
 - Turn on automatic recording, allow Bluetooth, then step on the scale. No eufy Life sign-in is needed.
 - Only weights measured near the Mac while DayStrip is running are recorded. To add one measured while the Mac was asleep, enter the date and weight at the bottom.
 - If a weight is more than 5 kg from your last entry, you are asked before it is recorded, so other people and luggage stay out.
+- The list shows the 10 newest entries in the selected period. Turn on Show All to see or delete the rest.
 - The orange line on the chart is a trend curve. It smooths daily ups and downs to show the overall direction, and appears when the period has three or more entries. Turn it off with Trend Curve.
-- Bluetooth provides weight only. To import body fat, muscle, BMI and more every 30 minutes, including past entries, click Sign In and sign in to eufy Life.
+- Bluetooth provides weight only. To import body fat, muscle, BMI and more, including past entries, click Sign In and sign in to eufy Life. Entries are imported when DayStrip starts and when you open the panel or Weight Log, at most every 5 minutes.
 - eufy Life entries arrive after the app on your phone has synced. An entry for the same weigh-in as a Bluetooth reading is combined with it.
 - This import is not an official eufy feature. It may stop working without notice, and your account could be restricted. If you signed up with Google or Apple, set a password in eufy Life first.
 ## Keyboard shortcuts

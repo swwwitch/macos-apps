@@ -300,6 +300,7 @@
 "weight.deleteAsk" = "要删除 %d 条记录吗？";
 "weight.metric" = "图表项目";
 "weight.trend" = "趋势曲线";
+"weight.showAll" = "显示全部（%d 条）";
 "weight.fat" = "体脂率";
 "weight.muscle" = "肌肉量";
 "weight.water" = "水分";
@@ -315,10 +316,10 @@
 "eufy.ready" = "已导入（%@）";
 "eufy.choose" = "有多人的记录。哪一个是您的？";
 "eufy.rejected" = "无法登录，请检查邮箱地址和密码。";
-"eufy.network" = "无法连接，将在 30 分钟后重试。";
+"eufy.network" = "无法连接，下次打开面板时将重试。";
 "eufy.server" = "无法读取 eufy Life 的响应，服务可能已更改。";
 "eufy.keychain" = "无法保存到钥匙串。";
-"eufy.hint" = "每 30 分钟导入一次。手机上的 eufy Life 应用同步后数据才会到达。也会导入过去的记录。";
+"eufy.hint" = "在 DayStrip 启动时以及打开面板或此窗口时导入（最多每 5 分钟一次）。手机上的 eufy Life 应用同步后数据才会到达。也会导入过去的记录。";
 "eufy.signInTitle" = "登录 eufy Life";
 "eufy.signInNote" = "这不是 eufy 官方提供的方式，可能会在不另行通知的情况下失效，账户也可能受到限制。密码仅保存在这台 Mac 的钥匙串中，并且只发送到 eufy Life 服务器。";
 "eufy.email" = "邮箱地址";

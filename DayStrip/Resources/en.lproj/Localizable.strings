@@ -300,6 +300,7 @@
 "weight.deleteAsk" = "Delete %d entries?";
 "weight.metric" = "Chart";
 "weight.trend" = "Trend Curve";
+"weight.showAll" = "Show All (%d)";
 "weight.fat" = "Body Fat";
 "weight.muscle" = "Muscle";
 "weight.water" = "Water";
@@ -315,10 +316,10 @@
 "eufy.ready" = "Imported (%@)";
 "eufy.choose" = "There are entries for more than one person. Which are yours?";
 "eufy.rejected" = "Could not sign in. Check your email address and password.";
-"eufy.network" = "Could not connect. DayStrip will try again in 30 minutes.";
+"eufy.network" = "Could not connect. DayStrip will try again the next time you open the panel.";
 "eufy.server" = "Could not read the reply from eufy Life. The service may have changed.";
 "eufy.keychain" = "Could not save to the keychain.";
-"eufy.hint" = "Imports every 30 minutes. Entries arrive after the eufy Life app on your phone has synced. Past entries are included.";
+"eufy.hint" = "Imports when DayStrip starts and when you open the panel or this window (at most every 5 minutes). Entries arrive after the eufy Life app on your phone has synced. Past entries are included.";
 "eufy.signInTitle" = "Sign In to eufy Life";
 "eufy.signInNote" = "This is not an official eufy feature. It may stop working without notice, and your account could be restricted. Your password is stored only in the keychain on this Mac and sent only to eufy Life.";
 "eufy.email" = "Email Address";

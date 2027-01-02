@@ -307,6 +307,7 @@ weight.delete|選んだ記録を削除…|Delete Selected…|删除所选记录�
 weight.deleteAsk|%d件の記録を削除しますか？|Delete %d entries?|要删除 %d 条记录吗？|기록 %d개를 삭제할까요?
 weight.metric|グラフの項目|Chart|图表项目|그래프 항목
 weight.trend|近似曲線|Trend Curve|趋势曲线|추세선
+weight.showAll|すべて表示（%d件）|Show All (%d)|显示全部（%d 条）|모두 표시(%d개)
 weight.fat|体脂肪率|Body Fat|体脂率|체지방률
 weight.muscle|筋肉量|Muscle|肌肉量|근육량
 weight.water|水分|Water|水分|수분
@@ -322,10 +323,10 @@ eufy.working|取り込んでいます…|Importing…|正在导入…|가져오�
 eufy.ready|取り込みました（%@）|Imported (%@)|已导入（%@）|가져왔습니다(%@)
 eufy.choose|2人以上の記録があります。どれがご自分の記録ですか？|There are entries for more than one person. Which are yours?|有多人的记录。哪一个是您的？|여러 명의 기록이 있습니다. 본인의 기록은 어느 것인가요?
 eufy.rejected|ログインできませんでした。メールアドレスとパスワードをご確認ください。|Could not sign in. Check your email address and password.|无法登录，请检查邮箱地址和密码。|로그인할 수 없습니다. 이메일 주소와 비밀번호를 확인하세요.
-eufy.network|接続できませんでした。30分後にもう一度試します。|Could not connect. DayStrip will try again in 30 minutes.|无法连接，将在 30 分钟后重试。|연결할 수 없습니다. 30분 뒤에 다시 시도합니다.
+eufy.network|接続できませんでした。次にパネルを開いたときに、もう一度試します。|Could not connect. DayStrip will try again the next time you open the panel.|无法连接，下次打开面板时将重试。|연결할 수 없습니다. 다음에 패널을 열 때 다시 시도합니다.
 eufy.server|eufy Lifeの返事を読み取れませんでした。仕様が変わった可能性があります。|Could not read the reply from eufy Life. The service may have changed.|无法读取 eufy Life 的响应，服务可能已更改。|eufy Life의 응답을 읽을 수 없습니다. 서비스가 변경되었을 수 있습니다.
 eufy.keychain|キーチェーンに保存できませんでした。|Could not save to the keychain.|无法保存到钥匙串。|키체인에 저장할 수 없습니다.
-eufy.hint|30分ごとに取り込みます。スマートフォンのeufy Lifeアプリを開いて同期したあとに届きます。過去の記録も入ります。|Imports every 30 minutes. Entries arrive after the eufy Life app on your phone has synced. Past entries are included.|每 30 分钟导入一次。手机上的 eufy Life 应用同步后数据才会到达。也会导入过去的记录。|30분마다 가져옵니다. 스마트폰의 eufy Life 앱을 열어 동기화한 뒤에 도착합니다. 과거 기록도 가져옵니다.
+eufy.hint|DayStripの起動時と、パネルかこの画面を開いたときに取り込みます（5分に1回まで）。スマートフォンのeufy Lifeアプリを開いて同期したあとに届きます。過去の記録も入ります。|Imports when DayStrip starts and when you open the panel or this window (at most every 5 minutes). Entries arrive after the eufy Life app on your phone has synced. Past entries are included.|在 DayStrip 启动时以及打开面板或此窗口时导入（最多每 5 分钟一次）。手机上的 eufy Life 应用同步后数据才会到达。也会导入过去的记录。|DayStrip을 시작할 때와 패널이나 이 창을 열 때 가져옵니다(5분에 한 번까지). 스마트폰의 eufy Life 앱을 열어 동기화한 뒤에 도착합니다. 과거 기록도 가져옵니다.
 eufy.signInTitle|eufy Lifeにログイン|Sign In to eufy Life|登录 eufy Life|eufy Life 로그인
 eufy.signInNote|eufyが公開している方法ではないため、予告なく使えなくなることや、アカウントが制限されることがあります。パスワードはこのMacのキーチェーンだけに保存し、eufy Lifeのサーバーにだけ送ります。|This is not an official eufy feature. It may stop working without notice, and your account could be restricted. Your password is stored only in the keychain on this Mac and sent only to eufy Life.|这不是 eufy 官方提供的方式，可能会在不另行通知的情况下失效，账户也可能受到限制。密码仅保存在这台 Mac 的钥匙串中，并且只发送到 eufy Life 服务器。|eufy가 공식적으로 제공하는 방법이 아니므로 예고 없이 사용할 수 없게 되거나 계정이 제한될 수 있습니다. 비밀번호는 이 Mac의 키체인에만 저장하고 eufy Life 서버에만 보냅니다.
 eufy.email|メールアドレス|Email Address|邮箱地址|이메일 주소

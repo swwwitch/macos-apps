@@ -41,10 +41,6 @@ import SwiftUI
         guard !CalendarStore.demo else { return }
         cloud.onRecords = { [weak self] in self?.merge($0) }
         cloud.start()
-        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
-            // 復帰の直後はネットワークがまだつながっていないことがある
-            DispatchQueue.main.asyncAfter(deadline: .now() + 15) { MainActor.assumeIsolated { self?.cloud.refresh() } }
-        }
     }
     private func update() {
         guard !CalendarStore.demo else { return }
@@ -94,6 +90,8 @@ struct WeightView: View {
     @State private var metric = Metric.weight
     @AppStorage("showsWeightTrend") private var showsTrend = true
     @State private var signsIn = false
+    @State private var showsAll = false
+    private static let limit = 10
     @State private var days = 90
     @State private var selection = Set<WeightRecord.ID>()
     @State private var confirmsDelete = false
@@ -135,9 +133,9 @@ struct WeightView: View {
                 Spacer()
                 if let last = store.items.last { Text(LF("weight.latest", Self.kg(last.kg), last.date.formatted(.dateTime.month(.defaultDigits).day().hour().minute()))).monospacedDigit() }
             }.padding(.horizontal, 16).padding(.top, 16)
-            chart(shown).frame(height: 200).padding(16)
+            chart(shown).frame(minHeight: 280, maxHeight: .infinity).padding(16)
             Divider()
-            Table(shown.reversed(), selection: $selection) {
+            Table(showsAll ? shown.reversed() : shown.suffix(Self.limit).reversed(), selection: $selection) {
                 TableColumn(L("milestones.date")) { Text($0.date.formatted(.dateTime.year().month(.defaultDigits).day().weekday(.abbreviated).hour().minute())).monospacedDigit() }.width(min: 150, ideal: 200)
                 TableColumn(L("weight.kg")) { Text(Self.kg($0.kg)).monospacedDigit() }.width(min: 70, ideal: 76)
                 TableColumn(L("weight.fat")) { Text(Self.text($0.body?.fat, 1, "%")).monospacedDigit() }.width(min: 56, ideal: 66)
@@ -148,7 +146,7 @@ struct WeightView: View {
                 TableColumn(L("weight.bmr")) { Text(Self.text($0.body?.bmr, 0, " kcal")).monospacedDigit() }.width(min: 70, ideal: 76)
                 TableColumn(L("weight.visceral")) { Text(Self.text($0.body?.visceral, 0)).monospacedDigit() }.width(min: 56, ideal: 66)
                 TableColumn(L("weight.age")) { Text(Self.text($0.body?.age, 0)).monospacedDigit() }.width(min: 56, ideal: 66)
-            }.frame(minHeight: 140).onDeleteCommand { if !selection.isEmpty { confirmsDelete = true } }
+            }.frame(height: 292).onDeleteCommand { if !selection.isEmpty { confirmsDelete = true } }
             Divider()
             HStack(spacing: 12) {
                 DatePicker(L("milestones.date"), selection: $day, in: ...Date()).labelsHidden().fixedSize()
@@ -157,10 +155,13 @@ struct WeightView: View {
                 Button(L("milestones.add"), action: addTyped).disabled(typed == nil)
                 Spacer()
                 if store.saveFailed { Text(L("outfit.saveFailed")).foregroundStyle(.orange) }
+                if shown.count > Self.limit { Toggle(LF("weight.showAll", shown.count), isOn: $showsAll).fixedSize() }
                 Button(L("weight.delete"), role: .destructive) { confirmsDelete = true }.disabled(selection.isEmpty)
             }.padding(16)
         }
-        .frame(minWidth: 900, minHeight: 720)
+        .frame(minWidth: 900, minHeight: 860)
+        // 見えなくなった記録を、選んだまま削除しない
+        .onChange(of: showsAll) { _, _ in selection = [] }.onChange(of: days) { _, _ in selection = [] }
         .sheet(isPresented: $signsIn) { EufySignIn(cloud: cloud) }
         .confirmationDialog(LF("weight.deleteAsk", selection.count), isPresented: $confirmsDelete) {
             Button(L("milestones.delete"), role: .destructive) { store.remove(selection); selection = [] }

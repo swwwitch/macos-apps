@@ -300,6 +300,7 @@
 "weight.deleteAsk" = "%d件の記録を削除しますか？";
 "weight.metric" = "グラフの項目";
 "weight.trend" = "近似曲線";
+"weight.showAll" = "すべて表示（%d件）";
 "weight.fat" = "体脂肪率";
 "weight.muscle" = "筋肉量";
 "weight.water" = "水分";
@@ -315,10 +316,10 @@
 "eufy.ready" = "取り込みました（%@）";
 "eufy.choose" = "2人以上の記録があります。どれがご自分の記録ですか？";
 "eufy.rejected" = "ログインできませんでした。メールアドレスとパスワードをご確認ください。";
-"eufy.network" = "接続できませんでした。30分後にもう一度試します。";
+"eufy.network" = "接続できませんでした。次にパネルを開いたときに、もう一度試します。";
 "eufy.server" = "eufy Lifeの返事を読み取れませんでした。仕様が変わった可能性があります。";
 "eufy.keychain" = "キーチェーンに保存できませんでした。";
-"eufy.hint" = "30分ごとに取り込みます。スマートフォンのeufy Lifeアプリを開いて同期したあとに届きます。過去の記録も入ります。";
+"eufy.hint" = "DayStripの起動時と、パネルかこの画面を開いたときに取り込みます（5分に1回まで）。スマートフォンのeufy Lifeアプリを開いて同期したあとに届きます。過去の記録も入ります。";
 "eufy.signInTitle" = "eufy Lifeにログイン";
 "eufy.signInNote" = "eufyが公開している方法ではないため、予告なく使えなくなることや、アカウントが制限されることがあります。パスワードはこのMacのキーチェーンだけに保存し、eufy Lifeのサーバーにだけ送ります。";
 "eufy.email" = "メールアドレス";

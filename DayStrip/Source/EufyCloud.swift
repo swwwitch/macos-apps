@@ -39,11 +39,11 @@ struct EufyVault {
     private let vault: EufyVault
     private let session: URLSession
     private let defaults: UserDefaults
-    private var timer: Timer?
+    private var attempted = Date.distantPast
     private var job: Task<Void, Never>?
     private var account: EufyAccount?
     private var found: [CloudWeight] = []
-    static let interval: TimeInterval = 30 * 60
+    static let minimum: TimeInterval = 5 * 60
     private static let profileKey = "eufyProfile"
     private var profile: String? { defaults.string(forKey: Self.profileKey) }
 
@@ -57,24 +57,25 @@ struct EufyVault {
         if account != nil { sync() }
     }
     func signIn(email: String, password: String) {
-        job?.cancel(); timer?.invalidate(); defaults.removeObject(forKey: Self.profileKey)
+        job?.cancel(); defaults.removeObject(forKey: Self.profileKey)
         account = EufyAccount(email: email.trimmingCharacters(in: .whitespacesAndNewlines), password: password)
         self.email = account?.email
         sync()
     }
     /// ログイン情報だけを消す。取り込んだ記録は残す
     func signOut() {
-        job?.cancel(); timer?.invalidate(); vault.clear(); defaults.removeObject(forKey: Self.profileKey)
+        job?.cancel(); vault.clear(); defaults.removeObject(forKey: Self.profileKey)
         account = nil; email = nil; found = []; state = .signedOut
     }
     func choose(_ id: String) { defaults.set(id, forKey: Self.profileKey); deliver() }
-    /// 自動の取り込み。ログインを拒まれたあとは、入力し直すまで繰り返さない
-    func refresh() {
+    /// パネルか「体重の記録」を開いたときの取り込み。続けて開いても、5分に1回まで。ログインを拒まれたあとは、入力し直すまで繰り返さない
+    func refresh(minimum: TimeInterval = EufyCloud.minimum) {
+        guard Date().timeIntervalSince(attempted) >= minimum else { return }
         switch state { case .working, .choosing, .failed(.rejected), .signedOut: return; default: sync() }
     }
     func sync() {
         guard account != nil else { return }
-        job?.cancel(); state = .working
+        job?.cancel(); state = .working; attempted = Date()
         job = Task {
             do {
                 let records = try await fetch()
@@ -84,13 +85,7 @@ struct EufyVault {
                 guard !Task.isCancelled else { return }
                 state = .failed(error as? Failure ?? .network)
             }
-            schedule()
         }
-    }
-    private func schedule() {
-        timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: Self.interval, repeats: false) { [weak self] _ in MainActor.assumeIsolated { self?.refresh() } }
-        timer?.tolerance = 60
     }
     private func deliver() {
         let people = EufyProfile.list(found)
@@ -98,7 +93,7 @@ struct EufyVault {
         if people.count > 1, !people.contains(where: { $0.id == profile }) { state = .choosing(people); return }
         let id = people.count == 1 && profile == nil ? people.first?.id : profile
         if let id { defaults.set(id, forKey: Self.profileKey); onRecords?(found.filter { $0.customer == id }) }
-        found = []; state = .ready(Date()); schedule()
+        found = []; state = .ready(Date())
     }
 
     private func fetch() async throws -> [CloudWeight] {

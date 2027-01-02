@@ -143,7 +143,7 @@ enum SingleInstance {
         strip.onDismissList = { [weak self] in guard let self, self.calendar.showsKeys else { return false }; self.calendar.showsKeys = false; return true }
         strip.onSave = { [weak self] in self?.calendar.saveByKey() ?? false }
         calendar.onJump = { [weak self] in self?.strip.takeKey() }
-        strip.onOpen = { [weak self] in self?.weather.refreshIfStale(); self?.calendar.checkAccess(); self?.tasks.opened(); self?.inbox.opened(); self?.layoutBottom() }
+        strip.onOpen = { [weak self] in self?.weather.refreshIfStale(); self?.calendar.checkAccess(); self?.tasks.opened(); self?.inbox.opened(); self?.weights.cloud.refresh(); self?.layoutBottom() }
         strip.onClose = { [weak self] in self?.calendar.forgetMoves(); self?.calendar.cancelDraft(); self?.calendar.showsKeys = false; self?.calendar.showToday(); self?.tasks.cancelAdd(); self?.tasks.closed(); self?.inbox.cancelAdd(); self?.inbox.closed() }   // 次に開いたときは今日から
         launcher.keys.action = { [weak self] _ in self?.strip.toggle() }
         launcher.register()
@@ -269,12 +269,13 @@ enum SingleInstance {
         AppSwitcherWindowReveal.preserveAuxiliaryWindowOnActivation()
         strip.makeWay()
         if weightWindow == nil {
-            weightWindow = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 960, height: 820), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
+            weightWindow = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 960, height: 940), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
             let hosting = NSHostingView(rootView: WeightView(store: weights, cloud: weights.cloud)); hosting.sizingOptions = [.minSize]
             weightWindow!.title = L("weight.title"); weightWindow!.contentView = hosting; weightWindow!.isReleasedWhenClosed = false; weightWindow!.center()
-            weightWindow!.setFrameAutosaveName("weights")
+            weightWindow!.setFrameAutosaveName("weights2")   // 1.47 でグラフを高くしたので、前の大きさを引き継がない
         }
         if weightWindow!.isMiniaturized { weightWindow!.deminiaturize(nil) }
+        weights.cloud.refresh()
         weightWindow!.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
         weightWindow!.orderFrontRegardless()
         strip.updateLevel()

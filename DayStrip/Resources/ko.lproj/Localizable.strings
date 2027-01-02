@@ -300,6 +300,7 @@
 "weight.deleteAsk" = "기록 %d개를 삭제할까요?";
 "weight.metric" = "그래프 항목";
 "weight.trend" = "추세선";
+"weight.showAll" = "모두 표시(%d개)";
 "weight.fat" = "체지방률";
 "weight.muscle" = "근육량";
 "weight.water" = "수분";
@@ -315,10 +316,10 @@
 "eufy.ready" = "가져왔습니다(%@)";
 "eufy.choose" = "여러 명의 기록이 있습니다. 본인의 기록은 어느 것인가요?";
 "eufy.rejected" = "로그인할 수 없습니다. 이메일 주소와 비밀번호를 확인하세요.";
-"eufy.network" = "연결할 수 없습니다. 30분 뒤에 다시 시도합니다.";
+"eufy.network" = "연결할 수 없습니다. 다음에 패널을 열 때 다시 시도합니다.";
 "eufy.server" = "eufy Life의 응답을 읽을 수 없습니다. 서비스가 변경되었을 수 있습니다.";
 "eufy.keychain" = "키체인에 저장할 수 없습니다.";
-"eufy.hint" = "30분마다 가져옵니다. 스마트폰의 eufy Life 앱을 열어 동기화한 뒤에 도착합니다. 과거 기록도 가져옵니다.";
+"eufy.hint" = "DayStrip을 시작할 때와 패널이나 이 창을 열 때 가져옵니다(5분에 한 번까지). 스마트폰의 eufy Life 앱을 열어 동기화한 뒤에 도착합니다. 과거 기록도 가져옵니다.";
 "eufy.signInTitle" = "eufy Life 로그인";
 "eufy.signInNote" = "eufy가 공식적으로 제공하는 방법이 아니므로 예고 없이 사용할 수 없게 되거나 계정이 제한될 수 있습니다. 비밀번호는 이 Mac의 키체인에만 저장하고 eufy Life 서버에만 보냅니다.";
 "eufy.email" = "이메일 주소";
