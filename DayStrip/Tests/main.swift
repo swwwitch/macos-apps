@@ -230,6 +230,16 @@ do {
     check(WeightMerge.merged([once[0]], mine, removed: [RemovedWeight(cloud: once[1].cloud, date: once[1].date, kg: once[1].kg)]).count == 1 && WeightMerge.merged([], mine, removed: [RemovedWeight(cloud: nil, date: local.date, kg: local.kg)]).count == 1, "eufy：削除した記録は戻さない")
     check((try? JSONDecoder().decode(WeightRecord.self, from: Data(#"{"id":"a","date":0,"kg":60}"#.utf8)))?.body == nil && (try? JSONDecoder().decode(WeightRecord.self, from: JSONEncoder().encode(once[0]))) == once[0], "eufy：前の版の記録も読める")
 }
+// 近似曲線
+do {
+    func day(_ d: Double) -> Date { Date(timeIntervalSince1970: d * 86400) }
+    let line = TrendCurve.points((0..<30).map { (day(Double($0)), 60 + Double($0) * 0.1) }, count: 30)
+    check(line.count == 30 && line.enumerated().allSatisfy { abs($1.value - (60 + Double($0) * 0.1)) < 1e-6 }, "近似曲線：まっすぐな増減は、そのまま通る")
+    let noisy = TrendCurve.points((0..<60).map { (day(Double($0)), $0 % 2 == 0 ? 59 : 61) })
+    check(noisy.first?.date == day(0) && noisy.last?.date == day(59) && noisy.allSatisfy { abs($0.value - 60) < 0.3 }, "近似曲線：日ごとの上下をならす")
+    check(TrendCurve.points([(day(0), 60), (day(1), 61)]).isEmpty && TrendCurve.points([(day(0), 60), (day(0), 61), (day(0), 62)]).isEmpty, "近似曲線：記録が足りなければ出さない")
+    check(TrendCurve.points([(day(0), 60), (day(0), 60), (day(400), 64)]).allSatisfy { $0.value.isFinite && (59...65).contains($0.value) }, "近似曲線：間があいても乱れない")
+}
 // 修飾キーの2度押し。(キー, 時刻, 操作の累計)
 func taps(_ steps: [(ModifierDoubleTap.Keys, Double, UInt32)]) -> [Bool] { var s = ModifierDoubleTap(); return steps.map { s.handle($0.0, time: $0.1, activity: $0.2) } }
 check(taps([(.target, 0, 5), (.none, 0.1, 5), (.target, 0.25, 5), (.none, 0.35, 5)]) == [false, false, false, true], "2度押し：2回目を離したとき")

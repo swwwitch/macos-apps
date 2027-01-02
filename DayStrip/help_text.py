@@ -66,6 +66,7 @@ eufyの体重計「Smart Scale P2」（T9148）・「P2 Pro」（T9149）で測�
 - 「自動で記録」をオンにし、Bluetoothの使用を許可してから、体重計に乗ってください。eufy Lifeへのログインは不要です。
 - 記録できるのは、DayStripの起動中に、Macの近くで測った分だけです。Macのスリープ中に測った分は、下の欄に日時と体重を入力して追加できます。
 - 前の記録と5kgを超えて異なるときは、ほかの人や荷物の重さが混ざらないよう、記録する前に確認します。
+- グラフのオレンジの線は近似曲線です。日ごとの上下をならし、増減の傾向を示します。表示している期間の記録が3件以上あるときに出ます。「近似曲線」でオフにできます。
 - Bluetoothで記録するのは体重だけです。体脂肪率・筋肉量・BMIなどは、［ログイン…］からeufy Lifeにログインすると、30分ごとに取り込みます。過去の記録も入ります。
 - eufy Lifeの記録は、スマートフォンのアプリを開いて同期したあとに届きます。Bluetoothで受けた体重と同じ計測なら、1件にまとめます。
 - この取り込みはeufyが公開している方法ではないため、予告なく使えなくなることや、アカウントが制限されることがあります。GoogleやAppleのアカウントで登録した場合は、先にeufy Lifeでパスワードを設定してください。
@@ -165,6 +166,7 @@ Records the weight you measure on a eufy Smart Scale P2 (T9148) or P2 Pro (T9149
 - Turn on automatic recording, allow Bluetooth, then step on the scale. No eufy Life sign-in is needed.
 - Only weights measured near the Mac while DayStrip is running are recorded. To add one measured while the Mac was asleep, enter the date and weight at the bottom.
 - If a weight is more than 5 kg from your last entry, you are asked before it is recorded, so other people and luggage stay out.
+- The orange line on the chart is a trend curve. It smooths daily ups and downs to show the overall direction, and appears when the period has three or more entries. Turn it off with Trend Curve.
 - Bluetooth provides weight only. To import body fat, muscle, BMI and more every 30 minutes, including past entries, click Sign In and sign in to eufy Life.
 - eufy Life entries arrive after the app on your phone has synced. An entry for the same weigh-in as a Bluetooth reading is combined with it.
 - This import is not an official eufy feature. It may stop working without notice, and your account could be restricted. If you signed up with Google or Apple, set a password in eufy Life first.
@@ -264,6 +266,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 打开自动记录并允许使用蓝牙，然后站上体重秤。无需登录 eufy Life。
 - 仅记录 DayStrip 运行期间在 Mac 附近测量的体重。Mac 睡眠时测量的数据，可在下方输入日期和体重进行添加。
 - 与上次记录相差超过 5 kg 时，会先询问再记录，以免混入他人或行李的重量。
+- 图表中的橙色线是趋势曲线，平滑每天的波动以显示变化趋势。所选期间有 3 条以上记录时显示，可通过“趋势曲线”关闭。
 - 蓝牙仅记录体重。点按“登录…”登录 eufy Life 后，每 30 分钟导入体脂率、肌肉量、BMI 等数据，也包括过去的记录。
 - 手机上的应用同步后，eufy Life 的记录才会到达。与蓝牙接收的体重属于同一次测量时，会合并为一条。
 - 此导入不是 eufy 官方提供的方式，可能会在不另行通知的情况下失效，账户也可能受到限制。如果使用 Google 或 Apple 账户注册，请先在 eufy Life 中设置密码。
@@ -363,6 +366,7 @@ eufy 체중계 Smart Scale P2(T9148), P2 Pro(T9149)로 잰 체중을 자동으�
 - 자동 기록을 켜고 블루투스 사용을 허용한 뒤 체중계에 올라가세요. eufy Life 로그인은 필요 없습니다.
 - DayStrip이 실행 중일 때 Mac 근처에서 잰 체중만 기록합니다. Mac이 잠자는 동안 잰 것은 아래에 날짜와 체중을 입력해 추가할 수 있습니다.
 - 이전 기록과 5kg 넘게 차이 나면 다른 사람이나 짐의 무게가 섞이지 않도록 기록하기 전에 확인합니다.
+- 그래프의 주황색 선은 추세선입니다. 매일의 오르내림을 고르게 하여 전체 흐름을 보여 주며, 표시 기간의 기록이 3개 이상일 때 나타납니다. '추세선'에서 끌 수 있습니다.
 - 블루투스로는 체중만 기록합니다. '로그인…'에서 eufy Life에 로그인하면 체지방률, 근육량, BMI 등을 30분마다 가져오며 과거 기록도 포함합니다.
 - eufy Life 기록은 스마트폰 앱을 동기화한 뒤에 도착합니다. 블루투스로 받은 체중과 같은 측정이면 하나로 합칩니다.
 - 이 기능은 eufy가 공식적으로 제공하는 방법이 아니므로 예고 없이 사용할 수 없게 되거나 계정이 제한될 수 있습니다. Google이나 Apple 계정으로 가입했다면 먼저 eufy Life에서 비밀번호를 설정하세요.

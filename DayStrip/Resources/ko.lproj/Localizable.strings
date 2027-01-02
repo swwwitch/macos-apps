@@ -299,6 +299,7 @@
 "weight.delete" = "선택한 기록 삭제…";
 "weight.deleteAsk" = "기록 %d개를 삭제할까요?";
 "weight.metric" = "그래프 항목";
+"weight.trend" = "추세선";
 "weight.fat" = "체지방률";
 "weight.muscle" = "근육량";
 "weight.water" = "수분";

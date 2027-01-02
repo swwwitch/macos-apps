@@ -92,6 +92,7 @@ struct WeightView: View {
     @ObservedObject var store: WeightStore
     @ObservedObject var cloud: EufyCloud
     @State private var metric = Metric.weight
+    @AppStorage("showsWeightTrend") private var showsTrend = true
     @State private var signsIn = false
     @State private var days = 90
     @State private var selection = Set<WeightRecord.ID>()
@@ -130,6 +131,7 @@ struct WeightView: View {
                     Text(L("weight.month")).tag(30); Text(L("weight.quarter")).tag(90); Text(L("weight.year")).tag(365); Text(L("seminar.all")).tag(0)
                 }.pickerStyle(.segmented).labelsHidden().fixedSize()
                 Picker(L("weight.metric"), selection: $metric) { ForEach(Metric.allCases, id: \.self) { Text($0.name).tag($0) } }.pickerStyle(.segmented).labelsHidden().fixedSize()
+                Toggle(L("weight.trend"), isOn: $showsTrend).fixedSize()
                 Spacer()
                 if let last = store.items.last { Text(LF("weight.latest", Self.kg(last.kg), last.date.formatted(.dateTime.month(.defaultDigits).day().hour().minute()))).monospacedDigit() }
             }.padding(.horizontal, 16).padding(.top, 16)
@@ -215,9 +217,15 @@ struct WeightView: View {
         if items.isEmpty { Text(L("weight.none")).foregroundStyle(.secondary).frame(maxWidth: .infinity, maxHeight: .infinity) }
         else {
             let values = items.compactMap(metric.value)
-            Chart(items) { item in
-                LineMark(x: .value(L("milestones.date"), item.date), y: .value(metric.name, metric.value(item) ?? 0))
-                PointMark(x: .value(L("milestones.date"), item.date), y: .value(metric.name, metric.value(item) ?? 0)).symbolSize(18)
+            let trend = showsTrend ? TrendCurve.points(items.map { ($0.date, metric.value($0) ?? 0) }) : []
+            Chart {
+                ForEach(items) { item in
+                    LineMark(x: .value(L("milestones.date"), item.date), y: .value(metric.name, metric.value(item) ?? 0), series: .value("", "records")).foregroundStyle(.blue.opacity(trend.isEmpty ? 1 : 0.3))
+                    PointMark(x: .value(L("milestones.date"), item.date), y: .value(metric.name, metric.value(item) ?? 0)).symbolSize(18).foregroundStyle(.blue.opacity(trend.isEmpty ? 1 : 0.5))
+                }
+                ForEach(trend) { point in
+                    LineMark(x: .value(L("milestones.date"), point.date), y: .value(metric.name, point.value), series: .value("", "trend")).foregroundStyle(.orange).lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round)).accessibilityHidden(true)
+                }
             }.chartYScale(domain: (values.min()! - 1)...(values.max()! + 1))
         }
     }

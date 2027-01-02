@@ -915,6 +915,26 @@ struct EufyProfile: Equatable, Identifiable {
         Dictionary(grouping: records, by: \.customer).compactMap { id, items in items.max { $0.date < $1.date }.map { EufyProfile(id: id, date: $0.date, kg: $0.kg) } }.sorted { ($0.date, $0.id) > ($1.date, $1.id) }
     }
 }
+/// グラフの近似曲線。日ごとの上下をならし、ゆるやかな増減を見せる
+enum TrendCurve {
+    struct Point: Equatable, Identifiable { let date: Date, value: Double; var id: Date { date } }
+    /// 各時点の近くの記録ほど重く見て、直線を当てはめる（局所回帰）。3件未満か、同じ時刻だけなら出さない
+    static func points(_ data: [(date: Date, value: Double)], count: Int = 80) -> [Point] {
+        guard data.count >= 3, count > 1, let first = data.map(\.date).min(), let last = data.map(\.date).max(), last > first else { return [] }
+        let span = last.timeIntervalSince(first), width = max(span / 10, 2 * 86400)
+        return (0..<count).map { index in
+            let at = span * Double(index) / Double(count - 1)
+            var w = 0.0, wx = 0.0, wy = 0.0, wxx = 0.0, wxy = 0.0
+            for item in data {
+                let x = (item.date.timeIntervalSince(first) - at) / width, weight = exp(-x * x / 2)
+                w += weight; wx += weight * x; wy += weight * item.value; wxx += weight * x * x; wxy += weight * x * item.value
+            }
+            let spread = w * wxx - wx * wx
+            // 近くに1か所しか記録がないときは、傾きを決められないので平均にする
+            return Point(date: first.addingTimeInterval(at), value: spread > 1e-9 * w * w ? (wxx * wy - wx * wxy) / spread : wy / w)
+        }
+    }
+}
 /// 削除した記録の控え。サーバーから取り込み直して、元に戻さないため
 struct RemovedWeight: Codable, Equatable { var cloud: String?; let date: Date; let kg: Double }
 enum WeightMerge {

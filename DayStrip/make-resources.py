@@ -306,6 +306,7 @@ weight.none|この期間の記録はありません|No entries in this period|�
 weight.delete|選んだ記録を削除…|Delete Selected…|删除所选记录…|선택한 기록 삭제…
 weight.deleteAsk|%d件の記録を削除しますか？|Delete %d entries?|要删除 %d 条记录吗？|기록 %d개를 삭제할까요?
 weight.metric|グラフの項目|Chart|图表项目|그래프 항목
+weight.trend|近似曲線|Trend Curve|趋势曲线|추세선
 weight.fat|体脂肪率|Body Fat|体脂率|체지방률
 weight.muscle|筋肉量|Muscle|肌肉量|근육량
 weight.water|水分|Water|水分|수분

@@ -299,6 +299,7 @@
 "weight.delete" = "Delete Selected…";
 "weight.deleteAsk" = "Delete %d entries?";
 "weight.metric" = "Chart";
+"weight.trend" = "Trend Curve";
 "weight.fat" = "Body Fat";
 "weight.muscle" = "Muscle";
 "weight.water" = "Water";

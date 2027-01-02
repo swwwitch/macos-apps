@@ -299,6 +299,7 @@
 "weight.delete" = "選んだ記録を削除…";
 "weight.deleteAsk" = "%d件の記録を削除しますか？";
 "weight.metric" = "グラフの項目";
+"weight.trend" = "近似曲線";
 "weight.fat" = "体脂肪率";
 "weight.muscle" = "筋肉量";
 "weight.water" = "水分";
