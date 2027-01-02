@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>DayStrip</string>
+	<key>CFBundleLocalizations</key>
+	<array><string>ja</string><string>en</string><string>zh-Hans</string><string>ko</string></array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>DayStrip shows your events for today.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>DayStrip takes photos of your outfits.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>DayStrip shows the weather where you are.</string>
+	<key>NSUbiquitousContainers</key>
+	<dict>
+		<key>iCloud.jp.dtp-transit.daystrip</key>
+		<dict>
+			<key>NSUbiquitousContainerIsDocumentScopePublic</key>
+			<true/>
+			<key>NSUbiquitousContainerName</key>
+			<string>DayStrip</string>
+			<key>NSUbiquitousContainerSupportedFolderLevels</key>
+			<string>Any</string>
+		</dict>
+	</dict>
+	<key>UIApplicationSceneManifest</key>
+	<dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array><string>UIInterfaceOrientationPortrait</string></array>
+</dict>
+</plist>

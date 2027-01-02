@@ -17,7 +17,7 @@ xcrun swiftc -swift-version 5 -O -target arm64-apple-macosx14.0 -module-cache-pa
   -framework AppKit -framework SwiftUI -framework ServiceManagement -framework Carbon -framework EventKit -framework CoreLocation -framework MapKit "${UPDATE_SWIFT_FLAGS[@]}" \
   ../Shared/AppStandards/{SettingsSection,LaunchPresenceSection,AppHeader,AppSurface,StartupWindow,WindowActivationPolicy,HelpDocument,AboutSection}.swift ../Shared/MenuBarPresence/MenuBarPresence.swift ../Shared/HotkeyRecorder/HotkeyRecorder.swift \
   ../Shared/LoginAtLaunch/LoginAtLaunch.swift ../Shared/Updater/UpdateSupport.swift ../Shared/SettingsSync/SettingsSync.swift \
-  Source/{Core,Travel,Theme,WeatherStore,CalendarStore,TaskStore,TaskLinks,RemindersSource,StripPanel,Backdrop,CaptureWatch,StripViews,WeekView,NewEventForm,Shortcuts,Reminder,Milestones,SeminarWindow,OutfitWindow,ScaleReceiver,EufyCloud,WeightWindow,SettingsViews,LaunchPolicy,main}.swift -o "$app/Contents/MacOS/DayStrip"
+  Source/{Core,Travel,Theme,WeatherStore,CalendarStore,TaskStore,TaskLinks,RemindersSource,StripPanel,Backdrop,CaptureWatch,StripViews,WeekView,NewEventForm,Shortcuts,Reminder,Milestones,SeminarWindow,OutfitStore,OutfitWindow,ScaleReceiver,EufyCloud,WeightWindow,SettingsViews,LaunchPolicy,main}.swift -o "$app/Contents/MacOS/DayStrip"
 embed_updates "$app"
 "$UPDATER_ROOT/../AppIcon/apply-app-icon.sh" "$app"
 xattr -cr "$app"

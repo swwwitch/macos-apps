@@ -4,4 +4,6 @@
 "NSAppleEventsUsageDescription" = "DayStrip shows your Today list from Things, adds to-dos to it and marks them complete.";
 "NSRemindersFullAccessUsageDescription" = "DayStrip shows your reminders for today, adds new ones and marks them complete.";
 "NSBluetoothAlwaysUsageDescription" = "DayStrip receives the weight you measure on your scale.";
+"NSCameraUsageDescription" = "DayStrip takes photos of your outfits.";
+"NSFileProviderDomainUsageDescription" = "DayStrip syncs your outfit log with the iPhone app.";
 "NSLocationWhenInUseUsageDescription" = "DayStrip shows the weather where you are.";

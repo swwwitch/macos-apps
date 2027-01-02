@@ -1,51 +1,6 @@
 import AppKit
 import SwiftUI
 
-/// 服装の記録。会った人の名前を含むので、この Mac の中だけに保存し、設定の書き出し・同期には入れない
-@MainActor final class OutfitStore: ObservableObject {
-    @Published private(set) var items: [Outfit] = []
-    @Published var selection: String?
-    @Published private(set) var saveFailed = false
-    private let file: URL? = CalendarStore.demo ? nil
-        : FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("DayStrip/outfits.json")
-
-    init() {
-        guard let file else { items = Self.samples; return }
-        guard let data = try? Data(contentsOf: file) else { return }
-        if let saved = try? JSONDecoder().decode([Outfit].self, from: data) { items = saved; return }
-        // 読めないファイルを上書きして消さないよう、別の名前で残す
-        try? FileManager.default.moveItem(at: file, to: file.deletingPathExtension().appendingPathExtension("broken-\(Int(Date().timeIntervalSince1970)).json"))
-    }
-    func add() {
-        let item = Outfit(id: UUID().uuidString, day: Milestone.text(Date()))
-        items.append(item); selection = item.id; save()
-    }
-    func remove(_ id: String) { items.removeAll { $0.id == id }; if selection == id { selection = nil }; save() }
-    func update(_ id: String, _ change: (inout Outfit) -> Void) {
-        guard let index = items.firstIndex(where: { $0.id == id }) else { return }
-        var item = items[index]
-        change(&item)
-        if item != items[index] { items[index] = item; save() }
-    }
-    private func save() {
-        guard let file else { return }
-        let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        do {
-            try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try encoder.encode(items).write(to: file, options: .atomic)
-            try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
-            saveFailed = false
-        } catch { saveFailed = true }
-    }
-    private static var samples: [Outfit] {
-        [(0, "紺のジャケット、白シャツ", "見本 太郎、見本 花子", "打ち合わせ"), (-6, "グレーのセーター", "見本 花子", "ランチ"), (-20, "黒のコート、タートルネック", "見本 太郎", "セミナー"), (-34, "ベージュのカーディガン", "", "買い物")].map { days, wear, people, place in
-            var item = Outfit(id: "\(days)", day: Milestone.text(Calendar.current.date(byAdding: .day, value: days, to: Date())!))
-            item.wear = wear; item.people = people; item.place = place
-            return item
-        }
-    }
-}
-
 /// 左の表で選び、右の欄で編集する
 struct OutfitView: View {
     @ObservedObject var store: OutfitStore
@@ -78,10 +33,18 @@ struct OutfitView: View {
             Divider()
             Group {
                 if store.saveFailed { Text(L("outfit.saveFailed")).foregroundStyle(.orange) }
-                else { Text(LF("tasks.count", Set(rows.map(\.item.id)).count)).monospacedDigit().foregroundStyle(.secondary) }
+                else {
+                    HStack {
+                        Text(LF("tasks.count", Set(rows.map(\.item.id)).count)).monospacedDigit().foregroundStyle(.secondary)
+                        Spacer()
+                        OutfitSyncLabel(store: store)
+                    }
+                }
             }.font(.system(size: 12)).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 8)
         }
         .frame(minWidth: 900, minHeight: 420)
+        // ウインドウを開いている間だけ、iPhone からの変更を確かめる
+        .task { while !Task.isCancelled { await store.syncNow(); try? await Task.sleep(for: .seconds(store.isWaiting ? 5 : 30)) } }
         .onChange(of: byPerson) { _, new in order = OutfitRow.order(byPerson: new) }
         .confirmationDialog(L("outfit.deleteAsk"), isPresented: $confirmsDelete) {
             Button(L("milestones.delete"), role: .destructive) { if let id = store.selection { store.remove(id) } }
@@ -114,6 +77,17 @@ private struct OutfitForm: View {
         let known = Outfit.known(store.items).filter { !item.names.contains($0) }.prefix(12)
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
+                if !item.photos.isEmpty {
+                    ScrollView(.horizontal) {
+                        HStack(spacing: 8) {
+                            ForEach(item.photos, id: \.self) { name in
+                                Button { if let url = store.photoURL(name), FileManager.default.fileExists(atPath: url.path) { NSWorkspace.shared.open(url) } } label: {
+                                    OutfitPhoto(url: store.photoURL(name), revision: store.photoRevision).frame(width: 150, height: 200).clipShape(RoundedRectangle(cornerRadius: 8))
+                                }.buttonStyle(.plain).help(L("outfit.photoOpen")).accessibilityLabel(L("outfit.photoOpen"))
+                            }
+                        }
+                    }
+                }
                 labeled("milestones.date") {
                     DatePicker(L("milestones.date"), selection: Binding(get: { item.date ?? Date() }, set: { day in store.update(item.id) { $0.day = Milestone.text(day) } }), displayedComponents: .date).labelsHidden().fixedSize()
                 }

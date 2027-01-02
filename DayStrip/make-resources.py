@@ -277,12 +277,65 @@ outfit.wear|着ていたもの|Outfit|着装|옷차림
 outfit.place|場所・用件|Place or Occasion|地点或事由|장소·용건
 outfit.peopleHint|2人以上のときは「、」で区切ります。|Separate names with commas.|多人时请用逗号分隔。|여러 명이면 쉼표로 구분합니다.
 outfit.addPerson|%@を追加|Add %@|添加%@|%@ 추가
-outfit.privacy|この記録は、このMacの中だけに保存します。|This log is kept on this Mac only.|此记录仅保存在这台 Mac 上。|이 기록은 이 Mac에만 저장합니다.
+outfit.privacy|この記録は、お使いの端末と、ご自分のiCloudだけに保存します。|This log is kept only on your devices and in your own iCloud.|此记录仅保存在您的设备和您自己的 iCloud 中。|이 기록은 사용 중인 기기와 본인의 iCloud에만 저장합니다.
 outfit.none|［追加］を押して、外出した日の服装と会った人を記録します。|Click Add to record what you wore and who you met.|点按“添加”，记录外出时的着装和见到的人。|'추가'를 눌러 외출한 날의 옷차림과 만난 사람을 기록하세요.
 outfit.noMatch|該当する記録はありません|No matches|没有匹配的记录|해당하는 기록이 없습니다
 outfit.select|左の一覧から選ぶと、ここで編集できます。|Select an entry on the left to edit it here.|在左侧列表中选择后可在此编辑。|왼쪽 목록에서 선택하면 여기에서 편집할 수 있습니다.
 outfit.delete|この記録を削除…|Delete This Entry…|删除此记录…|이 기록 삭제…
 outfit.deleteAsk|この記録を削除しますか？|Delete this entry?|要删除此记录吗？|이 기록을 삭제할까요?
+outfit.photoOpen|写真を開く|Open Photo|打开照片|사진 열기
+sync.done|iCloudと同期済み|Synced with iCloud|已与 iCloud 同步|iCloud와 동기화됨
+sync.waiting|iCloudから%d件を受信中|Receiving %d items from iCloud|正在从 iCloud 接收 %d 项|iCloud에서 %d개 항목을 받는 중
+sync.failed|iCloudと同期できませんでした|Could not sync with iCloud|无法与 iCloud 同步|iCloud와 동기화할 수 없습니다
+phone.today|今日|Today|今天|오늘
+phone.outfits|服装|Outfits|着装|옷차림
+phone.settings|設定|Settings|设置|설정
+phone.todayOutfit|今日の服装|Today’s Outfit|今天的着装|오늘의 옷차림
+phone.todayEvents|今日の予定|Today’s Events|今天的日程|오늘 일정
+phone.capture|撮影して記録|Take a Photo and Log|拍照记录|촬영하여 기록
+phone.addByHand|写真なしで追加|Add Without Photo|不拍照添加|사진 없이 추가
+phone.noEvents|今日の予定はありません|No events today|今天没有日程|오늘 일정이 없습니다
+phone.allDay|終日|All day|全天|하루 종일
+phone.join|会議に参加|Join Meeting|加入会议|회의 참가
+phone.calendarAsk|今日の予定を表示できます。予定の追加や変更はしません。|Show today’s events here. Events are never added or changed.|可在此显示今天的日程。不会添加或更改日程。|오늘 일정을 표시할 수 있습니다. 일정을 추가하거나 변경하지 않습니다.
+phone.calendarDenied|カレンダーへのフルアクセスが許可されていません。|Full access to calendars is off.|未允许完全访问日历。|캘린더 전체 접근이 허용되지 않았습니다.
+phone.allow|カレンダーを許可…|Allow Calendar Access…|允许访问日历…|캘린더 접근 허용…
+phone.openSettings|設定アプリを開く|Open Settings|打开“设置”|설정 앱 열기
+phone.noWear|服装は未入力|No description|未填写着装|옷차림 미입력
+phone.none|カメラのボタンを押して、服装の写真と会った人を記録します。|Tap the camera button to log a photo of your outfit and who you met.|轻点相机按钮，记录着装照片和见到的人。|카메라 버튼을 눌러 옷차림 사진과 만난 사람을 기록하세요.
+phone.takePhoto|撮影|Take Photo|拍照|촬영
+phone.choosePhoto|写真から選ぶ|Choose Photo|从照片中选择|사진에서 선택
+phone.photoFailed|写真を追加できませんでした。|Could not add the photo.|无法添加照片。|사진을 추가할 수 없습니다.
+phone.saveFailed|保存できませんでした。iPhoneの空き容量をご確認ください。|Could not save. Check the free space on your iPhone.|无法保存，请检查 iPhone 的可用空间。|저장할 수 없습니다. iPhone의 여유 공간을 확인하세요.
+phone.personPrompt|名前|Name|姓名|이름
+phone.add|追加|Add|添加|추가
+phone.removePerson|%@を外す|Remove %@|移除%@|%@ 제거
+phone.lastMet|前に%@さんと会ったとき|When You Last Met %@|上次见%@时|이전에 %@ 님을 만났을 때
+phone.wearPrompt|紺のジャケット、白シャツなど|Navy jacket, white shirt, etc.|如藏蓝外套、白衬衫|남색 재킷, 흰 셔츠 등
+phone.placePrompt|打ち合わせ、銀座など|Meeting, downtown, etc.|如会议、市中心|회의, 시내 등
+phone.done|完了|Done|完成|완료
+phone.close|閉じる|Close|关闭|닫기
+phone.deletePhoto|写真を削除|Delete Photo|删除照片|사진 삭제
+phone.deletePhotoAsk|この写真を削除しますか？|Delete this photo?|要删除此照片吗？|이 사진을 삭제할까요?
+phone.deleteNote|同期しているMacからも削除され、元に戻せません。|It is also deleted from your synced Mac. This cannot be undone.|也会从同步的 Mac 中删除，且无法恢复。|동기화된 Mac에서도 삭제되며 되돌릴 수 없습니다.
+phone.timer|タイマー|Timer|定时器|타이머
+phone.timerOff|なし|Off|关|끔
+phone.seconds|%d秒|%d s|%d秒|%d초
+phone.guide|枠に頭から足までを合わせます|Fit yourself in the frame, head to toe|将全身从头到脚置于框内|머리부터 발끝까지 틀에 맞추세요
+phone.shutter|撮影|Take Photo|拍照|촬영
+phone.stopTimer|タイマーを中止|Stop Timer|停止定时器|타이머 중지
+phone.flip|前面・背面カメラの切り替え|Switch Camera|切换摄像头|카메라 전환
+phone.captureFailed|撮影できませんでした。もう一度お試しください。|Could not take the photo. Try again.|无法拍照，请重试。|촬영할 수 없습니다. 다시 시도하세요.
+phone.cameraDenied|カメラの使用が許可されていません。|Camera access is off.|未允许使用相机。|카메라 사용이 허용되지 않았습니다.
+phone.cameraUnavailable|カメラを使用できません。|The camera is not available.|相机不可用。|카메라를 사용할 수 없습니다.
+phone.shotPreview|撮影した写真|Captured photo|拍摄的照片|촬영한 사진
+phone.retake|撮り直す|Retake|重拍|다시 찍기
+phone.use|この写真を使う|Use Photo|使用照片|사진 사용
+phone.place|場所|Location|地点|위치
+phone.cloud|Macとの同期|Sync with Mac|与 Mac 同步|Mac과 동기화
+phone.cloudOff|iCloud Driveを使用できません。設定アプリで、iCloud Driveがオンになっているかをご確認ください。|iCloud Drive is not available. Check that it is turned on in Settings.|无法使用 iCloud 云盘。请在“设置”中确认已打开。|iCloud Drive를 사용할 수 없습니다. 설정에서 켜져 있는지 확인하세요.
+phone.cloudHint|服装の記録と写真を、ご自分のiCloud Driveの「DayStrip」フォルダーに保存し、Mac版と同期します。|Your outfit log and photos are kept in the DayStrip folder in your own iCloud Drive and synced with the Mac app.|着装记录和照片保存在您自己的 iCloud 云盘的“DayStrip”文件夹中，并与 Mac 版同步。|옷차림 기록과 사진을 본인의 iCloud Drive에 있는 'DayStrip' 폴더에 저장하고 Mac 버전과 동기화합니다.
+phone.version|バージョン|Version|版本|버전
 outfit.saveFailed|保存できませんでした。ディスクの空き容量をご確認ください。|Could not save. Check the free space on your disk.|无法保存，请检查磁盘可用空间。|저장할 수 없습니다. 디스크 여유 공간을 확인하세요.
 weight.title|体重の記録|Weight Log|体重记录|체중 기록
 weight.open|体重の記録を開く|Open Weight Log|打开体重记录|체중 기록 열기
@@ -451,6 +504,8 @@ USAGE = {
 USAGE['AppleEvents'] = ['Thingsの「今日」のタスクの表示・追加・完了に使います。', 'DayStrip shows your Today list from Things, adds to-dos to it and marks them complete.', 'DayStrip 用于显示 Things 的“今天”列表、添加待办事项并标记完成。', "Things의 '오늘' 할 일을 표시, 추가, 완료하는 데 사용합니다."]
 USAGE['RemindersFullAccess'] = ['リマインダーの今日のタスクの表示・追加・完了に使います。', 'DayStrip shows your reminders for today, adds new ones and marks them complete.', 'DayStrip 用于显示今天的提醒事项、添加新事项并标记完成。', '오늘의 미리 알림을 표시, 추가, 완료하는 데 사용합니다.']
 USAGE['BluetoothAlways'] = ['体重計で測った体重を受け取るために使います。', 'DayStrip receives the weight you measure on your scale.', 'DayStrip 用于接收体重秤测量的体重。', '체중계로 잰 체중을 받는 데 사용합니다.']
+USAGE['Camera'] = ['服装の写真を撮るために使います。', 'DayStrip takes photos of your outfits.', 'DayStrip 用于拍摄着装照片。', '옷차림 사진을 찍는 데 사용합니다.']
+USAGE['FileProviderDomain'] = ['iPhone版と、服装の記録を同期するために使います。', 'DayStrip syncs your outfit log with the iPhone app.', 'DayStrip 用于与 iPhone 版同步着装记录。', 'iPhone 버전과 옷차림 기록을 동기화하는 데 사용합니다.']
 USAGE['LocationWhenInUse'] = USAGE['Location']
 # Only touch files that change, so a build and a test can run at the same time.
 def write(path, text):

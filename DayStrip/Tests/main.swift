@@ -187,6 +187,53 @@ do {
     var added = list[0]; added.addPerson("A太"); added.addPerson("C")
     check(added.names == ["B子", "A太", "C"], "服装：名前のボタンで追加、重複しない")
     check((try? JSONDecoder().decode([Outfit].self, from: JSONEncoder().encode(list))) == list, "服装：保存して読み直しても同じ")
+    let old = try? JSONDecoder().decode([Outfit].self, from: Data(#"[{"id":"a","day":"2027-01-02","wear":"紺","people":"A太","place":""}]"#.utf8))
+    check(old?.first?.wear == "紺" && old?.first?.photos == [] && old?.first?.deleted == false, "服装：1.47 までの記録を読める")
+    check(Outfit.previous(list, with: "A太", before: list[0]).map(\.id) == ["b"] && Outfit.previous(list, with: "A太", before: list[1]).isEmpty, "服装：前に会ったときの記録は、この記録より前の日だけ")
+
+    // まとめる規則
+    func at(_ item: Outfit, _ time: Double, _ photos: [String] = []) -> Outfit { var item = item; item.updated = Date(timeIntervalSinceReferenceDate: time); item.photos = photos; return item }
+    let phone = at(outfit("a", "2027-01-02", "iPhoneで直した", "A太"), 20, ["p1"]), mac = at(outfit("a", "2027-01-02", "Macで直した", "A太"), 10, ["p2"])
+    let both = OutfitMerge.merged(phone, mac)
+    check(both.wear == "iPhoneで直した" && both.photos == ["p1", "p2"] && OutfitMerge.merged(mac, phone) == both && OutfitMerge.merged(both, mac) == both, "同期：新しい編集を採り、写真は両方残し、どちらの順でも同じ")
+    var noPhoto = at(phone, 30, ["p1"]); noPhoto.removePhoto("p1")
+    check(OutfitMerge.merged(noPhoto, phone).photos == [] && OutfitMerge.merged(phone, noPhoto).removedPhotos == ["p1"], "同期：削除した写真は戻らない")
+    var gone = at(phone, 40, ["p1"]); gone.erase()
+    check(OutfitMerge.merged([mac], [gone]).first.map { $0.deleted && $0.photos.isEmpty && $0.wear.isEmpty && $0.removedPhotos == ["p1", "p2"] } == true, "同期：削除した記録は戻らず、内容と写真も残さない")
+    let tie = at(outfit("a", "2027-01-02", "別", "A太"), 20)
+    check(OutfitMerge.merged(phone, tie) == OutfitMerge.merged(tie, phone), "同期：同じ時刻でも結果が分かれない")
+    check(OutfitMerge.isSafe("20270102-AB") && !OutfitMerge.isSafe("../a") && !OutfitMerge.isSafe("") && !OutfitMerge.isSafe("あ"), "同期：フォルダーの外を指す名前を使わない")
+}
+// 2台の間のやりとり。一時フォルダーを iCloud に見立てる
+do {
+    let base = FileManager.default.temporaryDirectory.appendingPathComponent("daystrip-sync-" + UUID().uuidString), cloud = base.appendingPathComponent("cloud")
+    defer { try? FileManager.default.removeItem(at: base) }
+    let phone = OutfitStore(home: base.appendingPathComponent("phone"), folder: { cloud }), mac = OutfitStore(home: base.appendingPathComponent("mac"), folder: { cloud })
+    func round() async { await phone.syncNow(); await mac.syncNow(); await phone.syncNow() }
+    let id = phone.add(); phone.update(id) { $0.wear = "紺"; $0.people = "A太" }
+    let saved = phone.addPhoto(Data("jpeg".utf8), to: id)
+    await round()
+    let there = mac.items.first, photo = there?.photos.first ?? "", macPhoto = mac.photoURL(photo)
+    check(saved && there?.wear == "紺" && macPhoto.flatMap { try? Data(contentsOf: $0) } == Data("jpeg".utf8), "同期：iPhoneの記録と写真がMacに届く")
+    mac.update(id) { $0.place = "銀座" }; await round()
+    let back = phone.items.first
+    check(back?.place == "銀座" && back?.photos == [photo], "同期：Macの編集がiPhoneに届く")
+    let stamp = { try? FileManager.default.attributesOfItem(atPath: cloud.appendingPathComponent(id + ".json").path)[.modificationDate] as? Date }
+    let before = stamp(); await round(); check(stamp() == before, "同期：変わりがなければ書き込まない")
+    let reopened = OutfitStore(home: base.appendingPathComponent("mac"), folder: { nil }).items
+    check(reopened.first?.place == "銀座", "同期：iCloudが使えなくても、端末の中の記録で開ける")
+    try? FileManager.default.removeItem(at: cloud); await round()
+    let kept = phone.items.count, refilled = FileManager.default.fileExists(atPath: cloud.appendingPathComponent(photo + ".jpg").path)
+    check(kept == 1 && refilled, "同期：iCloudのフォルダーが消えても、記録を消さずに送り直す")
+    try? Data("壊れた".utf8).write(to: cloud.appendingPathComponent(id + ".json")); await mac.syncNow()
+    let state = mac.sync, broken = try? String(contentsOf: cloud.appendingPathComponent(id + ".json"), encoding: .utf8)
+    check(state == .failed && broken == "壊れた", "同期：読めないファイルは上書きせず、失敗と表示する")
+    try? FileManager.default.removeItem(at: cloud.appendingPathComponent(id + ".json")); await round()
+    mac.remove(id); await round()
+    let left = phone.items.isEmpty, phonePhoto = phone.photoURL(photo)
+    check(left && !FileManager.default.fileExists(atPath: cloud.appendingPathComponent(photo + ".jpg").path) && phonePhoto.map { !FileManager.default.fileExists(atPath: $0.path) } == true, "同期：削除すると、もう一方とiCloudの写真も消える")
+    let blank = phone.add(); phone.removeIfBlank(blank)
+    let none = phone.items.isEmpty; check(none, "服装：何も入れない記録は残さない")
 }
 // 体重の記録
 do {

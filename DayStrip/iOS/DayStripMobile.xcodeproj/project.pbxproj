@@ -1,0 +1,45 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		D57A00000000000000000030 = {isa = PBXBuildFile; fileRef = D57A00000000000000000020; };
+		D57A00000000000000000031 = {isa = PBXBuildFile; fileRef = D57A00000000000000000021; };
+		D57A00000000000000000032 = {isa = PBXBuildFile; fileRef = D57A00000000000000000022; };
+		D57A00000000000000000038 = {isa = PBXBuildFile; fileRef = D57A00000000000000000050; };
+		D57A00000000000000000039 = {isa = PBXBuildFile; fileRef = D57A00000000000000000051; };
+		D57A00000000000000000020 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Core.swift; path = ../Source/Core.swift; sourceTree = "<group>"; };
+		D57A00000000000000000021 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OutfitStore.swift; path = ../Source/OutfitStore.swift; sourceTree = "<group>"; };
+		D57A00000000000000000022 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WeatherStore.swift; path = ../Source/WeatherStore.swift; sourceTree = "<group>"; };
+		D57A00000000000000000040 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ja"; path = "../Resources/ja.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		D57A00000000000000000041 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en"; path = "../Resources/en.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		D57A00000000000000000042 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "../Resources/zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		D57A00000000000000000043 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ko"; path = "../Resources/ko.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		D57A00000000000000000044 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ja"; path = "../Resources/ja.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		D57A00000000000000000045 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en"; path = "../Resources/en.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		D57A00000000000000000046 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "../Resources/zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		D57A00000000000000000047 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ko"; path = "../Resources/ko.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		D57A00000000000000000050 = {isa = PBXVariantGroup; children = (D57A00000000000000000040, D57A00000000000000000041, D57A00000000000000000042, D57A00000000000000000043); name = Localizable.strings; sourceTree = "<group>"; };
+		D57A00000000000000000051 = {isa = PBXVariantGroup; children = (D57A00000000000000000044, D57A00000000000000000045, D57A00000000000000000046, D57A00000000000000000047); name = InfoPlist.strings; sourceTree = "<group>"; };
+		D57A00000000000000000010 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DayStripMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D57A00000000000000000011 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D57A00000000000000000012 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DayStripMobile.entitlements; sourceTree = "<group>"; };
+		D57A00000000000000000013 = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
+		D57A00000000000000000001 = {isa = PBXGroup; children = (D57A00000000000000000013, D57A00000000000000000002, D57A00000000000000000011, D57A00000000000000000012, D57A00000000000000000003); sourceTree = "<group>"; };
+		D57A00000000000000000002 = {isa = PBXGroup; children = (D57A00000000000000000020, D57A00000000000000000021, D57A00000000000000000022, D57A00000000000000000050, D57A00000000000000000051); name = Shared; sourceTree = "<group>"; };
+		D57A00000000000000000003 = {isa = PBXGroup; children = (D57A00000000000000000010); name = Products; sourceTree = "<group>"; };
+		D57A00000000000000000060 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (D57A00000000000000000030, D57A00000000000000000031, D57A00000000000000000032); runOnlyForDeploymentPostprocessing = 0; };
+		D57A00000000000000000061 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		D57A00000000000000000062 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (D57A00000000000000000038, D57A00000000000000000039); runOnlyForDeploymentPostprocessing = 0; };
+		D57A00000000000000000070 = {isa = PBXNativeTarget; buildConfigurationList = D57A00000000000000000080; buildPhases = (D57A00000000000000000060, D57A00000000000000000061, D57A00000000000000000062); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (D57A00000000000000000013); name = DayStripMobile; productName = DayStripMobile; productReference = D57A00000000000000000010; productType = "com.apple.product-type.application"; };
+		D57A00000000000000000071 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2730; }; buildConfigurationList = D57A00000000000000000081; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ja, "zh-Hans", ko); mainGroup = D57A00000000000000000001; preferredProjectObjectVersion = 77; productRefGroup = D57A00000000000000000003; projectDirPath = ""; projectRoot = ""; targets = (D57A00000000000000000070); };
+		D57A00000000000000000090 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; ENABLE_USER_SCRIPT_SANDBOXING = YES; ONLY_ACTIVE_ARCH = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; }; name = Debug; };
+		D57A00000000000000000091 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; ENABLE_USER_SCRIPT_SANDBOXING = YES; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; }; name = Release; };
+		D57A00000000000000000092 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_ENTITLEMENTS = DayStripMobile.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = PL9S9PXX96; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Info.plist; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks"); MARKETING_VERSION = 1.0.0; PRODUCT_BUNDLE_IDENTIFIER = "jp.dtp-transit.daystrip.mobile"; PRODUCT_NAME = DayStripMobile; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+		D57A00000000000000000093 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_ENTITLEMENTS = DayStripMobile.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = PL9S9PXX96; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Info.plist; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks"); MARKETING_VERSION = 1.0.0; PRODUCT_BUNDLE_IDENTIFIER = "jp.dtp-transit.daystrip.mobile"; PRODUCT_NAME = DayStripMobile; TARGETED_DEVICE_FAMILY = 1; }; name = Release; };
+		D57A00000000000000000080 = {isa = XCConfigurationList; buildConfigurations = (D57A00000000000000000092, D57A00000000000000000093); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		D57A00000000000000000081 = {isa = XCConfigurationList; buildConfigurations = (D57A00000000000000000090, D57A00000000000000000091); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = D57A00000000000000000071;
+}

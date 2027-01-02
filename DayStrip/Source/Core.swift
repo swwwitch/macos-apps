@@ -832,7 +832,32 @@ struct Outfit: Identifiable, Codable, Equatable {
     var wear = ""
     var people = ""          // 入力したまま。「、」かカンマか改行で区切る
     var place = ""
+    /// 写真のファイル名。撮った時刻で始まるので、名前の順が撮った順
+    var photos: [String] = []
+    /// 削除した写真の控え。別の端末から戻ってこないように残す
+    var removedPhotos: [String] = []
+    /// 最後に編集した時刻。1.47 までの記録にはない
+    var updated = Date.distantPast
+    /// 削除した記録も、印だけを残す。ファイルがないことと、まだ届いていないことを区別するため
+    var deleted = false
     init(id: String, day: String) { self.id = id; self.day = day }
+    private enum CodingKeys: String, CodingKey { case id, day, wear, people, place, photos, removedPhotos, updated, deleted }
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id); day = try c.decode(String.self, forKey: .day)
+        wear = try c.decodeIfPresent(String.self, forKey: .wear) ?? ""; people = try c.decodeIfPresent(String.self, forKey: .people) ?? ""; place = try c.decodeIfPresent(String.self, forKey: .place) ?? ""
+        photos = try c.decodeIfPresent([String].self, forKey: .photos) ?? []; removedPhotos = try c.decodeIfPresent([String].self, forKey: .removedPhotos) ?? []
+        updated = try c.decodeIfPresent(Date.self, forKey: .updated) ?? .distantPast; deleted = try c.decodeIfPresent(Bool.self, forKey: .deleted) ?? false
+    }
+    /// まだ何も入れていない
+    var isBlank: Bool { photos.isEmpty && [wear, people, place].allSatisfy { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } }
+    mutating func removePhoto(_ name: String) { photos.removeAll { $0 == name }; if !removedPhotos.contains(name) { removedPhotos = (removedPhotos + [name]).sorted() } }
+    /// 内容を消して、削除の印だけにする
+    mutating func erase() { photos.forEach { removePhoto($0) }; wear = ""; people = ""; place = ""; deleted = true }
+    /// その人と、この記録より前の日に会ったときの記録。新しい順
+    static func previous(_ items: [Outfit], with name: String, before item: Outfit) -> [Outfit] {
+        items.filter { $0.id != item.id && $0.day < item.day && $0.names.contains(name) }.sorted { ($0.day, $0.id) > ($1.day, $1.id) }
+    }
 
     /// 「・」は外国の人の名前に使うので、区切りにしない
     var names: [String] {
@@ -847,6 +872,29 @@ struct Outfit: Identifiable, Codable, Equatable {
         for item in items { for name in item.names { let old = count[name] ?? (0, ""); count[name] = (old.0 + 1, max(old.1, item.day)) } }
         return count.sorted { ($0.value.0, $0.value.1, $1.key) > ($1.value.0, $1.value.1, $0.key) }.map(\.key)
     }
+}
+/// iPhone と Mac の記録を1つにまとめる
+enum OutfitMerge {
+    /// 文字と日付は新しい編集を採り、写真は両方を残す。どちらの端末で行っても、同じ結果になる
+    static func merged(_ a: Outfit, _ b: Outfit) -> Outfit {
+        func rank(_ item: Outfit) -> (Date, String) { (item.updated, [item.deleted ? "1" : "0", item.day, item.wear, item.people, item.place].joined(separator: "\n")) }
+        var item = rank(a) >= rank(b) ? a : b
+        let removed = Set(a.removedPhotos + b.removedPhotos)
+        item.removedPhotos = removed.sorted()
+        item.photos = Set(a.photos + b.photos).subtracting(removed).sorted()
+        if item.deleted { item.erase() }
+        return item
+    }
+    /// 片方にしかない記録は残す。並びは a、b だけにあるもの、の順
+    static func merged(_ a: [Outfit], _ b: [Outfit]) -> [Outfit] {
+        var list: [Outfit] = [], index: [String: Int] = [:]
+        for item in a + b {
+            if let at = index[item.id] { list[at] = merged(list[at], item) } else { index[item.id] = list.count; list.append(item) }
+        }
+        return list
+    }
+    /// ファイル名に使ってよいか。フォルダーの外を指す名前を受け付けない
+    static func isSafe(_ name: String) -> Bool { !name.isEmpty && name.count <= 100 && name.unicodeScalars.allSatisfy { $0.isASCII && ($0.properties.isAlphabetic || ("0"..."9").contains($0) || $0 == "-") } }
 }
 /// 一覧の1行。人ごとの表示では、2人に会った日を2行に分ける
 struct OutfitRow: Identifiable, Equatable {

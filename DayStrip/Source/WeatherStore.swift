@@ -1,4 +1,6 @@
+#if os(macOS)
 import AppKit
+#endif
 import CoreLocation
 
 /// 天気の取得（Open-Meteo）と、場所の指定
@@ -32,10 +34,12 @@ import CoreLocation
     }
 
     func start() {
+        #if os(macOS)
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
             // 復帰の直後はネットワークがまだつながっていないことがある
             DispatchQueue.main.asyncAfter(deadline: .now() + 5) { MainActor.assumeIsolated { self?.refresh() } }
         }
+        #endif
         // 日付が変わったら「今日」からの7日間に取り直す
         NotificationCenter.default.addObserver(forName: .NSCalendarDayChanged, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.refresh() } }
         refresh()

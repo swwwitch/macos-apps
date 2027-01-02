@@ -4,4 +4,6 @@
 "NSAppleEventsUsageDescription" = "DayStrip 用于显示 Things 的“今天”列表、添加待办事项并标记完成。";
 "NSRemindersFullAccessUsageDescription" = "DayStrip 用于显示今天的提醒事项、添加新事项并标记完成。";
 "NSBluetoothAlwaysUsageDescription" = "DayStrip 用于接收体重秤测量的体重。";
+"NSCameraUsageDescription" = "DayStrip 用于拍摄着装照片。";
+"NSFileProviderDomainUsageDescription" = "DayStrip 用于与 iPhone 版同步着装记录。";
 "NSLocationWhenInUseUsageDescription" = "DayStrip 用于显示当前位置的天气。";

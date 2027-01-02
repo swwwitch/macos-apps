@@ -20,7 +20,7 @@
 - Things と同時に作る予定（TaskLinks・LinkedTask）：日時つきの追加で「カレンダーにも入れる」（addsToCalendar、既定はオフ）を選ぶと、30分の予定も作る。保存先は linkCalendar（移動の予定は travelCalendar）。未設定なら自動で、名前が「リマインダー」「移動・宿泊」などのカレンダーを選ぶ（CalendarNames）。予定の URL に things:///show?id= を入れる。組は linkedTasks に保存（Macごと、予定から90日まで）。1分ごとに確かめ、Things で完了のまま約1分たつと予定を削除、予定が約2分続けて見つからなければ（カレンダーに予定が1つも見えないときは1時間）タスクを Things のゴミ箱へ。カレンダー自体が見えないとき・許可がないときは判断しない。繰り返し・参加者のある予定は削除しない。Things でのキャンセル・ゴミ箱への移動では何もしない。
 - キーボードショートカット（PanelKey・Shortcuts.swift）：Google カレンダーと同じキー。N・J／P・K：週の移動、T：今日、G：日付を指定して移動（DateEntry）、C：追加、E・Delete：カーソルを重ねた予定（CalendarStore.hovered）の編集・削除（削除は確認を出す）、⌘S：保存、Z・⌘Z：移動の取り消し、R：読み直し、S：設定、?：一覧。入力中は受けない。C・E・Delete は「今週の予定」を表示しているときだけ。表示の切り替えと検索のキーは、機能がないので対象外。
 - セミナー出演予定のデータベース（SeminarWindow.swift・Milestone）：別ウインドウの表で、日付・開始・終了・本編（分）・タイトル・形式（format：online・real、未選択は保存しない）・地域・告知URL（url）・アーカイブURL（archive）・フォローアップURL（followUp）・出張旅費対象・旅費カウントを管理。保存先は以前と同じ milestones（文字の辞書の配列、入力した項目だけを足す。設定の同期の対象）。1.37 以前の DayStrip で編集すると、増えた項目は消える。開始＋終了→本編、開始＋本編→終了を自動で計算する（Milestone.complete。欄を離れたときに、空欄だけ。自動で入れた欄は MilestoneStore.filled に起動中だけ覚え、もとの値を直すと計算し直す）。
-- 服装の記録（OutfitWindow.swift・Outfit・OutfitRow）：別ウインドウの表で、外出した日・着ていたもの・会った人・場所や用件を管理。「人ごと」は会った人1人を1行にする。保存先は ~/Library/Application Support/DayStrip/outfits.json（人の名前を含むので、この Mac だけ。設定の同期の対象にしない）。
+- 服装の記録（OutfitWindow.swift・Outfit・OutfitRow）：別ウインドウの表で、外出した日・着ていたもの・会った人・場所や用件を管理。「人ごと」は会った人1人を1行にする。保存先は ~/Library/Application Support/DayStrip/outfits.json（写真は OutfitPhotos）。人の名前を含むので、設定の同期の対象にしない。iPhone 版とは iCloud Drive で同期する（下の「iPhone 版」）。
 - 体重の記録（WeightWindow.swift・ScaleReceiver・ScalePacket・WeighIn）：eufy Smart Scale P2（T9148）・P2 Pro（T9149）が Bluetooth の広告（manufacturer data）に載せる体重を受け取る。接続・認証・クラウドは使わない。receivesScale（既定はオフ、Macごと）をオンにすると Bluetooth の許可を求める。前の記録と5kgを超えて異なるものは確かめてから記録。保存先は ~/Library/Application Support/DayStrip/weights.json（この Mac だけ、同期しない）。データの形は eufylife-ble-client（bdr99、MIT）を参考にした。
 - eufy Life からの取り込み（EufyCloud.swift・CloudWeight・WeightMerge）：体脂肪率などを、起動時と、パネルか「体重の記録」を開いたときに取得（5分に1回まで）。公開されていない API で、止まることがある。通信の形は eufylife-api-hacs（m4ary、MIT）と eufy-sync を参考にした。ログイン情報はキーチェーン（jp.dtp-transit.daystrip.eufylife）だけ。転送（リダイレクト）には従わない。ログインを拒まれたら、入力し直すまで繰り返さない。2人以上の記録があれば選ぶ（eufyProfile）。同じ計測（10分・0.15kg以内）は Bluetooth の記録にまとめる。削除した記録は removedWeights に控え、取り込み直しても戻さない。
 - 体重のグラフの近似曲線（TrendCurve）：局所回帰（ガウスの重み、幅は表示期間の1/10、最短2日）。showsWeightTrend（既定はオン、Macごと）。
@@ -32,10 +32,21 @@
 - 設定・ヘルプを出すとアプリが前面に出直す（Dock の表示の切り替え）ので、見えている間は AppSwitcherWindowReveal でパネルを開かない。
 - セミナー出演予定（カウントダウン。あと何日・日付・タイトル）を右下に5件まで。クリックでデータベース（上記）の該当項目を開く。
 
+## iPhone 版（iOS/）
+
+- 服装の撮影と記録・一覧、天気、今日の予定（表示だけ）。iOS 17 以上、iPhone だけ、縦向きだけ。体重・タスク・セミナー出演予定はない。Mac 版とは版番号を分ける。
+- iOS/DayStripMobile.xcodeproj。画面は iOS/App。Source の Core・OutfitStore・WeatherStore と、Resources の文言は Mac 版と共用（文言の追加は make-resources.py）。アイコンは iOS/make-icon.sh で作る。
+- 撮影（CameraView）：全身の枠、タイマー（なし・3秒・10秒）、前面・背面の切り替え。写真は長い辺1600ピクセルの JPEG に描き直すので、撮影場所などの情報は残らない。iPhone の「写真」には保存しない。
+- 会う人を選ぶと、前に会ったときの服装を並べる（Outfit.previous）。
+- 同期（OutfitStore・OutfitFolder・OutfitMerge）：iCloud Drive の「DayStrip」フォルダー（コンテナ iCloud.jp.dtp-transit.daystrip）の Documents/Outfits に、1件1ファイルの JSON と、1枚1ファイルの JPEG を置く。文字と日付は新しい編集を採り、写真は両方を残す。削除は印（deleted・removedPhotos）で伝え、ファイルがないだけでは削除とみなさない。読めないファイルは上書きしない。
+- Mac 版はサンドボックスなしで ~/Library/Mobile Documents/iCloud~jp~dtp-transit~daystrip を直接読み書きするので、iCloud のエンタイトルメントもプロファイルも不要。このフォルダーがなければ（iPhone 版を使っていなければ）何もしない。同期するのは「服装の記録」を開いている間と、編集したとき。
+- 署名なしの確認：`xcodebuild -project iOS/DayStripMobile.xcodeproj -target DayStripMobile -sdk iphoneos CODE_SIGNING_ALLOWED=NO build`。実機に入れるには、App ID と iCloud コンテナの登録が必要（自動署名）。
+
 ## 外部との通信
 
 - api.open-meteo.com：約1km単位に丸めた緯度・経度だけ。
 - 地名の検索：Apple（CLGeocoder）。
+- 服装の記録と写真：iPhone 版を使っているときだけ、利用者自身の iCloud Drive。
 - 移動の時刻（Travel.swift）：［計算］を押したときだけ、入力した2つの場所と到着の時刻を Apple（MKLocalSearch・MKDirections の交通機関の所要時間）へ。電車・乗り換えの内訳は返らないので、Yahoo!乗換案内を到着時刻（予定のあとの移動は出発時刻）つきで開く（押したときだけ、駅名と日時が URL に入る。追加した予定のメモにも同じ URL を残す）。最寄駅（UserDefaults `homeStation`）は設定の「カレンダー」で変え、設定の共有には含めない。英語表示では駅名が英語で返るので、漢字の読みと比べる。
 - Weather data by Open-Meteo.com（CC BY 4.0）。無料の API は非営利の利用が条件なので、有料で配布するときは契約か別の情報元が必要。
 

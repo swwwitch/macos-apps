@@ -4,14 +4,14 @@ set -euo pipefail
 cd "${0:A:h}"
 stage=$(mktemp -d /private/tmp/DayStrip-test.XXXXXX)
 trap 'rm -rf "$stage"' EXIT
-xcrun swiftc -swift-version 5 -module-cache-path "$stage/cache" -target arm64-apple-macosx14.0 Source/Core.swift Tests/main.swift -o "$stage/tests"
+xcrun swiftc -swift-version 5 -module-cache-path "$stage/cache" -target arm64-apple-macosx14.0 Source/Core.swift Source/OutfitStore.swift Tests/main.swift -o "$stage/tests"
 "$stage/tests"
 python3 make-resources.py >/dev/null
 python3 - <<'PY'
 import re, pathlib
 root = pathlib.Path('.')
 keys = set()
-for p in (root / 'Source').glob('*.swift'):
+for p in [*(root / 'Source').glob('*.swift'), *(root / 'iOS/App').glob('*.swift')]:
     text = p.read_text()
     keys.update(re.findall(r'L\("([^"\\]+)"\)', text))
     keys.update(re.findall(r'LF\("([^"]+)"', text))
