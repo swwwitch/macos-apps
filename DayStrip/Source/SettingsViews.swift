@@ -15,7 +15,7 @@ struct SettingsView: View {
     let openMilestones: () -> Void
     let reminder: ReminderCenter
     @ObservedObject var launcher: AppLauncherHotkey
-    @ObservedObject var controlTap: ControlTapMonitor
+    @ObservedObject var doubleTap: ModifierTapMonitor
 
     var body: some View {
         SettingsTabs(sections: [
@@ -26,8 +26,11 @@ struct SettingsView: View {
                 Toggle(HotkeyText.enable, isOn: $launcher.enabled)
                 HotkeyField(id: AppLauncherHotkey.fieldID, combo: $launcher.combo, allowsClear: true, registered: launcher.registered, isEnabled: launcher.enabled)
                 Explanation(L("appHotkeyHint"))
-                Toggle(L("controlTap.title"), isOn: $controlTap.enabled).padding(.top, 4)
-                Explanation(L("controlTap.hint"))
+                Toggle(L("doubleTap.title"), isOn: $doubleTap.enabled).padding(.top, 4)
+                Picker(L("doubleTap.key"), selection: $doubleTap.tapKey) {
+                    ForEach(TapKey.allCases) { Text($0.label).tag($0) }
+                }.pickerStyle(.segmented).labelsHidden().fixedSize().padding(.leading, 20).disabled(!doubleTap.enabled)
+                Explanation(L("doubleTap.hint"))
             })),
             (SettingsUI.displayTitle, AnyView(DisplaySettings(calendar: calendar, tasks: tasks))),
             (L("tab.weather"), AnyView(WeatherSettings(store: weather))),
@@ -142,6 +145,10 @@ private struct WeatherSettings: View {
                     warning(L("place.denied"))
                     Button(L("place.openSettings")) { NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_LocationServices")!) }
                 }
+            }
+            SettingsSection(L("record.title")) {
+                Toggle(L("record.enable"), isOn: $store.recordsWeather)
+                Explanation(L("record.hint"))
             }
             SettingsSection(L("source.title")) {
                 Link("Weather data by Open-Meteo.com (CC BY 4.0)", destination: URL(string: "https://open-meteo.com/")!)

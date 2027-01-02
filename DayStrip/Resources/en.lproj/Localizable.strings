@@ -307,6 +307,9 @@
 "place.failed" = "Could not look up the location. Check your network connection.";
 "place.denied" = "Location access is off.";
 "place.openSettings" = "Open Location Services Settings";
+"record.title" = "Weather History";
+"record.enable" = "Record the weather";
+"record.hint" = "Saves the weather, temperatures and location for each day on this Mac only, and shows them on past days in the week view. Turning this off keeps what is already saved. Turning it back on fills in the last 7 days.";
 "source.title" = "Weather Source";
 "source.detail" = "Updated every 30 minutes. Only the latitude and longitude, rounded to about 1 km, are sent.";
 "access.title" = "Calendar Access";
@@ -353,6 +356,7 @@
 "zoom" = "Zoom";
 "bringAllToFront" = "Bring All to Front";
 "about" = "About DayStrip";
-"controlTap.title" = "Press Control twice to open or close";
-"controlTap.hint" = "Press only Control, twice quickly. Combinations such as ⌃C do not count. It does not close the panel while you are entering an event or to-do.";
+"doubleTap.title" = "Press a modifier key twice to open or close";
+"doubleTap.key" = "Key to press twice";
+"doubleTap.hint" = "Press only the selected key, twice quickly. Combinations with other keys do not count. It does not close the panel while you are entering an event or to-do.";
 "appHotkeyHint" = "Press it in any app to open the panel, and again to close it. Works while DayStrip is running.";

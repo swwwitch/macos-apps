@@ -78,6 +78,10 @@ import CoreLocation
 
     // MARK: 記録
 
+    /// 天気を日付ごとに記録するか（設定、既定はオン、Macごと）。オフにしても、それまでの記録は残して表示する
+    @Published var recordsWeather = UserDefaults.standard.object(forKey: "recordsWeather") as? Bool ?? true {
+        didSet { defaults.set(recordsWeather, forKey: "recordsWeather"); if recordsWeather, let weather { record(weather) } }
+    }
     /// 見本モードでは、読み書きしない
     var logFile: URL? = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)["demoEvents"] != nil ? nil
         : FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("DayStrip/weather-log.json")
@@ -88,6 +92,7 @@ import CoreLocation
         try? FileManager.default.moveItem(at: logFile, to: logFile.deletingPathExtension().appendingPathExtension("broken-\(Int(Date().timeIntervalSince1970)).json"))
     }
     func record(_ weather: Weather) {
+        guard recordsWeather else { return }
         let next = WeatherLog.merged(log, weather, place: placeName, latitude: latitude, longitude: longitude)
         guard next != log else { return }
         log = next

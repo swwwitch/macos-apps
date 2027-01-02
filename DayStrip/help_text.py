@@ -3,7 +3,7 @@
 HELP = {
  "ja": """## 基本操作
 画面の上端の中央に、天気と今日の日付を小さく表示します。カーソルを合わせるかクリックすると、天気・カレンダー・今日の予定が開きます。
-- controlキーだけをすばやく2回押しても、開閉できます。設定の「起動・常駐」でオフにできます。予定やタスクの入力中は閉じません。
+- shiftキーだけをすばやく2回押しても、開閉できます。設定の「起動・常駐」で、キーをcontrol・option・commandに変更したり、オフにしたりできます。予定やタスクの入力中は閉じません。
 - カーソルを外すか、ほかの場所をクリックすると閉じます。Escでも閉じます。
 - 開いている間は、パネル以外の画面をぼかします。設定の「表示」で、黒を重ねる表示（不透明度を0〜100%で指定。ドラッグしている間は、画面で濃さを確かめられます）や、そのままの表示に切り替えられます。パネルを開いているときは、⌘Bでぼかす、⌘Dで黒を重ねる、⌘Tでそのままに切り替わります。
 - パネルの外観は、設定の「表示」でダーク・ライト・システムに合わせる から選べます。閉じているときの表示は、背景を透過してメニューバーになじませ、文字はmacOSの外観がライトなら黒、ダークなら白になります。設定の「表示」で、ライトとダークのそれぞれを黒い背景に変えられます。
@@ -21,7 +21,7 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 「今週の予定」には、1週間の予定を表で表示します。表の時間帯は、初期値が8:00〜23:00で、設定の「カレンダー」の「1日の開始時刻」「1日の終了時刻」で変えられます。それより早い・遅い予定は、終日の予定と一緒に日付の下に出ます。週の始まりの曜日も、同じ欄で選べます。パネルの上にカーソルがあるときに、Nキーで翌週、Pキーで前の週に切り替わり、Tキーで今日に戻ります。別の週の日付をクリックしても切り替わります。［今日］でも戻ります。設定の「表示」でオフにできます。
 - 「今週の予定」の下かパネルの下端の短い線を上下にドラッグすると、「今週の予定」の1時間の幅が変わります。高さは次に開いたときも残り、ダブルクリックで元に戻ります。いつも画面の高さいっぱいで開くには、設定の「表示」で「画面の高さいっぱいで開く」をオンにします。
 - 「今日のタスク」「インボックス」「セミナー出演予定」の間の短い線を左右にドラッグすると、両側の欄の幅が変わります。幅は次に開いたときも残り、ダブルクリックで元に戻ります。
-- 今日を含む週には、日付と曜日の横にその日の天気を表示します。2026年12月30日からの天気は毎日記録し、過ぎた日にはその日の実際の天気を表示します（前の週に戻っても見られます）。天気の印にカーソルを合わせると、最高・最低気温が出ます。Macを使わなかった日の分は、7日以内に開けば補います。
+- 今日を含む週には、日付と曜日の横にその日の天気を表示します。2026年12月30日からの天気は毎日記録し、過ぎた日にはその日の実際の天気を表示します（前の週に戻っても見られます）。天気の印にカーソルを合わせると、最高・最低気温が出ます。Macを使わなかった日の分は、7日以内に開けば補います。記録は、設定の「天気」の「天気を記録する」でオフにできます。
 - 祝日のカレンダーを登録していると、祝日を赤で表示します。
 - 「今日の予定」の予定をクリックすると、カレンダーAppで開きます。
 - オンライン会議のリンク（Zoom・Google Meet・Teams・Webex・FaceTime・Slack）が予定のURL・場所・メモにあると、「今日の予定」と予定の編集欄に［参加］が出ます。押すと会議を開きます。終わった予定では、編集欄だけに出ます。
@@ -47,7 +47,7 @@ macOSの「カレンダー」に登録されている予定を表示します。
 - 日時を指定するときに「カレンダーにも入れる」を選ぶと、同じ件名の30分の予定も作ります（選択は次回も残ります）。Thingsでタスクを完了すると、約1分後に予定を削除します。カレンダーで予定を削除すると、数分後にタスクをThingsのゴミ箱に入れます（DayStripの中で削除したときは、すぐに入れます）。連動するのは同時に作ったものだけで、日時や件名の変更は連動しません。記録は作ったMacだけに残り、DayStripとThingsが起動している間に働きます。予定の日時から90日たつと連動を終えます。繰り返しや参加者をあとから付けた予定は、タスクを完了しても削除しません。保存先は、「リマインダー」という名前のカレンダーがあれば自動でそこになり、設定の「カレンダー」の「予定の保存先」で変えられます。
 - タスクの左の○を押すと、完了になります。パネルを閉じるまでは一覧に残り、もう一度押すと未完了に戻ります（繰り返しのリマインダーは戻せません）。リマインダーも同じです。
 - タスクをクリックすると、元のアプリで開きます。件名や期限の変更は、元のアプリで行ってください。
-- Thingsが起動しているときだけ読み込み、パネルが開いている間は1分ごとに更新します。設定の「表示」で「Thingsが起動していなければ、自動で起動」をオンにすると、DayStripの起動時とパネルを開いたときに、Thingsを手前に出さずに起動します（初めはオフ）。
+- Thingsが起動しているときだけ読み込み、パネルが開いている間は1分ごとに更新します。設定の「表示」で「Thingsが起動していなければ、自動で起動」をオンにすると、DayStripの起動時とパネルを開いたときに、Thingsを手前に出さずに起動します（初めはオン）。
 ## セミナー出演予定（カウントダウン）
 セミナーに出演する日までの日数を、パネルの右下に近い順で5件まで表示します。表のボタンか項目をクリックすると、一覧のウインドウが開きます（ファイルメニューの「セミナー出演予定を開く」、設定の「セミナー出演予定」からも開けます）。
 - 一覧では、日付・開始時刻・終了時刻・本編の時間（分）・タイトル・形式（オンライン／リアル）・地域・告知URL・アーカイブURL・フォローアップURL・出張旅費対象・旅費カウントを、1件ずつ記録できます。［追加］か⌘Nで追加し、選ぶと右の欄で編集できます。変更はすぐに保存します。
@@ -84,7 +84,7 @@ C・E・Deleteは、「今週の予定」を表示しているときだけ使え
 """,
  "en": """## Basics
 A small display at the top center of the screen shows the weather and today's date. Point at it or click it to open the weather, calendar and today's events.
-- You can also press Control twice quickly to open or close it. Turn this off in the startup tab of Settings. It does not close while you are entering an event or to-do.
+- You can also press Shift twice quickly to open or close it. In the startup tab of Settings, you can choose Control, Option or Command instead, or turn this off. It does not close while you are entering an event or to-do.
 - Move the pointer away or click elsewhere to close it. Esc also closes it.
 - Everything else on screen is blurred while the panel is open. In Settings > Display you can switch to a black overlay (opacity 0–100%, previewed on screen while you drag) or no change. While the panel is open, press ⌘B for blur, ⌘D for the black overlay or ⌘T for no change.
 - Choose Dark, Light or Match System for the panel in Settings > Display. While closed, the small display has a transparent background that blends into the menu bar, with black text when macOS is in light mode and white text in dark mode. In Settings > Display you can switch either one to a black background.
@@ -102,7 +102,7 @@ Shows the events in the macOS Calendar app. To see Google Calendar or Exchange, 
 - This Week shows your week as a table, from 8:00 to 23:00 by default. Change the day’s start and end times and the first day of the week in Settings > Calendar. Earlier and later events appear under the date with all-day events. With the pointer over the panel, press N for the next week and P for the previous one or T to return to today, or click a date in another week. Clicking Today also returns. You can turn it off in Settings > Display.
 - Drag the short line below This Week, or at the bottom edge of the panel, up or down to change the height of each hour. The height is remembered. Double-click the line to reset it. To always use the whole height of the screen, turn on Open at full screen height in Settings > Display.
 - Drag the short line between Today’s To-Dos, Inbox and Upcoming Talks left or right to change the widths of the lists on either side. The widths are remembered. Double-click the line to reset them.
-- In the week that includes today, each date also shows that day's weather. Weather is recorded daily from December 30, 2026, so past days, including earlier weeks, show what it actually was. Point at the symbol for the high and low. Days when the Mac was off are filled in if you open DayStrip within 7 days.
+- In the week that includes today, each date also shows that day's weather. Weather is recorded daily from December 30, 2026, so past days, including earlier weeks, show what it actually was. Point at the symbol for the high and low. Days when the Mac was off are filled in if you open DayStrip within 7 days. To stop recording, turn off “Record the weather” in the Weather tab of Settings.
 - Holidays are red when you subscribe to a holiday calendar.
 - Click an event in the list for the day to open it in Calendar.
 - When the URL, location or notes of an event contain an online meeting link (Zoom, Google Meet, Teams, Webex, FaceTime or Slack), Join appears in the list for the day and in the edit form. Click it to open the meeting. For past events it appears only in the form.
@@ -128,7 +128,7 @@ Its Today list appears at the bottom of the panel. The first time, click Connect
 - Choose Also Add to Calendar when setting a date and time to create a 30-minute event with the same title (your choice is remembered). Completing the to-do in Things deletes the event after about a minute. Deleting the event moves the to-do to the Trash in Things within a few minutes, or right away if you delete it in DayStrip. Only pairs created together are linked, and changes to the date or title are not carried over. The link is kept on the Mac that created it, works while DayStrip and Things are running, and ends 90 days after the event. Events you later made recurring or added guests to are not deleted. A calendar named “Reminders” is used automatically if there is one; change it under Where Events Are Saved in Settings > Calendar.
 - Click the circle to complete a to-do. It stays in the list until you close the panel, and another click marks it incomplete (repeating reminders cannot be undone). Reminders work the same way.
 - Click a to-do to open it in its app, where you can change its title or date.
-- To-dos are read only while Things is running, and every minute while the panel is open. To start Things in the background when DayStrip starts or the panel opens, turn on “Start Things automatically if it is not running” in Settings > Display (off at first).
+- To-dos are read only while Things is running, and every minute while the panel is open. To start Things in the background when DayStrip starts or the panel opens, turn on “Start Things automatically if it is not running” in Settings > Display (on at first).
 ## Upcoming Talks (Countdown)
 The next five talks appear at the bottom right of the panel with the days left. Click the table button or a talk to open the list (also in the File menu and in Settings > Talks).
 - For each talk you can record the date, start and end times, length of the main part in minutes, title, format (online or in person), region, event, archive, and follow-up URLs, whether travel is paid, and the travel count. Click Add or press ⌘N, then edit on the right. Changes are saved right away.
@@ -165,7 +165,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 """,
  "zh-Hans": """## 基本操作
 屏幕顶部中央会以小尺寸显示天气和今天的日期。将指针移到上面或点按，即可打开天气、日历和今日日程。
-- 快速连按两次 Control 键也可打开或关闭。可在设置的启动标签页中关闭此功能。正在输入日程或待办事项时不会关闭。
+- 快速连按两次 Shift 键也可打开或关闭。可在设置的启动标签页中改为 Control、Option 或 Command 键，或关闭此功能。正在输入日程或待办事项时不会关闭。
 - 移开指针或点按其他位置即可关闭。也可按 Esc 关闭。
 - 打开期间，面板以外的画面会变模糊。可在设置的“显示”中改为叠加黑色（不透明度 0–100%，拖移时可在屏幕上预览）或保持不变。面板打开时，按 ⌘B 模糊，按 ⌘D 叠加黑色，按 ⌘T 保持不变。
 - 可在设置的“显示”中为面板选择深色、浅色或跟随系统。关闭时的显示使用透明背景，与菜单栏融为一体；macOS 为浅色外观时文字为黑色，深色外观时为白色。可在设置的“显示”中分别将浅色和深色改为黑色背景。
@@ -183,7 +183,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - “本周日程”以表格显示一周的日程。默认时间范围为 8:00 至 23:00，可在设置的“日历”中更改一天的开始和结束时间，也可选择每周开始日。更早或更晚的日程与全天日程一起显示在日期下方。指针位于面板上时，按 N 键切换到下一周，按 P 键切换到上一周，按 T 键返回今天，也可点按其他周的日期。点按“今天”也可返回。可在设置的“显示”中关闭。
 - 上下拖移“本周日程”下方或面板底边的短线，可更改每小时的高度。高度会保留，连按两次短线可还原。要始终以屏幕全高打开，请在设置的“显示”中打开“以屏幕全高打开”。
 - 左右拖动“今日待办”“收件箱”“讲座出演安排”之间的短线，可更改两侧栏目的宽度。宽度会保留，连按两次可还原。
-- 在包含今天的一周中，日期旁会显示当天的天气。自 2026 年 12 月 30 日起每天记录天气，已过去的日期（包括之前的周）会显示当天的实际天气。将指针移到图标上可查看最高和最低气温。未使用 Mac 的日期，在 7 天内打开即可补全。
+- 在包含今天的一周中，日期旁会显示当天的天气。自 2026 年 12 月 30 日起每天记录天气，已过去的日期（包括之前的周）会显示当天的实际天气。将指针移到图标上可查看最高和最低气温。未使用 Mac 的日期，在 7 天内打开即可补全。可在设置的“天气”中关闭“记录天气”。
 - 如已订阅节假日日历，节假日以红色显示。
 - 点按当天日程列表中的日程，可在“日历”中打开。
 - 如果日程的 URL、地点或备注中有线上会议链接（Zoom、Google Meet、Teams、Webex、FaceTime、Slack），当天日程列表和编辑栏中会显示“加入”。点按即可打开会议。已结束的日程仅在编辑栏中显示。
@@ -209,7 +209,7 @@ The menu bar display is left out of recordings and screenshots. While you record
 - 指定日期和时间时选择“同时添加到日历”，会创建同名的 30 分钟日程（会记住您的选择）。在 Things 中完成待办事项后，约 1 分钟后会删除日程。在日历中删除日程后，几分钟内会将待办事项移到 Things 的废纸篓（在 DayStrip 中删除时立即移动）。仅同时创建的项目会联动，日期和标题的更改不会联动。记录仅保存在创建时所用的 Mac 上，在 DayStrip 和 Things 运行期间生效，日程时间过后 90 天结束联动。之后设为重复或添加了参与者的日程不会被删除。如有名为“提醒事项”的日历会自动使用，可在设置的“日历”的“日程保存位置”中更改。
 - 点按左侧的圆圈即可标记为完成。关闭面板前会保留在列表中，再次点按可恢复为未完成（重复的提醒事项无法恢复）。提醒事项也是如此。
 - 点按待办事项可在原应用中打开，标题和日期请在原应用中更改。
-- 仅在 Things 运行时读取，面板打开期间每分钟更新一次。在设置的“显示”中打开“Things 未运行时自动启动”后，DayStrip 启动时和打开面板时会在后台启动 Things（默认关闭）。
+- 仅在 Things 运行时读取，面板打开期间每分钟更新一次。在设置的“显示”中打开“Things 未运行时自动启动”后，DayStrip 启动时和打开面板时会在后台启动 Things（默认打开）。
 ## 讲座出演安排（倒计时）
 面板右下方按日期由近及远最多显示 5 项，并显示剩余天数。点按表格按钮或项目可打开列表窗口（也可从“文件”菜单或设置的“讲座出演”打开）。
 - 可逐项记录日期、开始和结束时间、正式内容时长（分钟）、标题、形式（线上／线下）、地区、宣传 URL、存档 URL、后续跟进 URL、差旅费对象和差旅费计数。点按“添加”或按 ⌘N 添加，选择后在右侧编辑。更改会立即保存。
@@ -246,7 +246,7 @@ C、E、Delete 仅在显示“本周日程”时可用。由于没有对应功�
 """,
  "ko": """## 기본 조작
 화면 위쪽 가운데에 날씨와 오늘 날짜를 작게 표시합니다. 포인터를 올리거나 클릭하면 날씨, 캘린더, 오늘 일정이 열립니다.
-- Control 키만 빠르게 두 번 눌러도 여닫을 수 있습니다. 설정의 시작 탭에서 끌 수 있습니다. 일정이나 할 일을 입력하는 동안에는 닫히지 않습니다.
+- Shift 키만 빠르게 두 번 눌러도 여닫을 수 있습니다. 설정의 시작 탭에서 Control, Option, Command 키로 바꾸거나 끌 수 있습니다. 일정이나 할 일을 입력하는 동안에는 닫히지 않습니다.
 - 포인터를 치우거나 다른 곳을 클릭하면 닫힙니다. Esc로도 닫을 수 있습니다.
 - 열려 있는 동안 패널 이외의 화면을 흐리게 표시합니다. 설정의 '표시'에서 검은색 겹치기(불투명도 0~100%, 드래그하는 동안 화면에서 미리보기)나 그대로 표시로 바꿀 수 있습니다. 패널이 열려 있을 때 ⌘B는 흐리게, ⌘D는 검은색 겹치기, ⌘T는 그대로로 바꿉니다.
 - 설정의 '표시'에서 패널을 다크, 라이트, 시스템에 맞춤 중에서 선택할 수 있습니다. 닫혀 있을 때의 표시는 배경이 투명해 메뉴 막대와 어우러지며, 글자는 macOS가 라이트 모드이면 검은색, 다크 모드이면 흰색입니다. 설정의 '표시'에서 라이트와 다크를 각각 검은색 배경으로 바꿀 수 있습니다.
@@ -264,7 +264,7 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - '이번 주 일정'은 한 주의 일정을 표로 표시합니다. 기본 시간 범위는 8:00~23:00이며, 설정의 '캘린더'에서 하루 시작 시간과 종료 시간, 한 주의 시작 요일을 바꿀 수 있습니다. 더 이르거나 늦은 일정은 종일 일정과 함께 날짜 아래에 표시합니다. 포인터가 패널 위에 있을 때 N 키를 누르면 다음 주, P 키를 누르면 이전 주로 바뀌고, T 키를 누르면 오늘로 돌아옵니다. 다른 주의 날짜를 클릭해도 됩니다. '오늘'을 클릭해도 돌아옵니다. 설정의 '표시'에서 끌 수 있습니다.
 - '이번 주 일정' 아래나 패널 아래쪽 가장자리의 짧은 선을 위아래로 드래그하면 한 시간 높이가 바뀝니다. 높이는 유지되며 이중 클릭하면 원래대로 돌아갑니다. 항상 화면 높이에 맞춰 열려면 설정의 '표시'에서 '화면 높이에 맞춰 열기'를 켜세요.
 - ‘오늘의 할 일’, ‘수신함’, ‘세미나 출연 예정’ 사이의 짧은 선을 좌우로 드래그하면 양쪽 목록의 너비가 바뀝니다. 너비는 유지되며 이중 클릭하면 원래대로 돌아갑니다.
-- 오늘이 포함된 주에는 날짜 옆에 그날의 날씨를 표시합니다. 2026년 12월 30일부터 날씨를 매일 기록하며, 지난 날짜(이전 주 포함)에는 그날의 실제 날씨를 표시합니다. 기호에 포인터를 올리면 최고·최저 기온이 나옵니다. Mac을 사용하지 않은 날은 7일 안에 열면 채워집니다.
+- 오늘이 포함된 주에는 날짜 옆에 그날의 날씨를 표시합니다. 2026년 12월 30일부터 날씨를 매일 기록하며, 지난 날짜(이전 주 포함)에는 그날의 실제 날씨를 표시합니다. 기호에 포인터를 올리면 최고·최저 기온이 나옵니다. Mac을 사용하지 않은 날은 7일 안에 열면 채워집니다. 설정의 '날씨'에서 '날씨 기록하기'를 끄면 기록하지 않습니다.
 - 공휴일 캘린더를 구독하면 공휴일을 빨간색으로 표시합니다.
 - 그날의 일정 목록에서 일정을 클릭하면 캘린더 앱에서 엽니다.
 - 일정의 URL, 위치, 메모에 온라인 회의 링크(Zoom, Google Meet, Teams, Webex, FaceTime, Slack)가 있으면 그날의 일정 목록과 편집 화면에 '참가'가 표시됩니다. 누르면 회의를 엽니다. 끝난 일정은 편집 화면에만 표시합니다.
@@ -290,7 +290,7 @@ macOS '캘린더'에 등록된 일정을 표시합니다. Google 캘린더나 Ex
 - 날짜와 시간을 지정할 때 '캘린더에도 추가'를 선택하면 같은 제목의 30분 일정도 만듭니다(선택은 다음에도 유지됩니다). Things에서 할 일을 완료하면 약 1분 뒤 일정이 삭제됩니다. 캘린더에서 일정을 삭제하면 몇 분 안에 할 일이 Things의 휴지통으로 이동합니다(DayStrip에서 삭제하면 바로 이동합니다). 함께 만든 항목만 연동되며 날짜나 제목 변경은 연동되지 않습니다. 기록은 만든 Mac에만 남고 DayStrip과 Things가 실행 중일 때 작동하며, 일정 시간에서 90일이 지나면 연동이 끝납니다. 나중에 반복이나 참석자를 추가한 일정은 삭제하지 않습니다. 이름이 '미리 알림'인 캘린더가 있으면 자동으로 사용하며, 설정의 '캘린더'에 있는 '일정 저장 위치'에서 바꿀 수 있습니다.
 - 왼쪽 동그라미를 누르면 완료됩니다. 패널을 닫을 때까지 목록에 남으며, 다시 누르면 미완료로 돌아갑니다(반복 미리 알림은 되돌릴 수 없습니다). 미리 알림도 같습니다.
 - 할 일을 클릭하면 원래 앱에서 엽니다. 제목과 날짜는 원래 앱에서 변경하세요.
-- Things가 실행 중일 때만 읽으며, 패널이 열려 있는 동안 1분마다 업데이트합니다. 설정의 '표시'에서 'Things가 실행 중이 아니면 자동으로 실행'을 켜면 DayStrip을 시작할 때와 패널을 열 때 Things를 백그라운드에서 실행합니다(처음에는 꺼짐).
+- Things가 실행 중일 때만 읽으며, 패널이 열려 있는 동안 1분마다 업데이트합니다. 설정의 '표시'에서 'Things가 실행 중이 아니면 자동으로 실행'을 켜면 DayStrip을 시작할 때와 패널을 열 때 Things를 백그라운드에서 실행합니다(처음에는 켜짐).
 ## 세미나 출연 예정(카운트다운)
 패널 오른쪽 아래에 가까운 순서로 5개까지 남은 일수를 표시합니다. 표 버튼이나 항목을 클릭하면 목록 윈도우가 열립니다(파일 메뉴와 설정의 '세미나 출연'에서도 열 수 있습니다).
 - 날짜, 시작·종료 시간, 본편 길이(분), 제목, 형식(온라인/오프라인), 지역, 안내 URL, 아카이브 URL, 팔로업 URL, 출장비 대상, 출장비 횟수를 항목별로 기록할 수 있습니다. '추가'나 ⌘N으로 추가하고, 선택하면 오른쪽에서 편집할 수 있습니다. 변경 내용은 바로 저장됩니다.

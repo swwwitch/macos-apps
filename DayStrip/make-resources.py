@@ -314,6 +314,9 @@ place.notFound|場所が見つかりませんでした。都道府県名を付�
 place.failed|場所を調べられませんでした。ネットワーク接続を確認してください。|Could not look up the location. Check your network connection.|无法查找地点。请检查网络连接。|위치를 찾을 수 없습니다. 네트워크 연결을 확인하세요.
 place.denied|位置情報の利用が許可されていません。|Location access is off.|未允许使用定位服务。|위치 접근이 허용되지 않았습니다.
 place.openSettings|位置情報サービスの設定を開く|Open Location Services Settings|打开定位服务设置|위치 서비스 설정 열기
+record.title|天気の記録|Weather History|天气记录|날씨 기록
+record.enable|天気を記録する|Record the weather|记录天气|날씨 기록하기
+record.hint|日付ごとの天気・気温・場所をこのMacだけに保存し、今週の予定の過ぎた日に表示します。オフにしても、それまでの記録は残ります。オンに戻すと、過去7日以内の分は補います。|Saves the weather, temperatures and location for each day on this Mac only, and shows them on past days in the week view. Turning this off keeps what is already saved. Turning it back on fills in the last 7 days.|仅在这台 Mac 上保存每天的天气、气温和地点，并显示在周视图中已过去的日期上。关闭后，已有记录仍会保留。重新打开后，会补上最近 7 天的记录。|날짜별 날씨, 기온, 장소를 이 Mac에만 저장하고 주간 일정의 지난 날짜에 표시합니다. 꺼도 기존 기록은 남습니다. 다시 켜면 최근 7일분을 채웁니다.
 source.title|天気の情報元|Weather Source|天气数据来源|날씨 정보 출처
 source.detail|30分ごとに更新します。送信するのは、約1km単位に丸めた緯度・経度だけです。|Updated every 30 minutes. Only the latitude and longitude, rounded to about 1 km, are sent.|每 30 分钟更新一次。仅发送精确到约 1 公里的经纬度。|30분마다 업데이트합니다. 약 1km 단위로 반올림한 위도와 경도만 전송합니다.
 access.title|カレンダーへのアクセス|Calendar Access|日历访问权限|캘린더 접근
@@ -360,8 +363,9 @@ minimize|しまう|Minimize|最小化|최소화
 zoom|拡大／縮小|Zoom|缩放|확대/축소
 bringAllToFront|すべてを手前に移動|Bring All to Front|前置全部窗口|모두 앞으로 가져오기
 about|{APP}について|About {APP}|关于 {APP}|{APP}에 관하여
-controlTap.title|controlキーの2度押しで開閉|Press Control twice to open or close|连按两次 Control 键打开或关闭|Control 키를 두 번 눌러 열기/닫기
-controlTap.hint|controlキーだけを、すばやく2回押します。⌃Cなど、ほかのキーと組み合わせたときは反応しません。予定やタスクの入力中は閉じません。|Press only Control, twice quickly. Combinations such as ⌃C do not count. It does not close the panel while you are entering an event or to-do.|快速连按两次 Control 键。与其他键组合（如 ⌃C）时不会触发。正在输入日程或待办事项时不会关闭。|Control 키만 빠르게 두 번 누릅니다. ⌃C처럼 다른 키와 함께 누르면 동작하지 않습니다. 일정이나 할 일을 입력하는 동안에는 닫히지 않습니다.
+doubleTap.title|修飾キーの2度押しで開閉|Press a modifier key twice to open or close|连按两次修饰键打开或关闭|보조 키를 두 번 눌러 열기/닫기
+doubleTap.key|2度押しするキー|Key to press twice|连按的键|두 번 누를 키
+doubleTap.hint|選んだキーだけを、すばやく2回押します。文字など、ほかのキーと組み合わせたときは反応しません。予定やタスクの入力中は閉じません。|Press only the selected key, twice quickly. Combinations with other keys do not count. It does not close the panel while you are entering an event or to-do.|快速连按两次所选的键。与其他键组合时不会触发。正在输入日程或待办事项时不会关闭。|선택한 키만 빠르게 두 번 누릅니다. 다른 키와 함께 누르면 동작하지 않습니다. 일정이나 할 일을 입력하는 동안에는 닫히지 않습니다.
 appHotkeyHint|どのアプリからでも、押すとパネルを開き、もう一度押すと閉じます。{APP}の起動中に使えます。|Press it in any app to open the panel, and again to close it. Works while {APP} is running.|在任何应用中按下即可打开面板，再按一次关闭。仅在 {APP} 运行时可用。|어느 앱에서든 누르면 패널을 열고, 다시 누르면 닫습니다. {APP}이 실행 중일 때 사용할 수 있습니다.
 '''
 # Shared menu / settings rows carry {APP}.

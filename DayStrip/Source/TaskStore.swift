@@ -14,8 +14,8 @@ enum TaskSource: String { case things, reminders, none }
     var isActive = false { didSet { if isActive, !oldValue { refresh() } } }
     /// 「今日」の右にインボックスを出すか（設定）
     @Published var wantsInbox = UserDefaults.standard.object(forKey: "showsThingsInbox") as? Bool ?? true { didSet { UserDefaults.standard.set(wantsInbox, forKey: "showsThingsInbox"); onLayout?() } }
-    /// Things が起動していなければ、手前に出さずに起動する（設定、既定はオフ、Macごと）。DayStrip の起動時とパネルを開いたときだけ
-    @Published var launchesThings = UserDefaults.standard.bool(forKey: "launchesThings") { didSet { UserDefaults.standard.set(launchesThings, forKey: "launchesThings"); launchIfNeeded() } }
+    /// Things が起動していなければ、手前に出さずに起動する（設定、既定はオン、Macごと）。DayStrip の起動時とパネルを開いたときだけ
+    @Published var launchesThings = UserDefaults.standard.object(forKey: "launchesThings") as? Bool ?? true { didSet { UserDefaults.standard.set(launchesThings, forKey: "launchesThings"); launchIfNeeded() } }
     var showsInbox: Bool { !isInbox && wantsInbox && source == .things && isInstalled && state == .ready }
     init(inbox: Bool = false) {
         isInbox = inbox

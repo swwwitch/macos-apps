@@ -22,17 +22,23 @@ import Carbon
     }
 }
 
-/// control の2度押し。修飾キーの監視と回数の読み取りだけなので、アクセシビリティの許可は要らない（押したキーの内容は受け取らない）
-@MainActor final class ControlTapMonitor: ObservableObject {
-    static let key = "controlDoubleTap"
+/// 修飾キー（設定で選ぶ。既定は shift）の2度押し。修飾キーの監視と回数の読み取りだけなので、アクセシビリティの許可は要らない（押したキーの内容は受け取らない）
+@MainActor final class ModifierTapMonitor: ObservableObject {
+    static let key = "controlDoubleTap"   // control だけだった頃の名前。オン・オフの設定を引き継ぐ
     var action: (() -> Void)?
     private var monitors: [Any] = []
-    private var state = ControlDoubleTap()
-    @Published var enabled = UserDefaults.standard.object(forKey: ControlTapMonitor.key) as? Bool ?? true {
+    private var state = ModifierDoubleTap()
+    @Published var enabled = UserDefaults.standard.object(forKey: ModifierTapMonitor.key) as? Bool ?? true {
         didSet { UserDefaults.standard.set(enabled, forKey: Self.key); update() }
     }
+    @Published var tapKey = UserDefaults.standard.string(forKey: TapKey.key).flatMap(TapKey.init) ?? .shift {
+        didSet { UserDefaults.standard.set(tapKey.rawValue, forKey: TapKey.key); state = ModifierDoubleTap() }
+    }
+    private var flag: NSEvent.ModifierFlags {
+        switch tapKey { case .shift: .shift; case .control: .control; case .option: .option; case .command: .command }
+    }
     func update() {
-        monitors.forEach(NSEvent.removeMonitor); monitors = []; state = ControlDoubleTap()
+        monitors.forEach(NSEvent.removeMonitor); monitors = []; state = ModifierDoubleTap()
         guard enabled else { return }
         // ほかのアプリを使っているときと、このパネルがキーを受け取っているとき
         if let global = NSEvent.addGlobalMonitorForEvents(matching: .flagsChanged, handler: { [weak self] event in
@@ -49,7 +55,7 @@ import Carbon
         let held = flags.intersection([.control, .command, .option, .shift, .function])
         let types: [CGEventType] = [.keyDown, .leftMouseDown, .rightMouseDown, .otherMouseDown, .scrollWheel]
         let activity = types.reduce(UInt32(0)) { $0 &+ CGEventSource.counterForEventType(.combinedSessionState, eventType: $1) }
-        if state.handle(held.isEmpty ? .none : held == .control ? .control : .other, time: time, activity: activity), HotkeyRecorder.shared.recordingID == nil { action?() }
+        if state.handle(held.isEmpty ? .none : held == flag ? .target : .other, time: time, activity: activity), HotkeyRecorder.shared.recordingID == nil { action?() }
     }
 }
 
@@ -74,7 +80,7 @@ enum SingleInstance {
     private lazy var links = TaskLinks(calendar: calendar)
     private lazy var reminder = ReminderCenter(calendar: calendar)
     let launcher = AppLauncherHotkey()
-    let controlTap = ControlTapMonitor()
+    let doubleTap = ModifierTapMonitor()
     private var strip: StripController!
     var settings: NSWindow?
     var helpWindow: NSWindow?
@@ -138,8 +144,8 @@ enum SingleInstance {
         launcher.keys.action = { [weak self] _ in self?.strip.toggle() }
         launcher.register()
         // 入力中は、書きかけの予定やタスクを消さないように閉じない
-        controlTap.action = { [weak self] in if let strip = self?.strip, !strip.isEditing() { strip.toggle() } }
-        controlTap.update()
+        doubleTap.action = { [weak self] in if let strip = self?.strip, !strip.isEditing() { strip.toggle() } }
+        doubleTap.update()
         MenuBarPresence.shared.install(name: "DayStrip", symbol: "calendar.day.timeline.left", show: { [weak self] in self?.show() }, settings: { [weak self] in self?.showSettings() }, help: { [weak self] in self?.showHelp() })
         // 設定・ヘルプを開くと、Dock への表示の切り替えでアプリが前面に出直す。そのたびにパネルを開くと設定に重なるので、設定・ヘルプがあるときは開かない
         AppSwitcherWindowReveal.install { [weak self] in if let self, self.auxiliaryWindows.isEmpty { self.show() } }
@@ -205,7 +211,7 @@ enum SingleInstance {
         strip.makeWay()
         if settings == nil {
             settings = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 720, height: 680), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-            let hosting = NSHostingView(rootView: SettingsView(weather: weather, calendar: calendar, tasks: tasks, milestones: milestones, openMilestones: { [weak self] in self?.showSeminars(nil) }, reminder: reminder, launcher: launcher, controlTap: controlTap)); hosting.sizingOptions = [.minSize]
+            let hosting = NSHostingView(rootView: SettingsView(weather: weather, calendar: calendar, tasks: tasks, milestones: milestones, openMilestones: { [weak self] in self?.showSeminars(nil) }, reminder: reminder, launcher: launcher, doubleTap: doubleTap)); hosting.sizingOptions = [.minSize]
             settings!.title = L("settingsWindow"); settings!.contentView = hosting; settings!.contentMinSize = NSSize(width: 700, height: 460); settings!.isReleasedWhenClosed = false; settings!.center()
         }
         if settings!.isMiniaturized { settings!.deminiaturize(nil) }

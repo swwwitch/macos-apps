@@ -307,6 +307,9 @@
 "place.failed" = "无法查找地点。请检查网络连接。";
 "place.denied" = "未允许使用定位服务。";
 "place.openSettings" = "打开定位服务设置";
+"record.title" = "天气记录";
+"record.enable" = "记录天气";
+"record.hint" = "仅在这台 Mac 上保存每天的天气、气温和地点，并显示在周视图中已过去的日期上。关闭后，已有记录仍会保留。重新打开后，会补上最近 7 天的记录。";
 "source.title" = "天气数据来源";
 "source.detail" = "每 30 分钟更新一次。仅发送精确到约 1 公里的经纬度。";
 "access.title" = "日历访问权限";
@@ -353,6 +356,7 @@
 "zoom" = "缩放";
 "bringAllToFront" = "前置全部窗口";
 "about" = "关于 DayStrip";
-"controlTap.title" = "连按两次 Control 键打开或关闭";
-"controlTap.hint" = "快速连按两次 Control 键。与其他键组合（如 ⌃C）时不会触发。正在输入日程或待办事项时不会关闭。";
+"doubleTap.title" = "连按两次修饰键打开或关闭";
+"doubleTap.key" = "连按的键";
+"doubleTap.hint" = "快速连按两次所选的键。与其他键组合时不会触发。正在输入日程或待办事项时不会关闭。";
 "appHotkeyHint" = "在任何应用中按下即可打开面板，再按一次关闭。仅在 DayStrip 运行时可用。";

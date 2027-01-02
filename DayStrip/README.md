@@ -7,16 +7,16 @@
 - 予定は macOS の「カレンダー」から読む（EventKit）。週の表から追加・編集・削除できる（空きのクリックで追加、ダブルクリックで編集、ドラッグで移動、下端のドラッグで長さ。15分刻み、［取り消す］か ⌘Z で戻す。変えた項目だけを保存し、繰り返しはその回だけ。参加者のいる予定のドラッグは、編集欄で確かめてから保存。削除は編集欄で確認してから。書き込めないカレンダーと、ほかの方が主催の予定は表示だけ）。
 - 予定の URL・場所・メモにオンライン会議のリンクがあれば、［参加］を出す（MeetingLink。Zoom・Google Meet・Teams・Webex・FaceTime・Slack のホストだけ）。
 - 天気は Open-Meteo（APIキー不要）。初期値は東京、地名か現在地に変更できる。30分ごとに更新。現在・3時間おき・今日から7日間。
-- control の2度押しで開閉（ControlTapMonitor、controlDoubleTap、既定はオン）。修飾キーの監視と、キー・クリックの回数の読み取りだけなので、アクセシビリティの許可は不要。
+- 修飾キーの2度押しで開閉（ModifierTapMonitor、オン・オフは controlDoubleTap、既定はオン）。キーは doubleTapKey（shift／control／option／command、既定は shift、Macごと）で、設定から選ぶ。修飾キーの監視と、キー・クリックの回数の読み取りだけなので、アクセシビリティの許可は不要。
 - 予定の色は、設定の「カレンダー」でカレンダーごとに選べる（calendarColors。カレンダーの識別子がMacごとに違うので同期しない。カレンダーAppの色は変えない）。
 - 週の表の時間帯（weekStartHour・weekEndHour、初期値は8〜23、0〜24）と週の始まり（weekStartDay、0はmacOSの「言語と地域」、1＝日曜〜7＝土曜。月のカレンダーにも使う）は、設定の「カレンダー」で選ぶ。Macごと。
 - 画面はメニューバーのある主ディスプレイだけ。フルスクリーンのアプリには重ねない。ノッチのある画面では、閉じているときの表示をノッチの左右に分ける（左右の幅が違うときは compactShift でずらす）。
 
-- 今週の予定を、横に7日・縦に時刻の表で表示。日付を選ぶとその週に切り替わる。今日を含む週は、見出しに天気の印を付ける。過ぎた日は記録から出す（WeatherLog。2026-12-30 から、~/Library/Application Support/DayStrip/weather-log.json に日付ごとに保存。過ぎた日は past_days=7 の実績で確定し、場所を変えても前の場所の記録は書き換えない）。表の下かパネルの下端のハンドルのドラッグで表の高さ（1時間の幅）を変える（weekHeight。画面に入る範囲、300〜。ダブルクリックで初期値の505）。opensFullHeight がオンなら、いつも画面の高さいっぱいで開く。
+- 今週の予定を、横に7日・縦に時刻の表で表示。日付を選ぶとその週に切り替わる。今日を含む週は、見出しに天気の印を付ける。過ぎた日は記録から出す（WeatherLog。2026-12-30 から、~/Library/Application Support/DayStrip/weather-log.json に日付ごとに保存。過ぎた日は past_days=7 の実績で確定し、場所を変えても前の場所の記録は書き換えない。recordsWeather がオフなら新しく記録せず、保存済みの分は残して表示する。既定はオン、Macごと）。表の下かパネルの下端のハンドルのドラッグで表の高さ（1時間の幅）を変える（weekHeight。画面に入る範囲、300〜。ダブルクリックで初期値の505）。opensFullHeight がオンなら、いつも画面の高さいっぱいで開く。
 - 今日のタスクを下の段に表示。読み込み元は、設定で Things・リマインダー・表示しない から選ぶ（taskSource。初期値は Things があれば Things、なければリマインダー）。すべて並べ、5行を超えたらスクロール。
 - Things のときは、右に「インボックス」も出す（TaskStore(inbox: true)、showsThingsInbox、既定はオン）。「今日」を読めたときだけ読み込む。
 - リマインダー：EventKit で、今日が期限のものと過ぎたものを読む。追加は今日が期限・時刻なしで、追加先のリストは設定で選ぶ（reminderList）。完了にでき、ほかの変更はしない。項目を開く x-apple-reminderkit は非公開の URL。
-- Things：「今日」のタスクを表示（JXA で読む。追加は AppleScript、日時つきの追加は URL スキーム things:///add（ThingsLink。時刻は AppleScript で渡せない。Things URL の有効化が必要、認証トークンは不要。結果は返らないので、同じ件名の新しいタスクを JXA で探して確かめる）、完了は JXA の status。ほかの変更は、下の TaskLinks のゴミ箱への移動だけ。オートメーションの許可が必要）。Things が起動していないときは読まない。設定 launchesThings（既定はオフ、Macごと）がオンなら、DayStrip の起動時とパネルを開いたときに、隠したまま起動する。
+- Things：「今日」のタスクを表示（JXA で読む。追加は AppleScript、日時つきの追加は URL スキーム things:///add（ThingsLink。時刻は AppleScript で渡せない。Things URL の有効化が必要、認証トークンは不要。結果は返らないので、同じ件名の新しいタスクを JXA で探して確かめる）、完了は JXA の status。ほかの変更は、下の TaskLinks のゴミ箱への移動だけ。オートメーションの許可が必要）。Things が起動していないときは読まない。設定 launchesThings（既定はオン、Macごと）がオンなら、DayStrip の起動時とパネルを開いたときに、隠したまま起動する。
 - Things と同時に作る予定（TaskLinks・LinkedTask）：日時つきの追加で「カレンダーにも入れる」（addsToCalendar、既定はオフ）を選ぶと、30分の予定も作る。保存先は linkCalendar（移動の予定は travelCalendar）。未設定なら自動で、名前が「リマインダー」「移動・宿泊」などのカレンダーを選ぶ（CalendarNames）。予定の URL に things:///show?id= を入れる。組は linkedTasks に保存（Macごと、予定から90日まで）。1分ごとに確かめ、Things で完了のまま約1分たつと予定を削除、予定が約2分続けて見つからなければ（カレンダーに予定が1つも見えないときは1時間）タスクを Things のゴミ箱へ。カレンダー自体が見えないとき・許可がないときは判断しない。繰り返し・参加者のある予定は削除しない。Things でのキャンセル・ゴミ箱への移動では何もしない。
 - キーボードショートカット（PanelKey・Shortcuts.swift）：Google カレンダーと同じキー。N・J／P・K：週の移動、T：今日、G：日付を指定して移動（DateEntry）、C：追加、E・Delete：カーソルを重ねた予定（CalendarStore.hovered）の編集・削除（削除は確認を出す）、⌘S：保存、Z・⌘Z：移動の取り消し、R：読み直し、S：設定、?：一覧。入力中は受けない。C・E・Delete は「今週の予定」を表示しているときだけ。表示の切り替えと検索のキーは、機能がないので対象外。
 - セミナー出演予定のデータベース（SeminarWindow.swift・Milestone）：別ウインドウの表で、日付・開始・終了・本編（分）・タイトル・形式（format：online・real、未選択は保存しない）・地域・告知URL（url）・アーカイブURL（archive）・フォローアップURL（followUp）・出張旅費対象・旅費カウントを管理。保存先は以前と同じ milestones（文字の辞書の配列、入力した項目だけを足す。設定の同期の対象）。1.37 以前の DayStrip で編集すると、増えた項目は消える。開始＋終了→本編、開始＋本編→終了を自動で計算する（Milestone.complete。欄を離れたときに、空欄だけ。自動で入れた欄は MilestoneStore.filled に起動中だけ覚え、もとの値を直すと計算し直す）。
