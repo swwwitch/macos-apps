@@ -78,7 +78,7 @@ private struct WeatherCard: View {
                     VStack(alignment: .trailing, spacing: 4) {
                         Text(store.placeName).font(.subheadline.bold()).lineLimit(1)
                         Text("\(Weather.degrees(weather.high)) / \(Weather.degrees(weather.low))").monospacedDigit().accessibilityLabel(LF("weather.range", Weather.degrees(weather.high), Weather.degrees(weather.low)))
-                        if let rain = weather.rainChance { Label("\(rain)%", systemImage: "umbrella").accessibilityLabel(LF("weather.rain", "\(rain)%")) }
+                        if let rain = weather.rainChance { HStack(spacing: 4) { Image(systemName: "umbrella"); Text("\(rain)%").monospacedDigit() }.accessibilityElement(children: .ignore).accessibilityLabel(LF("weather.rain", "\(rain)%")) }
                     }.font(.subheadline)
                 }
                 HStack {
